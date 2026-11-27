@@ -4,6 +4,7 @@ import { cashierBuilds } from '../data/builds.js';
 import { customerFlow } from '../data/customerFlow.js';
 import { SHELF_CAPACITY } from './StoreOperations.js';
 import { EXTRA_DOCKS } from '../data/spaceship.js';
+import { validateNetworkSave } from './networkSave.js';
 
 export const SAVE_KEY = 'idle-empire-save';
 const VERSION = 1;
@@ -20,6 +21,7 @@ export function captureSave(simulation) {
         cashiers: simulation.cashiersBuilt,
         checkoutLevel: simulation.upgradeLevels.cashiers,
         ...(simulation.isSpaceship ? { ship: simulation.captureShipProgress() } : {}),
+        ...(simulation.isEmpire ? { network: simulation.network.capture() } : {}),
         stalls: simulation.stalls.map(stall => ({
             type: stall.type,
             levels: { ...stall.upgradeLevels },
@@ -57,11 +59,12 @@ export function validateSave(data) {
     return {
         version: VERSION,
         money: data.money,
-        sales: integer(data.sales, 0, Number.MAX_SAFE_INTEGER),
+        sales: data.network && Number.isFinite(data.sales) && data.sales >= 0 ? data.sales : integer(data.sales, 0, Number.MAX_SAFE_INTEGER),
         advertisingLevel: integer(data.advertisingLevel, 0, customerFlow.maxAdvertisingLevel),
         cashiers: integer(data.cashiers, 1, cashierBuilds.length + 1),
         checkoutLevel: integer(data.checkoutLevel, 0, upgrades.find(item => item.id === 'cashiers').maxLevel),
         ...(ship ? { ship } : {}),
+        ...(data.network ? { network: validateNetworkSave(data.network) } : {}),
         stalls: data.stalls.map((stall, index) => ({
             type: stall.type,
             levels: Object.fromEntries(upgrades.map(upgrade => [upgrade.id,
@@ -79,6 +82,7 @@ export function restoreSave(simulation, data) {
         simulation.money = save.money;
         simulation.sales = save.sales;
         simulation.advertisingLevel = save.advertisingLevel;
+        if (simulation.isEmpire) simulation.restoreNetworkProgress(save.network);
         return save;
     }
     simulation.money = Number.MAX_VALUE;

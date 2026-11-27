@@ -5,14 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="./style.css" />
     <link rel="stylesheet" href="./industrial-ui.css" />
+    <link rel="stylesheet" href="./network.css" />
     <meta name="theme-color" content="#3e5967" />
-    <meta name="description" content="Idle Empire: grow a side-view industrial business headquarters with shops, workers, logistics and upgrades." />
+    <meta name="description" content="Idle Empire: grow an automated Canadian factory and a global business network." />
     <title>Idle Empire</title>
 </head>
 
 <body>
     <div id="app">
-        <div id="game-container" tabindex="0" role="img" aria-label="Industrial business headquarters. Departments surround a shared central elevator above reception and logistics. Click fixtures to upgrade, Build to expand, or Manage to switch buildings. Drag to pan and scroll to zoom."></div>
+        <div id="game-container" tabindex="0" role="img" aria-label="Automated Canadian manufacturing headquarters. Production departments surround a cargo elevator above shipping and logistics. Click fixtures to upgrade, Build to expand, or Manage to switch buildings. Drag to pan and scroll to zoom."></div>
         <div class="money-counter" role="status" aria-label="Corporation balance" aria-live="polite" aria-atomic="true">
             <span class="money-coin" aria-hidden="true"></span>
             <span id="money-amount">$0</span>
@@ -56,7 +57,7 @@
                         <img src="./icons/industrial/advertising.svg" width="48" height="48" alt="" />
                         <h2>Advertising</h2><span id="advertising-level" class="upgrade-level"></span>
                     </div>
-                    <div class="advertising-effect" aria-label="Customers per minute">
+                    <div class="advertising-effect" aria-label="Market demand per minute">
                         <span id="advertising-current"></span><span id="advertising-arrow" aria-hidden="true">&rarr;</span><strong id="advertising-next"></strong>
                     </div>
                     <div id="advertising-progress" class="advertising-progress" role="progressbar" aria-label="Advertising level"><div id="advertising-progress-fill"></div></div>

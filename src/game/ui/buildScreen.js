@@ -42,9 +42,9 @@ export function createBuildScreen(simulation, { beforeOpen = () => {}, onBuilt =
         card.append(heading, detail, shipButton);
         panel.querySelector('.build-sidebar-content').insertBefore(card, panel.querySelector('.advertising-card'));
         const docks = document.createElement('article'); docks.className = 'build-card';
-        const dockHeading = document.createElement('h2'); dockHeading.textContent = 'Public access';
+        const dockHeading = document.createElement('h2'); dockHeading.textContent = simulation.isEmpire ? 'Market coverage' : 'Public access';
         dockDetail = document.createElement('p');
-        dockButton = document.createElement('button'); dockButton.type = 'button'; dockButton.className = 'upgrade-buy'; dockButton.textContent = 'Visitor access \u2192';
+        dockButton = document.createElement('button'); dockButton.type = 'button'; dockButton.className = 'upgrade-buy'; dockButton.textContent = simulation.isEmpire ? 'Distribution access' : 'Visitor access \u2192';
         dockButton.addEventListener('click', selectDocks);
         docks.append(dockHeading, dockDetail, dockButton);
         panel.querySelector('.build-sidebar-content').insertBefore(docks, panel.querySelector('.advertising-card'));
@@ -100,11 +100,11 @@ export function createBuildScreen(simulation, { beforeOpen = () => {}, onBuilt =
         if (dockDetail) {
             const dock = simulation.getDockOffer();
             dockDetail.textContent = dock.locked ? `Headquarters: ${Math.min(5, simulation.stalls.length)}/5 shops to unlock entrances.`
-                : `${dock.current}/${dock.maxLevel + 1} access stages \u00b7 +${(dock.current - 1) * 6} customers/min`;
+                : `${dock.current}/${dock.maxLevel + 1} access stages \u00b7 +${(dock.current - 1) * 6} ${simulation.isEmpire ? 'demand/min' : 'customers/min'}`;
         }
         const maxed = advertising.level === advertising.maxLevel;
         flowValue.textContent = `${advertising.perMinute}/min`;
-        flowValue.setAttribute('aria-label', `${advertising.perMinute} new customers per minute`);
+        flowValue.setAttribute('aria-label', `${advertising.perMinute} market demand index per minute`);
         advertisingLevel.textContent = `${advertising.level}/${advertising.maxLevel}`;
         advertisingCurrent.textContent = `${advertising.perMinute}/min`;
         advertisingNext.textContent = `${advertising.nextPerMinute}/min`;
@@ -117,7 +117,7 @@ export function createBuildScreen(simulation, { beforeOpen = () => {}, onBuilt =
         advertisingBuy.disabled = !advertising.canBuy;
         advertisingBuy.className = `upgrade-buy${maxed ? ' is-maxed' : ''}`;
         advertisingBuy.setAttribute('aria-label', maxed ? 'Advertising: maximum reached'
-            : `Advertise for $${advertising.cost}, increase traffic to ${advertising.nextPerMinute} customers per minute${advertising.canBuy ? '' : ', insufficient funds'}`);
+            : `Advertise for $${advertising.cost}, increase traffic to ${advertising.nextPerMinute} ${simulation.isEmpire ? 'demand index per minute' : 'customers per minute'}${advertising.canBuy ? '' : ', insufficient funds'}`);
     }
 
     function open() {
@@ -144,7 +144,7 @@ export function createBuildScreen(simulation, { beforeOpen = () => {}, onBuilt =
         const name = simulation.getBuildOffer().name;
         if (!simulation.buildStall()) return;
         onChanged();
-        feedback.textContent = simulation.isSpaceship ? `${name} opened with a level 1 stall, cashier and stocker.` : 'Meat stall built.';
+        feedback.textContent = simulation.isSpaceship ? `${name} opened with a level 1 production line, dispatch scanner and cargo robot.` : 'Meat stall built.';
         update();
         onBuilt('stall');
         close.focus();
@@ -163,7 +163,7 @@ export function createBuildScreen(simulation, { beforeOpen = () => {}, onBuilt =
     const advertisingHold = holdToRepeat(advertisingBuy, advertise, { onPurchased: () => {
         onChanged();
         update();
-        feedback.textContent = `Advertising now brings ${simulation.getCustomerRate()} customers per minute.`;
+        feedback.textContent = `Market demand index is now ${simulation.getCustomerRate()}/min.`;
         if (advertisingBuy.disabled) close.focus();
     } });
     const onKey = event => {

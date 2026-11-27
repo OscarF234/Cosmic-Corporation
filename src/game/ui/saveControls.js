@@ -27,7 +27,7 @@ export function createSaveControls({ getSave, saveGame, resetGame, importGame })
         const file = input.files?.[0];
         if (!file) return;
         try {
-            if (file.size > 100_000) throw new Error('This file is too large for a game save.');
+            if (file.size > 5_000_000) throw new Error('This file is too large for a game save.');
             const data = validateSave(JSON.parse(await file.text()));
             if (destroyed) return;
             if (window.confirm('Replace your current shop with this save?')) importGame(data);

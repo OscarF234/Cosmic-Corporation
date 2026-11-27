@@ -3,7 +3,7 @@ import { departmentShip } from '../data/spaceship.js';
 import { buildingView, buildingFocus, buildingPoint } from '../data/headquarters.js';
 import { preloadHeadquartersArt } from '../art/headquartersAssets.js';
 import { HeadquartersRenderer } from '../rendering/HeadquartersRenderer.js';
-import { HeadquartersSimulation } from '../simulation/HeadquartersSimulation.js';
+import { EmpireSimulation } from '../simulation/EmpireSimulation.js';
 import { SimulationClock } from '../simulation/SimulationClock';
 import { createUpgradeScreen } from '../ui/upgradeScreen';
 import { createBuildScreen } from '../ui/buildScreen.js';
@@ -14,6 +14,7 @@ import { createSaveControls } from '../ui/saveControls.js';
 import { headquartersCameraLimits, clampHeadquartersCenter, initialHeadquartersCamera } from '../ui/headquartersCamera.js';
 import { createFleetScreen } from '../ui/fleetScreen.js';
 import { createShipSystemsScreen } from '../ui/shipSystemsScreen.js';
+import { createBusinessNetworkView } from '../ui/businessNetworkView.js';
 
 export class HeadquartersScene extends Scene {
     constructor() {
@@ -23,7 +24,7 @@ export class HeadquartersScene extends Scene {
     preload() { preloadHeadquartersArt(this); }
 
     create() {
-        this.simulation = new HeadquartersSimulation();
+        this.simulation = new EmpireSimulation();
         this.saveStore = createSaveStore();
         const saved = this.saveStore.load();
         this.savingEnabled = !saved.error;
@@ -43,9 +44,9 @@ export class HeadquartersScene extends Scene {
         this.upgradeScreen = createUpgradeScreen(this.simulation, { onChanged: changed,
             onSystem: kind => this.systemScreen.open(kind) });
         this.systemScreen = createShipSystemsScreen(this.simulation, { onChanged: changed,
-            beforeOpen: () => { this.upgradeScreen.close(); this.buildScreen?.close(false); this.fleetScreen?.close(false); } });
+            beforeOpen: () => { this.networkView?.close(); this.upgradeScreen.close(); this.buildScreen?.close(false); this.fleetScreen?.close(false); } });
         this.buildScreen = createBuildScreen(this.simulation, {
-            beforeOpen: () => { this.upgradeScreen.close(); this.systemScreen.close(false); this.fleetScreen?.close(false); },
+            beforeOpen: () => { this.networkView?.close(); this.upgradeScreen.close(); this.systemScreen.close(false); this.fleetScreen?.close(false); },
             onSelect: kind => this.systemScreen.open(kind),
             onChanged: changed,
             onBuilt: kind => {
@@ -55,7 +56,7 @@ export class HeadquartersScene extends Scene {
             }
         });
         this.fleetScreen = createFleetScreen(this.simulation, {
-            beforeOpen: () => { this.upgradeScreen.close(); this.systemScreen.close(false); this.buildScreen.close(false); },
+            beforeOpen: () => { this.networkView?.close(); this.upgradeScreen.close(); this.systemScreen.close(false); this.buildScreen.close(false); },
             onSelected: id => this.switchBuilding(id)
         });
         this.saveControls = createSaveControls({
@@ -106,6 +107,12 @@ export class HeadquartersScene extends Scene {
         this.backgroundTimer = window.setInterval(() => {
             if (document.hidden) this.advanceSimulation();
         }, 1000);
+        this.networkView = createBusinessNetworkView(this.simulation, {
+            onChanged: changed,
+            beforeOpen: () => { this.upgradeScreen.close(); this.systemScreen.close(false); this.buildScreen.close(false); this.fleetScreen.close(false); },
+            onFactory: () => { this.switchBuilding(0); this.focusShop(0); }
+        });
+        this.networkView.open();
         this.events.once('shutdown', () => {
             this.saveGame();
             window.clearInterval(this.saveTimer);
@@ -116,6 +123,7 @@ export class HeadquartersScene extends Scene {
             this.systemScreen.destroy();
             this.buildScreen.destroy();
             this.fleetScreen.destroy();
+            this.networkView.destroy();
             this.worldRenderer.destroy();
             this.saveControls.destroy();
             this.stopPan();
@@ -127,7 +135,7 @@ export class HeadquartersScene extends Scene {
 
     update(time) {
         this.advanceSimulation();
-        if (document.hidden) return;
+        if (document.hidden || this.networkView?.opened) return;
         this.worldRenderer.update(this.simulation, time / 1000);
         this.updateShelfStock();
     }

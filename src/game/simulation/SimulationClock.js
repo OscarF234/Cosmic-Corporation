@@ -17,6 +17,13 @@ export class SimulationClock {
         this.pendingMs += Math.max(0, time - this.lastTime);
         this.lastTime = Math.max(time, this.lastTime);
         const catchingUp = this.pendingMs > 250;
+        if (this.simulation.isEmpire) {
+            // Numerical factories need no 60Hz pedestrian substeps. Catch up in
+            // bounded chunks while keeping any remaining wall time queued.
+            const seconds = Math.min(600, this.pendingMs / 1000);
+            this.simulation.update(seconds); this.pendingMs -= seconds * 1000;
+            return catchingUp;
+        }
         const steps = Math.min(MAX_STEPS_PER_TICK, Math.floor((this.pendingMs + 0.000001) / STEP_MS));
         for (let step = 0; step < steps; step++) this.simulation.update(STEP_MS / 1000);
         // Keep excess time for the next tick instead of dropping it or blocking the UI.

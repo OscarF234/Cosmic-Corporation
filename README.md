@@ -1,87 +1,103 @@
-# Idle Empire - Industrial Headquarters
+# IdleEmpire - Canadian Factory & Business Network
 
-A side-view cartoon management game built with Phaser, JavaScript and Vite.
-The playable game at `/` now uses an industrial retail-production headquarters.
+Phaser, JavaScript and Vite. The main game now opens on a unified logistics map;
+**Factory / Network** switches views without stopping production.
 
-## Run
+## Run and verify
 
-From this inner `IdleEmpire` folder:
+From `C:\dev\IdleEmpire\IdleEmpire`:
 
-```sh
-npm install
-npm run dev-nolog
+```powershell
+npm.cmd install
+npm.cmd run dev-nolog
 ```
 
-Open http://localhost:8080. In PowerShell use `npm.cmd` if `npm.ps1` is blocked.
-`npm run build-nolog` creates `dist/`. `npm test` runs the regression suite.
+Open **http://localhost:8080** (Vite reports another port if occupied).
+`npm.cmd test` runs regressions; `npm.cmd run build-nolog` creates `dist/`.
+No new runtime dependencies were added.
 
-## The new foundation
+Git checkpoint before this milestone: **607b209**.
 
-Foundry House contains three retail levels around a central elevator:
-Fresh Picks / Primal Cuts, Golden Crust / Cosmic Sips, and Crunch Central /
-maintenance. Reception is below retail, with logistics and operations underneath.
-The ground-level entrance feeds reception; customers and stockers use the lift.
+## Try the milestone
 
-Fresh Picks still starts with one level-1 stall, cashier and stocker. Department
-prices, all 350 products, sale multipliers, upgrades and the shared company
-balance are unchanged. Click a display, register, lift, supply room or operations
-room to open its existing controls. Holding upgrade buttons still accelerates.
+1. Start fresh or import an existing save. Canada HQ automatically manufactures
+   the owned products and sends them to Montreal via the home-market road link.
+   Money arrives after delivery; the initial balance can be zero.
+2. Drag Canada HQ onto United States. A construction preview appears. Change
+   vehicle tier or equipment; inspect one-time cost versus recurring expense.
+   Cancel to spend nothing, or **Confirm** to construct shared infrastructure.
+   Alternatively select a location and use **Connect from this location**.
+3. For sea exports, select Halifax and construct its hub. Connect Canada HQ to
+   Halifax by road, then drag Halifax to Europe/Africa and choose sea freight.
+   Meat needs refrigerated equipment **on every leg**. Air cargo can connect
+   directly from Canada to international markets at a higher recurring cost.
+4. Routes share capacity across all eligible products. Click an infrastructure
+   line (or its picker) to inspect, pause, upgrade or dismantle it. All paid
+   construction is recoverable; dispatched deliveries finish normally.
+5. Watch production, net revenue/minute and cargo in transit. Bottlenecks jumps
+   to saturated routes. Technology/product filters reduce clutter. Scroll/pinch
+   to zoom, drag empty space to pan, or focus the canvas and use arrow keys.
+6. Zoom out to regional, Earth and Solar System summaries of the same network.
+   Corporate controls remain available: exports, freight spending cap, allocation
+   priority, inventory reserve, and a one-time bulk product upgrade budget.
+7. Switch to **Factory**. Click a display or scanner to upgrade its department;
+   Build unlocks departments and line bays. Lift/logistics upgrades improve
+   throughput/storage. All 350 products, independent levels, five-line limit,
+   unlock order, hold upgrades and purchased buildings remain available.
+8. Build > Save exports/imports/resets progress. Reload to verify stock, routes,
+   pending deliveries, policies, money and all factory upgrades persist.
 
-Build buys departments, fit-out permits, visitor access and advertising. After
-the first five departments, Atelier Works costs $20,000 and houses Sole Society
-and Aesthetic Attires at their original prices. Manage switches the visible
-building. Both sites keep trading. Existing fashion ownership carries over.
+For a quick test without waiting, export a save, edit its top-level `money`, then
+import it. This changes only your local game. Source starting money remains
+`this.money = 0` in `src/game/simulation/ShipSimulation.js`.
 
-Each shop supports five stalls. Unused space is a shuttered fit-out section;
-opening stalls changes the interior without stretching the building. Drag to
-pan and scroll/pinch to zoom. The camera opens close to active retail and
-reception rather than fitting every department onto one screen.
+## Architecture and editing
 
-## Art and UI
+- `src/game/data/businessNetwork.js`: locations, cargo profiles, costs, capacity,
+  transport tiers, production tuning and the exact CURVATURE PROPULSION name.
+- `src/game/simulation/BusinessNetwork.js`: deterministic one-second production,
+  stock, cheapest-path distribution, shared capacity, freight budgets and delivery.
+- `src/game/simulation/EmpireSimulation.js`: existing upgrades/catalogs -> factory
+  production; bulk investment; inactive buildings keep producing.
+- `src/game/simulation/networkGraph.js`: pathfinding and semantic aggregation.
+- `src/game/simulation/networkSave.js`, `saveGame.js`: optional network schema,
+  validation and legacy migration. Existing browser key/version remain compatible.
+- `src/game/ui/businessNetworkView.js`: map, drag preview/confirmation, selection,
+  filters and corporate controls. `networkIllustrations.js`: original node art.
+- `public/network/atlas.svg`, `public/network.css`: map artwork/responsive styling.
+- `src/game/rendering/FactoryAutomationArt.js`: decorative conveyors/cargo robots.
+- `HeadquartersScene.js`, `HeadquartersRenderer.js`: main scene, industrial cutaway,
+  generated fixture PNGs and smooth product illustrations. No active humanoids.
+- `public/industrial-ui.css`, `public/icons/industrial/`: angular controls/icons.
+- `src/game/data/`: all existing product catalogs, descriptions, unlock thresholds.
+- `tests/business-network.test.js`, `tests/network-view.test.js`: conservation,
+  delivery, capacity, cold chain, costs, budgets, migration and real map gestures.
 
-The active scene uses smooth high-DPI rendering, larger cartoon figures,
-separate generated counters, a produce shelf, cold cabinet and bakery oven.
-Backgrounds use quiet concrete, steel, windows and restrained department colors.
-Product portraits and small world products share scalable cartoon SVG artwork.
-UI uses rectangular workshop panels, beveled buttons and readable sans-serif
-text. The previous pixel-art world assets are retained as reference only.
+Legacy `ship`, `cashier`, `stocker`, `selectedShip` and related identifiers remain
+internally for save/UI compatibility. In the active game these are industrial
+buildings, dispatch equipment and cargo automation. Old renderers/simulations
+are retained for reference and regression coverage, not selected by the main game.
 
-Generated PNGs: `public/assets/headquarters/`.
-Original generated sources: `art/source/headquarters/`.
-Built-in imagegen prompts and provenance: `art/headquarters-prompts.json`.
-Render-command previews: `art/previews/headquarters-normal.png` and
-`headquarters-core.png`. These are layout previews, not browser screenshots.
+## Scope and next steps
 
-## Saves
+One Canadian manufacturing location, two owned building groups and four markets
+are implemented. Regional clusters, Earth and Sol are real aggregate projections,
+not additional playable space locations. Construction requires confirmation;
+automation only distributes cargo through existing infrastructure.
 
-The browser key `idle-empire-save` and version-1 format remain compatible.
-Money, sales, product levels, inventory, independent stalls, cashiers, stockers,
-elevator levels, advertising and second-site purchases restore. Old ship and
-port purchases become buildings and reception access. Transient journeys restart.
-Build > Save contains export, import and confirmed reset controls.
+Current solver prioritizes profitable eligible shipments and optional category
+priority; it is not a global optimizer. Transport uses game-scaled distances and
+batch arrival times. Supply/storage/cold equipment are modeled; raw-material
+chains and local manufacturing costs are future work. A full browser-closed
+idle calculation is not yet implemented. Inactive views/background tabs advance.
+Product values and purchases persist, but revenue now follows manufacturing and
+freight rather than physical customer checkout. Balance needs playtesting.
 
-Starting money remains `this.money = 0` in
-`src/game/simulation/ShipSimulation.js`, inherited by HeadquartersSimulation.
-For an existing balance, export a save, edit its top-level `money`, then import.
+Next: regional factory + reusable blueprint, inherited group policies and budgeted
+investment, then planetary logistics and eventual CURVATURE PROPULSION research.
+See **GAME_DESIGN.md** for the long-term specification and boundaries.
 
-## Editing map
-
-- `src/game/scenes/HeadquartersScene.js`: active scene, saves, input and menus.
-- `src/game/rendering/HeadquartersRenderer.js`: building, fixtures, layering and character motion.
-- `src/game/data/headquarters.js`: colors, building names and view-coordinate mapping.
-- `src/game/ui/headquartersCamera.js`: opening scale, focus and zoom limits.
-- `src/game/art/headquartersAssets.js`: PNG and product texture loading.
-- `src/game/art/cartoonProducts.js`: smooth product illustrations.
-- `public/industrial-ui.css`, `public/icons/industrial/`: angular UI and icons.
-- `src/game/simulation/HeadquartersSimulation.js`: reception arrivals and shared departures.
-- `src/game/simulation/ShipSimulation.js`: reused economy, workers, queues and lift logic.
-- `src/game/data/spaceship.js`: existing simulation addresses and ownership groups.
-- `src/game/data/`: existing department catalogs, descriptions, prices and unlock thresholds.
-- `tests/headquarters.test.js`: save migration, shopping/restocking, access queues, geometry, clicks and camera.
-
-Historical `ship`, `selectedShip` and `isSpaceship` identifiers remain internally
-for save and UI compatibility. They no longer select spaceship artwork. The old
-mall and pixel renderers are not the active scene.
-
-Next: dedicated walk-cycle animation, richer later-department fixtures, and
-clearer visual feedback when equipment upgrades. New mechanics remain deferred.
+Validation includes model/UI-controller tests and production build. Factory PNGs
+in `art/previews/headquarters-*.png` are previews from recorded renderer commands,
+not browser screenshots. Browser rasterization/real touch layout still needs a
+manual pass at desktop and phone sizes.

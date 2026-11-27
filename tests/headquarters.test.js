@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { EmpireSimulation } from '../src/game/simulation/EmpireSimulation.js';
 import { HeadquartersSimulation } from '../src/game/simulation/HeadquartersSimulation.js';
 import { ShipSimulation } from '../src/game/simulation/ShipSimulation.js';
 import { captureSave, restoreSave } from '../src/game/simulation/saveGame.js';
@@ -85,7 +86,8 @@ test('building renderer rebuilds all seven departments at maximum fixture capaci
     };
     const scene = { textures: { get() { return { setFilter(mode) { assert.equal(mode,0); } }; } },
         add: { graphics: graphic, text: object, image: object } };
-    const s = new HeadquartersSimulation(); s.money = 1e12;
+    for (const Model of [HeadquartersSimulation, EmpireSimulation]) {
+    const s = new Model(); s.money = 1e12;
     while (s.buildStall()) {} s.buyShip(); while (s.buildStall()) {} while (s.buyDock()) {}
     for (let i=0;i<7;i++) { while(s.expandShop(i)) {} while(s.buildDisplay(i)) {} while(s.buildCashier(i)) {} }
     const r = new HeadquartersRenderer(scene);
@@ -97,7 +99,9 @@ test('building renderer rebuilds all seven departments at maximum fixture capaci
             assert.equal(r.pick(buildingPoint({ x: display.x + 20, y: display.y + 20 })), `${departments[i].id}${j ? ':'+j : ''}`);
         }
     }
-    r.destroy(); assert.ok(made.every(item=>item.dead));
+    r.destroy();
+    }
+    assert.ok(made.every(item=>item.dead));
 });
 
 test('the taller view preserves fixture hit targets and does not force an entire campus overview', () => {

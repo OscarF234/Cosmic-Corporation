@@ -107,7 +107,7 @@ export function createUpgradeScreen(simulation, { onChanged = () => {}, onSystem
         card.setAttribute('data-upgrade', upgrade.id);
         const header = element('div', 'upgrade-card-header');
         const level = element('span', 'upgrade-level');
-        header.append(icon(view.icon), element('h2', '', simulation.isSpaceship && upgrade.id === 'cashiers' ? 'Checkout speed' : view.title), level);
+        header.append(icon(view.icon), element('h2', '', simulation.isSpaceship && upgrade.id === 'cashiers' ? (simulation.isEmpire ? 'Dispatch speed' : 'Checkout speed') : view.title), level);
         const effect = element('div', 'upgrade-effect');
         const before = element('span', 'effect-before');
         const arrow = element('span', 'effect-arrow', '\u2192');
@@ -162,7 +162,7 @@ export function createUpgradeScreen(simulation, { onChanged = () => {}, onSystem
     // Ship-specific construction stays beside that shop's product upgrades.
     const shopControls = simulation.isSpaceship ? ['cashier', 'display'].map(kind => {
         const card = element('article', 'shop-build-card');
-        const heading = element('h2', '', kind === 'cashier' ? 'Checkout stations' : 'Product stalls');
+        const heading = element('h2', '', kind === 'cashier' ? (simulation.isEmpire ? 'Dispatch scanners' : 'Checkout stations') : (simulation.isEmpire ? 'Production lines' : 'Product stalls'));
         const count = element('span', 'upgrade-level');
         const detail = element('p', 'shop-build-detail');
         const buy = element('button', 'upgrade-buy'); buy.type = 'button';
@@ -209,7 +209,8 @@ export function createUpgradeScreen(simulation, { onChanged = () => {}, onSystem
         serviceValue.setAttribute('aria-label', `${serviceValue.textContent} per ${selected !== 'cashier' ? noun : 'checkout'}`);
         const lineCount = simulation.isSpaceship ? simulation.pickupPositions[stallIndex].length : operations.servers.length;
         workersValue.textContent = String(lineCount);
-        workersValue.setAttribute('aria-label', `${lineCount} pickup lines`);
+        workersValue.setAttribute('aria-label', `${simulation.isEmpire ? stall.displaysBuilt : lineCount} production lines`);
+        if(simulation.isEmpire) workersValue.textContent=String(stall.displaysBuilt);
         if (selected !== 'cashier') {
             title.textContent = simulation.isSpaceship ? `${stall.name}${displayIndex ? ` / Stall ${displayIndex + 1}` : ''}` : screens[selected].title;
             stallBonus.hidden = stall.saleMultiplier === 1;
@@ -304,11 +305,11 @@ export function createUpgradeScreen(simulation, { onChanged = () => {}, onSystem
         shopControls.forEach(({ kind, count, detail, buy }) => {
             const offer = kind === 'cashier' ? simulation.getCashierBuildOffer(stallIndex) : simulation.getDisplayOffer(stallIndex);
             count.textContent = `${offer.count}/${offer.max}`;
-            detail.textContent = kind === 'cashier' ? 'A cashier and a separate checkout line.'
+            detail.textContent = kind === 'cashier' ? (simulation.isEmpire ? 'Automated scanning adds 8% production throughput.' : 'A cashier and a separate checkout line.')
                 : 'Starts at level 1 with its own product and speed upgrades.';
             buy.textContent = offer.built ? '✓ Max' : offer.locked ? 'Open bay →' : `+ ${formatMoney(offer.cost)}`;
             buy.disabled = offer.built || (!offer.locked && !offer.canBuy);
-            buy.setAttribute('aria-label', kind === 'cashier' ? `Build cashier in ${title.textContent}` : offer.locked ? 'Open room fit-out permits' : `Build product stall in ${title.textContent}`);
+            buy.setAttribute('aria-label', kind === 'cashier' ? `Build ${simulation.isEmpire ? 'dispatch scanner' : 'cashier'} in ${title.textContent}` : offer.locked ? 'Open room fit-out permits' : `Build product stall in ${title.textContent}`);
         });
     }
 

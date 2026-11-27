@@ -1,109 +1,167 @@
-# Idle Empire - Industrial Business Complex
+# IdleEmpire - Scalable Business Network
 
-## Vision
+## Identity and guiding rule
 
-Build a relaxed, watchable corporation inside a side-view cutaway industrial
-commercial headquarters: part factory, part warehouse, part multi-department
-retail business. The business ecosystem can grow into future production areas,
-utilities, wings and secondary buildings. Absurd product discoveries retain the
-game's personality. Prestige and further catalogs are outside this iteration.
+Small Canadian company -> global corporation -> interplanetary enterprise ->
+interstellar business empire -> galactic conglomerate.
 
-## Principles
+**More expansion means more possibilities, not more repetitive clicking.**
+Products remain the heart of the game. Around 30 eventual departments each have
+roughly 50 ordinary, exotic, futuristic, mythical and cosmic discoveries. The
+current seven catalogs and their 350 products remain intact. Optimization is
+rewarding, experimentation is recoverable, and imperfect networks still earn.
+Players increasingly set strategy while routine production/distribution runs.
 
-- Optimization rewards experimentation; imperfect choices still progress.
-- Clear silhouettes, useful equipment and readable circulation take priority.
-- Keep foreground customers, workers and fixtures prominent against quiet walls.
-- Compact active sections should feel intentional; expansion space has a visible
-  closed or under-construction state, rather than empty unassigned floor.
-- Preserve useful simulation and saves while replacing an unsuitable renderer.
-- Keep JavaScript readable, simulation separate, and runtime dependencies minimal.
+## Two complementary views
 
-## Art direction
+**Factory:** smooth cartoon side-view industrial cutaway. Department-colored
+machinery, conveyors, cargo lifts, product illustrations, scanners and low wheeled
+pallet robots provide activity. No humans or humanoid characters. Backgrounds
+stay subdued; interactive equipment has strong silhouettes. UI keeps angular
+frames, structured spacing and beveled buttons. Existing generated fixture PNGs
+and smooth product art are reused. There is no active pixel-art spaceship.
 
-Original smooth cartoon 2D art, with confident slate outlines, clean cel shading
-and warm highlights. Concrete, steel and muted windows form the neutral base.
-Department accents and merchandise supply the saturation. There is no pixel
-filtering, spaceship hull, space background, suburban map or overhead supermarket.
-Characters have larger expressive heads and readable workwear. Simple walking
-sway, idle motion, carried goods and progress bars make activity legible.
+Foundry House: Fresh Picks / Primal Cuts on level 1; Golden Crust / Cosmic Sips
+on level 2; Crunch Central / maintenance on level 3; outbound shipping at grade;
+logistics and control below. Atelier Works retains footwear/clothing ownership
+and upgrades. Both buildings currently belong to **one Canada HQ manufacturing
+location** and run even when their view is inactive. Shops fit out existing bays,
+up to five production lines, without stretching the exterior.
 
-UI is structured and angular: rectangular panels, narrow borders, beveled gold
-purchase buttons, slate headers and clear sans-serif typography. Upgrade panels
-retain their established compact grouping and functional controls.
+**Business Network:** a single pan/zoom canvas with illustrated location nodes,
+capacity-weighted infrastructure links and representative moving cargo markers.
+Filters show technology or a particular product without multiplying routes.
+Shortcuts expose Canada HQ, recent locations, infrastructure and bottlenecks.
+Keyboard/select controls supplement dragging; the sidebar works on small screens.
 
-## Starting layout
+## First implemented milestone
 
-```text
-FOUNDRY HOUSE
-Level 3    Crunch Central     | Lift | Plant & Maintenance
-Level 2    Golden Crust       | Lift | Cosmic Sips
-Level 1    Fresh Picks        | Lift | Primal Cuts
-Ground     Reception / public gallery / entrance
-Lower      Logistics & Supply| Lift | Operations / Control
+- Canada HQ manufactures all owned departments numerically, once per second.
+- A built-in refrigerated road connection to the Montreal home market lets a
+  zero-balance company earn immediately. It can be paused but not dismantled.
+- United States, Europe and Africa are markets with different prices/demand.
+- Halifax is a purchasable Atlantic hub: connect by road, then build sea freight
+  to Europe/Africa. Direct air cargo is a faster, more expensive alternative.
+- Drag a connected node to a destination (or use source/destination controls).
+  Preview construction, distance, vehicle tier, capacity, time, cold equipment
+  and a sample shipment expense. **Only Confirm spends construction money.**
+- Infrastructure carries multiple departments. Refrigerated meat cannot use
+  standard links. Cargo mass, handling and refrigeration change freight costs
+  and capacity use. Quality tiers change speed, efficiency and capacity.
+- Production fills a shared factory warehouse. Existing stock retains its
+  manufacturing value when later product levels are upgraded.
+- Automatic dispatch finds cheapest eligible paths and chooses profitable markets
+  against demand, available stock, remaining shared capacity and a freight budget.
+- Deliveries arrive in aggregated accounting batches and credit sale proceeds
+  minus freight exactly once. Construction and recurring expenses are separate.
+- Pause, upgrade or dismantle routes. Dismantling refunds all paid construction
+  and capacity upgrades; dispatched deliveries finish. No loans or penalties.
+- Corporate policies control international exports, freight budget per simulated
+  minute, allocation priority and warehouse reserve. Manual group investment
+  upgrades lowest-level lines within a one-time spending cap. It never purchases
+  infrastructure or departments automatically.
+- Existing factory upgrades still work: line speed changes production; dispatch
+  scanners add throughput; cargo handling/lift speed boosts throughput; cargo
+  capacity expands numerical warehouse space. Legacy save identifiers are retained.
+- Saves persist stock, transit, budgets, clock fraction, revenues and routes as
+  optional versioned network state, with validation. Old factory saves migrate.
 
-ATELIER WORKS (purchased after the first five departments)
-Level 1    Sole Society       | Lift | Aesthetic Attires
-Ground     Reception / public gallery / entrance
-Lower      Logistics & Supply| Lift | Operations / Control
-```
+These are fictional, accelerated game costs/times, not real logistics estimates.
+A unit is an aggregate production quantity and can be fractional.
 
-The exterior is a grounded steel-and-concrete building with a flat roof, rooftop
-ventilation, structural piers and a service basement. Small shop purchases fit
-out existing rooms. Five stall slots per shop remain; unused sections are closed
-fit-out bays. Major new buildings are deliberate purchases, not random extensions.
-Only one building is displayed at a time; both continue operating.
+## One map and semantic zoom
 
-## Department identities
+All displayed clusters derive from **one graph**, with original member IDs:
 
-- Fresh Picks: green enamel, timber produce bins and colorful back shelves.
-- Primal Cuts: burgundy counters, refrigerated glass and cold-storage cabinets.
-- Golden Crust: golden wood, pastry glazing and amber-lit deck ovens.
-- Cosmic Sips: blue-green counters, coolers and colorful drink dispensers.
-- Crunch Central: energetic orange accents, snack shelving and packaged goods.
-- Sole Society: violet boutique fixtures, display platforms and footwear.
-- Aesthetic Attires: rose accents, garment rails and a fitting area.
+| Scale | Display | Management |
+| --- | --- | --- |
+| Local | Factories, markets, hubs, individual infrastructure | Direct construction and inspection |
+| Earth | Regional clusters, combined capacities | Corporate policies and group investment |
+| Planetary | Earth aggregates every current location | Same controls, optional drill-in |
+| Interstellar | Sol aggregates every current location | Same controls, optional drill-in |
 
-Fresh Picks, Primal Cuts and Golden Crust receive the first generated modular
-fixture set. Later departments have simpler smooth fixtures to establish the
-new language without building an entire new asset collection in one change.
+Only Earth locations are implemented. Earth/Sol are summaries, not playable space
+content. Zooming changes detail, never simulation ownership or accuracy. Internal
+cluster routes are hidden; intercluster capacities sum. Future region/planet/system
+anchors and spatial clustering should extend this projection without duplicating
+the economy. Future nodes must retain stable factory/region/planet/system IDs.
 
-## Preserved gameplay
+## Architecture and deterministic economy
 
-One level-1 fruit stall, cashier and stocker start the business. Unlock order:
-meat $100, bakery $500, beverages $2,000, snacks $8,000, footwear $32,000,
-clothing $128,000. The fashion building costs $20,000 after five departments.
-Department sale bonuses remain x1 through x64. All 350 products and discovery
-thresholds remain, with independent product/speed levels for purchased stalls.
+`BusinessNetwork` owns numerical inventory, market demand, infrastructure,
+capacity allocation, aggregated transit and revenue. `EmpireSimulation` adapts
+existing departments/upgrades into production descriptors. `networkGraph` handles
+pathfinding and semantic grouping. The DOM/Canvas network view and Phaser factory
+renderer read those models; visual animation never determines delivery accuracy.
 
-Customers enter reception, ride to an owned shop, queue for products, take one
-item, check out and return to reception. Each building has a shared exit queue.
-Stockers collect supplies on the lower level and use the same lift to replenish
-missing inventory. Paid lift, worker, cashier and stall upgrades remain functional.
-Advertising and paid visitor access preserve their existing costs, visitor limits
-and income effects. No vehicle simulation is added.
+The first solver is deliberately straightforward deterministic Dijkstra plus
+priority/margin allocation, not a global optimizer. Stable one-second ticks and
+five-second arrival buckets avoid simulating boxes or vehicles individually.
+Factory stock has a finite capacity; production pauses when full. The freight
+budget limits newly committed expenses per simulated minute; charges settle on
+arrival. Turning down a budget does not cancel existing commitments.
 
-## Scale and implementation
+Current scale is small. Before large deployments: cache topology/cargo paths,
+batch production descriptors, use dirty aggregate summaries, and benchmark many
+factories. Preserve deterministic ordering and conservation tests. Only optimize
+measured costs. Simulate inactive factories numerically, without their scenes.
 
-The camera starts near the active shop, not in a whole-building overview.
-Characters are 66 world pixels tall, fixtures have readable proportions, and
-unused structural gaps are compressed. Pan and zoom remain bounded to the site.
-The interface remains usable on narrow screens; players pan rather than receive
-microscopic figures just to fit both room columns.
+## Progressive automation and blueprints (planned)
 
-HeadquartersRenderer maps the existing simulation addresses into a taller,
-compact building view. Its inverse projection handles clicks. HeadquartersSimulation
-reuses the existing economy/worker/lift engine and adapts only arrivals and shared
-reception departures. The save key and version stay unchanged; historical ship
-field names are compatibility details, not active theme or artwork.
+Early: discover products, choose individual equipment upgrades and a few routes.
+Midgame: automatic distribution, regional policies, reusable factory blueprints,
+bulk department investment and bottleneck suggestions.
+Late: budgeted automatic construction/capacity upgrades, regional expansion,
+planetary specialization and corporate investment policies.
+Endgame: systems are strategic business regions, managed with a handful of goals.
+Individual facility control remains optional at every stage.
 
-## Validation and next scope
+Blueprints will contain department/product IDs, machinery layout/configuration,
+target levels, production priorities, shipping needs and automation settings.
+They describe desired configuration, never copied money/inventory. Preview local
+construction cost and regional/resource modifiers before manual placement or an
+explicitly enabled budget policy commissions them. Partial affordability should
+produce a clear staged plan, not irreversible losses or hundreds of clicks.
 
-Check old-save round trips, shopping, one-item stock consumption, real restocking,
-paid fixtures, ground-level access, elevator queues, click projection, camera
-scale, fleet-to-building switching and production builds. Inspect starting,
-expanded and fashion-building render previews at normal scale.
+Policy scopes will resolve department -> factory -> region -> planet -> system
+-> corporation. Local overrides inherit sensible defaults. Budgets and permissions
+must prevent expensive automated construction unless expressly enabled. Higher
+scopes provide summed production, revenue, shortages and export capacity without
+forcing routine drill-down. Alerts should surface actionable exceptions.
 
-Next improve dedicated character walk cycles and individual upgrade animations,
-then bring the later-department fixtures to the core set's illustration quality.
-Do not add production chains, new departments or prestige until this foundation
-has been evaluated.
+## Earth, space and Curvature Propulsion (planned)
+
+Expand Earth coverage to South America, East Asia and Oceania, with distinct
+resources, costs, infrastructure and demand. Compare exporting with expensive
+regional manufacturing; both should be viable. Mature Earth should automate
+before Moon, Mars and orbital distribution become important. Planets can specialize.
+
+Interplanetary freight uses conventional advanced spacecraft. Interstellar trade
+is gated by the exact technology name **CURVATURE PROPULSION**. Its breakthrough
+requires major energy, aerospace, research, space-manufacturing and corporate
+milestones. It opens systems, advanced freighters and products while preserving
+the corporation. It is **not a prestige reset**. The current route validator keeps
+interstellar routes unavailable; research and space nodes are not implemented.
+
+At galactic scale, invest in a system manufacturing hub and strategic policies,
+not hundreds of identical factory purchases. Optional future prestige must not
+replace this capability progression or erase the mature network by necessity.
+
+## Next milestones and present limits
+
+1. Balance the Canadian production/export loop; improve throughput/inventory
+   inspection and automate low-risk allocations with understandable explanations.
+2. Add one regional factory, local cost modifiers and blueprint preview/placement;
+   generalize group selection and costs beyond the current single factory.
+3. Regional inherited policies, exception alerts, explicit budgeted automation,
+   measured graph/performance improvements and closed-session idle accounting.
+4. Lunar/Mars/orbital expansion and planetary aggregate controls.
+5. Research milestones, CURVATURE PROPULSION, systems and interstellar coordination.
+
+No blueprint placement, autonomous construction, space facilities, research or
+new departments are part of this milestone. No raw-material input chain or
+material production cost is modeled yet; recurring expenses currently mean freight.
+Full browser-closed offline earnings are not implemented; background tabs and
+inactive building views continue through the shared clock. Bulk product investment
+has a 1,000-upgrade safety limit per action. The new production/freight balance
+needs playtesting; preserved product prices do not imply identical old shop income.

@@ -59,22 +59,22 @@ export function createShipSystemsScreen(simulation, { beforeOpen = () => {}, onC
         if (kind === 'lift' || kind === 'wingLift') {
             const liftId = kind === 'wingLift' || simulation.selectedShip === 1 ? 'wing' : 'main';
             title.textContent = liftId === 'wing' ? 'Atelier Works elevator' : 'Headquarters elevator';
-            intro.textContent = 'Customers and logistics workers share the lift. Capacity widens the cabin inside its fixed shaft.';
+            intro.textContent = simulation.isEmpire ? 'A cargo lift serves every floor. Speed improves production throughput; capacity increases warehouse space.' : 'Customers and logistics workers share the lift. Capacity widens the cabin inside its fixed shaft.';
             addCard('Travel speed', 'clock', () => simulation.getLiftOffer('speed', liftId), () => simulation.buyLiftUpgrade('speed', liftId), () => 'Faster travel between every level.', ' px/s');
-            addCard('Passenger capacity', 'customers', () => simulation.getLiftOffer('capacity', liftId), () => simulation.buyLiftUpgrade('capacity', liftId), () => 'Carry several people travelling to the same floor.');
+            addCard(simulation.isEmpire ? 'Cargo capacity' : 'Passenger capacity', 'customers', () => simulation.getLiftOffer('capacity', liftId), () => simulation.buyLiftUpgrade('capacity', liftId), () => simulation.isEmpire ? 'Adds five warehouse units per production line and widens the cargo cabin.' : 'Carry several people travelling to the same floor.');
         } else if (kind === 'docks') {
-            title.textContent = 'Visitor access';
-            intro.textContent = 'Improve reception access to increase visitor flow. Each stage adds room for six more shoppers.';
-            addCard('Public access', 'customers', () => simulation.getDockOffer(), () => simulation.buyDock(),
-                offer => offer.locked ? 'Open the first five departments to unlock reception expansion.' : `Each access stage brings +${offer.perMinute} customers/min.`, ' stages');
+            title.textContent = simulation.isEmpire ? 'Distribution access' : 'Visitor access';
+            intro.textContent = simulation.isEmpire ? 'Expand market coverage. Demand increases across connected markets.' : 'Improve reception access to increase visitor flow. Each stage adds room for six more shoppers.';
+            addCard(simulation.isEmpire ? 'Market coverage' : 'Public access', 'customers', () => simulation.getDockOffer(), () => simulation.buyDock(),
+                offer => offer.locked ? 'Open the first five departments to unlock reception expansion.' : `Each access stage brings +${offer.perMinute} ${simulation.isEmpire ? 'demand/min' : 'customers/min'}.`, ' stages');
         } else if (kind === 'stockroom') {
             title.textContent = 'Logistics & Supply';
-            intro.textContent = 'Each shop has its own stocker. They load here, ride the shared elevator and restock missing products.';
+            intro.textContent = simulation.isEmpire ? 'Automated cargo equipment supports each department. Upgrades improve throughput and warehouse capacity.' : 'Each shop has its own stocker. They load here, ride the shared elevator and restock missing products.';
             simulation.stalls.forEach((shop, i) => {
                 if (departmentShip(i) !== simulation.selectedShip) return;
-                const heading = make('h2', 'system-section-title', `${shop.name} stocker`); list.append(heading);
-                addCard('Walking speed', 'clock', () => simulation.getStockerOffer(i, 'speed'), () => simulation.buyStockerUpgrade(i, 'speed'), () => 'Faster cargo collection and delivery.', ' px/s');
-                addCard('Carry capacity', 'stock', () => simulation.getStockerOffer(i, 'capacity'), () => simulation.buyStockerUpgrade(i, 'capacity'), () => 'Products carried in each restocking trip.');
+                const heading = make('h2', 'system-section-title', `${shop.name} ${simulation.isEmpire ? 'cargo robot' : 'stocker'}`); list.append(heading);
+                addCard(simulation.isEmpire ? 'Handling speed' : 'Walking speed', 'clock', () => simulation.getStockerOffer(i, 'speed'), () => simulation.buyStockerUpgrade(i, 'speed'), () => simulation.isEmpire ? '+4% base production throughput per level.' : 'Faster cargo collection and delivery.', ' px/s');
+                addCard('Carry capacity', 'stock', () => simulation.getStockerOffer(i, 'capacity'), () => simulation.buyStockerUpgrade(i, 'capacity'), () => simulation.isEmpire ? 'Adds ten warehouse units per production line per level.' : 'Products carried in each restocking trip.');
             });
         } else {
             title.textContent = 'Room fit-out permits';

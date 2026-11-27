@@ -1,6 +1,6 @@
 import { departments } from '../data/departments.js';
 import { cartoonProductIcon } from './cartoonProducts.js';
-export const headquartersAssets = ['produce', 'meat', 'bakery', 'shelf', 'cooler', 'oven', 'customer-a', 'customer-b', 'worker'];
+export const headquartersAssets = ['produce', 'meat', 'bakery', 'shelf', 'cooler', 'oven'];
 export function preloadHeadquartersArt(scene) {
     for (const id of headquartersAssets) scene.load.image(`hq-${id}`, `./assets/headquarters/${id}.png`);
     for (const department of departments) for (const product of department.catalog) {

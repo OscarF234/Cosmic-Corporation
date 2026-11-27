@@ -1,0 +1,11 @@
+// Original vector node illustrations in the factory's slate/copper palette.
+// They remain sharp at every semantic zoom level and contain no characters.
+const wrap = body => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><g stroke="#284655" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${body}</g></svg>`)}`;
+export const networkIllustrations = {
+    factory: wrap('<path d="M18 45V77H85V36L63 45V32L41 44V33Z" fill="#e4cc91"/><path d="M22 41V16H34V37M29 13Q21 7 32 5Q44 4 46 10" fill="#8eaeb3"/><path d="M14 77H88V86H14Z" fill="#5b8792"/><path d="M47 77V58H63V77" fill="#709f9f"/><path d="M27 51H36V60H27ZM69 51H78V60H69Z" fill="#b7e4dc"/><path d="M20 67H38" stroke="#c1a16a"/>'),
+    hub: wrap('<path d="M9 38L50 15L91 38V83H9Z" fill="#78b8b9"/><path d="M8 38L50 13L92 38" fill="none" stroke="#e4c176" stroke-width="7"/><path d="M32 82V44H70V82" fill="#3e6d7b"/><path d="M18 60H38V81H18Z" fill="#dcac6a"/><path d="M41 54H62V80H41ZM64 66H83V81H64Z" fill="#f0cd88"/><path d="M27 61V79M51 57V78M73 68V79" stroke="#aa865c"/>'),
+    market: wrap('<path d="M14 52H85V84H14Z" fill="#dfa67c"/><path d="M10 51L24 25H77L90 51Z" fill="#73bfa9"/><path d="M25 27L20 51M42 27L40 51M60 27L62 51M76 27L82 51" fill="none" stroke="#e8e2bd" stroke-width="9"/><path d="M24 83V63H43V83M54 62H76V75H54Z" fill="#405f72"/><path d="M14 82H86V89H14Z" fill="#6e8f93"/>'),
+    region: wrap('<path d="M22 38L34 24H65L78 38V76H22Z" fill="#7bbdb3"/><path d="M16 77H84V85H16Z" fill="#567d8e"/><path d="M34 46H46V60H34ZM56 46H68V60H56Z" fill="#d7e8ca"/><circle cx="74" cy="28" r="17" fill="#edc16c"/><path d="M67 28H81M74 21V35" stroke="#8c714d"/>'),
+    planet: wrap('<circle cx="50" cy="50" r="36" fill="#52a6c5"/><path d="M26 24L48 19L60 31L52 44L35 40L22 51L16 42M48 52L68 43L83 51L77 65L66 67L59 81L48 70Z" fill="#90c78a" stroke="#5c9c91"/><path d="M22 73Q51 98 79 65" fill="none" stroke="#72c1d1" stroke-width="5"/>'),
+    system: wrap('<ellipse cx="50" cy="50" rx="44" ry="20" fill="none" stroke="#7fa7bf" transform="rotate(-30 50 50)"/><circle cx="50" cy="50" r="22" fill="#f0c36d"/><path d="M45 35Q35 39 35 48" fill="none" stroke="#ffe6a2" stroke-width="5"/><circle cx="85" cy="28" r="8" fill="#86c7c0"/><circle cx="20" cy="72" r="6" fill="#bd9bd5"/>'),
+};

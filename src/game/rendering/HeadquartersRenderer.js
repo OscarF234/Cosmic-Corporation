@@ -1,6 +1,7 @@
 import { shipDeck, shipDisplay, shipFloors, shipCockpit, shipWalkway, departmentShip, spaceship } from '../data/spaceship.js';
 import { BUILDINGS, buildingPoint as point, buildingRect as rect, simulationPoint, departmentStyles } from '../data/headquarters.js';
 import { shipFixtureAt } from './SpaceshipRenderer.js';
+import { drawFactoryAutomation } from './FactoryAutomationArt.js';
 
 const ink = 0x354453, steel = 0x647784;
 function box(g, x, y, w, h, color, radius = 3, edge = ink) {
@@ -61,7 +62,7 @@ export class HeadquartersRenderer {
         this.label(710, top - 55, 'IDLE EMPIRE / INDUSTRIAL CAMPUS', 13, '#647784');
         for (const deck of shipFloors(simulation)) this.room(deck, simulation);
         if (!wing) this.supportRoom({ ...shipDeck(3), y: 342, walkY: 470 }, 'PLANT & MAINTENANCE', false);
-        this.lobby(shipWalkway(simulation));
+        this.lobby(shipWalkway(simulation), simulation);
         this.supportRoom(shipCockpit(simulation), 'OPERATIONS / CONTROL', true);
         // A small public access spine. Extra saved arrival sources become
         // circulation entrances, rather than airborne vehicle docks.
@@ -78,7 +79,7 @@ export class HeadquartersRenderer {
             line(this.decor, at.x + 11, at.y - 68, at.x + 11, at.y - 12, 0x6d9198);
             this.decor.fillStyle(0xeebd65).fillRect(at.x - 18, at.y - 2, 122, 8);
         }
-        this.label(59, 1440, 'PUBLIC', 12, '#536975');
+        this.label(59, 1440, simulation.isEmpire ? 'CARGO' : 'PUBLIC', 12, '#536975');
         this.label(59, 1458, 'ACCESS', 12, '#536975');
         const shaftX = point({ x: spaceship.liftX - 44, y: 0 }).x;
         box(g, shaftX, top + 6, 112, base - top - 22, 0x7c8e97, 2);
@@ -110,7 +111,7 @@ export class HeadquartersRenderer {
         }
         box(g, r.x + 12, r.y + 13, 270, 57, shop ? theme.accent : 0x83948f, 2);
         this.label(r.x + 25, r.y + 21, deck.name, 24, '#ffffff');
-        this.label(r.x + 26, r.y + 49, shop ? theme.caption : 'RESERVED / FIT OUT IN BUILD', 10, '#f6f4e7');
+        this.label(r.x + 26, r.y + 49, shop ? (simulation.isEmpire ? 'AUTOMATED PRODUCTION / SHIPPING' : theme.caption) : 'RESERVED / FIT OUT IN BUILD', 10, '#f6f4e7');
         const floor = point({ x: deck.x, y: deck.walkY }).y;
         g.fillStyle(0xa7b8b4).fillRect(r.x - 3, floor - 6, r.width + 6, 23);
         g.fillStyle(0xe5e8dd).fillRect(r.x - 3, floor - 6, r.width + 6, 4);
@@ -119,7 +120,7 @@ export class HeadquartersRenderer {
             box(g, r.x + 365, r.y + 90, 210, 96, 0xa9b5b1, 2, 0x7d918e);
             for (let y = r.y + 102; y < r.y + 180; y += 15) line(g, r.x + 372, y, r.x + 567, y, 0x8fa29d);
             this.crate(g, r.x + 680, floor - 33, 38); this.crate(g, r.x + 723, floor - 33, 38);
-            this.label(r.x + 411, r.y + 122, 'TO LET', 19, '#627775');
+            this.label(r.x + 411, r.y + 122, simulation.isEmpire ? 'RESERVED' : 'TO LET', 19, '#627775');
             return;
         }
         // Fit out only the space in use; reserve the remaining back wall behind
@@ -189,8 +190,10 @@ export class HeadquartersRenderer {
         } else {
             box(g, x + 24, y - 14, 95, 110, 0xc7b8c6, 4, 0xa393a3);
             line(g, x + 72, y - 10, x + 72, y + 92, 0xa393a3, 2);
-            g.fillStyle(theme.dark).fillTriangle(x + 15, y + 24, x - 3, y + 82, x + 33, y + 82);
-            g.fillStyle(0xdfcdbb).fillCircle(x + 15, y + 12, 8);
+            // Fabric rolls, not a humanoid mannequin.
+            box(g, x - 7, y + 27, 42, 56, theme.accent, 4);
+            g.fillStyle(0xe7cbd5).fillEllipse(x + 14, y + 27, 42, 14);
+            g.fillStyle(theme.dark).fillEllipse(x + 14, y + 27, 17, 6);
         }
     }
     crate(g, x, y, size = 32) {
@@ -216,19 +219,25 @@ export class HeadquartersRenderer {
         g.fillStyle(0x7e9498).fillRect(r.x - 12, floor - 5, r.width + 24, 27);
         g.fillStyle(0xbacbc7).fillRect(r.x - 12, floor - 5, r.width + 24, 4);
     }
-    lobby(deck) {
+    lobby(deck, simulation) {
         const r = rect({ ...deck, height: 64 }), g = this.structure;
         g.fillStyle(0xe6e9dc).fillRect(r.x, r.y, r.width, r.height);
-        this.label(r.x + 35, r.y + 12, 'RECEPTION / PUBLIC GALLERY', 20, '#4f7374');
+        this.label(r.x + 35, r.y + 12, 'OUTBOUND / AUTOMATED SHIPPING', 20, '#4f7374');
         for (const offset of [350, 750, 1300, 1610]) {
             box(g, r.x + offset, r.y + 14, 146, 48, 0xc6dddd, 3, 0x87a6a7);
             line(g, r.x + offset + 73, r.y + 16, r.x + offset + 73, r.y + 60, 0x87a6a7, 3);
         }
         g.fillStyle(0xa6bbb5).fillRect(r.x, r.y + r.height - 3, r.width, 26);
         for (const offset of [220, 690, 1240, 1740]) {
-            box(g, r.x + offset, r.y + 60, 72, 19, 0xba9975, 3, 0x8b7a67);
-            line(g, r.x + offset + 8, r.y + 78, r.x + offset + 8, r.y + 91, steel, 4);
-            line(g, r.x + offset + 64, r.y + 78, r.x + offset + 64, r.y + 91, steel, 4);
+            if (simulation?.isEmpire) {
+                box(g, r.x + offset, r.y + 65, 90, 12, 0x859e9c, 2);
+                this.crate(g, r.x + offset + 5, r.y + 35, 34);
+                this.crate(g, r.x + offset + 43, r.y + 35, 34);
+            } else {
+                box(g, r.x + offset, r.y + 60, 72, 19, 0xba9975, 3, 0x8b7a67);
+                line(g, r.x + offset + 8, r.y + 78, r.x + offset + 8, r.y + 91, steel, 4);
+                line(g, r.x + offset + 64, r.y + 78, r.x + offset + 64, r.y + 91, steel, 4);
+            }
         }
     }
     sync(simulation) {
@@ -242,6 +251,7 @@ export class HeadquartersRenderer {
             if (departmentShip(index) !== simulation.selectedShip) return;
             for (let display = 0; display < shop.displaysBuilt; display++) {
                 const r = rect(shipDisplay(index, display)), product = simulation.getProduct(index, undefined, display);
+                if (simulation.isEmpire) this.image(`hq-product-${product.id}`, r.x + 37, r.y - 42, 38, 38, 14, this.goods);
                 const count = Math.max(0, Math.ceil((shop.operations.inventory.apples - display) / shop.displaysBuilt));
                 for (let cell = 0; cell < Math.min(7, Math.ceil(count / 2)); cell++)
                     this.image(`hq-product-${product.id}`, r.x + 5 + cell * 14, r.y + 16, 16, 16, 14, this.goods);
@@ -255,7 +265,9 @@ export class HeadquartersRenderer {
         return shipFixtureAt(simulationAt, this.simulation.checkouts, this.simulation);
     }
     update(simulation, time) {
-        this.sync(simulation); this.effects.clear(); this.lift.clear();
+        this.sync(simulation);
+        if(simulation.isEmpire){drawFactoryAutomation(this,simulation,time);return;}
+        this.effects.clear(); this.lift.clear();
         const seen = new Set();
         const cabin = simulation.selectedShip ? simulation.wingLift : simulation.lift;
         const levels = simulation.selectedShip ? simulation.wingLiftLevels : simulation.liftLevels;
