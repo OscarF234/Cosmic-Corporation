@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./industrial-ui.css" />
+    <meta name="theme-color" content="#3e5967" />
+    <meta name="description" content="Idle Empire: grow a side-view industrial business headquarters with shops, workers, logistics and upgrades." />
+    <title>Idle Empire</title>
+</head>
+
+<body>
+    <div id="app">
+        <div id="game-container" tabindex="0" role="img" aria-label="Industrial business headquarters. Departments surround a shared central elevator above reception and logistics. Click fixtures to upgrade, Build to expand, or Manage to switch buildings. Drag to pan and scroll to zoom."></div>
+        <div class="money-counter" role="status" aria-label="Corporation balance" aria-live="polite" aria-atomic="true">
+            <span class="money-coin" aria-hidden="true"></span>
+            <span id="money-amount">$0</span>
+        </div>
+        <button id="build-open" class="build-open" type="button" aria-haspopup="dialog" aria-expanded="false">
+            <img src="./icons/industrial/build.svg" width="24" height="24" alt="" /><span>Build</span>
+        </button>
+        <button id="fleet-open" class="build-open fleet-open" type="button" aria-haspopup="dialog" aria-expanded="false"><span aria-hidden="true">&#9881;</span><span>Manage</span></button>
+        <section id="build-screen" class="build-sidebar" role="dialog" aria-modal="false" aria-labelledby="build-title" hidden>
+            <div class="build-sidebar-content">
+                <div class="build-sidebar-header">
+                    <h2 id="build-title">Site operations</h2>
+                    <div class="customer-flow-pill"><img src="./icons/industrial/customers.svg" width="20" height="20" alt="" /><span id="customer-flow-value"></span></div>
+                    <button id="build-close" type="button" aria-label="Close build sidebar">&times;</button>
+                </div>
+                <article class="build-card">
+                    <div class="build-item-heading">
+                        <div class="build-preview">
+                            <img id="build-shop-image" src="./icons/industrial/meat-stall.svg" width="126" height="112" alt="Department counter" />
+                            <span id="build-sale-badge" class="build-sale-badge">&times;2 sales</span>
+                        </div>
+                        <div><h2 id="build-stall-title">Primal Cuts</h2><span id="build-stall-count" class="upgrade-level">1/1</span><p id="build-stall-location" class="build-location">Level 01</p></div>
+                    </div>
+                    <div class="build-product-preview">
+                        <img id="build-product-image" width="34" height="34" alt="Chicken Breast" />
+                        <span aria-hidden="true">&rarr;</span>
+                        <img src="./icons/industrial/coin.svg" width="22" height="22" alt="" />
+                        <strong id="build-sale-value"></strong><span class="build-per-sale">/ sale</span>
+                    </div>
+                    <button id="build-buy" class="upgrade-buy" type="button"></button>
+                </article>
+                <article class="build-card">
+                    <div class="build-item-heading">
+                        <img src="./icons/industrial/cashier.svg" width="76" height="76" alt="" />
+                        <div><h2 id="build-cashier-title">Cashier 2</h2><span id="build-cashier-count" class="upgrade-level">1/4</span></div>
+                    </div>
+                    <button id="build-cashier-buy" class="upgrade-buy" type="button"></button>
+                </article>
+                <article class="build-card advertising-card">
+                    <div class="build-item-heading">
+                        <img src="./icons/industrial/advertising.svg" width="48" height="48" alt="" />
+                        <h2>Advertising</h2><span id="advertising-level" class="upgrade-level"></span>
+                    </div>
+                    <div class="advertising-effect" aria-label="Customers per minute">
+                        <span id="advertising-current"></span><span id="advertising-arrow" aria-hidden="true">&rarr;</span><strong id="advertising-next"></strong>
+                    </div>
+                    <div id="advertising-progress" class="advertising-progress" role="progressbar" aria-label="Advertising level"><div id="advertising-progress-fill"></div></div>
+                    <button id="advertising-buy" class="upgrade-buy" type="button"></button>
+                </article>
+                <article class="build-card save-card">
+                    <h2>Save</h2>
+                    <p id="save-status" role="status" aria-live="polite">Autosaves on this browser</p>
+                    <div class="save-actions">
+                        <button id="save-export" type="button">Export file</button>
+                        <button id="save-import" type="button">Import file</button>
+                    </div>
+                    <input id="save-file" type="file" accept=".json,application/json" aria-label="Choose a game save" hidden />
+                    <button id="save-reset" class="save-reset" type="button">Reset save</button>
+                </article>
+                <p id="build-feedback" class="sr-only" role="status" aria-live="polite"></p>
+            </div>
+        </section>
+        <section id="upgrade-screen" class="upgrade-screen" role="dialog" aria-modal="true" aria-labelledby="upgrade-title" hidden>
+            <div class="upgrade-content">
+                <div class="upgrade-header">
+                    <h1 id="upgrade-title"></h1>
+                    <button id="upgrade-close" type="button" aria-label="Back to store">&larr;</button>
+                </div>
+                <div id="upgrade-product" class="upgrade-product" hidden>
+                    <div class="product-current">
+                        <div class="product-portrait">
+                            <img id="product-image" width="160" height="160" alt="" />
+                            <span id="product-multiplier" class="product-multiplier"></span>
+                        </div>
+                        <div class="product-details">
+                            <span id="product-level" class="product-level"></span>
+                            <span id="product-stall-bonus" class="stall-bonus" hidden></span>
+                            <h2 id="product-name"></h2>
+                            <div class="product-price"><img src="./icons/industrial/coin.svg" width="28" height="28" alt="" /><span id="product-price"></span></div>
+                            <span class="product-price-caption">per sale</span>
+                        </div>
+                    </div>
+                    <div class="product-roadmap">
+                        <p id="product-description" class="product-description"></p>
+                        <div class="fruit-progress-row">
+                            <div class="fruit-progress-track">
+                                <div id="product-progress" class="fruit-progress" role="progressbar" aria-label="Levels to next fruit">
+                                    <div id="product-progress-fill" class="fruit-progress-fill"></div>
+                                </div>
+                                <span id="product-progress-label" class="fruit-progress-label" aria-hidden="true"></span>
+                            </div>
+                            <button id="fruit-collection-open" class="next-fruit" type="button" aria-haspopup="dialog">
+                                <strong id="next-fruit-multiplier" class="next-fruit-multiplier"></strong>
+                                <img id="next-fruit-image" width="60" height="60" alt="" />
+                                <span id="next-fruit-level"></span>
+                            </button>
+                        </div>
+                        <div id="fruit-reward" class="fruit-reward">
+                            <span id="fruit-reward-name" class="fruit-reward-name"></span>
+                            <div class="fruit-reward-values">
+                                <img src="./icons/industrial/coin.svg" width="20" height="20" alt="" />
+                                <span id="fruit-reward-before"></span><span aria-hidden="true">&rarr;</span><strong id="fruit-reward-after"></strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="upgrade-summary" class="upgrade-stats">
+                    <div id="stock-stat" class="upgrade-stat"><img src="./icons/industrial/stock.svg" alt="" /><span id="stock-value"></span></div>
+                    <div class="upgrade-stat"><img src="./icons/industrial/clock.svg" alt="" /><span id="service-value"></span></div>
+                    <div id="workers-stat" class="upgrade-stat"><img src="./icons/industrial/worker.svg" alt="" /><span id="workers-value"></span></div>
+                </div>
+                <div id="upgrade-list"></div>
+                <p id="upgrade-feedback" class="sr-only" role="status" aria-live="polite"></p>
+            </div>
+        </section>
+        <div id="fruit-collection" class="fruit-collection" hidden>
+            <section class="fruit-collection-window" role="dialog" aria-modal="true" aria-labelledby="fruit-collection-title">
+                <div class="fruit-collection-header">
+                    <h2 id="fruit-collection-title"><span id="collection-label">Fruits</span> <span id="fruit-collection-count"></span></h2>
+                    <button id="fruit-collection-close" type="button" aria-label="Close fruit collection">&times;</button>
+                </div>
+                <ol id="fruit-collection-list" class="fruit-collection-list" tabindex="0" aria-label="Fruit unlock order"></ol>
+            </section>
+        </div>
+    </div>
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>

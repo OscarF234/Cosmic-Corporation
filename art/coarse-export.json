@@ -1,0 +1,717 @@
+[
+  {
+    "id": "fruit-wall",
+    "source": "room-fruit",
+    "rect": [
+      24,
+      31,
+      1726,
+      381
+    ],
+    "width": 280,
+    "height": 64,
+    "fit": false
+  },
+  {
+    "id": "fruit-counter",
+    "source": "room-fruit",
+    "rect": [
+      20,
+      632,
+      804,
+      227
+    ],
+    "width": 60,
+    "height": 24,
+    "fit": true
+  },
+  {
+    "id": "fruit-feature",
+    "source": "room-fruit",
+    "rect": [
+      858,
+      457,
+      490,
+      403
+    ],
+    "width": 42,
+    "height": 44,
+    "fit": true
+  },
+  {
+    "id": "fruit-props",
+    "source": "room-fruit",
+    "rect": [
+      1348,
+      569,
+      399,
+      231
+    ],
+    "width": 36,
+    "height": 24,
+    "fit": true
+  },
+  {
+    "id": "meat-wall",
+    "source": "room-meat",
+    "rect": [
+      26,
+      26,
+      1713,
+      401
+    ],
+    "width": 280,
+    "height": 64,
+    "fit": false
+  },
+  {
+    "id": "meat-counter",
+    "source": "room-meat",
+    "rect": [
+      18,
+      532,
+      833,
+      347
+    ],
+    "width": 60,
+    "height": 24,
+    "fit": true
+  },
+  {
+    "id": "meat-feature",
+    "source": "room-meat",
+    "rect": [
+      851,
+      452,
+      456,
+      422
+    ],
+    "width": 42,
+    "height": 44,
+    "fit": true
+  },
+  {
+    "id": "meat-props",
+    "source": "room-meat",
+    "rect": [
+      1351,
+      522,
+      390,
+      287
+    ],
+    "width": 36,
+    "height": 24,
+    "fit": true
+  },
+  {
+    "id": "bakery-wall",
+    "source": "room-bakery",
+    "rect": [
+      20,
+      32,
+      1732,
+      395
+    ],
+    "width": 280,
+    "height": 64,
+    "fit": false
+  },
+  {
+    "id": "bakery-counter",
+    "source": "room-bakery",
+    "rect": [
+      20,
+      652,
+      782,
+      218
+    ],
+    "width": 60,
+    "height": 24,
+    "fit": true
+  },
+  {
+    "id": "bakery-feature",
+    "source": "room-bakery",
+    "rect": [
+      857,
+      443,
+      482,
+      427
+    ],
+    "width": 42,
+    "height": 44,
+    "fit": true
+  },
+  {
+    "id": "bakery-props",
+    "source": "room-bakery",
+    "rect": [
+      1397,
+      549,
+      355,
+      259
+    ],
+    "width": 36,
+    "height": 24,
+    "fit": true
+  },
+  {
+    "id": "beverage-wall",
+    "source": "room-beverage",
+    "rect": [
+      22,
+      36,
+      1677,
+      397
+    ],
+    "width": 280,
+    "height": 64,
+    "fit": false
+  },
+  {
+    "id": "beverage-counter",
+    "source": "room-beverage",
+    "rect": [
+      19,
+      625,
+      763,
+      265
+    ],
+    "width": 60,
+    "height": 24,
+    "fit": true
+  },
+  {
+    "id": "beverage-feature",
+    "source": "room-beverage",
+    "rect": [
+      832,
+      477,
+      454,
+      414
+    ],
+    "width": 42,
+    "height": 44,
+    "fit": true
+  },
+  {
+    "id": "beverage-props",
+    "source": "room-beverage",
+    "rect": [
+      1333,
+      585,
+      347,
+      195
+    ],
+    "width": 36,
+    "height": 24,
+    "fit": true
+  },
+  {
+    "id": "snack-wall",
+    "source": "room-snack",
+    "rect": [
+      36,
+      52,
+      1645,
+      396
+    ],
+    "width": 280,
+    "height": 64,
+    "fit": false
+  },
+  {
+    "id": "snack-counter",
+    "source": "room-snack",
+    "rect": [
+      24,
+      625,
+      792,
+      271
+    ],
+    "width": 60,
+    "height": 24,
+    "fit": true
+  },
+  {
+    "id": "snack-feature",
+    "source": "room-snack",
+    "rect": [
+      860,
+      464,
+      420,
+      432
+    ],
+    "width": 42,
+    "height": 44,
+    "fit": true
+  },
+  {
+    "id": "snack-props",
+    "source": "room-snack",
+    "rect": [
+      1304,
+      458,
+      377,
+      326
+    ],
+    "width": 36,
+    "height": 24,
+    "fit": true
+  },
+  {
+    "id": "footwear-wall",
+    "source": "room-footwear",
+    "rect": [
+      15,
+      32,
+      1686,
+      408
+    ],
+    "width": 280,
+    "height": 64,
+    "fit": false
+  },
+  {
+    "id": "footwear-counter",
+    "source": "room-footwear",
+    "rect": [
+      22,
+      633,
+      787,
+      253
+    ],
+    "width": 60,
+    "height": 24,
+    "fit": true
+  },
+  {
+    "id": "footwear-feature",
+    "source": "room-footwear",
+    "rect": [
+      850,
+      483,
+      423,
+      403
+    ],
+    "width": 42,
+    "height": 44,
+    "fit": true
+  },
+  {
+    "id": "footwear-props",
+    "source": "room-footwear",
+    "rect": [
+      1322,
+      553,
+      379,
+      277
+    ],
+    "width": 36,
+    "height": 24,
+    "fit": true
+  },
+  {
+    "id": "clothing-wall",
+    "source": "room-clothing",
+    "rect": [
+      32,
+      39,
+      1709,
+      381
+    ],
+    "width": 280,
+    "height": 64,
+    "fit": false
+  },
+  {
+    "id": "clothing-counter",
+    "source": "room-clothing",
+    "rect": [
+      27,
+      533,
+      824,
+      325
+    ],
+    "width": 60,
+    "height": 24,
+    "fit": true
+  },
+  {
+    "id": "clothing-feature",
+    "source": "room-clothing",
+    "rect": [
+      851,
+      452,
+      476,
+      406
+    ],
+    "width": 42,
+    "height": 44,
+    "fit": true
+  },
+  {
+    "id": "clothing-props",
+    "source": "room-clothing",
+    "rect": [
+      1378,
+      539,
+      350,
+      254
+    ],
+    "width": 36,
+    "height": 24,
+    "fit": true
+  },
+  {
+    "id": "cockpit",
+    "source": "utility",
+    "rect": [
+      16,
+      102,
+      855,
+      308
+    ],
+    "width": 232,
+    "height": 64,
+    "fit": false
+  },
+  {
+    "id": "cargo",
+    "source": "utility",
+    "rect": [
+      903,
+      102,
+      855,
+      308
+    ],
+    "width": 232,
+    "height": 64,
+    "fit": false
+  },
+  {
+    "id": "locked",
+    "source": "utility",
+    "rect": [
+      16,
+      547,
+      855,
+      310
+    ],
+    "width": 232,
+    "height": 64,
+    "fit": false
+  },
+  {
+    "id": "concourse",
+    "source": "utility",
+    "rect": [
+      903,
+      548,
+      855,
+      309
+    ],
+    "width": 232,
+    "height": 64,
+    "fit": false
+  },
+  {
+    "id": "hull-tile",
+    "source": "hull",
+    "rect": [
+      27,
+      101,
+      422,
+      332
+    ],
+    "width": 128,
+    "height": 96,
+    "fit": false
+  },
+  {
+    "id": "engine",
+    "source": "hull",
+    "rect": [
+      477,
+      120,
+      563,
+      305
+    ],
+    "width": 80,
+    "height": 54,
+    "fit": true
+  },
+  {
+    "id": "nose",
+    "source": "hull",
+    "rect": [
+      1087,
+      86,
+      437,
+      347
+    ],
+    "width": 80,
+    "height": 64,
+    "fit": true
+  },
+  {
+    "id": "antenna",
+    "source": "hull",
+    "rect": [
+      27,
+      536,
+      422,
+      411
+    ],
+    "width": 96,
+    "height": 80,
+    "fit": true
+  },
+  {
+    "id": "airlock",
+    "source": "hull",
+    "rect": [
+      552,
+      530,
+      252,
+      417
+    ],
+    "width": 20,
+    "height": 52,
+    "fit": true
+  },
+  {
+    "id": "beam",
+    "source": "hull",
+    "rect": [
+      895,
+      636,
+      608,
+      240
+    ],
+    "width": 96,
+    "height": 32,
+    "fit": true
+  },
+  {
+    "id": "register",
+    "source": "machines",
+    "rect": [
+      57,
+      68,
+      516,
+      540
+    ],
+    "width": 18,
+    "height": 22,
+    "fit": true
+  },
+  {
+    "id": "lift",
+    "source": "machines",
+    "rect": [
+      751,
+      72,
+      517,
+      536
+    ],
+    "width": 21,
+    "height": 33,
+    "fit": true
+  },
+  {
+    "id": "shuttle",
+    "source": "machines",
+    "rect": [
+      24,
+      818,
+      655,
+      321
+    ],
+    "width": 52,
+    "height": 28,
+    "fit": true
+  },
+  {
+    "id": "crate",
+    "source": "machines",
+    "rect": [
+      825,
+      839,
+      408,
+      300
+    ],
+    "width": 12,
+    "height": 10,
+    "fit": true
+  },
+  {
+    "id": "person-0-0",
+    "source": "characters",
+    "rect": [
+      101,
+      15,
+      200,
+      328
+    ],
+    "width": 14,
+    "height": 18,
+    "fit": true
+  },
+  {
+    "id": "person-0-1",
+    "source": "characters",
+    "rect": [
+      443,
+      14,
+      202,
+      331
+    ],
+    "width": 14,
+    "height": 18,
+    "fit": true
+  },
+  {
+    "id": "person-0-2",
+    "source": "characters",
+    "rect": [
+      800,
+      14,
+      199,
+      328
+    ],
+    "width": 14,
+    "height": 18,
+    "fit": true
+  },
+  {
+    "id": "person-0-3",
+    "source": "characters",
+    "rect": [
+      1138,
+      15,
+      225,
+      329
+    ],
+    "width": 14,
+    "height": 18,
+    "fit": true
+  },
+  {
+    "id": "person-1-0",
+    "source": "characters",
+    "rect": [
+      83,
+      376,
+      225,
+      328
+    ],
+    "width": 14,
+    "height": 18,
+    "fit": true
+  },
+  {
+    "id": "person-1-1",
+    "source": "characters",
+    "rect": [
+      424,
+      375,
+      225,
+      329
+    ],
+    "width": 14,
+    "height": 18,
+    "fit": true
+  },
+  {
+    "id": "person-1-2",
+    "source": "characters",
+    "rect": [
+      777,
+      376,
+      227,
+      327
+    ],
+    "width": 14,
+    "height": 18,
+    "fit": true
+  },
+  {
+    "id": "person-1-3",
+    "source": "characters",
+    "rect": [
+      1125,
+      376,
+      241,
+      328
+    ],
+    "width": 14,
+    "height": 18,
+    "fit": true
+  },
+  {
+    "id": "person-2-0",
+    "source": "characters",
+    "rect": [
+      103,
+      735,
+      215,
+      337
+    ],
+    "width": 14,
+    "height": 18,
+    "fit": true
+  },
+  {
+    "id": "person-2-1",
+    "source": "characters",
+    "rect": [
+      440,
+      736,
+      216,
+      336
+    ],
+    "width": 14,
+    "height": 18,
+    "fit": true
+  },
+  {
+    "id": "person-2-2",
+    "source": "characters",
+    "rect": [
+      795,
+      736,
+      215,
+      334
+    ],
+    "width": 14,
+    "height": 18,
+    "fit": true
+  },
+  {
+    "id": "person-2-3",
+    "source": "characters",
+    "rect": [
+      1137,
+      736,
+      228,
+      336
+    ],
+    "width": 14,
+    "height": 18,
+    "fit": true
+  },
+  {
+    "id": "space",
+    "source": "space",
+    "rect": [
+      0,
+      0,
+      1586,
+      992
+    ],
+    "width": 1440,
+    "height": 900,
+    "fit": false
+  }
+]

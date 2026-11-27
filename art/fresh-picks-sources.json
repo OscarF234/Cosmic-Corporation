@@ -1,0 +1,78 @@
+{
+  "mode": "built-in image_gen",
+  "styleReference": "public/assets/world-v2/engine.png",
+  "pixelScale": 2,
+  "assets": [
+    {
+      "id": "fresh-wall",
+      "source": "art/source/fresh-picks/fresh-wall.png",
+      "prompt": "Use case: stylized-concept. Generate a single plain OPAQUE rectangular WALL PANEL TEXTURE for a low-resolution side-view spaceship game. The attached engine sprite is STYLE REFERENCE ONLY. 64x44 native-pixel design, enlarged with nearest-neighbor pixels. Rectangular slate-teal metal slab, color around #2d3a54 with restrained muted teal undertone. ONE very subtle horizontal seam near the lower third. Two narrow blue-gray horizontal edge strips, each 2 native pixels tall. The entire rectangle must be uniformly OPAQUE solid-color metal, especially the CENTER, with absolutely NO TRANSPARENT HOLES. No light spots, no dark gradients, no windows, no glass, no machinery, no vignettes, no grain, no bolts, no pipes, no stickers, no text, no vertical border, no floor, no room illustration. Quiet low contrast flat color areas, only 3 solid colors total. The panel is a repeatable substrate BEHIND separate furniture sprites, not an illustration. Fill the canvas with the opaque panel, no margins.",
+      "width": 64,
+      "height": 54,
+      "fit": false,
+      "generatedPath": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-1d70476f-4cdd-40f7-b6a8-07802197cc2e.png",
+      "export": "public/assets/world-v2/fresh-wall.png"
+    },
+    {
+      "id": "fresh-floor",
+      "source": "art/source/fresh-picks/fresh-floor.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE modular PNG sprite for a side-view pixel-art spaceship game. Attached engine PNG is STYLE REFERENCE ONLY, not the edit target. Match its crisp low-resolution pixel clusters, blue-gray metal, navy edging and restrained 3-tone shading. This is an individual architectural module, NOT a room or scene. No perspective convergence, no isometric view, no text, no letters, no props, no baked lighting beams, no scratches, no random rivets, no stippled texture, no gradients or antialiasing. Transparent background outside the object. Create a single horizontal spaceship floor/deck strip, landscape 64x10 native-pixel design, long and low. Flat desaturated blue-gray metal deck with a dark navy underside, one light upper edge, and ONE thin muted sage green stripe on its front fascia. Only two large plates across the length, a single seam midway. No vents, no lights, no bolts, no warning stripes, no detailed texture. Side-view horizontal floor, no isometric angle, no ground outside. Simple substantial clean pixel clusters.",
+      "width": 64,
+      "height": 10,
+      "fit": false,
+      "generatedPath": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-473c6c10-afda-4c41-ba05-f47bc983f544.png",
+      "export": "public/assets/world-v2/fresh-floor.png"
+    },
+    {
+      "id": "fresh-counter",
+      "source": "art/source/fresh-picks/fresh-counter.png",
+      "prompt": "Create ONE isolated game sprite: a compact spaceship produce-shop counter, EMPTY of products (live products will be rendered by the game). Transparent background.\nThe attached booster PNG is STYLE REFERENCE ONLY, not an edit target. Match its restrained, crisp low-resolution pixel art, chunky navy outlines, blue-gray metal, copper hardware and tiny cyan indicators. This asset will be reduced to exactly 60x24 native pixels and displayed at 2x, next to 14x18 pixel customers. Design at that level of simplicity.\nSide-view orthographic dollhouse game, very shallow visible top surface, NO isometric angle. Counter wide and low, 2.5:1 silhouette, low tilted empty dark-green produce tray across the top half, THREE large open compartments separated by thin wooden dividers, substantial sage green enamel front below, blue-gray metal end caps, warm wood trim, two short feet. Clear dark empty pockets for fruit icons. One tiny leaf emblem on the front if readable. Clean large pixel clusters, 3 shades per material, upper-left lighting, sparse edge highlights. No screws everywhere, no grain, no stippling, no tiny noisy pixels, no painterly shading, no antialiasing, no gradients. Native sprite appearance with carefully stepped pixel contours. Keep the outline clean; no floor, wall, room, text, labels, shadows outside the sprite, or other objects. Center the sprite with modest transparent padding; use most of the image width. High quality pixel-art asset, deliberately simple, not detailed illustration.",
+      "width": 60,
+      "height": 24,
+      "fit": false,
+      "generatedPath": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-aaca4d57-6c28-444b-88c2-62912291b563.png",
+      "export": "public/assets/world-v2/fresh-counter.png"
+    },
+    {
+      "id": "fresh-shelf",
+      "source": "art/source/fresh-picks/fresh-shelf.png",
+      "prompt": "Use case: stylized-concept. ONE isolated modular sprite for a side-view dollhouse spaceship game, transparent background. The attached engine is STYLE REFERENCE ONLY, not an edit target. Match the engine's crisp navy contours, blue-gray metal casing, restrained copper hardware, controlled 3-shade pixel clusters. At actual gameplay size people are 14x18 native pixels. Deliberate low-res pixel art, not painted illustration. Upper-left light, no gradients, no noise/stippling, no antialiasing, no room, wall, floor, scenery, shadows outside sprite or text. Create ONE wall-mounted hydroponic produce shelf, 42x26 native-pixel design (wide landscape). Two staggered rows of three chunky produce baskets held in a blue-gray rectangular rack with sage green trim. Distinct large clusters: red apples in two baskets, golden yellow fruits in two, green leafy vegetables in two. Dark navy gaps separate baskets, warm wood front lips, only 3 shades per material. No hanging greenery, no busy tubes, no ceiling fixtures. Recognizable produce-shop back shelf, shallow visible top edges and front faces, orthographic side view. Compact clear silhouette.",
+      "width": 42,
+      "height": 26,
+      "fit": false,
+      "generatedPath": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-d3f99ae6-3c80-4007-b7c3-9aed76da2aa7.png",
+      "export": "public/assets/world-v2/fresh-shelf.png"
+    },
+    {
+      "id": "fresh-grower",
+      "source": "art/source/fresh-picks/fresh-grower.png",
+      "prompt": "Use case: stylized-concept. ONE isolated modular sprite for a side-view dollhouse spaceship game, transparent background. The attached engine is STYLE REFERENCE ONLY, not an edit target. Match the engine's crisp navy contours, blue-gray metal casing, restrained copper hardware, controlled 3-shade pixel clusters. At actual gameplay size people are 14x18 native pixels. Deliberate low-res pixel art, not painted illustration. Upper-left light, no gradients, no noise/stippling, no antialiasing, no room, wall, floor, scenery, shadows outside sprite or text. Create ONE small hydroponic life-support cabinet, 28x38 native pixels, portrait proportions. Chunky blue-gray machine base, single large dark-teal glass greenhouse chamber holding ONE lush lime-green lettuce plant with large rounded leaf clusters. One copper elbow pipe on right side, small cyan status light on lower base, mint top light strip. Strong simple silhouette like a miniature upright refrigerator. No cables or wheels, no flowers, no microdetail. Deep navy edges and restrained green glass highlights. Side-view front face, very slight top edge visible. This is one compact prop, not a full room.",
+      "width": 28,
+      "height": 38,
+      "fit": false,
+      "generatedPath": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-376f8633-8cd2-4a94-962d-225265bfb2cf.png",
+      "export": "public/assets/world-v2/fresh-grower.png"
+    },
+    {
+      "id": "fresh-strut",
+      "source": "art/source/fresh-picks/fresh-strut.png",
+      "prompt": "Use case: stylized-concept. One isolated narrow vertical spaceship bulkhead support sprite, transparent background. Attached engine PNG is STYLE REFERENCE ONLY. Exactly side-view front face, native design 6x52 pixels, very tall narrow steel column. Dark navy outline, blue-gray raised center ridge with one upper-left highlight, two wider end caps, tiny sage green band near top. Chunky perfectly straight pixel clusters, limited 4 colors, no gradients, no texture, no cables, no other objects, no room, no text, no glow or cast shadow. It should resemble a single structural rib from the reference engine's steel bracket system. Very simple, not richly detailed.",
+      "width": 6,
+      "height": 52,
+      "fit": false,
+      "generatedPath": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-82c1cd30-d393-482c-ab16-62749117ac2d.png",
+      "export": "public/assets/world-v2/fresh-strut.png"
+    },
+    {
+      "id": "fresh-sign",
+      "source": "art/source/fresh-picks/fresh-sign.png",
+      "prompt": "Use case: stylized-concept. ONE small spaceship produce-shop signage backing sprite. Transparent background. Attached engine PNG is STYLE REFERENCE ONLY; match its crisp low-res pixel contour, navy edging and blue-gray metal. Design at 92x18 native pixels, landscape 5:1 rectangle. A dark green enamel sign plaque, stepped outer corners, blue-gray metal outer bracket, thin pale sage top edge highlight and tiny copper fastener at the two ends. A small chunky pale green leaf emblem at FAR LEFT occupying only first 10 percent. Entire rest of sign is EMPTY flat very dark green space where game font will be drawn. No letters or text, no glow, no grain, no gradients, no room, no other objects. Low detail, polished clear silhouette.",
+      "width": 92,
+      "height": 18,
+      "fit": false,
+      "generatedPath": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-a8ef1f09-dad5-4406-8fb0-a9c67bdffa90.png",
+      "export": "public/assets/world-v2/fresh-sign.png"
+    }
+  ],
+  "exportMethod": "Opaque alpha bounds, nearest sampling to native size, shared PixelAssetExporter palette, binary alpha; no painting or added detail."
+}

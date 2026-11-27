@@ -1,0 +1,194 @@
+/* Shared toy-market palette: cream, ink, mint, coral and warm gold. */
+:root {
+    --font-game: "Pixelify Sans", monospace;
+    --ink: #3c405b;
+    --muted: #78828b;
+    --cream: #fff9ee;
+    --mint: #43b99a;
+    --mint-dark: #267c6c;
+    --gold: #ffcf65;
+    --edge: #d2dbcf;
+}
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #101527; color: var(--ink); font-family: var(--font-game); }
+#app { width: 100%; height: 100vh; height: 100dvh; overflow: hidden; }
+#game-container { width: 100%; height: 100%; }
+canvas { display: block; image-rendering: pixelated; touch-action: none; user-select: none; }
+button { font: inherit; cursor: pointer; border-radius: 12px; }
+button:focus-visible { outline: 3px solid #3c405b; outline-offset: 3px; }
+.money-counter, .build-open { position: fixed; top: 12px; z-index: 3; display: flex; align-items: center; gap: 8px; box-sizing: border-box; min-height: 44px; border: 2px solid #3c405b; border-radius: 15px; box-shadow: 0 3px 0 #3c405b33, inset 0 2px #ffffffa0; user-select: none; }
+.money-counter { left: 12px; padding: 7px 13px; background: var(--cream); color: var(--ink); font: 600 21px / 1 var(--font-game); pointer-events: none; }
+.money-coin { width: 17px; height: 19px; flex-shrink: 0; border: 2px solid #b98735; border-radius: 50%; background: #ffcf65; box-shadow: inset 3px 2px #ffeaa9; }
+.build-open { right: 12px; padding: 6px 14px; background: #55c7a7; color: #183e42; font: 600 17px / 1 var(--font-game); }
+.build-open img { width: 25px; height: 25px; }
+.build-open:hover { background: #75dbb8; }
+.build-open:active { transform: translateY(2px); box-shadow: none; }
+/* Full-screen fixture screen, with one compact illustrated panel over the shop. */
+.upgrade-screen { --accent: #34936d; --accent-light: #def0d5; box-sizing: border-box; position: fixed; inset: 0; z-index: 2; overflow-y: auto; overscroll-behavior: contain; padding: 70px 16px 24px; background: #303d526b; color: var(--ink); font: 400 14px / 1.3 var(--font-game); }
+.upgrade-screen[data-department="meat"] { --accent: #d35d70; --accent-light: #ffe3da; }
+.upgrade-screen[data-department="checkout"] { --accent: #388da4; --accent-light: #dceef3; }
+.upgrade-screen[hidden], .upgrade-product[hidden], .upgrade-stat[hidden], .upgrade-card[hidden] { display: none; }
+.upgrade-content { box-sizing: border-box; max-width: 640px; margin: 0 auto; padding: 0 12px 12px; overflow: clip; border: 3px solid var(--ink); border-radius: 24px; background: var(--cream); box-shadow: 0 7px 0 #26374466, 0 18px 55px #23384740; }
+.upgrade-header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 12px; margin: 0 -12px 0; padding: 10px 14px; border-bottom: 3px solid #3c405b22; background: var(--accent); color: #ffffff; }
+.upgrade-header::before { content: ''; width: 34px; height: 34px; flex: 0 0 34px; border-radius: 11px; background: var(--accent-light) url('./icons/fruit-stall.svg') center / 29px no-repeat; box-shadow: 0 2px 0 #24384b33; }
+[data-department="meat"] .upgrade-header::before { background-image: url('./icons/meat-stall.svg'); }
+[data-department="checkout"] .upgrade-header::before { background-image: url('./icons/cashier.svg'); }
+.upgrade-header h1 { flex: 1; margin: 0; font-size: 23px; font-weight: 600; line-height: 1.1; text-shadow: 0 2px #253e4933; }
+.upgrade-header button, .fruit-collection-header button, .build-sidebar-header button { display: grid; place-items: center; flex-shrink: 0; width: 34px; height: 34px; padding: 0; border: 2px solid #3c405b66; border-radius: 11px; background: #fff9ee; color: var(--ink); box-shadow: 0 2px #3c405b22; font-size: 24px; line-height: 1; }
+.upgrade-product { padding: 14px 4px 10px; }
+.product-current { display: flex; align-items: center; justify-content: center; gap: 20px; min-height: 106px; }
+.product-portrait { position: relative; display: grid; place-items: center; flex: 0 0 100px; height: 100px; border: 3px solid #ffffff; border-radius: 28px; background: #ffe9a4; box-shadow: 0 3px 0 #cfb97a55; }
+.product-portrait img { display: block; width: 104px; height: 104px; }
+.product-multiplier { position: absolute; bottom: -5px; left: 50%; transform: translateX(-50%); padding: 2px 10px; border: 2px solid #fff9ee; border-radius: 10px; background: var(--accent); color: #ffffff; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.upgrade-product[data-tier="enchanted"] .product-portrait { background: #e1d2f7; }
+.product-details { min-width: 0; }
+.product-details h2 { max-width: 350px; margin: 5px 0 4px; font-size: 25px; font-weight: 600; line-height: 1.05; overflow-wrap: anywhere; }
+.product-level, .stall-bonus { display: inline-block; padding: 2px 7px; border-radius: 7px; background: var(--accent-light); color: var(--accent); font-size: 11px; font-weight: 500; }
+.stall-bonus { margin-left: 4px; background: #ffe7a3; color: #8a622e; }
+.stall-bonus[hidden] { display: none; }
+.product-price { display: inline-flex; align-items: center; gap: 5px; color: var(--accent); font-size: 29px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.product-price img { width: 23px; height: 23px; flex-shrink: 0; }
+.product-price-caption { display: inline; margin-left: 5px; color: var(--muted); font-size: 11px; white-space: nowrap; }
+.product-roadmap { min-width: 0; margin-top: 9px; }
+.product-description { margin: 0 0 8px; padding: 0 2px; color: #727782; text-align: center; font-size: 12px; line-height: 1.35; }
+.fruit-progress-row { display: flex; align-items: center; gap: 12px; }
+.fruit-progress-track { flex: 1; position: relative; min-width: 0; }
+.fruit-progress { height: 25px; overflow: hidden; border: 2px solid #849b84; border-radius: 12px; background: #dbe5d2; box-shadow: inset 0 2px #3c405b13; }
+.fruit-progress-fill { height: 100%; width: 0; border-radius: 9px; background: #69c783; box-shadow: inset 0 3px #b9f09d, inset 0 -3px #32965c44; transition: width 80ms linear; }
+.fruit-progress-label { position: absolute; inset: 0; display: grid; place-items: center; color: #254c43; font-size: 12px; font-weight: 600; pointer-events: none; }
+.next-fruit { position: relative; display: grid; place-items: center; flex: 0 0 60px; height: 62px; padding: 0 0 12px; border: 2px solid #c99b45; border-radius: 15px; background: #ffecaf; box-shadow: 0 3px #d1a74833; }
+.next-fruit:hover { background: #ffdf88; }
+.next-fruit img { display: block; width: 51px; height: 51px; }
+.next-fruit > span { position: absolute; bottom: 3px; color: #7e6034; font-size: 10px; font-weight: 500; }
+.next-fruit-multiplier { position: absolute; top: -7px; right: -7px; padding: 1px 6px; border: 2px solid #fff9ee; border-radius: 8px; background: var(--accent); color: #ffffff; font-size: 11px; }
+.fruit-reward { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px; margin-top: 6px; padding: 0 2px; font-size: 11px; }
+.fruit-reward[hidden] { display: none; }
+.fruit-reward-name { color: var(--muted); }
+.fruit-reward-values { display: flex; align-items: center; gap: 5px; color: #90929c; white-space: nowrap; }
+.fruit-reward-values img { width: 15px; height: 15px; }
+.fruit-reward-values strong { color: var(--accent); font-weight: 600; }
+.upgrade-stats { display: flex; flex-wrap: wrap; gap: 0; margin: 0 -12px 10px; padding: 8px 12px; border-block: 1px solid #d9e1cf; background: #eef1e4; }
+.upgrade-stat { display: flex; flex: 1; justify-content: center; align-items: center; gap: 6px; padding: 0 6px; border-right: 1px solid #d0dac9; font-size: 14px; font-weight: 500; }
+.upgrade-stat:last-child { border: 0; }
+.upgrade-stat img { width: 20px; height: 20px; }
+#upgrade-list, #upgrade-list.stand-upgrades { display: grid; grid-template-columns: 1fr; gap: 9px; }
+.upgrade-card { --row-accent: #58ad77; display: grid; position: relative; grid-template-columns: minmax(116px, 1fr) minmax(110px, 1fr) 124px; grid-template-areas: "header effect buy" "header visual buy"; align-items: center; gap: 1px 12px; box-sizing: border-box; min-height: 78px; padding: 10px 12px; border: 1px solid #d2dbcf; border-left: 5px solid var(--row-accent); border-radius: 14px; background: #ffffff; box-shadow: 0 2px #b5c3b333; }
+.upgrade-card[data-upgrade="servers"], .upgrade-card[data-upgrade="cashiers"] { --row-accent: #62a8cf; }
+.upgrade-card[data-upgrade="workers"] { --row-accent: #ac86c4; }
+.upgrade-card.evolution-ready { border-color: #dcb75d; background: #fff8da; }
+.upgrade-card-header { grid-area: header; display: grid; grid-template-columns: 28px minmax(0, 1fr); align-items: center; gap: 2px 8px; }
+.upgrade-icon { display: block; width: 28px; height: 28px; flex-shrink: 0; }
+.upgrade-card-header > .upgrade-icon { grid-row: span 2; }
+.upgrade-card h2 { margin: 0; font-size: 17px; font-weight: 500; }
+.upgrade-level { justify-self: start; padding: 1px 5px; border-radius: 5px; color: #7c8290; background: #f0f2ec; font-size: 10px; white-space: nowrap; }
+.upgrade-effect { grid-area: effect; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 16px; white-space: nowrap; }
+.effect-before { color: #9397a0; font-size: 0.78em; }
+.effect-arrow { color: #bbc3c3; font-size: 16px; }
+.effect-after { color: #319775; font-weight: 600; }
+.upgrade-visual { grid-area: visual; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 17px; }
+.upgrade-gain { color: #4a9475; font-size: 11px; font-weight: 500; }
+.upgrade-gain.evolution-gain { padding: 1px 8px; border-radius: 6px; color: #976b29; background: #ffe399; font-size: 13px; }
+.worker-line { display: flex; align-items: center; gap: 2px; }
+.worker-line .upgrade-icon { width: 18px; height: 18px; }
+.worker-line.inactive { opacity: 0.25; }
+.queue-dot { display: block; width: 4px; height: 6px; border-radius: 3px; background: #7bbaa1; }
+.upgrade-buy { grid-area: buy; display: flex; align-items: center; justify-content: center; gap: 7px; box-sizing: border-box; width: 100%; min-height: 46px; margin: 0; padding: 7px 9px; border: 2px solid #b98b3a; border-radius: 12px; background: var(--gold); color: #684b32; box-shadow: 0 3px #bb8c3c, inset 0 2px #ffe9ac; font-size: 18px; font-weight: 600; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.buy-symbol { font-size: 21px; line-height: 1; }
+.upgrade-buy:hover:enabled { background: #ffdd88; }
+.upgrade-buy:active:enabled { transform: translateY(2px); box-shadow: 0 1px #bb8c3c, inset 0 2px #ffe9ac; }
+.upgrade-buy:disabled { cursor: default; border-color: #c9d0c6; background: #e7ebe1; box-shadow: 0 2px #c9d0c6; color: #a0a89f; }
+.upgrade-buy.is-maxed { color: #3d9371; background: #e1efdd; }
+/* A matching collection book, with locked products remaining monochrome. */
+.fruit-collection { box-sizing: border-box; position: fixed; inset: 0; z-index: 4; display: grid; place-items: center; padding: 16px; background: #303d5277; color: var(--ink); }
+.fruit-collection[hidden] { display: none; }
+.fruit-collection-window { display: flex; flex-direction: column; box-sizing: border-box; width: min(640px, 100%); max-height: 85vh; max-height: 85dvh; padding: 16px; border: 3px solid var(--ink); border-radius: 24px; background: var(--cream); box-shadow: 0 6px #26374466, 0 20px 55px #23384740; }
+.fruit-collection-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.fruit-collection-header h2 { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0; font-size: 23px; font-weight: 600; }
+#fruit-collection-count { padding: 3px 8px; border-radius: 8px; background: #deefd7; color: #3f8b64; font-size: 13px; }
+.fruit-collection-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-content: start; gap: 8px; min-height: 0; margin: 0; padding: 3px 3px 10px; overflow-y: auto; overscroll-behavior: contain; list-style: none; scrollbar-color: #a1c9b7 transparent; }
+.fruit-collection-list:focus-visible { outline: 2px solid #42b899; outline-offset: 2px; }
+.fruit-tile { position: relative; display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; padding: 12px 5px 8px; border: 1px solid #d8dfce; border-radius: 14px; background: #ffffff; text-align: center; }
+.fruit-tile.current { border: 2px solid #48a375; padding: 11px 4px 7px; background: #e7f4dc; }
+.collection-fruit-image { display: block; width: 68px; max-width: 100%; height: auto; aspect-ratio: 1; flex-shrink: 0; }
+.fruit-tile.locked .collection-fruit-image { filter: grayscale(1); }
+.fruit-tile.locked .fruit-tile-name { color: #9ba297; letter-spacing: 2px; }
+.fruit-tile-multiplier { padding: 1px 7px; border-radius: 5px; background: #edf2e6; color: #4a9372; font-size: 10px; white-space: nowrap; }
+.fruit-tile-name { flex: 1; font-size: 11px; line-height: 1.2; overflow-wrap: anywhere; }
+.fruit-unlock-level { color: #8b9388; font-size: 10px; }
+.fruit-status { position: absolute; top: 4px; right: 5px; color: #3e9971; font-size: 13px; }
+.fruit-status img { width: 13px; height: 13px; }
+.fruit-status [hidden] { display: none; }
+/* Construction remains a narrow sidebar so the live store stays visible. */
+.build-sidebar { box-sizing: border-box; position: fixed; top: 68px; right: 12px; bottom: 12px; z-index: 2; width: min(328px, calc(100% - 24px)); overflow-y: auto; overscroll-behavior: contain; border: 3px solid var(--ink); border-radius: 22px; background: var(--cream); box-shadow: 0 5px #26374455, 0 14px 40px #23384733; color: var(--ink); font: 400 13px / 1.3 var(--font-game); }
+.build-sidebar[hidden] { display: none; }
+.build-sidebar-content { padding: 12px; }
+.build-sidebar-header { display: flex; align-items: center; gap: 8px; margin: -12px -12px 12px; padding: 10px 12px; background: #54bea2; color: #ffffff; }
+.build-sidebar-header h2 { flex: 1; margin: 0; font-size: 23px; font-weight: 600; }
+.customer-flow-pill { display: flex; align-items: center; gap: 4px; padding: 4px 6px; border-radius: 8px; background: #eaffdd; color: #398269; font-size: 11px; white-space: nowrap; }
+.build-card { box-sizing: border-box; margin: 0 0 10px; padding: 12px; border: 1px solid #d9dfd1; border-radius: 15px; background: #ffffff; box-shadow: 0 2px #b5c3b322; }
+.build-card:last-of-type { margin-bottom: 0; }
+.build-item-heading { display: flex; align-items: center; gap: 10px; min-width: 0; margin-bottom: 10px; }
+.build-item-heading > img { width: 35px; height: 35px; flex-shrink: 0; }
+.build-item-heading > div:not(.build-preview) { flex: 1; min-width: 0; }
+.build-preview { position: relative; display: grid; place-items: center; flex: 0 0 74px; min-height: 74px; border-radius: 14px; background: #fff0cd; }
+.build-preview > img { display: block; width: 74px; max-width: 100%; height: auto; }
+.build-sale-badge { position: absolute; bottom: -4px; left: 50%; transform: translateX(-50%); padding: 2px 7px; border: 2px solid #ffffff; border-radius: 8px; background: #43a985; color: #ffffff; font-size: 10px; font-weight: 600; white-space: nowrap; }
+.build-card h2 { margin: 0 0 4px; font-size: 18px; font-weight: 500; line-height: 1.15; }
+.build-location { margin: 0; color: #8a918a; font-size: 11px; }
+.build-product-preview { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; color: #91a394; }
+.build-product-preview strong { color: #328e70; font-size: 20px; font-weight: 600; }
+.build-per-sale { font-size: 11px; }
+.build-card .upgrade-buy { min-height: 41px; font-size: 16px; }
+.advertising-card .build-item-heading h2 { flex: 1; }
+.advertising-effect { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 10px 0; color: #8b9e92; font-size: 20px; }
+.advertising-effect strong { color: #328e70; font-weight: 600; }
+.advertising-effect [hidden] { display: none; }
+.advertising-progress { height: 7px; margin-bottom: 12px; overflow: hidden; border: 1px solid #bed0b9; border-radius: 5px; background: #e9f1e5; }
+.advertising-progress > div { width: 0; height: 100%; border-radius: inherit; background: #63c58f; }
+.save-card #save-status { min-height: 1.3em; margin: 6px 0 10px; color: #8a918a; font-size: 11px; }
+.save-actions { display: flex; gap: 7px; }
+.save-actions button, .save-reset { min-height: 36px; padding: 7px 10px; border: 1px solid #cdddce; border-radius: 10px; background: #eef5e9; color: var(--ink); font: 500 12px var(--font-game); }
+.save-actions button { flex: 1; }
+.save-reset { width: 100%; margin-top: 8px; border-color: #ecc8c3; background: #fff1ec; color: #ad625e; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+@media (max-width: 520px) {
+    .upgrade-screen { padding: 68px 10px 16px; }
+    .upgrade-content { padding: 0 10px 10px; border-radius: 20px; }
+    .upgrade-header { margin-inline: -10px; padding: 9px 10px; }
+    .upgrade-header h1 { font-size: 21px; }
+    .product-current { gap: 13px; }
+    .product-portrait { flex-basis: 88px; height: 88px; border-radius: 23px; }
+    .product-portrait img { width: 94px; height: 94px; }
+    .product-details h2 { font-size: 22px; }
+    .product-price { font-size: 26px; }
+    .upgrade-stats { margin-inline: -10px; }
+    .upgrade-card { grid-template-columns: minmax(92px, 1fr) minmax(84px, 1fr) 96px; gap: 1px 6px; min-height: 76px; padding: 9px 8px; border-left-width: 4px; }
+    .upgrade-card-header { grid-template-columns: 23px minmax(0, 1fr); column-gap: 5px; }
+    .upgrade-icon { width: 23px; height: 23px; }
+    .upgrade-card h2 { font-size: 15px; }
+    .upgrade-effect { gap: 4px; font-size: 14px; }
+    .upgrade-buy { padding: 7px 5px; gap: 4px; font-size: 16px; }
+    .buy-symbol { font-size: 18px; }
+    .upgrade-visual { gap: 6px; }
+    .worker-line { gap: 1px; }
+    .queue-dot { width: 3px; }
+    .fruit-collection { padding: 10px; }
+    .fruit-collection-window { padding: 12px; }
+    .fruit-collection-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 360px) {
+    .upgrade-card { grid-template-columns: minmax(82px, 1fr) minmax(64px, 1fr) 85px; }
+    .upgrade-effect { font-size: 12px; }
+    .upgrade-buy { font-size: 14px; }
+    .product-price-caption { display: block; margin-left: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .fruit-progress-fill { transition: none; }
+}
+
+/* Starling: retain the compact upgrade composition with ship-console trim. */
+.money-counter, .build-open { border-radius: 6px; border-color: #6d8a9c; box-shadow: 0 3px 0 #0b1022; }
+.money-counter { background: #23354b; color: #f3dfb8; }
+.build-open { background: #456678; color: #eff2d8; }
+.build-open:hover { background: #587d8b; }
+.upgrade-content, .build-sidebar-content { border-color: #516e84; box-shadow: 0 6px 0 #101527aa; }
+.upgrade-screen { background: #10152799; }

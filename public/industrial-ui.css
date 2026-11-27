@@ -1,0 +1,106 @@
+/* Angular workshop panels over a bright cartoon industrial world. */
+:root { --font-game: Arial, Helvetica, sans-serif; --ink: #354453; --muted: #7a8e91; --cream: #f4f2e7; --edge: #b3c1bc; --gold: #ecc16a; }
+html, body { background: #dce5e5; }
+canvas, img { image-rendering: auto; }
+button, input, select { font-family: var(--font-game); }
+button:focus-visible { outline: 3px solid #2f8d8e; outline-offset: 3px; }
+.money-counter, .build-open { min-height: 44px; border: 2px solid #354453; border-radius: 2px; box-shadow: 0 3px #35445344, inset 0 2px #ffffff80; }
+.money-counter { padding: 8px 14px; background: #f6f1dc; color: #354453; font-size: 21px; font-weight: 800; }
+.money-coin { width: 22px; height: 22px; border: 0; background: url('./icons/industrial/coin.svg') center/contain no-repeat; box-shadow: none; }
+.build-open { background: #486e76; color: #fff7df; font-size: 16px; font-weight: 700; }
+.build-open:hover { background: #5e8389; }
+.build-open img { width: 24px; height: 24px; }
+.fleet-open { right: 117px; background: #647784; }
+.upgrade-screen { --accent: #41976b; --accent-light: #e2edda; padding-top: 74px; background: #253d4c88; font-size: 14px; }
+.upgrade-screen[data-department="meat"] { --accent: #bd6069; --accent-light: #f2dfdc; }
+.upgrade-screen[data-department="bakery"] { --accent: #ba8b43; --accent-light: #f5e8cc; }
+.upgrade-screen[data-department="beverage"] { --accent: #3796ac; --accent-light: #dfedf0; }
+.upgrade-screen[data-department="snack"] { --accent: #c9824e; --accent-light: #f4e4d5; }
+.upgrade-screen[data-department="footwear"] { --accent: #8a78ad; --accent-light: #e8e1ef; }
+.upgrade-screen[data-department="clothing"] { --accent: #ae6f91; --accent-light: #f1e2e9; }
+.upgrade-content, .fruit-collection-window, .build-sidebar { border: 2px solid #354453; border-radius: 2px; background: #f4f2e7; box-shadow: 0 7px #35445344; }
+.upgrade-content { max-width: 680px; }
+.upgrade-header { background: #3e5967; border-bottom: 3px solid var(--accent); padding-block: 13px; }
+.upgrade-header h1 { color: #fff5de; font-size: 23px; font-weight: 750; text-shadow: none; }
+.upgrade-header::before { border: 1px solid #acbfb8; border-radius: 2px; background-color: #f1ecdc; background-image: url('./icons/industrial/fruit-stall.svg'); box-shadow: none; }
+.upgrade-header button, .fruit-collection-header button, .build-sidebar-header button { border: 1px solid #6e858c; border-radius: 2px; background: #f0ead8; box-shadow: 0 2px #263d4b55; }
+[data-department="meat"] .upgrade-header::before { background-image: url('./icons/industrial/meat-stall.svg'); }
+[data-department="bakery"] .upgrade-header::before { background-image: url('./icons/industrial/bakery-stall.svg'); }
+[data-department="beverage"] .upgrade-header::before { background-image: url('./icons/industrial/beverage-stall.svg'); }
+[data-department="snack"] .upgrade-header::before { background-image: url('./icons/industrial/snack-stall.svg'); }
+[data-department="footwear"] .upgrade-header::before { background-image: url('./icons/industrial/footwear-stall.svg'); }
+[data-department="clothing"] .upgrade-header::before { background-image: url('./icons/industrial/clothing-stall.svg'); }
+.product-current { min-height: 138px; justify-content: start; padding-inline: 12px; }
+.product-portrait { flex-basis: 124px; height: 124px; border: 2px solid #a7b6ac; border-radius: 2px; background: var(--accent-light); box-shadow: inset 0 3px #ffffffaa; }
+.product-portrait img { width: 116px; height: 116px; }
+.product-details h2 { font-size: 25px; font-weight: 800; }
+.product-level, .stall-bonus, .upgrade-level, .product-multiplier, .next-fruit-multiplier, .build-sale-badge { border-radius: 2px; }
+.product-multiplier, .next-fruit-multiplier { border-width: 1px; }
+.product-description { text-align: left; padding: 8px 10px; margin-top: 4px; border-left: 3px solid var(--accent); background: #e9ece1; }
+.product-price { font-size: 27px; font-weight: 800; }
+.fruit-progress { border-radius: 1px; border-color: #8caaa0; }
+.fruit-progress-fill { border-radius: 0; background: var(--accent); box-shadow: inset 0 3px #ffffff44, inset 0 -3px #35445322; }
+.fruit-progress-label { color: #263f3b; font-weight: 800; text-shadow: 0 1px #ffffddaa; }
+.next-fruit { border-radius: 2px; border-color: #b6955f; background: #f7e9bf; }
+.upgrade-stats { background: #e2e9df; border-color: #c4cfc3; }
+.upgrade-card, .build-card { border: 1px solid #b5c2b9; border-left: 4px solid var(--row-accent, #8ca59d); border-radius: 2px; background: #fffdf5; box-shadow: 0 2px #536b6d22; }
+.upgrade-card h2 { font-weight: 700; }
+.upgrade-buy { border: 1px solid #a77d3e; border-radius: 2px; color: #4a493d; background: #ecc16a; font-size: 17px; font-weight: 800; box-shadow: 0 3px #a1814d, inset 0 2px #fff0bf; }
+.upgrade-buy:disabled { border-color: #bac4b9; background: #e3e8dd; color: #8c9c94; box-shadow: 0 2px #bdc8bc; }
+.upgrade-buy.is-maxed { background: #deecda; color: #4e7f64; }
+.upgrade-gain.evolution-gain { border-radius: 2px; }
+.fruit-collection-window { width: min(680px,100%); }
+.fruit-collection-header h2 { font-size: 23px; }
+.fruit-tile { border: 1px solid #b7c6bb; border-radius: 2px; background: #e8ede2; }
+.fruit-tile.current { border-color: #41976b; background: #e0edda; }
+.build-sidebar { top: 68px; background: #eef0e4; }
+.build-sidebar-content { border: 0; box-shadow: none; }
+.build-sidebar-header { background: #3e5967; border-bottom: 3px solid #e4b865; color: #fff5df; }
+.build-sidebar-header h2 { font-size: 20px; }
+.customer-flow-pill { border: 1px solid #a3c8bb; border-radius: 2px; background: #dbe9d9; color: #335b4b; }
+.build-preview { border-radius: 2px; background: #e8eddf; }
+.build-card h2 { font-size: 19px; }
+.advertising-progress, .advertising-progress > div { border-radius: 0; }
+.save-actions button, .save-reset { border-radius: 2px; background: #e1e8de; border-color: #9faeaa; color: #354453; }
+.save-reset { color: #9d5360; background: #f0e1dc; }
+.system-intro { font-size: 14px; color: #738883; margin: 15px 2px; }
+.system-list { display: grid; gap: 10px; }
+.system-card, .shop-build-card { display: grid; grid-template-columns: minmax(0,1fr) 144px; gap: 8px 12px; padding: 12px; border: 1px solid #acbdb1; border-left: 4px solid #6f9192; border-radius: 2px; background: #fffdf5; }
+.system-card-heading { display: flex; align-items: center; gap: 8px; grid-column: 1/-1; }
+.system-card-heading h2, .shop-build-card h2 { flex: 1; margin: 0; font-size: 18px; }
+.system-card-heading .upgrade-icon { width: 30px; height: 30px; }
+.system-effect { color: #418878; font-size: 20px; font-weight: 700; }
+.system-note, .shop-build-detail { grid-column: 1; color: #7e928b; font-size: 13px; margin: 0; }
+.system-card .upgrade-buy { grid-column: 2; grid-row: 2/4; }
+.system-section-title { font-size: 18px; margin: 12px 0 0; color: #536e75; }
+.shop-build-card { margin-top: 10px; }
+.shop-build-card .upgrade-buy { grid-column: 2; grid-row: 1/4; }
+.shop-build-card .upgrade-level { grid-column: 1; justify-self: start; }
+.ship-systems-screen { z-index: 3; }
+.ship-systems-screen .upgrade-header::before, .fleet-screen .upgrade-header::before { background-image: url('./icons/industrial/build.svg'); }
+.fleet-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+.fleet-card { padding: 14px; border: 1px solid #a9bbb0; background: #fffdf5; }
+.fleet-card h2 { font-size: 23px; margin: 13px 0 4px; }
+.fleet-subtitle, .fleet-shops { font-size: 13px; color: #7c9189; margin: 5px 0 13px; }
+.fleet-status { display: block; margin-bottom: 12px; color: #3b8b71; font-size: 13px; font-weight: bold; }
+.fleet-mini { height: 105px; position: relative; border: 5px solid #617b82; border-top-width: 12px; background: repeating-linear-gradient(to bottom,#e5eada 0 24px,#8da6a5 24px 31px); }
+.fleet-mini::before { content: ''; position: absolute; inset: 0 auto 0 46%; width: 10%; background: #597480; border-inline: 3px solid #bacbc4; }
+.fleet-mini::after { content: ''; position: absolute; width: 30px; height: 24px; left: 46%; bottom: 6px; background: #e4b75d; border: 2px solid #536e75; }
+.fleet-mini-1 { border-color: #8a7e9d; }
+@media(max-width:520px) {
+ .money-counter { font-size: 18px; padding: 8px 10px; }
+ .build-open { font-size: 14px; gap: 4px; padding: 7px 10px; }
+ .fleet-open { right: 103px; }
+ .product-current { padding-inline: 0; gap: 14px; }
+ .product-portrait { flex-basis: 92px; height: 92px; }
+ .product-portrait img { width: 88px; height: 88px; }
+ .product-details h2 { font-size: 22px; }
+ .system-card, .shop-build-card { grid-template-columns: minmax(0,1fr) 106px; padding: 10px; }
+ .system-card-heading h2 { font-size: 16px; }
+ .fleet-list { gap: 8px; }
+ .fleet-card { padding: 9px; }
+ .fleet-card h2 { font-size: 20px; }
+ .fleet-card .upgrade-buy { font-size: 14px; }
+ .fleet-mini { height: 75px; }
+}
+@media(max-width:420px) { .fleet-open { top: 65px; right: 12px; } .build-sidebar { top: 117px; } }

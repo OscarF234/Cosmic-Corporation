@@ -1,0 +1,68 @@
+{
+  "mode": "built-in image_gen",
+  "assets": [
+    {
+      "id": "produce",
+      "source": "art/source/headquarters/produce.png",
+      "prompt": "Use case: stylized-concept. Generate ONE isolated furniture PNG sprite for an original polished casual idle management game. Transparent background. Smooth hand-drawn cartoon 2D game art, NO pixel art. Side-view dollhouse orthographic front face with a shallow visible upper surface, not isometric. Confident dark blue-gray outlines, clean large cel-shaded areas, upper-left highlights, warm industrial materials, 3 shades per material. Rich controlled colors. Chunky friendly silhouette, readable at only 100x65 game pixels. No miniature mechanical clutter, no fine texture, no text, no logo, no labels, no setting, no wall or floor or background, no cast shadow outside object. Center object with small transparent margins. One attractive produce-shop counter. Wide low proportions 1.8:1. Warm golden wood crate front with green enamel lower panels, dark steel plinth, 3 tilted EMPTY deep-green open produce bins along the top. Separate raised back rim with small rounded green corner caps. Empty bins, no fruit or vegetables: game adds changing products. Furniture should look substantial and welcoming, not futuristic. Deliberate smooth curved contours on frame edges, mostly rigid rectangular shop fixture.",
+      "generatedPath": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-b0c1d029-7f94-4e9e-a3c1-dd25b377effc.png",
+      "export": "public/assets/headquarters/produce.png"
+    },
+    {
+      "id": "meat",
+      "source": "art/source/headquarters/meat.png",
+      "prompt": "Use case: stylized-concept. Generate ONE isolated furniture PNG sprite for an original polished casual idle management game. Transparent background. Smooth hand-drawn cartoon 2D game art, NO pixel art. Side-view dollhouse orthographic front face with a shallow visible upper surface, not isometric. Confident dark blue-gray outlines, clean large cel-shaded areas, upper-left highlights, warm industrial materials, 3 shades per material. Rich controlled colors. Chunky friendly silhouette, readable at only 100x65 game pixels. No miniature mechanical clutter, no fine texture, no text, no logo, no labels, no setting, no wall or floor or background, no cast shadow outside object. Center object with small transparent margins. One premium butcher refrigerated display counter, wide low proportions 1.8:1. Deep burgundy lower casing, brushed pale steel trim, sloped clear pale-blue glass canopy with 2 broad white reflective streaks; dark empty cooled display tray visible inside, NO meat or products (game adds these). Small horizontal vent grille on the lower left, two rubber feet, single cyan temperature indicator without digits. Rounded chunky glass profile, grounded commercial refrigeration not science fiction. Attractive bold silhouette.",
+      "generatedPath": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-0bc3bd22-87d6-46b2-a0c3-ed7e3fefeb08.png",
+      "export": "public/assets/headquarters/meat.png"
+    },
+    {
+      "id": "bakery",
+      "source": "art/source/headquarters/bakery.png",
+      "prompt": "Use case: stylized-concept. Generate ONE isolated furniture PNG sprite for an original polished casual idle management game. Transparent background. Smooth hand-drawn cartoon 2D game art, NO pixel art. Side-view dollhouse orthographic front face with a shallow visible upper surface, not isometric. Confident dark blue-gray outlines, clean large cel-shaded areas, upper-left highlights, warm industrial materials, 3 shades per material. Rich controlled colors. Chunky friendly silhouette, readable at only 100x65 game pixels. No miniature mechanical clutter, no fine texture, no text, no logo, no labels, no setting, no wall or floor or background, no cast shadow outside object. Center object with small transparent margins. One warm bakery pastry display counter, wide low proportions 1.8:1. Honey-colored timber front with broad raised-panel joinery, cream upper countertop, chunky dark steel base, amber-edged glass sneeze guard enclosing an EMPTY dark warm brown tray (game adds changing pastry products). Only one simple wheat-shaped brass ornament centered on front. No actual bread or pastries. Warm upper shelf lighting shown by one ivory line. Cozy commercial fixture, not futuristic.",
+      "generatedPath": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-349cd944-83a1-4773-9fda-9cf9cd137173.png",
+      "export": "public/assets/headquarters/bakery.png"
+    },
+    {
+      "id": "customer-a",
+      "source": "art/source/headquarters/customer-a.png",
+      "prompt": "Use case: stylized-concept. ONE isolated full-body cartoon character sprite for an original side-view casual industrial management game. Genuinely transparent background. Smooth polished 2D cartoon linework, NOT pixel art, NOT realistic, no 3D render. Dark slate-blue medium-weight outlines, simple clean cel-shading, 3 colors per material, upper-left lighting. Appealing short adult proportions with large expressive head, compact torso, short legs, small shoes. Three-quarter side-facing RIGHT, face and both eyes readable, arms relaxed, simple clear silhouette. One figure centered, standing idle, no ground, no cast shadow, no scenery, no text, no other people or objects. Designed to display about 28px wide by 60px high in a mobile game, so avoid tiny detail. Head has friendly eyebrows, tiny rounded nose and subtle smile. A cheerful adult customer with medium tan skin, short fluffy dark-brown hair, mustard yellow open jacket over cream shirt, teal trousers, navy sneakers. Empty hands. Charming upbeat ordinary shopper, not a hero. Keep the total silhouette narrow, taller than wide at roughly 1:2.1.",
+      "generatedPath": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-71474c99-151e-4057-b364-bfe5ab27c59f.png",
+      "export": "public/assets/headquarters/customer-a.png"
+    },
+    {
+      "id": "customer-b",
+      "source": "art/source/headquarters/customer-b.png",
+      "prompt": "Use case: stylized-concept. ONE isolated full-body cartoon character sprite for an original side-view casual industrial management game. Genuinely transparent background. Smooth polished 2D cartoon linework, NOT pixel art, NOT realistic, no 3D render. Dark slate-blue medium-weight outlines, simple clean cel-shading, 3 colors per material, upper-left lighting. Appealing short adult proportions with large expressive head, compact torso, short legs, small shoes. Three-quarter side-facing RIGHT, face and both eyes readable, arms relaxed, simple clear silhouette. One figure centered, standing idle, no ground, no cast shadow, no scenery, no text, no other people or objects. Designed to display about 28px wide by 60px high in a mobile game, so avoid tiny detail. Head has friendly eyebrows, tiny rounded nose and subtle smile. A cheerful adult female customer with dark brown skin, curly dark hair in a compact bun, dusty coral sweatshirt, dark indigo trousers, light shoes. Empty hands. Charming ordinary shopper, not a hero. Narrow silhouette, taller than wide at roughly 1:2.1.",
+      "generatedPath": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-dc09fd6e-d683-4ce0-99c0-12a08bf9f118.png",
+      "export": "public/assets/headquarters/customer-b.png"
+    },
+    {
+      "id": "worker",
+      "source": "art/source/headquarters/worker.png",
+      "prompt": "Use case: stylized-concept. ONE isolated full-body cartoon character sprite for an original side-view casual industrial management game. Genuinely transparent background. Smooth polished 2D cartoon linework, NOT pixel art, NOT realistic, no 3D render. Dark slate-blue medium-weight outlines, simple clean cel-shading, 3 colors per material, upper-left lighting. Appealing short adult proportions with large expressive head, compact torso, short legs, small shoes. Three-quarter side-facing RIGHT, face and both eyes readable, arms relaxed, simple clear silhouette. One figure centered, standing idle, no ground, no cast shadow, no scenery, no text, no other people or objects. Designed to display about 28px wide by 60px high in a mobile game, so avoid tiny detail. Head has friendly eyebrows, tiny rounded nose and subtle smile. A friendly adult logistics worker with light warm skin, teal work cap with tiny blank cream patch, matching teal short-sleeve work shirt, ochre utility apron, navy work trousers and sturdy brown work shoes. Empty hands; deliveries added dynamically by game. No tools protruding. Clear retail/logistics employee identity. Narrow silhouette, taller than wide at roughly 1:2.1.",
+      "generatedPath": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-f2111b16-97d8-4216-a274-b46d2cfd49e5.png",
+      "export": "public/assets/headquarters/worker.png"
+    },
+    {
+      "id": "oven",
+      "generatedPath": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-a08edb6b-8f96-4967-a5d7-eabc54ad7c39.png",
+      "source": "art/source/headquarters/oven.png",
+      "export": "public/assets/headquarters/oven.png",
+      "prompt": "Use case: stylized-concept. ONE isolated modular furniture sprite for an original 2D side-view industrial retail tycoon. Transparent background. The attached existing shop counter is STYLE REFERENCE ONLY; match its smooth cartoon linework, controlled cel shades, chunky commercial shapes and upper-left highlights. No pixel art, no realism, no microscopic screws or texture. Orthographic front face, shallow top edge, NOT isometric, NO room or wall or floor, NO text, NO logo or numbers. Clean charming silhouette readable at 100px tall. One commercial bakery deck oven. Upright cabinet proportions 1.1:1 width to height, blue-gray enamel and brushed steel casing with warm copper trim. Two large stacked oven doors with curved corners, amber-glowing dark glass, each showing a tray of three simple golden bread rolls. Broad pale metal handles, three cream-and-amber chunky rotary knobs along top, substantial plinth feet. Restrained simple shape language; no pipes or extra objects. Warm inviting bakery equipment."
+    },
+    {
+      "id": "cooler",
+      "generatedPath": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-d23d384e-2b66-4a7a-8f52-a0614d95e3c4.png",
+      "source": "art/source/headquarters/cooler.png",
+      "export": "public/assets/headquarters/cooler.png",
+      "prompt": "Use case: stylized-concept. ONE isolated modular furniture sprite for an original 2D side-view industrial retail tycoon. Transparent background. The attached existing shop counter is STYLE REFERENCE ONLY; match its smooth cartoon linework, controlled cel shades, chunky commercial shapes and upper-left highlights. No pixel art, no realism, no microscopic screws or texture. Orthographic front face, shallow top edge, NOT isometric, NO room or wall or floor, NO text, NO logo or numbers. Clean charming silhouette readable at 100px tall. One compact butcher cold-storage refrigerator. Upright proportions 1.1:1 width to height. Two pale blue glass doors side by side, dark navy interior with TWO simple shelf lines and a few abstract pale-red boxed supplies. Broad steel door frames, bold vertical handles, burgundy top cap with one small pale cyan status light. Substantial gray lower compressor base with one broad dark vent. Clean glass with one broad white reflection per door. Commercial industrial cabinet, not sci-fi."
+    },
+    {
+      "id": "shelf",
+      "generatedPath": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-6091604c-7093-46be-969e-b9c69e28089c.png",
+      "source": "art/source/headquarters/shelf.png",
+      "export": "public/assets/headquarters/shelf.png",
+      "prompt": "Use case: stylized-concept. ONE isolated modular furniture sprite for an original 2D side-view industrial retail tycoon. Transparent background. The attached existing shop counter is STYLE REFERENCE ONLY; match its smooth cartoon linework, controlled cel shades, chunky commercial shapes and upper-left highlights. No pixel art, no realism, no microscopic screws or texture. Orthographic front face, shallow top edge, NOT isometric, NO room or wall or floor, NO text, NO logo or numbers. Clean charming silhouette readable at 100px tall. One wall-mounted produce display shelf, wide landscape proportions 2.5:1. Warm golden wood frame with chunky dark sage green metal side supports, TWO rows, each with three open wooden bins. Three large colorful produce groups per row: glossy red apples with green leaf shapes, yellow pears, leafy green cabbages. Keep individual produce simplified and clean, large shapes, no labels. Broad wooden horizontal shelf lips; restrained shaded basket interiors. Entire shelf silhouette low and wide with no floor-standing legs, no surrounding wall. Very readable, not a crowded detailed painting."
+    }
+  ]
+}

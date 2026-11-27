@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#263c51">
+  <title>Idle Empire · Mall prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #fff9eb; background: #263c51; font-family: Fredoka, 'Trebuchet MS', sans-serif; }
+    header { position: absolute; z-index: 2; inset: 18px 22px auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; pointer-events: none; }
+    h1 { font-size: 23px; font-weight: 600; margin: 0; text-shadow: 0 2px #182b3e; }
+    p { font-size: 14px; color: #c4d6df; margin: 3px 0 0; }
+    nav { display: flex; gap: 10px; pointer-events: auto; }
+    button, a { font: inherit; font-weight: 500; color: #263447; background: #ffd16f; border: 2px solid #172d40; border-radius: 13px; padding: 9px 16px; text-decoration: none; box-shadow: 0 3px #172d40; cursor: pointer; }
+    button:active, a:active { transform: translateY(2px); box-shadow: 0 1px #172d40; }
+    :focus-visible { outline: 3px solid white; outline-offset: 4px; }
+    #mall { position: fixed; inset: 0; touch-action: none; }
+    #mall canvas { display: block; }
+    footer { position: fixed; pointer-events: none; bottom: 15px; width: 100%; text-align: center; font-size: 13px; color: #c4d6df; }
+    @media (max-width: 560px) { header { inset: 12px; } h1 { font-size: 19px; } p { max-width: 210px; font-size: 12px; } button, a { padding: 8px 10px; font-size: 13px; } footer { font-size: 11px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div><h1>The Market Hall</h1><p>2.5D art study · separate from your saved game</p></div>
+    <nav aria-label="Prototype controls"><button id="recenter" type="button">Recenter</button><a href="./">Game</a></nav>
+  </header>
+  <div id="mall" role="img" aria-label="Angled indoor mall prototype. Fruit and meat shops share a tiled concourse. Three customers browse and check out with two workers. Drag to pan, scroll to zoom."></div>
+  <footer>Drag to explore · scroll to zoom · illustrative customer loops, no purchases or saves</footer>
+  <script type="module" src="/src/mall-prototype/main.js"></script>
+</body>
+</html>

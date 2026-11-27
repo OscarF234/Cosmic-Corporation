@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <defs>
+    <clipPath id="berry-shade"><circle r="19"/></clipPath>
+    <g id="berry">
+      <circle r="20" fill="#9850e2"/>
+      <path d="M-24 2Q-7 23 11 4Q20-5 17-22H29V29H-29Z" fill="#6434ad" clip-path="url(#berry-shade)"/>
+      <path d="M-12-3Q-12-12-4-13" stroke="#d5a2ff" stroke-width="5" stroke-linecap="round"/>
+      <circle r="20" stroke="#302941" stroke-width="6.5"/>
+    </g>
+  </defs>
+  <path d="M78 57C67 44 67 29 78 17" stroke="#302941" stroke-width="11" stroke-linecap="round"/>
+  <path d="M78 57C67 44 67 29 78 17" stroke="#68ad42" stroke-width="5" stroke-linecap="round"/>
+  <use href="#berry" transform="translate(55 58) scale(.94)"/>
+  <use href="#berry" transform="translate(101 57) scale(.94)"/>
+  <use href="#berry" transform="translate(34 83) scale(.9)"/>
+  <use href="#berry" transform="translate(122 82) scale(.9)"/>
+  <use href="#berry" transform="translate(78 81)"/>
+  <use href="#berry" transform="translate(53 107) scale(.97)"/>
+  <use href="#berry" transform="translate(101 107) scale(.97)"/>
+  <use href="#berry" transform="translate(77 132) scale(.85)"/>
+  <path d="M77 43C82 23 104 10 127 15L123 23 140 27 130 35 135 43C113 56 94 55 77 43Z" fill="#77d64b" stroke="#302941" stroke-width="6.5" stroke-linejoin="round"/>
+  <path d="M81 43Q106 49 129 35Q118 50 104 51Q91 51 81 43Z" fill="#42a642"/>
+  <path d="M84 41Q102 31 122 27M103 33l1-9M104 33l12 7" stroke="#39733e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M91 29Q103 20 115 20" stroke="#bcf47d" stroke-width="4" stroke-linecap="round"/>
+</svg>

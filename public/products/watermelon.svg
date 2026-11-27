@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <defs>
+    <path id="melon-body" d="M18 72C16 40 45 17 79 17C117 15 144 42 143 76L137 102C128 132 106 148 78 147C44 149 18 123 18 91Z"/>
+    <path id="cut" d="M29 80Q77 67 129 88C123 114 106 134 80 135C52 136 33 116 29 80Z"/>
+    <clipPath id="skin"><use href="#melon-body"/></clipPath>
+    <clipPath id="flesh"><use href="#cut"/></clipPath>
+  </defs>
+  <use href="#melon-body" fill="#5fc943"/>
+  <g clip-path="url(#skin)">
+    <path d="M105 12Q144 47 126 90L106 126 151 123V12Z" fill="#2c9841"/>
+    <g stroke="#23783b" stroke-width="9" stroke-linecap="round">
+      <path d="M44 24Q27 40 34 68M77 16Q58 37 67 69M108 22Q94 43 104 77M134 39Q124 57 135 86"/>
+    </g>
+    <path d="M39 45Q49 30 65 29" stroke="#b1ed6b" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <use href="#melon-body" stroke="#302941" stroke-width="6.5" stroke-linejoin="round"/>
+  <path d="M18 72Q75 57 141 82C134 119 109 148 78 147C44 149 22 120 18 85Z" fill="#359d43" stroke="#302941" stroke-width="6.5" stroke-linejoin="round"/>
+  <path d="M24 76Q77 62 135 85C128 116 107 140 79 141C49 143 28 118 24 76Z" fill="#d3ef86"/>
+  <use href="#cut" fill="#ff5364"/>
+  <path d="M44 116Q89 139 125 96L141 146H37Z" fill="#dc3356" clip-path="url(#flesh)"/>
+  <use href="#cut" stroke="#302941" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M40 83Q57 79 72 82" stroke="#ffb1ac" stroke-width="6" stroke-linecap="round"/>
+  <g fill="#302941">
+    <path d="M51 91Q43 101 50 104Q58 104 51 91Z"/>
+    <path d="M77 88Q69 99 76 102Q84 101 77 88Z"/>
+    <path d="M103 96Q95 105 101 109Q109 109 103 96Z"/>
+    <path d="M67 109Q59 120 67 122Q75 120 67 109Z"/>
+    <path d="M88 112Q80 122 87 124Q95 123 88 112Z"/>
+  </g>
+</svg>
