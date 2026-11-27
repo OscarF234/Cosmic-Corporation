@@ -10,7 +10,7 @@ function environment() {
  let next=1;const frames=new Map();
  const ctx=new Proxy({measureText:text=>({width:text.length*7})},{get(target,key){if(key in target)return target[key];return(...args)=>{assert.ok(args.filter(v=>typeof v==='number').every(Number.isFinite),String(key));};}});
  class Element {
-  constructor(tag='div'){this.tagName=tag;this.children=[];this.handlers={};this.attributes={};this.style={};this.value='';this.textContent='';this.hidden=false;this.disabled=false;}
+  constructor(tag='div'){this.tagName=tag;this.children=[];this.handlers={};this.attributes={};this.style={};this.dataset={};this.value='';this.textContent='';this.hidden=false;this.disabled=false;}
   append(...nodes){for(const n of nodes){n.parentElement=this;this.children.push(n);}if(this.tagName==='select'&&this.children.length===nodes.length)this.value=nodes[0]?.value??'';}
   add(node){this.append(node);}get options(){return this.children;}
   replaceChildren(...nodes){this.children=[];this.append(...nodes);}
@@ -66,5 +66,24 @@ test('hub purchase becomes available as live revenue reaches its cost',()=>{
   const s=new EmpireSimulation();view=createBusinessNetworkView(s);view.open();env.frame();const picker=env.document.getElementById('network-location-picker');picker.value='halifax';picker.emit('change');
   const button=env.flatten(env.document.getElementById('network-context')).find(n=>n.tagName==='button'&&n.textContent.startsWith('Construct hub'));assert.ok(button.disabled);
   s.money=200;view.update();assert.equal(button.disabled,false);button.click();assert.ok(s.network.owned.has('halifax'));assert.equal(s.money,20);
+ }finally{view?.destroy();env.restore();}
+});
+
+
+test('market panel assigns selected goods, edits policies, and removes suppliers through real controls',()=>{
+ const env=environment();let view;
+ try{
+  const s=new EmpireSimulation({seed:42,clockOrigin:1000});s.money=5000;s.network.buildRoute('canada-hq','europe',{technology:'air'});view=createBusinessNetworkView(s);view.open();env.frame();
+  const picker=env.document.getElementById('network-location-picker');picker.value='europe';picker.emit('change');
+  const context=env.document.getElementById('network-context'),form=context.querySelector('.market-supplier-form'),fields=env.flatten(form);
+  const save=fields.find(n=>n.tagName==='button'&&n.textContent==='Save supplier assignment');assert.equal(save.disabled,false);
+  const label=text=>fields.find(n=>n.tagName==='label'&&n.textContent===text).children[0];
+  label('Standing policy').value='fixed';label('Standing policy').emit('change');label('Maximum units / minute').value='3';save.click();
+  const assigned=s.network.assignments.items.find(a=>a.marketId==='europe');assert.ok(assigned);assert.equal(assigned.mode,'fixed');assert.equal(assigned.unitsPerMinute,3);
+  const edit=env.flatten(context).find(n=>n.tagName==='button'&&n.textContent==='Edit');edit.click();label('Maximum units / minute').value='4';save.click();assert.equal(s.network.assignments.items.find(a=>a.marketId==='europe').unitsPerMinute,4);
+  s.update(20);view.update();assert.ok(s.network.marketAccounts.europe?.net>0);
+  const remove=env.flatten(context).find(n=>n.tagName==='button'&&n.textContent==='Remove');remove.click();assert.ok(!s.network.assignments.items.some(a=>a.marketId==='europe'));
+  const noPathPicker=env.document.getElementById('network-location-picker');noPathPicker.value='africa';noPathPicker.emit('change');
+  const blocked=env.flatten(context).find(n=>n.tagName==='button'&&n.textContent==='Save supplier assignment');assert.equal(blocked.disabled,true);
  }finally{view?.destroy();env.restore();}
 });

@@ -1,9 +1,11 @@
-# IdleEmpire - Canadian Factory & Business Network
+# IdleEmpire - Specialized Factories & Dynamic Markets
 
-Phaser, JavaScript and Vite. The main game now opens on a unified logistics map;
-**Factory / Network** switches views without stopping production.
+A Phaser / JavaScript / Vite idle manufacturing game. One memorable Canadian
+factory supplies many destinations through shared logistics infrastructure.
+Factory art is smooth cartoon 2D with machinery and no humanoids. UI is now dark,
+angular and accented with restrained cyan, teal and violet neon glows.
 
-## Run and verify
+## Run
 
 From `C:\dev\IdleEmpire\IdleEmpire`:
 
@@ -12,92 +14,113 @@ npm.cmd install
 npm.cmd run dev-nolog
 ```
 
-Open **http://localhost:8080** (Vite reports another port if occupied).
+Open **http://localhost:8080** (or the port Vite prints).
 `npm.cmd test` runs regressions; `npm.cmd run build-nolog` creates `dist/`.
-No new runtime dependencies were added.
+No runtime dependencies were added.
 
-Git checkpoint before this milestone: **607b209**.
+Git checkpoint immediately before the specialized-market changes: **f691392**.
+Earlier original-project checkpoint: **607b209**.
 
-## Try the milestone
+## Test the playable milestone
 
-1. Start fresh or import an existing save. Canada HQ automatically manufactures
-   the owned products and sends them to Montreal via the home-market road link.
-   Money arrives after delivery; the initial balance can be zero.
-2. Drag Canada HQ onto United States. A construction preview appears. Change
-   vehicle tier or equipment; inspect one-time cost versus recurring expense.
-   Cancel to spend nothing, or **Confirm** to construct shared infrastructure.
-   Alternatively select a location and use **Connect from this location**.
-3. For sea exports, select Halifax and construct its hub. Connect Canada HQ to
-   Halifax by road, then drag Halifax to Europe/Africa and choose sea freight.
-   Meat needs refrigerated equipment **on every leg**. Air cargo can connect
-   directly from Canada to international markets at a higher recurring cost.
-4. Routes share capacity across all eligible products. Click an infrastructure
-   line (or its picker) to inspect, pause, upgrade or dismantle it. All paid
-   construction is recoverable; dispatched deliveries finish normally.
-5. Watch production, net revenue/minute and cargo in transit. Bottlenecks jumps
-   to saturated routes. Technology/product filters reduce clutter. Scroll/pinch
-   to zoom, drag empty space to pan, or focus the canvas and use arrow keys.
-6. Zoom out to regional, Earth and Solar System summaries of the same network.
-   Corporate controls remain available: exports, freight spending cap, allocation
-   priority, inventory reserve, and a one-time bulk product upgrade budget.
-7. Switch to **Factory**. Click a display or scanner to upgrade its department;
-   Build unlocks departments and line bays. Lift/logistics upgrades improve
-   throughput/storage. All 350 products, independent levels, five-line limit,
-   unlock order, hold upgrades and purchased buildings remain available.
-8. Build > Save exports/imports/resets progress. Reload to verify stock, routes,
-   pending deliveries, policies, money and all factory upgrades persist.
+1. Start or import an existing save. Canada HQ manufactures owned products and
+   exports to Montreal through a starter refrigerated road link, earning from $0.
+2. On **Network**, drag Canada HQ onto United States or Europe. Check source,
+   destination, technology, construction price, capacity, delivery time and freight
+   estimate. Road suits local trade; air reaches overseas. **Cancel** spends nothing;
+   **Confirm** purchases infrastructure and opens the destination panel.
+3. In that market panel choose Canada HQ, a department or exact current product,
+   a standing policy and priority. Inspect estimated unit profit including freight,
+   production and import fees. **Save supplier assignment** starts automatic exports.
+   Infrastructure alone does not opt a new market into supply.
+4. Try fixed maximum units/minute, a share of factory output, or excess inventory.
+   Edit/remove suppliers without rebuilding routes. Remaining demand, inventory,
+   shared capacity, cold equipment, budgets and positive margin constrain shipments.
+5. For cheaper ocean freight, construct Halifax, connect Canada by road and Halifax
+   to Europe/Africa by sea. Meat needs refrigeration on **every** leg. Assign suppliers
+   to those destinations. Higher-priority destinations receive available goods first.
+6. Click markets to compare category demand, limited forecasts, price estimates,
+   current suppliers, inbound products and delivered revenue/cost/net breakdowns.
+   Four-hour cycles and occasional event badges create opportunities. No reroll
+   occurs on reload, and in-flight prices remain locked through demand changes.
+7. Scroll/pinch to zoom, drag empty map space to pan, or focus the canvas and use
+   arrows. Region/Earth/Sol summaries aggregate the same graph. Recent places,
+   route picker, Bottlenecks, Empire overview and corporate policies stay accessible.
+8. Switch to **Factory**. Existing departments, all 350 products, independent line
+   levels, five-line limit, hold upgrades, Build and Manage remain. Click machines,
+   cargo lift, supply room or control room for upgrades. Both building views produce.
+9. Build > Save exports/imports/resets progress. Reload after a break: production,
+   demand cycles, pending shipments, policies, stock and balances resume, with a
+   catch-up notice for longer absences. Purchases wait until catch-up completes.
 
-For a quick test without waiting, export a save, edit its top-level `money`, then
-import it. This changes only your local game. Source starting money remains
-`this.money = 0` in `src/game/simulation/ShipSimulation.js`.
+To test expansion quickly, export a save, edit top-level `money`, then import.
+To observe cycles quickly in a test save, change `network.markets.cycleSeconds`
+to `120`. Production defaults remain four hours; saved games retain their configured
+interval. Changing it is a local tuning/test action and re-bases cycle reservations.
 
-## Architecture and editing
+## Editing and architecture
 
-- `src/game/data/businessNetwork.js`: locations, cargo profiles, costs, capacity,
-  transport tiers, production tuning and the exact CURVATURE PROPULSION name.
-- `src/game/simulation/BusinessNetwork.js`: deterministic one-second production,
-  stock, cheapest-path distribution, shared capacity, freight budgets and delivery.
-- `src/game/simulation/EmpireSimulation.js`: existing upgrades/catalogs -> factory
-  production; bulk investment; inactive buildings keep producing.
-- `src/game/simulation/networkGraph.js`: pathfinding and semantic aggregation.
-- `src/game/simulation/networkSave.js`, `saveGame.js`: optional network schema,
-  validation and legacy migration. Existing browser key/version remain compatible.
-- `src/game/ui/businessNetworkView.js`: map, drag preview/confirmation, selection,
-  filters and corporate controls. `networkIllustrations.js`: original node art.
-- `public/network/atlas.svg`, `public/network.css`: map artwork/responsive styling.
-- `src/game/rendering/FactoryAutomationArt.js`: decorative conveyors/cargo robots.
-- `HeadquartersScene.js`, `HeadquartersRenderer.js`: main scene, industrial cutaway,
-  generated fixture PNGs and smooth product illustrations. No active humanoids.
-- `public/industrial-ui.css`, `public/icons/industrial/`: angular controls/icons.
-- `src/game/data/`: all existing product catalogs, descriptions, unlock thresholds.
-- `tests/business-network.test.js`, `tests/network-view.test.js`: conservation,
-  delivery, capacity, cold chain, costs, budgets, migration and real map gestures.
+- `src/game/data/markets.js`: four-hour interval, demand/trend/event tuning, regional
+  baselines/import fees, Canada specialization and operating-cost rate.
+- `src/game/data/businessNetwork.js`: location nodes, road/sea/air tuning, cargo
+  profiles, capacities, manufacturing/warehouse coefficients.
+- `src/game/simulation/MarketEconomy.js`: saved seed/clock, smooth demand, temporary
+  events, limited forecast and shared cycle purchasing reservations.
+- `src/game/simulation/ShippingAssignments.js`: category/product supplier policies,
+  priorities, allocation percentages and per-minute limits.
+- `src/game/simulation/BusinessNetwork.js`: inventory, eligible routing, shared
+  capacity, dispatch, locked transit quotes, profit ledgers and offline chunks.
+- `src/game/simulation/EmpireSimulation.js`: existing catalog/equipment state to
+  production descriptors; specialization, inventory and bulk product investment.
+- `src/game/simulation/networkGraph.js`: Dijkstra and semantic aggregation.
+- `src/game/simulation/networkSave.js`, `saveGame.js`: validation and legacy migration.
+- `src/game/ui/marketManagement.js`: compact market and supplier controls.
+- `src/game/ui/businessNetworkView.js`: map input, construction preview/confirmation,
+  selectors, filters, overview, corporate controls and event badges.
+- `public/neon-ui.css`: dark/neon skin for network, upgrade, build and management UI.
+- `public/network.css`, `public/network/atlas.svg`: responsive map layout/base art.
+- `src/game/rendering/HeadquartersRenderer.js`, `FactoryAutomationArt.js`: industrial
+  cutaway, fixture art, current products, conveyors, cargo lifts and pallet robots.
+- `src/game/data/`: preserved product catalogs, descriptions and unlock requirements.
 
-Legacy `ship`, `cashier`, `stocker`, `selectedShip` and related identifiers remain
-internally for save/UI compatibility. In the active game these are industrial
-buildings, dispatch equipment and cargo automation. Old renderers/simulations
-are retained for reference and regression coverage, not selected by the main game.
+The UI never calculates income or reserves shipments. The centralized numerical
+simulation owns those operations; cargo animations only represent it. Historical
+ship/cashier/stocker identifiers remain internal compatibility keys for buildings,
+dispatch equipment and cargo automation. Old people renderers are inactive.
 
-## Scope and next steps
+## Current scope and limits
 
-One Canadian manufacturing location, two owned building groups and four markets
-are implemented. Regional clusters, Earth and Sol are real aggregate projections,
-not additional playable space locations. Construction requires confirmation;
-automation only distributes cargo through existing infrastructure.
+One playable Canada factory includes the two preserved building groups; there is
+no factory at every market. All seven current departments remain usable. Canada
+has +10% food output. Germany/Japan/Brazil/Mars facilities are future investments,
+not fake selectable factories. The logistics model supports multiple supplier
+factories, covered by tests; buying/configuring a second facility is next.
 
-Current solver prioritizes profitable eligible shipments and optional category
-priority; it is not a global optimizer. Transport uses game-scaled distances and
-batch arrival times. Supply/storage/cold equipment are modeled; raw-material
-chains and local manufacturing costs are future work. A full browser-closed
-idle calculation is not yet implemented. Inactive views/background tabs advance.
-Product values and purchases persist, but revenue now follows manufacturing and
-freight rather than physical customer checkout. Balance needs playtesting.
+Markets have finite category and total unit capacity per cycle. Unsold products
+stay in the warehouse. Every shipment must have positive estimated profit and
+meet its assignment's minimum. Operating expense is attached to stock and deducted
+when sold; no fixed wage/debt drain exists. Freight budgets cover newly committed
+freight; imports/production costs are separately accounted at delivery. Costs,
+travel times and units are fictional game tuning. The balance needs playtesting.
 
-Next: regional factory + reusable blueprint, inherited group policies and budgeted
-investment, then planetary logistics and eventual CURVATURE PROPULSION research.
-See **GAME_DESIGN.md** for the long-term specification and boundaries.
+Earlier factory and network saves migrate. Network schema v2 persists seed, clock,
+reservations, suppliers, inventory/transit, expense accounts, wall time and pending
+catch-up. Imported old market net survives; old per-market cost breakdowns cannot
+be reconstructed. Full simulation snapshots stay deterministic after reload.
+Closed-session catch-up is exact one-second accounting in bounded chunks; very
+long absences can take time. Bulk investment currently caps at 1,000 upgrades/action.
 
-Validation includes model/UI-controller tests and production build. Factory PNGs
-in `art/previews/headquarters-*.png` are previews from recorded renderer commands,
-not browser screenshots. Browser rasterization/real touch layout still needs a
-manual pass at desktop and phone sizes.
+The dispatcher is a priority/profit heuristic, not a global optimizer. No raw
+material chains, extra factories, discoverable market gates, space facilities,
+research or prestige were added. Curvature Propulsion remains the exact planned
+interstellar milestone, preserving the corporation rather than resetting it.
+
+Next: a German specialist factory with independent manufacturing and a distinctive
+world theme; more destinations after that. See **GAME_DESIGN.md** for the updated
+few-factories/many-markets design.
+
+Model and real UI-controller tests cover demand stability/events, two-factory
+shared demand, assignment editing, conservation, margin/capacity limits, cold chain,
+save migration and offline continuation. Factory render-command PNGs in `art/previews/`
+are layout previews, not browser screenshots. Real browser/touch rasterization still
+needs a manual visual pass.

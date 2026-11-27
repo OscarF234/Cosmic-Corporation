@@ -14,9 +14,9 @@ export const networkRegions = [
     { id: 'africa', name: 'Africa', x: 1080, y: 630, planet: 'earth', system: 'sol' },
 ];
 export const transportTechnologies = {
-    road: { name: 'Road freight', color: '#e9b95f', baseCost: 45, costPerKm: .065, unitKmCost: .000055, capacity: .8, kmPerSecond: 40, maxDistance: 5500 },
-    sea: { name: 'Coastal freighter', color: '#59b8d1', baseCost: 170, costPerKm: .025, unitKmCost: .000025, capacity: 1.8, kmPerSecond: 130, portRequired: true },
-    air: { name: 'Air cargo', color: '#be9be6', baseCost: 270, costPerKm: .045, unitKmCost: .00019, capacity: .7, kmPerSecond: 700 },
+    road: { name: 'Road freight', color: '#ffd27c', baseCost: 45, costPerKm: .065, unitKmCost: .000055, capacity: .8, kmPerSecond: 40, maxDistance: 5500 },
+    sea: { name: 'Coastal freighter', color: '#54e0dd', baseCost: 170, costPerKm: .025, unitKmCost: .000025, capacity: 1.8, kmPerSecond: 130, portRequired: true },
+    air: { name: 'Air cargo', color: '#ba99ff', baseCost: 270, costPerKm: .045, unitKmCost: .00019, capacity: .7, kmPerSecond: 700 },
 };
 export const cargoProfiles = {
     fruit: { mass: .7, refrigerated: false, handling: 1.05 },

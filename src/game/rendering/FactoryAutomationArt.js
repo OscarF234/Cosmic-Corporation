@@ -39,7 +39,8 @@ export function drawFactoryAutomation(renderer, simulation, time) {
         lift.fillStyle(0xf1d79f).fillRect(x+13+i*17,y-25,3,16);
     }
     // Low autonomous pallet shuttle in the logistics floor: wheels + cargo only.
-    const shuttleX=310+(time*45)%650, shuttleY=1632;
+    const handling=simulation.stalls.filter((shop,i)=>departmentShip(i)===simulation.selectedShip).reduce((sum,shop)=>sum+shop.operations.stockers[0].speedLevel,0);
+    const shuttleX=310+(time*(45+handling*4))%650, shuttleY=1632;
     g.fillStyle(0x3c6471).fillRoundedRect(shuttleX,shuttleY-14,47,12,4);
     g.fillStyle(0x354453).fillCircle(shuttleX+9,shuttleY-1,5);g.fillCircle(shuttleX+38,shuttleY-1,5);
     g.fillStyle(0xdcb87a).fillRect(shuttleX+11,shuttleY-33,26,20);

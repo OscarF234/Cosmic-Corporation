@@ -12,7 +12,7 @@ import { SimulationClock } from '../src/game/simulation/SimulationClock.js';
 
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-7, `${a} ~= ${b}`);
 const descriptor=(index=0,rate=.4)=>({ factoryId:'canada-hq',productId:departments[index].catalog[0].id,department:departments[index].type,value:5+index*10,rate,capacity:300 });
-function setup(lines=[descriptor()]) {const wallet={money:1e5,sales:0};const n=new BusinessNetwork(wallet,()=>lines);return {wallet,n,lines};}
+function setup(lines=[descriptor()]) {const wallet={money:1e5,sales:0};const n=new BusinessNetwork(wallet,()=>lines);for(const m of n.nodes.filter(n=>n.kind==='market'))for(const department of Object.keys(cargoProfiles))n.assignSupplier({factoryId:'canada-hq',marketId:m.id,department,mode:'excess',priority:0});return {wallet,n,lines};}
 function atlantic(n,cold=true) {
  assert.ok(n.buyHub('halifax'));
  assert.ok(n.buildRoute('canada-hq','halifax',{technology:'road',refrigerated:cold}));
@@ -23,7 +23,7 @@ function atlantic(n,cold=true) {
 test('a new Canadian factory earns from zero through the home market without people',()=>{
  const s=new EmpireSimulation();assert.equal(s.money,0);assert.equal(s.network.node('canada-hq').region,'canada');
  s.update(120);assert.ok(s.money>0);assert.ok(s.network.stats.delivered>0);assert.deepEqual(s.agents,[]);assert.deepEqual(s.employees,[]);assert.deepEqual(s.customers,[]);
- near(s.money,s.network.stats.netRevenue);near(s.network.stats.netRevenue,s.network.stats.grossRevenue-s.network.stats.freightExpense);
+ near(s.money,s.network.stats.netRevenue);near(s.network.stats.netRevenue,s.network.stats.grossRevenue-s.network.stats.freightExpense-s.network.stats.operatingExpense-s.network.stats.importExpense);
 });
 
 test('route preview is free; explicit construction charges once and duplicate/invalid routes do not charge',()=>{
@@ -75,7 +75,7 @@ test('route capacity is consumed once across all products, not independently per
 test('stock, in-transit batches and delivered quantities conserve production',()=>{
  const {n}=setup([descriptor(0,1),descriptor(1,.8)]);n.addStock(descriptor(),14);atlantic(n);n.advance(420);
  near(n.stats.produced+14,n.summary().stock+n.summary().inTransit+n.stats.delivered);
- near(n.stats.netRevenue,n.stats.grossRevenue-n.stats.freightExpense);
+ near(n.stats.netRevenue,n.stats.grossRevenue-n.stats.freightExpense-n.stats.operatingExpense-n.stats.importExpense);
  assert.ok([...n.stock.values()].every(s=>s.quantity>=0));
 });
 
@@ -88,7 +88,7 @@ test('one-second economy is deterministic across different frame partitions',()=
 test('pausing and dismantling preserve in-transit deliveries and refund recoverable infrastructure',()=>{
  const {n,wallet,lines}=setup();n.toggleRoute('home-market');const initial=wallet.money;
  n.buildRoute('canada-hq','europe',{technology:'air'});const route=n.routes.at(-1);const invested=route.invested;
- n.advance(5);assert.ok(n.deliveries.size>0);const expected=[...n.deliveries.values()].reduce((s,b)=>s+b.quantity*(b.unitValue-b.unitExpense),0);
+ n.advance(5);assert.ok(n.deliveries.size>0);const expected=[...n.deliveries.values()].reduce((s,b)=>s+b.quantity*(b.unitValue-b.unitExpense-(b.unitOperatingCost??0)-(b.unitImportCost??0)),0);
  n.toggleRoute(route.id);lines.length=0;assert.ok(n.removeRoute(route.id));near(wallet.money,initial);
  n.advance(120);near(wallet.money,initial+expected);const paid=wallet.money;n.advance(120);near(wallet.money,paid);
  assert.equal(n.removeRoute('home-market'),false);assert.ok(invested>0);

@@ -1,5 +1,6 @@
 import { HeadquartersSimulation } from './HeadquartersSimulation.js';
 import { BusinessNetwork } from './BusinessNetwork.js';
+import { factoryProfiles } from '../data/markets.js';
 import { NETWORK_RULES } from '../data/businessNetwork.js';
 import { upgradeCost, upgrades } from '../data/upgrades.js';
 import { departmentShip } from '../data/spaceship.js';
@@ -7,9 +8,9 @@ import { departmentShip } from '../data/spaceship.js';
 // Preserve catalogs, purchased machines and the legacy save/UI contracts.
 // The active economy is numerical production + freight, never shopper movement.
 export class EmpireSimulation extends HeadquartersSimulation {
-    constructor() {
+    constructor(marketOptions = {}) {
         super(); this.isEmpire = true; this.customers = [];
-        this.network = new BusinessNetwork(this, () => this.productionLines());
+        this.network = new BusinessNetwork(this, () => this.productionLines(), {seed:Math.floor(Math.random()*4294967296),clockOrigin:Date.now()/1000,...marketOptions});
         this.seedInventory(); this.mirrorStock();
     }
     get employees() { return []; }
@@ -18,9 +19,11 @@ export class EmpireSimulation extends HeadquartersSimulation {
         return this.stalls.flatMap((shop, shopIndex) => shop.displayLevels.map((_, displayIndex) => {
             const product = this.getProduct(shopIndex, undefined, displayIndex), robot = shop.operations.stockers[0];
             const lift = departmentShip(shopIndex) ? this.wingLiftLevels : this.liftLevels;
+            const profile=factoryProfiles['canada-hq'];
             const ports = this.checkouts.filter(p => p.stallIndex === shopIndex).length;
-            return { factoryId: 'canada-hq', shopIndex, displayIndex, department: shop.type, productId: product.id, value: product.price,
+            return { factoryId: 'canada-hq', shopIndex, displayIndex, department: shop.type, productId: product.id, value: product.price, operatingCost: product.price*profile.operatingRate,
                 rate: NETWORK_RULES.productionPerLine * NETWORK_RULES.baseServiceSeconds / this.serviceSeconds('servers', undefined, shopIndex, displayIndex)
+                    * (1+(profile.productionBonus[shop.type]??0))
                     * (1 + shop.upgradeLevels.cashiers * NETWORK_RULES.dispatchSpeedBonus + (ports - 1) * NETWORK_RULES.extraScannerBonus
                         + robot.speedLevel * NETWORK_RULES.cargoSpeedBonus + lift.speed * NETWORK_RULES.liftSpeedBonus),
                 capacity: NETWORK_RULES.storagePerLine + robot.capacityLevel * NETWORK_RULES.cargoStoragePerLevel + lift.capacity * NETWORK_RULES.liftStoragePerLevel };

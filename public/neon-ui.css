@@ -1,0 +1,70 @@
+/* Dark industrial controls: hard frames, luminous edges, restrained glow. */
+:root { --ink:#d9e8f0; --muted:#8dabc0; --cream:#111d30; --edge:#33516e; --gold:#ffd580; --mint:#54e0d3; }
+html,body { background:#080f1d; color:var(--ink); }
+button:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible { outline:2px solid #62e7ed;outline-offset:3px; }
+.money-counter { background:#111e31;color:#ffd98e;border-color:#586b8d;box-shadow:0 0 15px #efc16b24,inset 0 1px #ffd78038; }
+.money-coin { filter:drop-shadow(0 0 4px #ffcc6680); }
+.build-open { background:#13283d;border-color:#488b9e;color:#a6f8f3;box-shadow:0 0 12px #47dce626,inset 0 2px #62e7ed24; }
+.build-open:hover { background:#1b3a50; }.fleet-open {border-color:#8b72b2;color:#d4c3ff;}
+.upgrade-screen { background:#050c18b3; --accent:#65d7aa; --accent-light:#1a3737; color:#d9e8f0; }
+.upgrade-screen[data-department=meat] { --accent:#ff8b9d; --accent-light:#3a2637; }
+.upgrade-screen[data-department=bakery] { --accent:#ffd083; --accent-light:#3b302c; }
+.upgrade-screen[data-department=beverage] { --accent:#5bdeee; --accent-light:#193849; }
+.upgrade-screen[data-department=snack] { --accent:#ffad6b; --accent-light:#3b2b2b; }
+.upgrade-screen[data-department=footwear] { --accent:#bc9cff; --accent-light:#302c49; }
+.upgrade-screen[data-department=clothing] { --accent:#f4a1d6; --accent-light:#3c2945; }
+.upgrade-content,.fruit-collection-window,.build-sidebar { background:#111d30;border-color:#375570;box-shadow:0 8px 30px #0008,0 0 18px #4cceef12; }
+.upgrade-header,.build-sidebar-header { background:#14263a;border-bottom-color:var(--accent,#56dad9);box-shadow:0 3px 12px #52dbe810; }
+.upgrade-header h1,.build-sidebar-header h2,.fruit-collection-header h2 {color:#ebf5fa;}
+.upgrade-header::before {background-color:#d9e5dd;border-color:#5e92a4;box-shadow:0 0 10px #57dfe624;}
+.upgrade-header button,.fruit-collection-header button,.build-sidebar-header button { background:#20354b;color:#baf4f2;border-color:#4b7089; }
+.product-portrait { background:var(--accent-light);border-color:var(--accent);box-shadow:inset 0 0 22px #0209155e,0 0 16px color-mix(in srgb,var(--accent) 13%,transparent); }
+.product-details h2 { color:#edf4f8; }.product-price {color:var(--accent);text-shadow:0 0 12px color-mix(in srgb,var(--accent) 30%,transparent);}
+.product-level,.stall-bonus { background:var(--accent-light);color:var(--accent); }
+.product-multiplier,.next-fruit-multiplier { background:var(--accent);color:#112632;border-color:#15273a; }
+.product-description {background:#192a3b;color:#a5bdcc;border-left-color:var(--accent);}
+.fruit-progress {background:#0b1525;border-color:#3a6372;box-shadow:inset 0 2px #0007;}.fruit-progress-fill{background:var(--accent);box-shadow:0 0 12px var(--accent),inset 0 2px #ffffff44;}
+.fruit-progress-label {color:#e7ffff;text-shadow:0 1px 3px #05151d,0 0 4px #05151d;}
+.next-fruit {background:#283144;border-color:#9d865e;box-shadow:0 0 12px #ffd58020;}.next-fruit:hover{background:#38465d;}.next-fruit>span{color:#e9ce95;}
+.upgrade-stats {background:#14293a;border-color:#2a485d;}.upgrade-stat{border-color:#335267;color:#c5dce5;}
+.upgrade-card,.build-card,.system-card,.shop-build-card {background:#19283b;border-color:#34516a;border-left-color:var(--accent,#56b7c6);box-shadow:0 3px #0003;}
+.upgrade-card h2,.build-card h2,.system-card-heading h2,.shop-build-card h2,.system-section-title{color:#e0edf3;}
+.upgrade-level {background:#253c52;color:#a4c5d9;}.upgrade-effect,.system-effect{color:#d6e8ef;}
+.upgrade-gain,.upgrade-note,.system-note,.system-intro,.build-location,.shop-build-card p{color:#8eafc3;}
+.upgrade-buy {background:#253b47;border-color:#67d8ce;color:#b1fff0;box-shadow:inset 0 2px #74eed729,0 3px #071323,0 0 12px #55e6c519;}
+.upgrade-buy:hover:not(:disabled) {background:#315460;box-shadow:0 0 16px #55e6c52e;}.upgrade-buy:active{transform:translateY(1px);}
+.upgrade-buy:disabled {background:#18283a;border-color:#354d60;color:#637d91;box-shadow:none;}.upgrade-buy.is-maxed{background:#173834;color:#7edbb0;}
+.fruit-tile{background:#1b2a3d;border-color:#33536c;color:#9ab9ce;}.fruit-tile.current{background:#20433b;border-color:#72ddb0;}.fruit-tile-name{color:#c3dbe4;}
+.fruit-collection-header{background:#14283d;border-color:#36516c;}.build-preview{background:#243b48;}.customer-flow-pill{background:#1e3e43;color:#99e4da;border-color:#3c7979;}
+.save-actions button,.save-reset{background:#21384c;border-color:#45667e;color:#b9dce7;}.save-reset{color:#f2a0b1;}.build-card>p,#save-status{color:#91adbf;}
+.advertising-progress{background:#0c192a;border-color:#3a5a70;}.advertising-progress>div{background:#56dfd4;box-shadow:0 0 12px #56dfd455;}
+.fleet-card{background:#19283b;border-color:#34516a;}.fleet-card.is-current{border-color:#64ded4;}.fleet-card h2{color:#e1eff6;}.fleet-subtitle,.fleet-shops,.fleet-status{color:#9ab8ca;}
+.network-screen {background:#090f20;border-color:#28445f;box-shadow:0 8px 28px #0007,0 0 20px #49cde917;color:#d7e9f2;}
+.network-sidebar {background:#111c2e;border-color:#304f68;scrollbar-color:#3b6079 #111c2e;}
+.network-map-heading h1 {color:#edf6fa;text-shadow:0 0 20px #5fdce92b;}.network-eyebrow,.network-map-heading .network-eyebrow{color:#70b9c7;}
+.network-scale{background:#111d32d9;border-color:#345670;color:#8dbccc;}
+.network-screen button {background:#1d3047;border-color:#3c647e;color:#c0e4ef;box-shadow:inset 0 1px #c2f6ff0d,0 2px #050d19;}
+.network-screen button:hover:not(:disabled){background:#28465a;border-color:#61d8df;box-shadow:0 0 12px #5cdeed24;}
+.network-screen .upgrade-buy {background:#1e3d46;color:#9df6dc;border-color:#4dbcae;box-shadow:0 0 12px #4ddaac19;}
+.network-screen input,.network-screen select{background:#0d182a;color:#c0dbe8;border-color:#355670;color-scheme:dark;}
+.network-map-tools button,.network-map-tools select,.network-map-footer button,.network-map-filters select{background:#102135ed;color:#acdce8;border-color:#335b76;}
+.network-map-footer>span{background:#091728eb;color:#9fc8d3;}.network-summary{border-color:#2a5263;}.network-summary small{color:#7ca6b9;}.network-summary strong{color:#75e9da;text-shadow:0 0 13px #50e8d233;}
+.network-context,.network-policies{border-color:#2b465e;}.network-context h2{color:#dcecf5;}.network-context h3{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:#87c6d5;margin:17px 0 10px;}
+.network-route-facts,.network-quote{background:#192e40;border-color:#31546b;border-left-color:#55cccb;color:#b8e7e3;}.network-quote small,.network-muted{color:#7e9faf;}
+.network-policies summary{color:#b9d8e7;}.network-policies label,.network-draft-controls label{color:#85adbf;}.network-feedback{color:#75dfba;}.network-warning{color:#f3ad87;}
+.network-check input{accent-color:#53d8ca;}.network-legend{color:#7eacc0;}.empire-view-switch{border-color:#375975;box-shadow:0 0 16px #51dcda22,0 3px #030912;}
+.empire-view-switch button{background:#111e32;color:#83b2c8;}.empire-view-switch button+button{border-color:#375975;}.empire-view-switch button[aria-pressed=true]{background:#203e50;color:#affff1;box-shadow:inset 0 -3px #5be5d3;}
+.market-management h2{margin-bottom:12px;}.market-cycle{font-size:10px!important;color:#7fabc0;}.market-event{padding:9px;border:1px solid #bd8f57;background:#382c30;color:#ffd39b;font-size:12px;box-shadow:0 0 12px #ffbd7015;}
+.market-event[hidden]{display:none;}.market-demand-list{display:grid;gap:5px;}
+.market-demand-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:3px 8px;padding:7px 8px;background:#17273b;border-left:3px solid #66cfa6;font-size:11px;}
+.market-demand-row[data-department=meat]{border-color:#f48b9e;}.market-demand-row[data-department=bakery]{border-color:#ecc17c;}.market-demand-row[data-department=beverage]{border-color:#60cedf;}.market-demand-row[data-department=snack]{border-color:#eaa16f;}.market-demand-row[data-department=footwear]{border-color:#b29ae9;}.market-demand-row[data-department=clothing]{border-color:#e99ecb;}
+.market-demand-row strong{color:#8fe8dc;font-size:14px;}.market-demand-row>small{font-size:8px;color:#8bafc6;align-self:center;}.market-demand-row .market-demand-detail{grid-column:1/-1;font-size:9px;line-height:1.4;color:#8faec2;}
+.market-demand-bar{height:3px;background:#0b1728;grid-column:1/-1;}.market-demand-bar i{display:block;height:100%;background:#65cfc7;box-shadow:0 0 7px #5ee4db55;}
+.market-finances,.market-profit-estimate{padding:10px;background:#19303e;border:1px solid #2f5568;margin-top:10px;display:grid;gap:6px;}.market-finances strong,.market-profit-estimate strong{color:#99e6cf;font-size:14px;}.market-finances small,.market-profit-estimate small{color:#8bb6c6;font-size:10px;line-height:1.5;}
+.market-suppliers{display:grid;gap:7px;}.market-supplier{background:#1c2a41;border:1px solid #36506b;padding:9px;display:grid;gap:6px;}.market-supplier strong{font-size:11px;color:#d0dfe9;}.market-supplier small{font-size:10px;color:#8ba9bc;}.market-supplier>div{display:flex;gap:5px;}.market-supplier button{min-height:25px;font-size:10px;padding:4px 9px;}
+.market-supplier-form{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px;}.market-supplier-form label{display:grid;gap:5px;min-width:0;font-size:10px;color:#8db1c3;}.market-supplier-form select,.market-supplier-form input{width:100%;box-sizing:border-box;font-size:11px;}.market-supplier-form label[hidden]{display:none;}.market-supplier-form .market-profit-estimate,.market-supplier-form>button{grid-column:1/-1;}.market-supplier-form>button{width:100%;font-size:12px;}
+#network-empire-overview{font-size:11px;line-height:1.7;color:#86aebf;}.offline-notice{position:fixed;z-index:20;inset:auto 20px 70px;background:#152b40;border:1px solid #58dbe3;box-shadow:0 0 25px #49dce555;padding:15px;color:#c2fff4;text-align:center;pointer-events:none;}.offline-notice[hidden]{display:none;}
+@media(prefers-reduced-motion:reduce){.fruit-progress-fill{transition:none;}*{scroll-behavior:auto!important;}}
+
+.network-legend i{background:#ffd27c;}.network-legend i:nth-of-type(2){background:#54e0dd;}.network-legend i:nth-of-type(3){background:#ba99ff;}
+.shop-build-detail{color:#8eafc3;}.fleet-mini{border-color:#4d697e;background:repeating-linear-gradient(to bottom,#20364c 0 24px,#38586d 24px 31px);}

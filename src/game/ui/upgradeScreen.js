@@ -205,8 +205,10 @@ export function createUpgradeScreen(simulation, { onChanged = () => {}, onSystem
         list.className = selected !== 'cashier' ? 'stand-upgrades' : '';
         stockValue.textContent = `${stock.apples}/${stock.capacity}`;
         stockValue.setAttribute('aria-label', `${stock.apples} of ${stock.capacity} ${noun} in stock`);
+        if(simulation.isEmpire){const total=simulation.network.summary();const capacity=simulation.productionLines().reduce((sum,p)=>sum+p.capacity,0);stockValue.textContent=`${total.stock.toFixed(1)}/${capacity}`;stockValue.setAttribute('aria-label','Shared factory warehouse inventory and capacity');}
         serviceValue.textContent = `${simulation.serviceSeconds(selected !== 'cashier' ? 'servers' : 'cashiers', undefined, stallIndex, displayIndex).toFixed(2)}s`;
         serviceValue.setAttribute('aria-label', `${serviceValue.textContent} per ${selected !== 'cashier' ? noun : 'checkout'}`);
+        if(simulation.isEmpire){const line=simulation.productionLines().find(p=>p.shopIndex===stallIndex&&p.displayIndex===displayIndex);serviceValue.textContent=`${((line?.rate??0)*60).toFixed(1)}/min`;serviceValue.setAttribute('aria-label','Actual manufacturing output per minute');}
         const lineCount = simulation.isSpaceship ? simulation.pickupPositions[stallIndex].length : operations.servers.length;
         workersValue.textContent = String(lineCount);
         workersValue.setAttribute('aria-label', `${simulation.isEmpire ? stall.displaysBuilt : lineCount} production lines`);

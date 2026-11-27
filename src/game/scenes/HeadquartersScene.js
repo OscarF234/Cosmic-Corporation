@@ -30,6 +30,9 @@ export class HeadquartersScene extends Scene {
         this.savingEnabled = !saved.error;
         this.lastSavedJSON = null;
         if (saved.data) restoreSave(this.simulation, saved.data);
+        this.simulation.network.queueOffline(Date.now()/1000);
+        this.offlineNotice = document.createElement('div'); this.offlineNotice.className='offline-notice'; this.offlineNotice.hidden=true;
+        this.offlineNotice.setAttribute('role','status'); document.getElementById('app').append(this.offlineNotice);
         this.simulationClock = new SimulationClock(this.simulation);
         this.worldRenderer = new HeadquartersRenderer(this);
         const changed = () => {
@@ -60,7 +63,7 @@ export class HeadquartersScene extends Scene {
             onSelected: id => this.switchBuilding(id)
         });
         this.saveControls = createSaveControls({
-            getSave: () => captureSave(this.simulation),
+            getSave: () => { this.simulation.network.lastWallTime=Date.now()/1000; return captureSave(this.simulation); },
             saveGame: () => this.saveGame(),
             resetGame: () => {
                 if (!this.saveStore.reset()) {
@@ -124,6 +127,7 @@ export class HeadquartersScene extends Scene {
             this.buildScreen.destroy();
             this.fleetScreen.destroy();
             this.networkView.destroy();
+            this.offlineNotice.remove(); document.getElementById('app').inert=false;
             this.worldRenderer.destroy();
             this.saveControls.destroy();
             this.stopPan();
@@ -141,6 +145,10 @@ export class HeadquartersScene extends Scene {
     }
 
     advanceSimulation() {
+        const pending=this.simulation.network.processOffline(300);
+        document.getElementById('app').inert=pending>0;
+        this.offlineNotice.hidden=pending<=0;
+        if(pending>0)this.offlineNotice.textContent=`Catching up on ${Math.ceil(pending/60)} minutes away...`;
         const catchingUp = this.simulationClock.advance();
         const sales = this.simulation.drainSaleEvents();
         if (!document.hidden && !catchingUp) {
@@ -156,6 +164,7 @@ export class HeadquartersScene extends Scene {
 
     saveGame() {
         if (!this.savingEnabled) return false;
+        this.simulation.network.lastWallTime=Date.now()/1000;
         const data = captureSave(this.simulation);
         const json = JSON.stringify(data);
         if (json === this.lastSavedJSON) return true;
