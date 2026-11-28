@@ -1,6 +1,3 @@
-import StartGame from './game/main';
+import startCosmicCorporation from './cosmic/main.js';
 
-document.addEventListener('DOMContentLoaded', async () => {
-    // System sans-serif text stays readable in the world and control panels.
-    StartGame('game-container');
-});
+startCosmicCorporation();

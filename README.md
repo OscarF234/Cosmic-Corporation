@@ -1,193 +1,133 @@
-# IdleEmpire - Aster Vale Trade Network
+# Cosmic Corporation / IdleEmpire
 
-A Phaser / JavaScript / Vite idle space-business game. Start on **Aster Vale**, a
-fictional colony in Lumen Reach. One factory complex and its integrated Vale
-Spaceport supply several orbital destination markets. Fewer memorable production
-hubs, many markets, and standing logistics policies keep expansion manageable.
+A playable Phaser 4 + JavaScript + Vite planetary incremental game. The active
+entry is now `src/cosmic/main.js`; the previous factory/network implementation
+is archived in the repository and is not part of normal gameplay.
 
-## Run
+## Run and verify
 
-From `C:\dev\IdleEmpire\IdleEmpire`:
-
-```powershell
-npm.cmd install
-npm.cmd run dev-nolog
+```sh
+npm install
+npm run dev-nolog
+npm test
+npm run build-nolog
 ```
 
-Open **http://localhost:8080**, or the port Vite prints.
-`npm.cmd test` runs regressions. `npm.cmd run build-nolog` builds `dist/`.
-No runtime dependencies were added.
+Open http://localhost:8080. On Windows use `npm.cmd` if PowerShell blocks npm.ps1.
 
-Checkpoint before this planet migration and visual pass: **21b8a50**.
-Earlier working-network checkpoints: `f691392` and `607b209`.
+## What is playable
 
-## Test the playable milestone
+- Earth headquarters; Venus starts with Fresh Picks producing automatically.
+- Three home-system production worlds and three gated interstellar worlds.
+- Three departments per world, drawn from all seven existing departments.
+- All **350 existing named products**, descriptions and discovery thresholds.
+- Independent product-value and production-speed levels; a shared cargo upgrade
+  per planet. x1, x10, x100, Max and accelerating press-and-hold purchases.
+- Actual stock lots, automatic cargo batches, delayed delivery and real cash.
+- Ten branching technologies; **CURVATURE PROPULSION** opens Asterion Reach
+  without resetting the corporation.
+- Optional galaxy-prestige framework with a review screen, permanent charters,
+  retained research/discoveries and two alternating visual environments.
+- Pan/zoom, selection, product collection, unlock reveals, delivery feedback,
+  synthesized sound prototypes, mute/volume and Reduced/Normal/High effects.
+- New save format, file import/export, capped eight-hour offline progression.
 
-1. The fullscreen network starts at Aster Vale with a free refrigerated shuttle
-   connection to **Luma Exchange**. Fresh Picks produces and earns automatically.
-2. Drag Aster Vale to **Helio Bazaar** or **Velour Arcade**. Inspect construction
-   cost, freight estimate, delivery time, capacity and cold-chain equipment.
-   Cancel spends nothing; Confirm purchases infrastructure. Short-range shuttles,
-   high-capacity freighters and fast couriers have different tradeoffs.
-3. Click a connected market. Select goods and save a supplier assignment. A route
-   alone does not automatically add a new market to the shipping policy. One link
-   carries multiple categories using shared capacity. Meat needs refrigeration on
-   every leg. Market demand and purchasing capacity are finite.
-4. Try Adjust to demand, Fixed maximum/minute, and Allocate excess inventory.
-   Edit priorities and minimum profit. Inventory, route capacity, freight budget
-   and demand limit dispatch; unprofitable/excess goods stay in storage.
-5. Inspect delivered revenue, freight, operating costs, import fees, net profit,
-   inbound products, demand trends and events. Four-hour demand is deterministic
-   from the saved seed and clock; reload does not reroll it. In-flight prices lock.
-6. Scroll/pinch to zoom, drag empty space to pan, or focus the canvas and use arrow
-   keys. Wider views aggregate destinations into sectors and the same star-system
-   network. Recent locations, route inspection and bottleneck shortcuts remain.
-7. Select Aster Vale and choose **Enter Aster Vale factory**. Click a production
-   line, scanner, cargo lift, automation room or hub control to upgrade. Build
-   retains department purchases and factory-wing access. Manage switches wings.
-   **Trade network** returns to the map; there are no bottom Factory/Network tabs.
-8. Sidebar portraits are compact. Active departments appear first; **All 7
-   departments** reveals the full demand/supplier list. Corporate distribution,
-   empire overview and group investment are collapsed until needed.
-9. Build > Save exports/imports/resets progress. Old Earth/Canada saves migrate
-   locations and vehicles while retaining money, products, upgrades, inventory,
-   assignments, route investments and in-flight quotes. Offline time resumes
-   numerical production and deliveries; longer absences process in chunks.
+## Quick playtest
 
-For quick testing, export a backup, edit top-level `money`, and import it. To test
-short demand cycles, change `network.markets.cycleSeconds` to `120` in a test save.
-The production default is four hours. Changing the cycle duration re-bases demand
-reservations, so use a disposable test save.
+1. Start fresh. Funds are $25. Production and departure must not add money.
+   The first 2.8-unit apple cargo leaves at 4 s and pays $14 at 10 s.
+2. Select Venus. Buy Product value four times to reach level 5 and reveal Banana.
+   Compare unit value and potential exports with the slower rolling receipts.
+3. Buy Production speed and Cargo fleet. High production can accumulate stock;
+   transport increases shipment capacity and eventually shortens departures.
+4. Open Golden Crust for $140. Department production continues while another
+   planet is selected. Mars costs $800; Europa costs $12,000.
+5. Switch purchasing amounts; hold an affordable button; release or switch panels
+   and confirm purchases stop. Bulk quotes are all-or-nothing; Max is affordable.
+6. Open Research. Test prerequisites, purchased states and permanent bonuses.
+   Curvature requires three worlds, Orbital Infrastructure, Catalog Intelligence
+   and $250,000. It opens the second system without losing existing progress.
+7. Reload with cargo in flight. It should arrive once. Export, then import the
+   file via Data / Settings and confirm progress. Try an invalid file: it must
+   be rejected. Old IdleEmpire saves must remain untouched.
+8. Test a phone-sized viewport (390 x 844), panel scrolling, collection/research
+   scrolling, zoom controls and dragging. Try reduced effects and mute.
+9. Late-game prestige: requires Interstellar Commerce, all six worlds and $10M
+   delivered during the run. Review exactly what resets before confirming.
 
-## Architecture and tuning
+## Architecture
 
-### Fresh Picks game-feel milestone
+| File | Responsibility |
+|---|---|
+| `src/cosmic/data.js` | Worlds, department placement, tuning, research, themes |
+| `src/cosmic/simulation.js` | Deterministic aggregate production, inventory, cargo, upgrades, revenue, research, prestige |
+| `src/cosmic/save.js` | Validation, storage, offline replay, explicit legacy import |
+| `src/cosmic/SpaceScene.js` | Phaser camera, planets, real-cargo animation, pooled effects |
+| `src/cosmic/planetArt.js` | Cohesive Canvas-native planets and cargo texture |
+| `src/cosmic/productArt.js` | Generated-PNG registry and explicit retained-art fallback |
+| `src/cosmic/ui.js`, `style.css` | Planet controls, collection, research, data/settings |
+| `src/game/data/` | Preserved department/product catalogs |
+| `tests/cosmic-simulation.test.js` | New economy, progress, offline and migration tests |
 
-Checkpoint before this polish pass: **c77abe5**. The factory/economy/layout are
-preserved. Fresh Picks is the reference implementation; other departments retain
-their existing presentation rather than receiving identical effects everywhere.
+Simulation advances in deterministic one-second aggregate ticks and preserves
+fractional elapsed time. Renderer frames and ship sprites never credit money.
+Inventory/cargo retain their manufacture-time values across upgrades. Export
+estimates respect capacity and fair department allocation. Delivered income is
+a trailing 60-second average (shorter while the corporation is new), not a fake
+per-second credit. Forecasts assume steady current products and available cargo
+capacity; old stock causes an understandable transition after upgrades.
 
-To test:
+### Save safety
 
-1. Enter Aster Vale's factory from the network. Watch Fresh Picks for about 10-15
-   seconds. Its scan and product pulse follow actual numerical manufacturing;
-   completion effects aggregate whole manufactured units. Ready stock, in-transit
-   goods and the current product/next-unlock level are shown above the machine.
-2. A real dispatch sends a green cargo signal to the port. This is **not income**.
-   Only a completed delivery creates a named sale receipt and cash-counter pulse.
-   **NET / MIN** and **DELIVERED NET / MIN** are actual rolling delivered profit.
-   **POTENTIAL** is an upper bound at current recipe prices and nominal output;
-   demand, budgets and shared route capacity can reduce it. It is not earned cash.
-3. Buy product levels in Fresh Picks. A small purchase pulse is followed by updated
-   value/output readouts. At level 5, Banana replaces Apple with anticipation,
-   a Phaser bounce, accent particles and a non-blocking ~2.4-second discovery
-   notice showing unit value and production rate. Later discoveries use the same
-   data-driven reveal. Held upgrades coalesce effects instead of queuing explosions.
-4. Pause the home-market route and let shared storage fill. The processing display
-   pauses and reports storage full; no manufactured or fake money events appear.
-   Resume the route to release stock and eventually receive real delivery income.
-5. Use **FX / AUDIO** for Reduced/Normal/High effects, volume and mute. Preferences
-   are separate from the corporation save. Reduced is the initial choice for OS
-   reduced-motion preference. It removes particles, bounce, moving cargo signals
-   and nonessential motion while retaining labels, stock and income information.
-6. Reload a save. Offline settlement resumes without replaying old celebrations;
-   existing progress must not fire a product-unlock effect merely because it loaded.
+A Git checkpoint **d091e36** precedes the rebuild. The new key is
+`cosmic-corporation-save-v1`. The old `idle-empire-save` key is never overwritten.
+Data / Settings offers an original backup and an explicit legacy progress-import
+preview. It carries money, highest product levels and converts former extra
+lines/staff into throughput. Old manual routes, transport allocations and old
+network inventory are archived rather than recreated. The original remains
+available. Invalid new saves pause autosave to avoid overwriting damaged data.
 
-Reusable presentation code:
+Offline time is capped at eight hours; backward clock movement awards nothing.
+This is a local single-player save, not a server-backed anti-cheat system.
 
-- `src/game/rendering/FactoryFeel.js`: Phaser anticipation/pop/pulse, pooled accent
-  particles, bounded floating receipts and cargo signals in one drawing layer.
-- `src/game/rendering/factoryReadout.js`: read-only production/inventory/transit,
-  delivered department profit, potential output and unlock progress.
-- `src/game/ui/gameFeel.js`: discovery notices, counter easing, preferences and
-  **simple synthesized sound prototypes**, not final recorded sound assets. Cues
-  cover production, cargo, payment, upgrades, discoveries and future milestones;
-  cooldowns and a six-voice cap prevent overlap. Audio starts after a user gesture.
-- `BusinessNetwork` emits bounded, coalesced transient produced/shipped/sold events.
-  They never determine economic results and are never saved. Its existing rolling
-  activity now optionally records delivered net by department, compatible with old
-  saves. Older histories warm up this readout as new deliveries arrive.
+## Art status
 
-Evaluation: the actual Chrome factory was inspected at normal camera scale.
-The view revealed receipt/readout overlap; receipts were moved into the department
-header, the readout font was increased, and delivered-net labeling was clarified.
-Browser input was interrupted, and the isolated browser host was unavailable, so
-the complete interactive unlock sequence remains a manual visual check. The tab
-was muted; sound envelopes/limits are tested programmatically, not auditioned.
-Automated checks cover exact delivery credit, no production-only income, full
-storage, save compatibility, unlock anticipation, particle/tween bounds and mute.
+Seven genuine generated transparent PNG illustrations establish the new pilot:
+Apple, Banana, Croissant, Chicken Breast, Canvas Sneakers, Golden Apple and
+Celestial Cherry. Built-in `image_gen` mode was used; approved originals and
+normalized exports are both in the project. See [the art guide](art/PRODUCT_ART_SPEC.md)
+and [exact prompts/manifest](art/product-art-v1.json). Remaining products retain
+existing art and are labeled in the interface. This is not a finished 350-item
+art collection. No people, humanoids or pixel-art assets appear in the active view.
 
-Next: evaluate the full Fresh Picks loop in play before adopting this system for
-Primal Cuts' chilled packaging and Golden Crust's heat/oven animations. Do not
-describe all departments as fully polished yet.
+## Evaluation and remaining work
 
-- `src/game/data/planets.js`: colony identity, single factory/port, specializations.
-- `src/game/data/businessNetwork.js`: destinations, transport tiers, cargo classes,
-  range, capacity and manufacturing/warehouse coefficients. Distances are fictional
-  lane units. Historical `*Km` API field names remain internal compatibility keys.
-- `src/game/data/markets.js`: four-hour demand interval, gentle trends, baselines,
-  purchasing capacities, fees, operating costs and temporary event definitions.
-- `src/game/simulation/MarketEconomy.js`: deterministic demand and reservations.
-- `src/game/simulation/ShippingAssignments.js`: supplier/category/product policies.
-- `src/game/simulation/BusinessNetwork.js`: inventory, routing, shared capacity,
-  dispatch, locked shipment quotes, revenue/expense ledgers and offline chunks.
-- `src/game/simulation/EmpireSimulation.js`: preserved equipment/catalog progression
-  becomes numerical production. No human or humanoid agents are simulated.
-- `src/game/simulation/planetMigration.js`, `networkSave.js`, `saveGame.js`: migration
-  and validation. The outer save version/storage key remain unchanged; current
-  network state is version 3. Existing versions 1 and 2 are migrated on import/load.
-- `src/game/simulation/networkGraph.js`: pathfinding and semantic aggregation of
-  the same underlying graph, without separate economies at each zoom level.
-- `src/game/data/planetFactory.js`, `rendering/PlanetFactoryRenderer.js`: compact
-  department layout, modular art assembly, cargo/conveyor animation and hit targets.
-- `src/game/ui/businessNetworkView.js`, `marketManagement.js`: map gestures, explicit
-  route confirmation, compact market controls and aggregated management.
-- `public/neon-ui.css`: angular dark frames with cyan/teal/violet accents.
+- Automated regression suite: **239 tests passing**, including 23 new tests.
+- Production build passed. Vite retains the existing Phaser chunk-size warning.
+  The built `dist/` game was also run through a separate preview server: actual
+  canvas selection, delivery income, upgrades and research opened without
+  runtime exceptions. See `art/qa/release/`.
+- Isolated Chrome: inspected actual 1440 x 900 and 390 x 844 screenshots;
+  tested purchases, Banana reveal, Croissant, meat-world unlock, collection,
+  research, reload persistence, invalid/valid file imports, reduced effects,
+  Curvature/interstellar access and the prestige review/confirmation. Later-game
+  UI checks use controlled test saves rather than a claim of having played the
+  whole campaign. No runtime exceptions in that run. Screenshots are in `art/qa/`.
+- Optional repeatable browser smoke script: `node scripts/cosmic-browser-check.mjs`.
+  It expects an isolated Chrome debugging endpoint on port 9223 and dev server
+  on 8080. **Use a test browser profile**: it replaces the new game's save there.
+- Sound cues are synthesized prototypes. Subjective audio quality, extended
+  touch interaction and multi-hour balance still need player review.
+- Eight-hour offline replay with all six worlds, eighteen active departments
+  and maximum production/transport took about 1.3 seconds in a Node benchmark
+  on the development machine. Reused production plans preserve the exact same
+  results as individual ticks; timing will vary by device.
+- Planets deliberately use a simpler shared illustration system. They are not
+  claimed to be final bespoke painted world assets.
+- Prestige is a functioning small framework, reusing six world definitions with
+  two themes; there are no dozens of galaxies or 30 completed departments.
 
-The centralized simulation determines income, inventory and shipping. Animations
-represent that numerical state and never determine economic accuracy. Historical
-ship/cashier/stocker identifiers remain internal contracts for saved building wings,
-scanners and cargo automation. Legacy scene code is retained but inactive.
-
-## Art and current limits
-
-Generated **actual PNG assets** using the built-in `image_gen` tool: Aster Vale,
-orbital station, hydroponic production line, modular wall and matching landscape.
-Runtime textures are in `public/assets/aster-vale/`; originals are in
-`art/source/aster-vale/`. Full prompts and provenance: `art/aster-vale-prompts.json`.
-These are smooth cartoon images, not pixel art. Furniture, products and walls stay
-separate layers; no whole-room flattened illustration replaces interactions.
-
-The active factory now uses **product-first modular machinery** for all seven
-departments. Shared beveled panels, dark display chambers, pipes, vents and a few
-neon strips form distinct silhouettes. Detailed product textures sit inside each
-machine at 56-70 world pixels (previously 36), rasterized at 128px for smooth zoom.
-Walls are quiet structural panels; the exterior landscape is subdued. Detailed
-old room/machine PNGs remain archived but are not loaded by the active factory.
-Destination markets still share one station sprite.
-
-Edit `src/game/art/modularMachines.js` to change:
-
-- `machineThemes`: body, bevel, neon and secondary accent colors per department.
-- `machineDesigns`: local rectangular part recipes within a 180 x 112 unit.
-- Each design's `product`: product position and size inside its window.
-- Shared helpers: panel bevels, light-strip glow and conveyor style.
-
-Products use the existing `cartoonProducts.js` collection. Room structure and hit
-targets remain in `PlanetFactoryRenderer.js` and `planetFactory.js`. The art recipes
-contain no economy settings. Layout previews under `art/previews/planet-factory-*.png`
-replay renderer commands; they are not browser screenshots. The checkpoint before
-this modular art pass is **52f4814**.
-
-One playable colony includes Provision Works and Atelier Wing inside the **same
-factory hub**. There is no separate factory at each market, second colonizable
-planet, full galaxy, product loss during transit, or automatic infrastructure
-construction. The model and supplier interface accept multiple factories, but the
-current playable production provider is Aster Vale only. Market-first controllers,
-unique-planet hub validation and system IDs prepare the next step.
-
-Recommended next milestone: a distinct second colonizable planet with an explicit
-construction investment, independent department/inventory progression, local bonuses
-and visible supplier comparison. Later: more destination art, transport upgrades,
-planet-scale aggregates and **CURVATURE PROPULSION** for interstellar connections.
-It unlocks capabilities without resetting the existing corporation.
+Next milestone: tune a complete first-hour progression run, improve planet
+surface identities and cargo feedback based on playtesting, then extend the
+approved product-art pipeline in small reviewed batches. Avoid adding another
+management subsystem before that core loop feels right.

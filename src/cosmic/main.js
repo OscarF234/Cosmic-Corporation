@@ -1,0 +1,79 @@
+import { AUTO, Game, Scale } from "phaser";
+
+import { CosmicSimulation } from "./simulation.js";
+
+import { createCosmicStore, restoreCosmicSave } from "./save.js";
+
+import { createCosmicUI } from "./ui.js";
+
+import { CosmicScene } from "./SpaceScene.js";
+
+import "./style.css";
+
+export default function startCosmicCorporation() {
+    const simulation = new CosmicSimulation(), store = createCosmicStore();
+    let writable = true, warning = "", offline, ui, scene;
+    try {
+        const saved = store.load();
+        if (saved) offline = restoreCosmicSave(simulation, saved);
+    } catch (error) {
+        writable = false;
+        warning = `Save could not be loaded: ${error.message} Autosave is paused to preserve it. Export your current game or import a valid save in Data / Settings.`;
+    }
+    let storageError = false;
+    const save = () => {
+        if (!writable) return;
+        try {
+            store.write(simulation);
+            storageError = false;
+        } catch {
+            if (!storageError) ui?.notify("Autosave failed. Export your corporation in Data / Settings.", true);
+            storageError = true;
+        }
+    };
+    ui = createCosmicUI(simulation, store, {
+        save: save,
+        onImport(data) {
+            restoreCosmicSave(simulation, data);
+            if (scene?.lastClock) scene.lastClock = Date.now();
+            writable = true;
+            save();
+        }
+    });
+    scene = new CosmicScene(simulation, ui, save);
+    const container = document.getElementById("space-container");
+    // Phaser 4: render at 2x CSS density, retaining smooth PNGs and typography.
+    const dimensions = () => ({
+        width: Math.max(2, Math.round(container.clientWidth * 2)),
+        height: Math.max(2, Math.round(container.clientHeight * 2))
+    });
+    const game = new Game({
+        type: AUTO,
+        parent: container,
+        backgroundColor: "#091322",
+        antialias: true,
+        pixelArt: false,
+        roundPixels: false,
+        input: {
+            activePointers: 2
+        },
+        scale: {
+            mode: Scale.NONE,
+            zoom: .5,
+            ...dimensions()
+        },
+        scene: [ scene ]
+    });
+    const resize = new ResizeObserver((() => {
+        const {width: width, height: height} = dimensions();
+        if (game.scale.width !== width || game.scale.height !== height) game.scale.resize(width, height);
+    }));
+    game.events.once("ready", (() => resize.observe(container)));
+    game.events.once("destroy", (() => resize.disconnect()));
+    if (warning) ui.notify(warning, true); else if (offline?.seconds >= 5) ui.notify(`While away: $${offline.earned.toFixed(0)} delivered${offline.capped ? " (8-hour offline limit)" : ""}.`); else {
+        try {
+            if (store.legacy()) ui.notify("Your previous IdleEmpire save is preserved. Data / Settings offers an optional progress import.");
+        } catch {}
+    }
+    return game;
+}

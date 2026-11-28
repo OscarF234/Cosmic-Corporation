@@ -423,7 +423,7 @@ test('large sale values and multipliers remain readable without altering simulat
 
 function mockShipDocument(t) {
     const previous = globalThis.document;
-    const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+    const html = readFileSync(new URL('./fixtures/legacy-index.html', import.meta.url), 'utf8');
     const ids = [...html.matchAll(/id="([^"]+)"/g)].map(match => match[1]);
     const elements = Object.fromEntries(ids.map(id => [id, new Element()]));
     elements['upgrade-screen'].hidden = elements['fruit-collection'].hidden = true;
