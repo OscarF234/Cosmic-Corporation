@@ -33,6 +33,8 @@ export class CosmicSimulation {
         this.planets = Object.fromEntries(planets.map(((p, i) => [ p.id, freshPlanet(p, i === 0) ])));
         this.cargo = [];
         this.nextCargoId = 1;
+        // Transient manufacturing readout; never saved or used to award income.
+        this.productionUnits = new Map();
         this.recent = [];
         this.events = [];
         this.stats = {
@@ -68,12 +70,18 @@ export class CosmicSimulation {
         for (const id of this.researched) for (const [key, value] of Object.entries(researchById[id].effects)) result[key] *= value;
         return result;
     }
+    productMastery(planetId, department, level = this.planets[planetId].departments[department].value) {
+        const catalog=departmentById[department].catalog;
+        let earned=0;
+        while(catalog[breakthroughIndex(department,earned)]?.unlockLevel<=level)earned++;
+        return Math.max(this.planets[planetId].departments[department].mastery??0,earned);
+    }
     product(planetId, department, level = this.planets[planetId].departments[department].value) {
         const d = departmentById[department], product = unitValueAtLevel(level, d.catalog);
         return {
             ...product,
             price: product.price * d.saleMultiplier * planetById[planetId].factor * this.bonuses().value
-                * breakthroughValue(this.planets[planetId].departments[department].mastery ?? 0)
+                * breakthroughValue(this.productMastery(planetId,department,level))
         };
     }
     rate(planetId, department, level = this.planets[planetId].departments[department].speed) {
@@ -140,7 +148,10 @@ export class CosmicSimulation {
             if (r.fleet) return p.transport >= r.fleet ? [] : [{ ...r, kind: 'transport', label: `${planetById[r.planet].name} cargo fleet Lv ${r.fleet}` }];
             const d = p.departments[r.department];
             if (!d.owned) return [{ ...r, kind: 'department', label: `Open ${departmentById[r.department].name}` }];
-            if (r.mastery) return d.mastery >= r.mastery ? [] : [{ ...r, kind: 'breakthrough', label: `${departmentById[r.department].name}: complete ${r.mastery} breakthroughs` }];
+            if (r.mastery) {
+                const level=departmentById[r.department].catalog[breakthroughIndex(r.department,r.mastery-1)].unlockLevel;
+                return this.productMastery(r.planet,r.department)>=r.mastery?[]:[{...r,level,kind:'value',label:`${departmentById[r.department].name} Lv ${level}`}];
+            }
             return d.value >= r.level ? [] : [{ ...r, kind: 'value', label: `${departmentById[r.department].name} Lv ${r.level}` }];
         });
     }
@@ -172,27 +183,18 @@ export class CosmicSimulation {
         return this.researched.length > 0 || bakery.owned && bakery.value >= 25;
     }
     breakthroughOffer(planetId, department) {
-        const d = this.planets[planetId].departments[department], tier = d.mastery;
+        const tier = this.productMastery(planetId,department);
         const catalog = departmentById[department].catalog, index = breakthroughIndex(department, tier);
         const product = catalog[index];
         if (!product) return { max: true, canBuy: false, tier };
         const names = breakthroughTracks[department].names;
         const name = names[Math.min(tier, names.length - 1)] + (tier >= names.length ? ` ${tier - names.length + 2}` : '');
-        const cost = Math.ceil(unitValueAtLevel(product.unlockLevel, catalog).price * departmentById[department].saleMultiplier
-            * planetById[planetId].factor * breakthroughValue(tier) * PROGRESSION.breakthroughCostUnits * (1 + tier * .2));
-        const available = d.owned && d.value >= product.unlockLevel;
-        return { tier, name, product, cost, available, max: false, multiplier: breakthroughGain(tier),
-            requirement: available ? '' : `Discover ${product.name} (Lv ${product.unlockLevel})`,
-            canBuy: available && this.money >= cost };
+        return { tier, name, product, cost:0, available:false, automatic:true, max: false, multiplier: breakthroughGain(tier),
+            requirement: `Discover ${product.name} (Lv ${product.unlockLevel})`,
+            canBuy: false };
     }
-    buyBreakthrough(planetId, department) {
-        const offer = this.breakthroughOffer(planetId, department);
-        if (!offer.canBuy) return false;
-        this.money -= offer.cost;
-        this.planets[planetId].departments[department].mastery++;
-        this.emit({ kind: 'breakthrough', planetId, department, name: offer.name, multiplier: offer.multiplier });
-        return true;
-    }
+    // Kept for compatibility with old tooling; discoveries now grant this bonus.
+    buyBreakthrough() { return false; }
     buyPlanet(planetId) {
         const p = this.planets[planetId];
         if (!p || !this.planetOffer(planetId).canBuy) return false;
@@ -228,13 +230,14 @@ export class CosmicSimulation {
     upgradeCost(planetId, department, kind, level) {
         if (kind === "value") {
             const d = departmentById[department], p = unitValueAtLevel(level, d.catalog);
-            const mastery = this.planets[planetId].departments[department].mastery;
+            const mastery = this.productMastery(planetId,department,level);
             return Math.ceil(Math.max(PROGRESSION.valueCostFloor, p.price * d.saleMultiplier * planetById[planetId].factor
-                * breakthroughValue(mastery) * (2.5 + Math.sqrt(level) * .08)
+                * breakthroughValue(mastery) * PROGRESSION.valueUpgradeCostScale * (2.5 + Math.sqrt(level) * .08)
                 * valueCostPressure(level, d.catalog) * discoveryEffort(level, d.catalog) * this.bonuses().cost));
         }
-        if (kind === 'engine') return Math.ceil(70 * 1.32 ** (level - 1) * planetById[planetId].factor);
-        return Math.ceil((kind === "speed" ? 40 : 60) * (kind === "speed" ? 1.7 : 1.8) ** (level - 1) * planetById[planetId].factor);
+        if (kind === 'engine') return Math.ceil(PROGRESSION.engineCost * PROGRESSION.engineCostGrowth ** (level - 1) * planetById[planetId].factor);
+        return Math.ceil((kind === "speed" ? PROGRESSION.productionCost : PROGRESSION.fleetCost)
+            * (kind === "speed" ? PROGRESSION.productionCostGrowth : PROGRESSION.fleetCostGrowth) ** (level - 1) * planetById[planetId].factor);
     }
     quote(planetId, department, kind, amount = 1) {
         const p = this.planets[planetId], d = p?.departments[department];
@@ -268,6 +271,8 @@ export class CosmicSimulation {
         const q = this.quote(planetId, department, kind, amount);
         if (!q.canBuy) return false;
         const previous = department ? this.product(planetId, department) : null;
+        const previousMastery=kind==='value'?this.productMastery(planetId,department):0;
+        const milestone=kind==='value'?this.breakthroughOffer(planetId,department):null;
         this.money -= q.cost;
         if (kind === "transport" || kind === 'engine') this.planets[planetId][kind] += q.count; else this.planets[planetId].departments[department][kind] += q.count;
         this.emit({
@@ -278,6 +283,10 @@ export class CosmicSimulation {
             count: q.count
         });
         if (kind === "value") {
+            const d=this.planets[planetId].departments[department];
+            d.mastery=this.productMastery(planetId,department);
+            if(d.mastery>previousMastery)this.emit({kind:'breakthrough',planetId,department,name:milestone.name,
+                multiplier:breakthroughValue(d.mastery)/breakthroughValue(previousMastery),automatic:true});
             const product = this.product(planetId, department);
             for (const entry of departmentById[department].catalog) if (entry.unlockLevel <= q.nextLevel) this.remember(department, entry.id);
             if (product.id !== previous.id) this.emit({
@@ -348,6 +357,7 @@ export class CosmicSimulation {
         this.cargo = [];
         this.recent = [];
         this.events = [];
+        this.productionUnits.clear();
         this.planets = Object.fromEntries(planets.map(((p, i) => [ p.id, freshPlanet(p, i === 0) ])));
         this.planets.venus.nextDispatch = this.elapsed + 4;
         this.stats.runEarned = 0;
@@ -376,7 +386,7 @@ export class CosmicSimulation {
             return {
                 config, planet, transport: this.transport(config.id),
                 outputs: Object.entries(planet.departments).filter(([, d]) => d.owned).map(([id, d]) => ({
-                    d, product: this.product(config.id, id), quantity: this.rate(config.id, id)
+                    id, d, product: this.product(config.id, id), quantity: this.rate(config.id, id)
                 }))
             };
         });
@@ -405,7 +415,7 @@ export class CosmicSimulation {
             this.cargo.splice(i, 1);
         }
         for (const { config, planet, transport, outputs } of plan) {
-            for (const { d, product, quantity } of outputs) {
+            for (const { id, d, product, quantity } of outputs) {
                 let lot = d.stock.find((s => s.productId === product.id));
                 if (!lot) {
                     lot = {
@@ -418,6 +428,8 @@ export class CosmicSimulation {
                 lot.quantity += quantity;
                 lot.value += quantity * product.price;
                 this.stats.produced += quantity;
+                const key=`${config.id}:${id}`;
+                this.productionUnits.set(key,(this.productionUnits.get(key)??0)+quantity);
             }
             if (this.elapsed >= planet.nextDispatch) {
                 this.dispatch(config.id, transport);
@@ -493,6 +505,7 @@ export class CosmicSimulation {
     restore(data) {
         for (const key of Object.keys(this.capture())) if (!["version", "progressionVersion", "worldLayoutVersion"].includes(key)) this[key] = clone(data[key]);
         this.events = [];
+        this.productionUnits.clear();
     }
     frontierGoal(id) {
         if (!this.canAccess(id)) {
@@ -516,11 +529,6 @@ export class CosmicSimulation {
         if (venus.departments.fruit.value < 25) return target('venus', 'fruit', 25);
         if (!venus.departments.bakery.owned) return { planetId: 'venus', department: 'bakery', kind: 'department', text: 'Open Golden Crust' };
         if (venus.departments.bakery.value < 75) return target('venus', 'bakery', 75);
-        for (const config of planets) for (const [id, d] of Object.entries(this.planets[config.id].departments)) {
-            if (!d.owned) continue;
-            const offer = this.breakthroughOffer(config.id, id);
-            if (offer.available && d.mastery === 0) return { planetId: config.id, department: id, kind: 'breakthrough', text: `${departmentById[id].name}: ${offer.name} unlocks ×${offer.multiplier} value` };
-        }
         for (const id of ['mars', 'europa']) {
             if (this.planets[id].owned) continue;
             return this.frontierGoal(id);
@@ -539,9 +547,7 @@ export class CosmicSimulation {
         const comeback = planets.filter(p => this.planets[p.id].owned).flatMap(p => p.departments.map(id => ({
             planet: p.id, id, d: this.planets[p.id].departments[id], offer: this.breakthroughOffer(p.id, id)
         }))).filter(row => !row.offer.max).sort((a, b) => a.d.mastery - b.d.mastery)[0];
-        if (comeback) return comeback.offer.available
-            ? { planetId: comeback.planet, department: comeback.id, kind: 'breakthrough', text: `${departmentById[comeback.id].name}: ${comeback.offer.name} unlocks ×${comeback.offer.multiplier} value` }
-            : target(comeback.planet, comeback.id, comeback.offer.product.unlockLevel);
+        if (comeback) return target(comeback.planet,comeback.id,comeback.offer.product.unlockLevel);
         const p = this.progress('venus', 'fruit');
         return p.next ? target('venus', 'fruit', p.next.unlockLevel) : { planetId: 'venus', department: 'bakery', text: 'All product breakthroughs completed' };
     }

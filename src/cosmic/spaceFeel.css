@@ -1,22 +1,173 @@
 /* Separate from product/collection styling so this pass does not conflict with it. */
-.command-bar .balance { position: relative; }
-.command-bar .balance::after {
+.compact-hud .balance { position: relative; }
+#cash { display: inline-block; transform-origin: center right; font-variant-numeric: tabular-nums; }
+.upgrade-improvement { font-variant-numeric: tabular-nums; }
+.cosmic-app button:not(:disabled):hover { filter: brightness(1.12); }
+.cosmic-app button:not(:disabled):active { transform: scale(.98); }
+.feel-ui-particles { position: fixed; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; }
+.feel-ui-particles i { position: absolute; top: 0; left: 0; width: 6px; height: 6px; pointer-events: none; }
+.feel-ui-particles i[hidden] { display: none; }
+.settings-section input[type=checkbox] { width: 20px; height: 20px; accent-color: #8dffd4; }
+.compact-hud .balance::after {
     content: '';
     position: absolute;
     inset: -7px -9px;
     pointer-events: none;
-    border-bottom: 2px solid #85ffdc;
-    background: linear-gradient(0deg, #65f3d51a, transparent 70%);
+    border-bottom: 3px solid #85ffdc;
+    box-shadow: 0 7px 16px -7px #65f3d5;
+    background: linear-gradient(0deg, #65f3d538, transparent 80%);
     opacity: 0;
 }
-.command-bar .balance.delivery-credit::after {
-    animation: delivery-credit 650ms ease-out;
+.compact-hud .balance.delivery-credit::after {
+    animation: delivery-credit 950ms ease-out;
 }
 @keyframes delivery-credit {
     0% { opacity: 0; transform: scaleX(.7); }
     20% { opacity: var(--delivery-strength, .7); transform: scaleX(1); }
     100% { opacity: 0; transform: scaleX(1.04); }
 }
-@media (prefers-reduced-motion: reduce) {
-    .command-bar .balance.delivery-credit::after { animation: none; }
+[data-effects=reduced] button:active { transform: none; }
+
+/* Compact floating HUD: no full-width header/background band. */
+#app.cosmic-app { position: relative; grid-template-rows: minmax(0,1fr); }
+.compact-hud { position: absolute; inset: 16px 18px auto; z-index: 25; display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: start; pointer-events: none; gap: 16px; }
+.hud-readouts { display: grid; justify-items: start; gap: 6px; }
+.compact-hud .balance, .compact-hud .income { padding: 8px 12px; max-width: 180px; background: #102638ed; border: 1px solid #36566b; box-shadow: inset 0 2px #ffffff08,0 3px 10px #0003; pointer-events: auto; }
+.compact-hud .balance strong { font-size: 21px; min-width: 0; max-width: 154px; overflow: hidden; text-overflow: ellipsis; }
+.compact-hud .income { display: block; }
+.compact-hud .income strong { font-size: 15px; }
+.hud-actions { display: flex; gap: 7px; pointer-events: auto; }
+.hud-actions button { padding: 10px 14px; font-size: 12px; background: #112b3ef5; }
+.cosmic-app > .planet-panel { padding-top: 22px; }
+@media(max-width:700px) {
+    #app.cosmic-app { grid-template-columns: minmax(0,1fr); grid-template-rows: minmax(260px,46dvh) minmax(0,1fr); }
+    .compact-hud { inset: 12px 12px auto; gap: 8px; }
+    .compact-hud .balance, .compact-hud .income { padding: 7px 9px; max-width: 145px; }
+    .compact-hud .balance strong { font-size: 18px; max-width: 124px; }
+    .hud-actions { gap: 5px; }
+    .hud-actions button { padding: 9px; font-size: 11px; }
+    .cosmic-app > .planet-panel { padding-top: 18px; }
+    .cosmic-app .planet-shortcuts { top: 104px; }
+}
+
+.production-meter { margin: 8px 0 14px; }
+.production-meter-info { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; color: #8ebeb7; font-size: 10px; }
+.production-meter-info small { font-size: 10px; letter-spacing: .6px; }
+.production-track { height: 6px; padding: 1px; background: #091b2b; border: 1px solid #36596b; overflow: hidden; }
+.production-track i { display: block; width: 100%; height: 100%; transform-origin: left; background: var(--accent,#8dffd4); box-shadow: 0 0 7px var(--accent,#8dffd4); will-change: transform; }
+
+/* The HUD belongs to the map; the planet sidebar starts at the top. */
+.compact-hud #next-goal { min-width: 0; pointer-events: auto; padding: 10px 12px; background: #102638eb; border: 1px solid #36566b; cursor: pointer; }
+.goal-copy { display: flex; align-items: start; gap: 8px; margin-bottom: 9px; color: #c4e9e1; font-size: 11px; line-height: 1.45; }
+#goal-label { flex: 1; min-width: 0; }
+#goal-percent { color: #8dffd4; font-variant-numeric: tabular-nums; }
+.goal-track { height: 6px; background: #071725; border: 1px solid #36596b; }
+.goal-track i { display: block; height: 100%; background: #8dffd4; box-shadow: 0 0 7px #8dffd444; transition: width .22s ease-out; }
+.goal-hud:focus-visible { outline: 2px solid #8dffd4; outline-offset: 3px; }
+@media(max-width:700px) {
+    .space-stage .compact-hud { grid-template-columns: minmax(0,90px) minmax(0,1fr) auto; gap: 7px; }
+    .compact-hud .hud-actions { flex-direction: column; }
+    .compact-hud #next-goal { padding: 8px; }
+    .goal-copy { gap: 4px; font-size: 9px; line-height: 1.4; margin-bottom: 7px; }
+    .compact-hud .balance, .compact-hud .income { max-width: 90px; }
+    .compact-hud .balance strong { max-width: 70px; }
+    .compact-hud .income strong { font-size: 12px; }
+}
+
+/* Full-width map with a shallow management dock. Keep collection/modal art alone. */
+#app.cosmic-app {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: minmax(0,1fr) 232px;
+}
+.cosmic-app > .planet-panel {
+    display: flex;
+    align-items: stretch;
+    gap: 18px;
+    width: 100%;
+    padding: 14px 18px;
+    border-left: 0;
+    border-top: 1px solid #426375;
+    box-shadow: 0 -8px 24px #0003;
+    overflow: auto;
+}
+.planet-panel .planet-overview { display: flex; flex-direction: column; flex: 0 0 224px; min-width: 0; }
+.planet-panel .planet-title { gap: 8px; margin: 0 0 8px; }
+.planet-panel .planet-title > img { width: 42px; height: 42px; }
+.planet-panel .planet-title h2 { font-size: 23px; margin: 0; }
+.planet-panel .planet-summary { margin: 0 0 5px; }
+.planet-panel .mini-stat { padding: 8px; gap: 3px; }
+.planet-panel .mini-stat strong { font-size: 14px; }
+.planet-panel .mini-stat small { font-size: 8px; letter-spacing: .35px; }
+.planet-panel .department-tabs { margin: auto 0 0; flex-wrap: wrap; }
+.planet-panel .department-tabs button { font-size: 10px; padding: 8px 5px; }
+.planet-panel .department-controls { display: flex; align-items: stretch; gap: 18px; flex: 1; min-width: 0; }
+.planet-panel .dock-product { display: flex; flex-direction: column; flex: 1 0 260px; min-width: 0; max-width: 360px; }
+.planet-panel .product-hero { flex: 1; grid-template-columns: 100px minmax(0,1fr); min-height: 112px; gap: 7px; }
+.planet-panel .product-hero img { width: 100px; height: 108px; }
+.planet-panel .product-hero::before { width: 96px; height: 96px; top: 4px; left: 0; }
+.planet-panel .product-copy h3 { font-size: 22px; margin: 4px 0 6px; }
+.planet-panel .product-copy p { margin-top: 5px; font-size: 10px; }
+.planet-panel .product-value { font-size: 14px; }
+.planet-panel .art-source { font-size: 7px; padding: 0; }
+.planet-panel .production-meter { margin: 6px 0 8px; }
+.planet-panel .discovery-progress { padding: 4px 0 0; gap: 6px; }
+.planet-panel .dock-upgrades { display: flex; flex-direction: column; flex: 2 0 540px; min-width: 0; }
+.planet-panel .upgrade-pair { flex: 1; grid-auto-flow: column; grid-auto-columns: minmax(125px,1fr); grid-template-columns: none; gap: 8px; }
+.planet-panel .bulk-controls { margin: 0 0 8px; }
+.planet-panel .bulk-controls button { padding: 6px 9px; }
+.planet-panel .upgrade-unit { display: flex; flex-direction: column; padding: 12px 9px 9px; }
+.planet-panel .upgrade-heading { flex-direction: column; align-items: start; gap: 7px; }
+.planet-panel .upgrade-heading strong { font-size: 11px; }
+.planet-panel .upgrade-improvement { min-height: 30px; margin: 12px 0 8px; }
+.planet-panel .upgrade-unit .buy-button { margin-top: auto; padding: 9px 5px; min-height: 37px; }
+/* Shared transport keeps its existing reveal rules but occupies the same card row. */
+.planet-panel .logistics-controls, .planet-panel .engine-controls { display: contents; }
+.planet-panel .locked-product-preview { width: 120px; height: 120px; }
+.planet-panel .department-controls > .buy-button { width: 260px; margin-top: 38px; }
+.planet-panel[data-view=locked] { align-items: center; }
+.planet-panel[data-view=locked] .planet-overview { flex-basis: 180px; }
+.planet-panel .locked-departments { display: flex; gap: 8px; margin: 0; }
+.planet-panel .locked-departments > div { flex-direction: column; gap: 4px; padding: 8px; width: 120px; text-align: center; font-size: 11px; }
+.planet-panel .locked-departments img { width: 70px; height: 70px; }
+.planet-panel[data-view=locked] .panel-note { display: none; }
+.planet-panel .planet-unlock { width: 240px; flex: 0 0 240px; margin-left: auto; }
+.planet-panel[data-view=headquarters] { flex-wrap: wrap; align-content: center; gap: 10px; }
+.planet-panel[data-view=headquarters] h2 { align-self: center; font-size: 24px; }
+.planet-panel[data-view=headquarters] .planet-summary { grid-template-columns: repeat(4,minmax(100px,1fr)); margin: 0; }
+.planet-panel[data-view=headquarters] .headquarters-planet { width: auto; margin: 0; padding: 10px 14px; }
+.planet-panel[data-view=headquarters] > .buy-button { width: auto; margin: 0; }
+@media (max-width: 1100px) and (min-width: 701px) {
+    .planet-panel .planet-overview { flex-basis: 190px; }
+    .cosmic-app > .planet-panel, .planet-panel .department-controls { gap: 12px; }
+    .planet-panel .dock-product { flex-basis: 240px; }
+    .planet-panel .dock-upgrades { flex-basis: 500px; }
+    .planet-panel .upgrade-pair { grid-auto-columns: minmax(115px,1fr); }
+}
+@media (max-width:700px) {
+    #app.cosmic-app { grid-template-columns: minmax(0,1fr); grid-template-rows: minmax(200px,1fr) min(330px,46dvh); }
+    .cosmic-app > .planet-panel { display: block; padding: 10px 12px; }
+    .planet-panel .planet-overview { display: grid; grid-template-columns: 88px minmax(0,1fr); gap: 6px 10px; }
+    .planet-panel .planet-title { display: grid; gap: 1px; align-content: center; margin: 0; }
+    .planet-panel .planet-title > img { width: 34px; height: 34px; }
+    .planet-panel .planet-title h2 { font-size: 19px; }
+    .planet-panel .planet-summary { margin: 0; }
+    .planet-panel .mini-stat { padding: 5px 7px; gap: 2px; }
+    .planet-panel .mini-stat small { font-size: 7px; }
+    .planet-panel .mini-stat strong { font-size: 12px; }
+    .planet-panel .department-tabs { grid-column: 1/-1; margin: 0; }
+    .planet-panel .department-tabs button { padding: 6px; }
+    .planet-panel .department-controls { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+    .planet-panel .dock-product, .planet-panel .dock-upgrades { flex: 1 1 280px; max-width: none; }
+    .planet-panel .upgrade-pair { grid-auto-flow: row; grid-template-columns: repeat(2,minmax(0,1fr)); grid-auto-columns: auto; }
+    .planet-panel .upgrade-unit { min-height: 150px; }
+    .planet-panel .product-hero { min-height: 95px; grid-template-columns: 96px minmax(0,1fr); }
+    .planet-panel .product-hero img { height: 92px; width: 92px; }
+    .planet-panel .planet-unlock { width: 100%; margin-top: 12px; }
+    .planet-panel .locked-departments { margin-top: 10px; }
+    .planet-panel .locked-departments > div { flex: 1; width: 0; }
+    .planet-panel[data-view=headquarters] { display: flex; }
+    .planet-panel[data-view=headquarters] .planet-summary { grid-template-columns: 1fr 1fr; width: 100%; }
+}
+@media (max-height:600px) and (min-width:701px) {
+    #app.cosmic-app { grid-template-rows: minmax(160px,1fr) 224px; }
 }

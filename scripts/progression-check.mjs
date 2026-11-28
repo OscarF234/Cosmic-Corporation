@@ -7,9 +7,9 @@ import { validateCosmicSave, captureCosmicSave } from '../src/cosmic/save.js';
 
 export function runProgressionProbe({ minutes = 60, breadth = true, decisionsEvery = 5 } = {}) {
     const simulation = new CosmicSimulation();
-    const milestones = [], snapshots = [];
-    const add = (offers, cost, gain, buy, label) => {
-        if (cost > 0 && gain > 1e-9 && Number.isFinite(cost)) offers.push({ cost, gain, buy, label, payback: cost / gain });
+    const milestones = [], snapshots = [], purchases = [];
+    const add = (offers, cost, gain, buy, label, startCost = cost) => {
+        if (cost > 0 && gain > 1e-9 && Number.isFinite(cost)) offers.push({ cost, startCost, gain, buy, label, payback: cost / gain });
     };
 
     function decide() {
@@ -51,9 +51,10 @@ export function runProgressionProbe({ minutes = 60, breadth = true, decisionsEve
                     for (let level = d.value; level < next.unlockLevel; level++) cost += simulation.upgradeCost(config.id, id, 'value', level);
                     const after = simulation.projected(config.id, { kind: 'value', department: id, level: next.unlockLevel });
                     add(offers, cost, after - before, () => {
-                        while (d.value < next.unlockLevel) if (!simulation.buyUpgrade(config.id, id, 'value')) return false;
-                        return true;
-                    }, `discovery:${config.id}/${id}`);
+                        let bought = false;
+                        while (d.value < next.unlockLevel && simulation.buyUpgrade(config.id, id, 'value')) bought = true;
+                        return bought;
+                    }, `discovery:${config.id}/${id}`, simulation.upgradeCost(config.id, id, 'value', d.value));
                 }
             }
             for (const kind of ['transport', 'engine']) {
@@ -63,14 +64,18 @@ export function runProgressionProbe({ minutes = 60, breadth = true, decisionsEve
             }
         }
         offers.sort((a, b) => a.payback - b.payback);
-        // Reserve for the most efficient investment instead of spending every
-        // available dollar on weaker offers. One purchase decision per interval.
+        // Work toward the best investment, buying affordable levels on the way
+        // to a discovery instead of waiting to bank its entire bundle cost.
         const best = offers[0];
-        if (best && simulation.money >= best.cost && !best.buy()) throw new Error(`Probe could not buy ${best.label}`);
+        if (best && simulation.money >= best.startCost && !best.buy()) throw new Error(`Probe could not buy ${best.label}`);
     }
 
     for (let second = 0; second <= minutes * 60; second++) {
-        if (second % decisionsEvery === 0) decide();
+        if (second % decisionsEvery === 0) {
+            const before = simulation.money;
+            decide();
+            if (simulation.money < before) purchases.push({ second, spent: before - simulation.money });
+        }
         for (const event of simulation.drainEvents()) {
             if (['product', 'planet', 'department', 'research', 'milestone', 'breakthrough'].includes(event.kind)) {
                 milestones.push({ second, kind: event.kind, planet: event.planetId, department: event.department,
@@ -84,8 +89,12 @@ export function runProgressionProbe({ minutes = 60, breadth = true, decisionsEve
         if (second < minutes * 60) simulation.advance(1);
     }
     validateCosmicSave(captureCosmicSave(simulation));
+    const gaps = purchases.map((purchase, index) => purchase.second - (purchases[index - 1]?.second ?? 0));
     return { policy: breadth ? 'Follow the campaign goal and reinvest by payback within its department' : 'Fresh Picks only, reinvest by payback',
-        decisionsEvery, minutes, milestones, snapshots,
+        decisionsEvery, minutes, milestones, snapshots, purchases,
+        activity: { purchaseDecisions: purchases.length,
+            longestPurchaseGap: Math.max(0, ...gaps, minutes * 60 - (purchases.at(-1)?.second ?? 0)),
+            openingLongestPurchaseGap: Math.max(0, ...gaps.filter((_, i) => purchases[i].second <= 600)) },
         finishedCollections: planets.flatMap(p => Object.entries(simulation.planets[p.id].departments)
             .filter(([id, d]) => d.owned && d.value === departmentById[id].catalog.at(-1).unlockLevel)
             .map(([id]) => `${p.id}/${id}`)) };
@@ -98,6 +107,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         const result = runProgressionProbe({ minutes, breadth });
         console.log(`\n${result.policy} (one decision every ${result.decisionsEvery}s)`);
         console.table(result.snapshots);
+        console.log('Purchase cadence:', result.activity);
         console.log('First discoveries:', result.milestones.filter(m => m.kind === 'product').slice(0, 8));
         console.log('Expansion:', result.milestones.filter(m => ['planet', 'department', 'milestone'].includes(m.kind)));
         console.log('Completed:', result.finishedCollections);

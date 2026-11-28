@@ -41,3 +41,25 @@ test('Reduced mode removes trails and atmosphere while retaining cargo sprites',
     fx.drawShip(ship,1.1,1);assert.equal(ship.trail.count,0);assert.equal(fx.trails.calls,calls);
     assert.equal(fx.shipLimit,12);
 });
+
+test('rapid deliveries coalesce Earth pulses instead of continuously restarting the ring',()=>{
+    const fx=new SpaceEffects(sceneAdapter(),{intensity:'normal'}),hq={x:0,y:0,radius:86};
+    fx.pulseDelivery(hq,.1);
+    for(let i=0;i<7;i++) {fx.update(.1,1);fx.pulseDelivery(hq,.2);}
+    assert.ok(fx.deliveryPulse.age>.69,'Original ring keeps expanding during rapid receipts');
+    assert.equal(fx.lastPulse,0);
+    fx.update(.06,1);assert.ok(fx.lastPulse>=.75);assert.equal(fx.pendingPulse,null);
+    assert.ok(fx.particles.length<=48);
+    fx.settings.particles='off';fx.update(.01,1);assert.equal(fx.particles.length,0);
+});
+
+test('unlock waves are bounded, follow moving planets and return to their pool',()=>{
+    const fx=new SpaceEffects(sceneAdapter(),{intensity:'normal'});
+    const node=i=>({config:{radius:40,accent:'#ffbf60'},position:{x:i*100,y:0},image:{visible:true}});
+    for(let i=0;i<100;i++)fx.celebrate(node(i),'planet');
+    assert.equal(fx.waves.length,3);assert.ok(fx.particles.length<=48);
+    const moving=fx.waves[0].node;moving.position={x:999,y:800};
+    fx.update(.1,1);assert.equal(fx.waves[0].node.position.x,999);
+    fx.update(2,1);assert.equal(fx.waves.length,0);assert.equal(fx.wavePool.length,3);
+    fx.celebrate(moving,'product');fx.clear();assert.equal(fx.waves.length,0);assert.equal(fx.particles.length,0);
+});

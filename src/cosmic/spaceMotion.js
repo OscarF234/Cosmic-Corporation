@@ -11,7 +11,7 @@ export function createOrbits(planets, headquarters) {
             radius: 220 + index * 185,
             flattening: ORBIT_FLATTENING,
             phase: Math.atan2((planet.y - headquarters.y) / ORBIT_FLATTENING, planet.x - headquarters.x),
-            speed: TAU / (780 + index * 360)
+            speed: TAU / (300 + index * 180)
         }];
     }));
 }

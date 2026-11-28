@@ -1,5 +1,7 @@
 // Lightweight presentation effects. All sprites/particles are bounded and reused.
 // No economy or save data lives here.
+import {FEEL, motionReduced, particleLimit} from './feelTuning.js';
+const PARTICLE_ORANGE = FEEL.colors.exhaust;
 export class TrailHistory {
     constructor(capacity = 24) {
         this.capacity = capacity;
@@ -33,28 +35,52 @@ export class SpaceEffects {
         this.pool = [];
         this.deliveryPulse = null;
         this.pulseState = {};
+        this.clock=0;this.lastPulse=-Infinity;this.pendingPulse=null;
+        this.waves=[];this.wavePool=[];
     }
-    get reduced() { return this.settings.intensity === 'reduced'; }
+    get reduced() { return motionReduced(this.settings); }
     get shipLimit() { return this.reduced ? 12 : this.settings.intensity === 'high' ? 40 : 24; }
     pulseDelivery(headquarters, impact) {
         if(this.reduced)return;
+        if(this.clock-this.lastPulse<FEEL.delivery.pulseGap/1000) {
+            this.pendingPulse={headquarters,impact:Math.max(impact,this.pendingPulse?.impact??0)};
+            return;
+        }
+        this.lastPulse=this.clock;this.pendingPulse=null;
         // One expanding ring: simultaneous receipts reinforce it, never stack flashes.
         Object.assign(this.pulseState,{x:headquarters.x,y:headquarters.y,radius:headquarters.radius,
             impact:Math.max(impact,this.deliveryPulse?.impact??0),age:0});
         this.deliveryPulse=this.pulseState;
-        this.burst(headquarters.x,headquarters.y,0x87ffdc,4+Math.round(impact*8),1+impact);
+        this.burst(headquarters.x,headquarters.y,0x87ffdc,8+Math.round(impact*8),1+impact,headquarters.radius+8);
     }
-    burst(x, y, color, count = 8, strength = 1) {
-        if (this.reduced) return;
-        const limit = this.settings.intensity === 'high' ? 96 : 48;
+    burst(x, y, color, count = 8, strength = 1, radius = 0, celebration = false) {
+        const limit = particleLimit(this.settings);
         for (let i=0; i<count && this.particles.length<limit; i++) {
             const particle = this.pool.pop() ?? {};
             const angle = i/count*Math.PI*2 + .3;
-            const speed = (25 + i%3*12) * strength;
-            Object.assign(particle, {x, y, vx:Math.cos(angle)*speed, vy:Math.sin(angle)*speed,
-                age:0, life:.45 + i%3*.12, color, size: i%3===0 ? 3 : 2});
+            const speed = (35 + i%3*14) * strength;
+            Object.assign(particle, {x:x+Math.cos(angle)*radius, y:y+Math.sin(angle)*radius,
+                vx:Math.cos(angle)*speed, vy:Math.sin(angle)*speed,
+                age:0, life:.75 + i%3*.12, color:celebration?color:PARTICLE_ORANGE, size: i%3===0 ? 4 : 2.8});
             this.particles.push(particle);
         }
+    }
+    celebrate(node, kind) {
+        if(this.reduced)return;
+        const config=FEEL[kind],color=parseInt(node.config.accent.slice(1),16);
+        let wave=this.waves.find(w=>w.node===node);
+        if(!wave) {
+            if(this.waves.length>=3)this.wavePool.push(this.waves.shift());
+            wave=this.wavePool.pop()??{};this.waves.push(wave);
+        }
+        Object.assign(wave,{node,age:0,life:config.ring/1000,kind,color});
+        this.burst(node.position.x,node.position.y,color,config.particles,kind==='planet'?2:1.3,node.config.radius+6,true);
+    }
+    clear() {
+        this.pool.push(...this.particles);this.particles.length=0;
+        this.wavePool.push(...this.waves);this.waves.length=0;
+        this.deliveryPulse=null;this.pendingPulse=null;this.lastPulse=-Infinity;
+        this.atmospheres.clear();this.trails.clear();this.sparks.clear();
     }
     beginFrame(nodes, seconds, zoom) {
         this.trails.clear();
@@ -65,15 +91,19 @@ export class SpaceEffects {
             if (!node.image.visible || node.image.alpha < .9) continue;
             const {x,y}=node.position, r=node.config.radius;
             const color=parseInt((node.config.accent ?? '#7fe5da').slice(1),16);
+            const boost=node.config.id==='earth'&&this.deliveryPulse
+                ?(1-this.deliveryPulse.age/(FEEL.delivery.ring/1000))*(.8+this.deliveryPulse.impact*.4):0;
             const breath=.8+.2*Math.sin(seconds*.7+r);
-            g.lineStyle(9,color,.035*breath).strokeEllipse(x,y,r*2+12,r*2+12);
-            g.lineStyle(1,color,.13*breath).strokeEllipse(x,y,r*2+9,r*2+9);
-            const count=this.settings.intensity==='high'?4:2;
+            g.lineStyle((12+8*boost)/zoom,color,.075*breath+.12*boost).strokeEllipse(x,y,r*2+16,r*2+16);
+            g.lineStyle(2/zoom,color,.28*breath+.2*boost).strokeEllipse(x,y,r*2+16,r*2+16);
+            const budget=particleLimit(this.settings);
+            const count=budget===0?0:budget>=96?5:budget<=16?1:3;
             for(let i=0;i<count;i++) {
-                const angle=seconds*.08+i*Math.PI*2/count+r;
-                const mx=x+Math.cos(angle)*(r+14),my=y+Math.sin(angle)*(r+14);
-                const alpha=.12+.1*Math.sin(seconds*.8+i+r)**2;
-                g.fillStyle(color,alpha).fillCircle(mx,my,1.4/zoom);
+                const angle=seconds*.16+i*Math.PI*2/count+r;
+                const mx=x+Math.cos(angle)*(r+16),my=y+Math.sin(angle)*(r+16);
+                const alpha=.35+.25*Math.sin(seconds*.8+i+r)**2;
+                g.fillStyle(PARTICLE_ORANGE,alpha*.15).fillCircle(mx,my,6/zoom);
+                g.fillStyle(PARTICLE_ORANGE,alpha).fillCircle(mx,my,2.8/zoom);
             }
         }
     }
@@ -84,37 +114,66 @@ export class SpaceEffects {
         const y=ship.y-Math.sin(ship.rotation)*17*size;
         ship.trail.add(x,y,seconds);
         const g=this.trails, history=ship.trail;
-        const life=this.settings.intensity==='high'?.9:.65;
+        const life=this.settings.intensity==='high'?1.1:.95;
         for(let i=1;i<history.count;i++) {
             const a=history.at(i-1),b=history.at(i);
             const opacity=Math.max(0,1-(seconds-b.time)/life);
             if(!opacity) continue;
-            g.lineStyle(7/zoom,0x7beedd,.035*opacity);
+            g.lineStyle(14/zoom,0xff6517,.12*opacity);
             g.beginPath().moveTo(a.x,a.y).lineTo(b.x,b.y).strokePath();
-            g.lineStyle(2/zoom,0x7beedd,.36*opacity);
+            g.lineStyle(5/zoom,0xff8a24,.65*opacity);
+            g.beginPath().moveTo(a.x,a.y).lineTo(b.x,b.y).strokePath();
+            g.lineStyle(1.8/zoom,0xffc16b,.85*opacity);
             g.beginPath().moveTo(a.x,a.y).lineTo(b.x,b.y).strokePath();
         }
-        g.fillStyle(0x5ddbe5,.12).fillCircle(x,y,5/zoom);
-        g.fillStyle(0xb6fff0,.7).fillCircle(x,y,1.6/zoom);
+        // A short live exhaust stays readable even when a ship is accelerating.
+        const length=(38+4*Math.sin(seconds*22))/zoom;
+        const tailX=x-Math.cos(ship.rotation)*length,tailY=y-Math.sin(ship.rotation)*length;
+        g.lineStyle(14/zoom,0xff6517,.25);
+        g.beginPath().moveTo(x,y).lineTo(tailX,tailY).strokePath();
+        g.lineStyle(5/zoom,0xff8a24,.9);
+        g.beginPath().moveTo(x,y).lineTo(tailX,tailY).strokePath();
+        g.fillStyle(0xff6517,.25).fillCircle(x,y,8/zoom);
+        g.fillStyle(0xffc16b,1).fillCircle(x,y,3/zoom);
     }
     update(dt, zoom) {
         const g=this.sparks;
         g.clear();
+        this.clock+=dt;
+        if(this.reduced) {
+            this.pendingPulse=null;this.deliveryPulse=null;
+        } else if(this.pendingPulse&&this.clock-this.lastPulse>=FEEL.delivery.pulseGap/1000) {
+            const {headquarters,impact}=this.pendingPulse;
+            this.pulseDelivery(headquarters,impact);
+        }
         const pulse=this.deliveryPulse;
         if(pulse) {
             pulse.age+=dt;
-            if(this.reduced||pulse.age>.85)this.deliveryPulse=null;
+            const life=FEEL.delivery.ring/1000;
+            if(pulse.age>life)this.deliveryPulse=null;
             else {
-                const t=pulse.age/.85,alpha=(1-t)**2*(.25+pulse.impact*.25);
-                const r=pulse.radius+8+(18+pulse.impact*15)*t/zoom;
-                g.lineStyle(7/zoom,0x7bffdc,alpha*.12).strokeEllipse(pulse.x,pulse.y,r*2,r*2);
-                g.lineStyle(2/zoom,0x9bffe6,alpha).strokeEllipse(pulse.x,pulse.y,r*2,r*2);
+                const t=pulse.age/life,alpha=(1-t)*(.65+pulse.impact*.25);
+                const r=pulse.radius+8+(30+pulse.impact*18)*t/zoom;
+                g.lineStyle(16/zoom,0x7bffdc,alpha*.15).strokeEllipse(pulse.x,pulse.y,r*2,r*2);
+                g.lineStyle(4/zoom,0x9bffe6,alpha).strokeEllipse(pulse.x,pulse.y,r*2,r*2);
             }
         }
+        for(let i=this.waves.length-1;i>=0;i--) {
+            const wave=this.waves[i];wave.age+=dt;
+            if(this.reduced||wave.age>=wave.life) {
+                this.waves.splice(i,1);this.wavePool.push(wave);continue;
+            }
+            if(!wave.node.image.visible)continue;
+            const t=wave.age/wave.life,alpha=(1-t)**2;
+            const {x,y}=wave.node.position,r=wave.node.config.radius+8+(wave.kind==='planet'?100:45)*t/zoom;
+            g.lineStyle(14/zoom,wave.color,alpha*.15).strokeEllipse(x,y,r*2,r*2);
+            g.lineStyle((wave.kind==='planet'?4:2)/zoom,wave.color,alpha*.8).strokeEllipse(x,y,r*2,r*2);
+        }
+        const limit=particleLimit(this.settings);
         for(let i=this.particles.length-1;i>=0;i--) {
             const p=this.particles[i];
             p.age+=dt;
-            if(this.reduced || p.age>=p.life) {
+            if(i>=limit || p.age>=p.life) {
                 this.particles.splice(i,1);this.pool.push(p);continue;
             }
             p.x+=p.vx*dt;p.y+=p.vy*dt;
@@ -124,6 +183,7 @@ export class SpaceEffects {
         }
     }
     destroy() {
+        this.clear();
         this.atmospheres.destroy();this.trails.destroy();this.sparks.destroy();
         this.particles.length=0;this.pool.length=0;
     }

@@ -29,7 +29,8 @@ test('motion is continuous, frame-rate independent, and closes each orbit', () =
     const end = orbitPosition(orbit,Math.PI*2/orbit.speed,headquarters);
     assert.ok(Math.hypot(start.x-end.x,start.y-end.y)<1e-9);
     const p = orbitPosition(orbit,100,headquarters), q = orbitPosition(orbit,100+1/60,headquarters);
-    assert.ok(Math.hypot(p.x-q.x,p.y-q.y)<.04);
+    const distance=Math.hypot(p.x-q.x,p.y-q.y);
+    assert.ok(distance>.04 && distance<.1, 'Noticeable drift stays smooth between frames');
 });
 
 test('cargo attaches to a moving source and arrives exactly at the stationary HQ', () => {

@@ -1,4 +1,5 @@
 import {formatMoney} from '../game/ui/formatNumber.js';
+import {FEEL, motionReduced} from './feelTuning.js';
 
 export const deliveryImpact = value => Math.min(1,Math.log10(1+Math.max(0,value))/6);
 const receiptCurrency=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:0,maximumFractionDigits:2});
@@ -26,7 +27,7 @@ export class DeliveryAccumulator {
     }
     advance(dt) { this.clock+=Math.max(0,dt); }
     take() {
-        if(!this.pendingValue||this.clock-this.openedAt<.1||this.clock-this.lastFlush<.8)return null;
+        if(!this.pendingValue||this.clock-this.openedAt<FEEL.delivery.collect/1000||this.clock-this.lastFlush<FEEL.delivery.popupGap/1000)return null;
         const receipt={value:this.pendingValue,count:this.count,sources:[...this.sources.keys()]};
         this.shownValue+=receipt.value;this.pendingValue=0;this.count=0;this.sources.clear();
         this.lastFlush=this.clock;
@@ -35,20 +36,19 @@ export class DeliveryAccumulator {
 }
 
 export class DeliveryFeedback {
-    constructor(scene, settings, headquarters, planetNames) {
-        this.scene=scene;this.settings=settings;this.headquarters=headquarters;this.planetNames=planetNames;
+    constructor(scene, settings, headquarters) {
+        this.scene=scene;this.settings=settings;this.headquarters=headquarters;
         this.receipts=new DeliveryAccumulator();
         this.lastShown=null;
-        // Two reusable labels suffice at one aggregated popup per .8 seconds.
+        // Two reusable labels; new receipts queue and aggregate while both are busy.
         this.labels=Array.from({length:2},()=>{
             const style={fontFamily:'Segoe UI, Arial, sans-serif',fontStyle:'bold',color:'#91ffda',
                 stroke:'#081625',strokeThickness:5,resolution:2};
             const amount=scene.add.text(0,0,'',{...style,fontSize:'24px'});
-            const source=scene.add.text(1,34,'',{...style,fontSize:'10px',color:'#b3dbd6',strokeThickness:3});
-            const container=scene.add.container(0,0,[amount,source]).setDepth(30).setVisible(false);
-            return {container,amount,source,active:false,motion:{pop:1,rise:0,alpha:1}};
+            const container=scene.add.container(0,0,[amount]).setDepth(30).setVisible(false);
+            return {container,amount,active:false,motion:{pop:1,rise:0,alpha:1}};
         });
-        this.balance=document.querySelector('.command-bar .balance');
+        this.balance=document.querySelector('.compact-hud .balance');
         this.endPulse=()=>this.balance?.classList.remove('delivery-credit');
         this.balance?.addEventListener('animationend',this.endPulse);
     }
@@ -61,24 +61,22 @@ export class DeliveryFeedback {
         }
     }
     show(label, receipt) {
-        const impact=deliveryImpact(receipt.value),reduced=this.settings.intensity==='reduced';
+        const impact=deliveryImpact(receipt.value),reduced=motionReduced(this.settings);
         label.active=true;
         label.amount.setText(`+${formatDelivery(receipt.value)}`);
-        label.amount.setFontSize(this.scene.smallMap?18:24+Math.round(impact*6));
-        const source=receipt.sources.length===1?(this.planetNames.get(receipt.sources[0])??'Cargo'):`${receipt.sources.length} worlds`;
-        label.source.setText(`${source} → HQ · ${receipt.count>1?`${receipt.count} deliveries`:'delivered'}`);
-        Object.assign(label.motion,{pop:reduced?1:.74, rise:0, alpha:1});
+        label.amount.setFontSize(this.scene.smallMap?24:32+Math.round(impact*10));
+        Object.assign(label.motion,{pop:reduced?1:.65, rise:0, alpha:1});
         label.container.setVisible(true);
         this.scene.tweens.killTweensOf(label.motion);
         if(!reduced) this.scene.tweens.add({targets:label.motion,pop:1,duration:320,ease:'Back.Out'});
-        this.scene.tweens.add({targets:label.motion,rise:reduced?0:28+impact*14,duration:1550,ease:'Sine.Out'});
-        this.scene.tweens.add({targets:label.motion,alpha:0,delay:1050,duration:500,ease:'Sine.In',onComplete:()=>{
+        this.scene.tweens.add({targets:label.motion,rise:reduced?0:FEEL.delivery.rise+impact*14,duration:FEEL.delivery.popup,ease:'Sine.Out'});
+        this.scene.tweens.add({targets:label.motion,alpha:0,delay:FEEL.delivery.popup-FEEL.delivery.fade,duration:FEEL.delivery.fade,ease:'Sine.In',onComplete:()=>{
             label.active=false;label.container.setVisible(false);
         }});
         this.lastShown=receipt;
         if(this.balance) {
             this.balance.dataset.lastDelivery=String(receipt.value);
-            this.balance.style.setProperty('--delivery-strength',String(.35+impact*.65));
+            this.balance.style.setProperty('--delivery-strength',String(.8+impact*.2));
             this.balance.classList.remove('delivery-credit');
             if(!reduced) {
                 void this.balance.offsetWidth;
@@ -88,7 +86,7 @@ export class DeliveryFeedback {
     }
     update(dt, camera, density) {
         this.receipts.advance(dt);
-        const reduced=this.settings.intensity==='reduced';
+        const reduced=motionReduced(this.settings);
         if(reduced)this.endPulse();
         const free=this.labels.find(label=>!label.active);
         const receipt=free?this.receipts.take():null;
@@ -97,14 +95,15 @@ export class DeliveryFeedback {
             if(!label.active)continue;
             const scale=density/camera.zoom;
             label.container.setScale(scale*(reduced?1:label.motion.pop)).setAlpha(label.motion.alpha);
-            const width=Math.max(label.amount.width,label.source.width)*scale;
+            const width=label.amount.width*scale;
             const anchor=this.headquarters.x+this.headquarters.radius+18*scale;
             const x=Math.max(camera.worldView.left+12*scale,
                 Math.min(anchor,camera.worldView.right-width-12*scale));
             // Keep lanes farther apart than the maximum rise + text height.
-            const baseY=Math.max(camera.worldView.top+176*scale,
-                Math.min(this.headquarters.y-10*scale,camera.worldView.bottom-64*scale));
-            const y=baseY-(index*104+(reduced?0:label.motion.rise))*scale;
+            const viewHeight=camera.worldView.height/scale;
+            const baseY=Math.max(camera.worldView.top+Math.min(270,viewHeight-64)*scale,
+                Math.min(this.headquarters.y-this.headquarters.radius-35*scale,camera.worldView.bottom-64*scale));
+            const y=baseY-(index*118+(reduced?0:label.motion.rise))*scale;
             label.container.setPosition(x,y);
         }
     }

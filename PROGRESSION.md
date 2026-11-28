@@ -2,8 +2,12 @@
 
 The current balance is progression version 3. Products remain the main reward,
 but a world now needs a developed local economy before opening the next one.
-The opening should feel like building a small business rather than collecting
-three planets in a few minutes. This is an initial balance for player tuning.
+The opening should offer frequent purchases and discoveries while keeping each
+world a distinct chapter. This is an initial balance for player tuning.
+
+The easier pacing pass keeps existing product levels and expedition requirements.
+It lowers upgrade, breakthrough, shipping and expansion costs instead of adding
+income inflation. Existing saves receive the cheaper prices immediately.
 
 ## What the player sees
 
@@ -16,9 +20,18 @@ A single campaign goal leads through Orange, Golden Crust, Croissant, its first
 breakthrough, and the Mars expedition. Clicking it selects the relevant world
 and department. Later departments appear after the previous one opens. Cargo
 controls appear at product level 25; engine controls appear at fleet level 3.
-Research becomes visible after Golden Crust reaches level 25. The system switch
-and Europa shortcut wait until Mars is established. Existing advanced saves
-retain access to controls they already use.
+Research opens from the HUD. The discovery map starts with Venus and a Mars
+preview. Establishing Mars reveals Europa; establishing Europa reveals Aurora,
+Cinder and Elysium together on separate outer orbits. Previously owned outer
+worlds remain visible when loading older saves.
+
+The camera fits only revealed orbital bands, so zooming out cannot expose an
+empty full-size map at the start. Each planet purchase also increases the
+zoom-in limit. Revealing a wider frontier refits the view; later purchases
+within the revealed frontier preserve the current camera position. Reset and
+prestige restore the opening bounds. Revealed worlds can be inspected before
+Curvature research, while their purchase buttons retain research and expedition
+requirements. The rules live in `src/cosmic/mapProgression.js`.
 
 ## Smaller earnings and a longer product ladder
 
@@ -36,7 +49,9 @@ order, with the final discovery at level 4,800. Product multipliers grow by
 1.45 per discovery instead of doubling. Ordinary levels add $0.035 to base
 value before product and department multipliers.
 
-Value-upgrade cost pressure grows from 1 to nearly 5 during a product's level
+Value upgrades use half the previous base cost, with a $3 minimum instead of $4.
+The additional effort per discovered product is 4% instead of 7%.
+Value-upgrade cost pressure grows from 1 to nearly 2.5 during a product's level
 range, then resets at the next discovery. Buying more of the same upgrade
 therefore becomes less efficient; a new product restores its appeal. This is
 relative economic falloff, with no time decay or punishment for going offline.
@@ -56,7 +71,7 @@ Other tracks include Prime selection, Crunch lab, Precision soles, Tailoring
 studio, Blending studio, Sundae workshop and Imagination workshop.
 
 The next breakthrough is one card, introduced after level 25. Its required
-product is shown before it becomes purchasable. A first breakthrough costs 60
+product is shown before it becomes purchasable. A first breakthrough costs 30
 units of its milestone product's value; later costs scale with existing
 breakthroughs. They are meaningful investments, not automatic multipliers.
 
@@ -66,8 +81,8 @@ Earth remains headquarters. There are 450 distinct products across nine catalogs
 
 | World | Department order | Opening costs after the first department |
 |---|---|---|
-| Venus | Fresh Picks, Golden Crust, Aesthetic Attires | $250, $20,000 |
-| Mars | Primal Cuts, Sole Society, Crunch Central | $8,000, $800 |
+| Venus | Fresh Picks, Golden Crust, Aesthetic Attires | $50, $10,000 |
+| Mars | Primal Cuts, Sole Society, Crunch Central | $4,000, $800 |
 | Europa | Cosmic Sips, Frost & Freeze, Toy Galaxy | $3,600, $12,000 |
 
 Opening a department also requires relevant products in an earlier department.
@@ -81,8 +96,8 @@ cannot skip them. Already owned planets remain owned when importing older saves.
 
 | Destination | Preparation | Establishment cost |
 |---|---|---|
-| Mars | Fresh Picks 100, Golden Crust 75, Venus fleet 5 | $18,000 |
-| Europa | Primal Cuts 300, Crunch Central 150, Golden Crust 675 and three breakthroughs, Aesthetic Attires 75, Mars fleet 10 | $180,000 |
+| Mars | Fresh Picks 100, Golden Crust 75, Venus fleet 5 | $12,000 |
+| Europa | Primal Cuts 300, Crunch Central 150, Golden Crust 675 and three breakthroughs, Aesthetic Attires 75, Mars fleet 10 | $100,000 |
 | Aurora | Cosmic Sips 150, Frost & Freeze 150, Toy Galaxy 250, Europa fleet 15, Curvature research | $25M |
 | Cinder | Aurora fruit 300, bakery 300, snacks 150, fleet 18 | $250M |
 | Elysium | Cinder meat 675, beverages 300, snacks 300, fleet 22 | $2.5B |
@@ -94,7 +109,12 @@ with fewer purchased breakthroughs so older collections get revisited.
 ## Production and ships
 
 Production upgrades retain 14% growth through level 21 and 4.5% growth after
-that. Production and fleet levels now extend to 100. Separate engine upgrades
+that. Their costs start at $20 and grow by 1.55 per level instead of $40 and
+1.7. Fleet costs start at $40 and grow by 1.65 instead of $60 and 1.8. Engine
+costs start at $35 and grow by 1.28 instead of $70 and 1.32. World factors still
+apply. These changes make production and transport investments useful sooner.
+
+Production and fleet levels extend to 100. Separate engine upgrades
 extend to 200, reducing travel time continuously and adding 1.5% of initial
 fleet capacity per engine level through improved turnaround. There is no old
 two-second journey floor. Engine upgrades remain useful even after travel takes
@@ -119,32 +139,53 @@ have the required products, worlds or much more cash. This update does not take
 those away. Data / Settings offers an explicit reset with confirmation and a
 backup option; no reset is automatic.
 
+Save validation allows small relative rounding differences between lifetime
+manufacturing, shipping and receipt totals. Those counters accumulate in
+different batch sizes; a fixed absolute tolerance incorrectly rejected valid
+long-running games and paused autosave on reload. Actual accounting mismatches
+remain invalid. Writes validate before replacing stored progress, retain a
+previous valid save in a separate backup key, and recover that copy if the
+primary is missing or damaged. Reset updates both copies. Storage failures
+report their reason without crashing startup or deleting the existing save.
+
+Returning after at least five seconds shows a simple **Welcome back** screen
+with time away and actual delivered offline earnings. Absences beyond eight
+hours show both the full absence and the eight-hour earnings limit. Earnings
+are credited and saved before the screen opens; Continue only dismisses it.
+The presentation lives in `src/cosmic/offlineEarnings.js` and its small scoped
+stylesheet, separate from the main UI so it can be polished independently.
+
 ## Measured pacing
 
-Run `node scripts/progression-check.mjs 90`. The campaign probe starts with $25,
+Run `node scripts/progression-check.mjs 60`. The campaign probe starts with $25,
 follows the displayed goal and selects investments within that department by
 estimated payback, buying affordable breakthroughs and research. It makes one
-decision per five seconds and never grants money or levels. Its resulting save
-is validated. These are automated measurements, not human playtest guarantees.
+decision per five seconds and never grants money or levels. It buys affordable
+levels toward a discovery instead of banking the entire discovery's cost first.
+Purchase timestamps also reveal gaps between actions. Its resulting save is
+validated. These are automated measurements, not human playtest guarantees.
 
 | Milestone | Campaign probe |
 |---|---|
-| Banana | 1:10 |
-| Orange | 4:10 |
-| Open Golden Crust | 6:10 |
-| Croissant | 14:35 |
-| Artisan ovens | 15:10 |
-| Mars | 17:25 |
-| Europa | 38:55 |
-| Toy Galaxy | 44:00 |
-| Aurora | 50:50 |
-| Cinder | 63:55 |
-| Elysium | 78:40 |
+| Banana | 0:15 |
+| Orange | 1:10 |
+| Open Golden Crust | 1:35 |
+| Croissant | 4:30 |
+| Artisan ovens | 4:50 |
+| Mars | 6:25 |
+| Europa | 16:55 |
+| Toy Galaxy | 19:20 |
+| Aurora | 22:15 |
+| Cinder | 28:40 |
+| Elysium | 36:40 |
 
-It has 6 distinct discoveries at ten minutes, 30 at thirty minutes, 73 at sixty
-and 88 at ninety, with no completed catalog. The separate Fresh Picks-only
-probe tests sustained investment without relying on opening other departments.
-Human choices, bulk purchasing and offline play will change these timings.
+It has 22 distinct discoveries at ten minutes, 61 at twenty, 73 at thirty and
+121 at sixty, with no completed catalog. Its longest interval between purchase
+decisions is 25 seconds; most decisions are five seconds apart. A regression
+test checks a fresh twenty-minute run for frequent purchases, early discoveries
+and distinct Mars/Europa chapters. The separate Fresh Picks-only probe tests
+sustained investment without relying on opening other departments. Human
+choices, bulk purchasing and offline play will change these timings.
 
 ## Where to tweak
 

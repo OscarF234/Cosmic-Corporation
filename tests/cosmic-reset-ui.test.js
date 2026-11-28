@@ -87,7 +87,7 @@ test('reset button requires confirmation, cancellation preserves progress, and c
     simulation.charters = 3;
     store.write(simulation);
     ui = createCosmicUI(simulation, store, { onReset() { resets++; resetCosmicProgress(simulation, store); } });
-    env.click('Data / Settings');
+    env.click('Settings');
     env.click('Reset progress');
     assert.equal(env.document.getElementById('modal-title').textContent, 'Reset all progress?');
     assert.equal(resets, 0);
@@ -111,7 +111,7 @@ test('failed reset stays on the confirmation screen and reports an error without
     t.after(() => { ui?.destroy(); env.restore(); });
     simulation.money = 1234;
     ui = createCosmicUI(simulation, createCosmicStore(), { onReset() { throw new Error('Storage full'); } });
-    env.click('Data / Settings');
+    env.click('Settings');
     env.click('Reset progress');
     env.click('Confirm reset');
     assert.equal(simulation.money, 1234);
@@ -125,11 +125,18 @@ test('fresh progression shows one goal and reveals extra controls as they become
     t.after(() => { ui?.destroy(); env.restore(); });
     ui = createCosmicUI(simulation, createCosmicStore());
     const panel = () => env.document.getElementById('planet-panel');
-    assert.match(env.document.getElementById('next-goal').textContent, /discover Orange at Lv 25/);
-    assert.equal(env.document.getElementById('research-open').hidden, true);
-    assert.equal(env.document.getElementById('system-switch').hidden, true);
+    assert.match(env.document.getElementById('goal-label').textContent, /discover Orange at Lv 25/);
+    assert.equal(env.document.getElementById('research-open').hidden, false);
+    assert.equal(panel().querySelector('[data-upgrade=breakthrough]'),null);
+    assert.equal(env.document.getElementById('system-switch'), undefined);
+    assert.equal(panel().dataset.view, 'planet');
+    assert.ok(panel().querySelector('.planet-overview'));
+    assert.ok(panel().querySelector('.dock-product'));
+    assert.ok(panel().querySelector('.dock-upgrades'));
     assert.equal(panel().querySelector('.logistics-controls').hidden, true);
-    assert.ok(!panel().querySelector('.production-details').open);
+    assert.equal(panel().querySelector('.production-details'),null);
+    assert.equal(panel().querySelector('.planet-summary').children.length,4);
+    assert.equal(panel().querySelector('.planet-title').querySelector('p'),null);
     assert.equal(panel().querySelector('.product-value').textContent, '$0.75 / unit');
     const tabs = panel().querySelector('.department-tabs').children;
     assert.equal(tabs.find(b => b.textContent === 'Aesthetic Attires').hidden, true);
@@ -161,4 +168,31 @@ test('planet controls show preparation instead of allowing a cash-only shortcut'
     assert.match(unlock.textContent, /Fresh Picks Lv 100/);
     unlock.click();
     assert.equal(simulation.planets.mars.owned, false);
+});
+
+test('Europa reveals outer planet previews while establishment still requires research', t => {
+    const env = environment(), simulation = new CosmicSimulation();
+    let ui;
+    t.after(() => { ui?.destroy(); env.restore(); });
+    ui = createCosmicUI(simulation, createCosmicStore());
+    ui.selectPlanet('europa');
+    assert.equal(ui.selectedPlanet, 'venus');
+    assert.match(env.document.getElementById('notice').textContent, /Establish Mars/);
+    simulation.planets.mars.owned = true;
+    ui.selectPlanet('europa');
+    assert.equal(ui.selectedPlanet, 'europa');
+    ui.selectPlanet('aurora');
+    assert.equal(ui.selectedPlanet, 'europa');
+    assert.match(env.document.getElementById('notice').textContent, /Establish Europa/);
+    simulation.planets.europa.owned = true;
+    simulation.money = 1e30;
+    for (const id of ['aurora', 'cinder', 'elysium']) {
+        ui.selectPlanet(id);
+        assert.equal(ui.selectedPlanet, id);
+        const unlock = env.document.getElementById('planet-panel').querySelector('.planet-unlock');
+        assert.equal(unlock.disabled, true);
+        assert.match(unlock.textContent, /CURVATURE PROPULSION/);
+        unlock.click();
+        assert.equal(simulation.planets[id].owned, false);
+    }
 });

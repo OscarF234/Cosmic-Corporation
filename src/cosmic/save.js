@@ -7,11 +7,17 @@ import { previousWorldDepartments, migrateHomeWorlds } from "./worldMigration.js
 
 export const SAVE_KEY = "cosmic-corporation-save-v1";
 
+export const BACKUP_KEY = `${SAVE_KEY}-backup`;
+
 export const LEGACY_KEY = "idle-empire-save";
 
 const finite = (n, max = 1e90) => Number.isFinite(n) && n >= 0 && n <= max;
 
 const integer = (n, min, max) => Number.isInteger(n) && n >= min && n <= max;
+
+// Totals accumulate in different batch sizes (manufacturing, dispatch, arrival).
+// Allow rounding error at their scale while still rejecting missing goods/cash.
+const atMost = (total, limit) => total <= limit + Math.max(1e-5, Math.abs(limit) * 1e-10);
 
 const check = ok => {
     if (!ok) throw new Error("This save contains invalid corporation data.");
@@ -71,7 +77,7 @@ export function validateCosmicSave(input) {
     }
     check(Array.isArray(d.recent) && d.recent.length <= 60 && d.recent.every((r => finite(r.earned) && r.planets && Object.entries(r.planets).every((([id, n]) => worldsById[id] && finite(n))))));
     check(d.stats && [ "produced", "shipped", "delivered", "earned", "runEarned" ].every((key => finite(d.stats[key]))));
-    check(d.stats.shipped <= d.stats.produced + 1e-5 && d.stats.delivered <= d.stats.shipped + 1e-5 && d.stats.runEarned <= d.stats.earned + 1e-5);
+    check(atMost(d.stats.shipped, d.stats.produced) && atMost(d.stats.delivered, d.stats.shipped) && atMost(d.stats.runEarned, d.stats.earned));
     // Validate against the original schema before migrating. Missing departments
     // in a current save are corruption, not an excuse to silently recreate them.
     const save = JSON.parse(JSON.stringify(input));
@@ -104,28 +110,61 @@ export const captureCosmicSave = (simulation, now = Date.now()) => ({
 export function restoreCosmicSave(simulation, input, now = Date.now()) {
     const save = validateCosmicSave(input);
     simulation.restore(save.state);
-    const seconds = Math.min(RULES.offlineSeconds, Math.max(0, (now - save.savedAt) / 1e3));
+    const awaySeconds = Math.max(0, (now - save.savedAt) / 1e3);
+    const seconds = Math.min(RULES.offlineSeconds, awaySeconds);
     const before = simulation.money;
     simulation.advance(seconds);
     simulation.drainEvents();
     return {
         seconds: seconds,
+        awaySeconds: awaySeconds,
         earned: simulation.money - before,
         capped: now - save.savedAt > RULES.offlineSeconds * 1e3
     };
 }
 
-export function createCosmicStore(storage = globalThis.localStorage) {
+export function createCosmicStore(storage) {
+    // Access can throw when browser storage is blocked. Resolve it inside the
+    // caller's load/write error handling, rather than during game startup.
+    const access = () => storage ?? globalThis.localStorage;
+    const parse = text => text ? validateCosmicSave(JSON.parse(text)) : null;
+    let recovered = false;
     return {
+        get recovered() { return recovered; },
         load() {
-            const text = storage.getItem(SAVE_KEY);
-            return text ? validateCosmicSave(JSON.parse(text)) : null;
+            recovered = false;
+            const target = access();
+            let originalError;
+            try {
+                const saved = parse(target.getItem(SAVE_KEY));
+                if (saved) return saved;
+            } catch (error) { originalError = error; }
+            try {
+                const saved = parse(target.getItem(BACKUP_KEY));
+                if (saved) { recovered = true; return saved; }
+            } catch (error) { originalError ??= error; }
+            if (originalError) throw originalError;
+            return null;
         },
-        write(simulation) {
-            storage.setItem(SAVE_KEY, JSON.stringify(captureCosmicSave(simulation)));
+        write(simulation, { resetBackup = false } = {}) {
+            // Never replace a reloadable save with data the loader would reject.
+            const text = JSON.stringify(validateCosmicSave(captureCosmicSave(simulation)));
+            const target = access();
+            let previous;
+            if (!resetBackup) {
+                try {
+                    const old = target.getItem(SAVE_KEY);
+                    if (parse(old)) previous = old;
+                } catch {}
+            }
+            // A backup/quota failure must not prevent the primary save attempt.
+            if (previous) try { target.setItem(BACKUP_KEY, previous); } catch {}
+            target.setItem(SAVE_KEY, text);
+            if (!previous) try { target.setItem(BACKUP_KEY, text); } catch {}
+            return true;
         },
         legacy() {
-            const text = storage.getItem(LEGACY_KEY);
+            const text = access().getItem(LEGACY_KEY);
             return text ? JSON.parse(text) : null;
         }
     };
@@ -134,7 +173,7 @@ export function createCosmicStore(storage = globalThis.localStorage) {
 export function resetCosmicProgress(simulation, store) {
     const fresh = new CosmicSimulation();
     // Persist first so a storage failure leaves the current run intact.
-    store.write(fresh);
+    store.write(fresh, { resetBackup: true });
     simulation.restore(fresh.capture());
 }
 

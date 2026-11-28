@@ -31,8 +31,9 @@ const bounds=()=>evaluate(`(()=>{const s=window.__cosmicQA,c=s.cameras.main;retu
 const result={};
 try {
     await send('Runtime.enable');await send('Page.enable');
+    await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
     await send('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
-    await send('Page.addScriptToEvaluateOnNewDocument',{source:`localStorage.removeItem('cosmic-corporation-save-v1');localStorage.setItem('cosmic-presentation',JSON.stringify({intensity:'normal',muted:true,volume:0}));`});
+    await send('Page.addScriptToEvaluateOnNewDocument',{source:`localStorage.removeItem('cosmic-corporation-save-v1');localStorage.removeItem('cosmic-corporation-save-v1-backup');localStorage.setItem('cosmic-presentation',JSON.stringify({intensity:'normal',muted:true,volume:0}));`});
     await send('Page.navigate',{url:base});await pause(3000);await hook();
     await evaluate(`(()=>{const s=window.__cosmicQA,original=s.feel.pulseDelivery.bind(s.feel);s.__pulseObserved=false;s.feel.pulseDelivery=(...args)=>{original(...args);s.__pulseObserved||=!!s.feel.deliveryPulse;};})()`);
     const initial=await bounds();await screenshot('orbits-desktop');
@@ -73,7 +74,7 @@ try {
             if(await evaluate('!!window.__cosmicQA.deliveries.lastShown'))break;await pause(30);
         }
         await pause(150);
-        result.delivery=await evaluate(`(()=>{const s=window.__cosmicQA,d=s.deliveries;return{actual:s.simulation.money,earned:s.simulation.stats.earned,received:d.receipts.receivedValue,shown:d.receipts.shownValue,last:d.lastShown,popups:d.labels.filter(l=>l.active).map(l=>({amount:l.amount.text,source:l.source.text,scale:l.motion.pop})),displayed:document.querySelector('#cash').textContent,pulseObserved:s.__pulseObserved};})()`);
+        result.delivery=await evaluate(`(()=>{const s=window.__cosmicQA,d=s.deliveries;return{actual:s.simulation.money,earned:s.simulation.stats.earned,received:d.receipts.receivedValue,shown:d.receipts.shownValue,last:d.lastShown,popups:d.labels.filter(l=>l.active).map(l=>({amount:l.amount.text,scale:l.motion.pop})),displayed:document.querySelector('#cash').textContent,pulseObserved:s.__pulseObserved};})()`);
         near(result.delivery.actual,25+result.delivery.earned);
         near(result.delivery.received,result.delivery.earned);
         near(result.delivery.shown,result.delivery.earned);

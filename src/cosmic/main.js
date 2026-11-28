@@ -8,27 +8,34 @@ import { createCosmicUI } from "./ui.js";
 
 import { CosmicScene } from "./SpaceScene.js";
 
+import { showOfflineEarnings } from "./offlineEarnings.js";
+
 import "./style.css";
+
+import "./offlineEarnings.css";
 
 export default function startCosmicCorporation() {
     const simulation = new CosmicSimulation(), store = createCosmicStore();
-    let writable = true, warning = "", offline, ui, scene;
+    let writable = true, warning = "", recovered = false, offline, ui, scene;
     try {
         const saved = store.load();
         if (saved) offline = restoreCosmicSave(simulation, saved);
+        recovered = store.recovered;
     } catch (error) {
         writable = false;
         warning = `Save could not be loaded: ${error.message} Autosave is paused to preserve it. Export your current game or import a valid save in Data / Settings.`;
     }
     let storageError = false;
     const save = () => {
-        if (!writable) return;
+        if (!writable) return false;
         try {
             store.write(simulation);
             storageError = false;
-        } catch {
-            if (!storageError) ui?.notify("Autosave failed. Export your corporation in Data / Settings.", true);
+            return true;
+        } catch (error) {
+            if (!storageError) ui?.notify(`Autosave failed: ${error.message} Export your corporation in Data / Settings.`, true);
             storageError = true;
+            return false;
         }
     };
     ui = createCosmicUI(simulation, store, {
@@ -76,7 +83,13 @@ export default function startCosmicCorporation() {
     }));
     game.events.once("ready", (() => resize.observe(container)));
     game.events.once("destroy", (() => resize.disconnect()));
-    if (warning) ui.notify(warning, true); else if (offline?.seconds >= 5) ui.notify(`While away: $${offline.earned.toFixed(0)} delivered${offline.capped ? " (8-hour offline limit)" : ""}.`); else {
+    if (warning) ui.notify(warning, true); else if (recovered) ui.notify("Recovered your last good save. Autosave is active.");
+    if (!warning && offline?.seconds >= 5) {
+        // Checkpoint credited earnings before displaying them. Continue only
+        // dismisses the report; refreshing must never claim the same time twice.
+        const summary = showOfflineEarnings({ ...offline, saved: save() });
+        game.events.once("destroy", () => summary?.destroy());
+    } else if (!warning && !recovered) {
         try {
             if (store.legacy()) ui.notify("Your previous IdleEmpire save is preserved. Data / Settings offers an optional progress import.");
         } catch {}

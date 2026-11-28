@@ -1,0 +1,305 @@
+{
+  "cleaned": {
+    "removed": true,
+    "noExports": true,
+    "sidebarTop": 683,
+    "between": true,
+    "buttonsInMap": true
+  },
+  "layout": {
+    "heading": "Venus",
+    "stats": 4,
+    "details": false,
+    "visibleMapStatuses": 0
+  },
+  "hud": {
+    "oldBar": false,
+    "readouts": 2,
+    "actions": [
+      "Settings",
+      "Research"
+    ],
+    "solLabel": false,
+    "special": false,
+    "discovery": "Lv 1 / 10 · Next discovery ×1.99"
+  },
+  "production": [
+    {
+      "progress": "46",
+      "produced": 1.4,
+      "sparks": 4
+    },
+    {
+      "progress": "59",
+      "produced": 1.4,
+      "sparks": 4
+    },
+    {
+      "progress": "67",
+      "produced": 1.4,
+      "sparks": 4
+    },
+    {
+      "progress": "80",
+      "produced": 1.4,
+      "sparks": 2
+    },
+    {
+      "progress": "94",
+      "produced": 1.4,
+      "sparks": 0
+    },
+    {
+      "progress": "99",
+      "produced": 1.4,
+      "sparks": 0
+    },
+    {
+      "progress": "19",
+      "produced": 2.0999999999999996,
+      "sparks": 4
+    },
+    {
+      "progress": "30",
+      "produced": 2.0999999999999996,
+      "sparks": 4
+    },
+    {
+      "progress": "43",
+      "produced": 2.0999999999999996,
+      "sparks": 4
+    },
+    {
+      "progress": "58",
+      "produced": 2.0999999999999996,
+      "sparks": 1
+    },
+    {
+      "progress": "73",
+      "produced": 2.0999999999999996,
+      "sparks": 0
+    },
+    {
+      "progress": "88",
+      "produced": 2.8,
+      "sparks": 0
+    }
+  ],
+  "product": {
+    "level": 11,
+    "notice": "NEW PRODUCT UNLOCKED / Fresh PicksBanana$0.75 → $1.54 / unit · 42.0/min",
+    "shakes": [
+      150
+    ],
+    "stat": "$0.75 → $1.54 / unit",
+    "animations": 13,
+    "uiParticles": 24,
+    "waves": 1
+  },
+  "settled": {
+    "cash": "$1B",
+    "actual": 999999969,
+    "stat": "$1.54 → $2.05 / unit"
+  },
+  "bulk": {
+    "animations": 4,
+    "uiParticles": 24,
+    "worldParticles": 9
+  },
+  "planet": {
+    "owned": true,
+    "notice": "NEW PLANET ESTABLISHEDMarsAutomatic exports to Earth are online.",
+    "shakes": [
+      300
+    ],
+    "waves": 1,
+    "particles": 37
+  },
+  "upgrades": [
+    {
+      "kind": "value",
+      "particles": 6
+    },
+    {
+      "kind": "speed",
+      "particles": 16
+    },
+    {
+      "kind": "transport",
+      "particles": 22
+    },
+    {
+      "kind": "engine",
+      "particles": 24
+    }
+  ],
+  "upgradeDock": {
+    "cards": [
+      {
+        "x": 638,
+        "y": 719,
+        "right": 828,
+        "bottom": 886,
+        "width": 190,
+        "height": 167
+      },
+      {
+        "x": 836,
+        "y": 719,
+        "right": 1026,
+        "bottom": 886,
+        "width": 190,
+        "height": 167
+      },
+      {
+        "x": 1034,
+        "y": 719,
+        "right": 1224,
+        "bottom": 886,
+        "width": 190,
+        "height": 167
+      },
+      {
+        "x": 1232,
+        "y": 719,
+        "right": 1422,
+        "bottom": 886,
+        "width": 190,
+        "height": 167
+      }
+    ],
+    "product": {
+      "x": 260,
+      "y": 683,
+      "right": 620,
+      "bottom": 886,
+      "width": 360,
+      "height": 203
+    },
+    "tabs": {
+      "x": 18,
+      "y": 839,
+      "right": 242,
+      "bottom": 886,
+      "width": 224,
+      "height": 47
+    },
+    "dock": {
+      "x": 0,
+      "y": 668,
+      "right": 1440,
+      "bottom": 900,
+      "width": 1440,
+      "height": 232
+    },
+    "accordion": false
+  },
+  "automaticBonus": {
+    "mastery": 1,
+    "price": 213.95051327218746,
+    "card": false
+  },
+  "phone": [
+    {
+      "label": "$1T",
+      "inside": true,
+      "top": 12,
+      "left": 12,
+      "right": 63.265625,
+      "bottom": 52
+    },
+    {
+      "label": "$150.1/s",
+      "inside": true,
+      "top": 58,
+      "left": 12,
+      "right": 80.375,
+      "bottom": 95
+    },
+    {
+      "label": "Settings",
+      "inside": true,
+      "top": 12,
+      "left": 312.1875,
+      "right": 378,
+      "bottom": 47
+    },
+    {
+      "label": "Research",
+      "inside": true,
+      "top": 52,
+      "left": 312.1875,
+      "right": 378,
+      "bottom": 87
+    }
+  ],
+  "unified": [
+    {
+      "id": "earth",
+      "x": 550,
+      "y": 390,
+      "inside": true
+    },
+    {
+      "id": "venus",
+      "x": 437.6098018616091,
+      "y": 225.46084119271003,
+      "inside": true
+    },
+    {
+      "id": "mars",
+      "x": 946.819634500551,
+      "y": 319.53978724064746,
+      "inside": true
+    },
+    {
+      "id": "europa",
+      "x": 831.7629731104438,
+      "y": 840.9837210633682,
+      "inside": true
+    },
+    {
+      "id": "aurora",
+      "x": -1.1231751496579818,
+      "y": -84.04083500878795,
+      "inside": true
+    },
+    {
+      "id": "cinder",
+      "x": 1457.4098072302063,
+      "y": 117.35882069127393,
+      "inside": true
+    },
+    {
+      "id": "elysium",
+      "x": 1176.5177693348032,
+      "y": 1223.7943492704244,
+      "inside": true
+    }
+  ],
+  "preferences": {
+    "intensity": "normal",
+    "volume": 0,
+    "muted": true,
+    "particles": "off",
+    "shake": false
+  },
+  "off": {
+    "shakes": 2,
+    "worldParticles": 0,
+    "uiParticles": 0
+  },
+  "systemReduced": {
+    "shakes": 2,
+    "particles": 0,
+    "waves": 0,
+    "animations": 0,
+    "uiParticles": 0
+  },
+  "explicitNormal": {
+    "mode": "normal",
+    "osReduced": true,
+    "uiParticles": 6
+  },
+  "errors": []
+}
