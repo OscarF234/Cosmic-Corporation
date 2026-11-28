@@ -1,0 +1,21 @@
+{
+  "status": "generation-usage-limit",
+  "ready": 196,
+  "target": 350,
+  "resetAtUtc": "2026-11-29T03:19:08.000Z",
+  "resetAtNewYork": "2026-11-28 22:19:08 EST",
+  "nextProductIds": [
+    "prismatic-punch",
+    "solar-flare-soda",
+    "eclipse-espresso",
+    "celestial-smoothie",
+    "galactic-elixir",
+    "potato-chips"
+  ],
+  "styleReference": "art/source/products-v2/apple.png",
+  "notes": [
+    "Built-in image_gen returned usage_limit_reached (HTTP 429). Do not switch to procedural assets or CLI without user instruction.",
+    "The approved batches have been normalized and registered. Continue from product-art-progress-v2.json.",
+    "Only edit product art files, manifests and art registry; another agent is working in this project."
+  ]
+}

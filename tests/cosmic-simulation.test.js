@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CosmicSimulation } from '../src/cosmic/simulation.js';
 import { planets, departments, research, RULES } from '../src/cosmic/data.js';
+import { ownWorld, ownDepartment } from './helpers/cosmic-fixtures.js';
+import { PROGRESSION } from '../src/cosmic/progression.js';
 import { captureCosmicSave, restoreCosmicSave, validateCosmicSave, createCosmicStore, migrateLegacy, SAVE_KEY, LEGACY_KEY } from '../src/cosmic/save.js';
 import { BusinessSimulation } from '../src/game/simulation/BusinessSimulation.js';
 import { createWarehouseLayout } from '../src/game/data/warehouse.js';
@@ -13,21 +15,21 @@ const rich=()=>{const s=new CosmicSimulation();s.money=1e30;return s;};
 const inventory=s=>Object.values(s.planets).flatMap(p=>Object.values(p.departments).flatMap(d=>d.stock));
 const completeResearch=s=>{for(const tech of research.filter(t=>!t.galaxy)){assert.equal(s.buyResearch(tech.id),true,tech.id);}};
 
-test('new corporation starts with Earth HQ and one Venus department; all 350 named products survive',()=>{
+test('new corporation starts with Earth HQ and one Venus department; 450 named products include the original 350',()=>{
     const s=new CosmicSimulation();assert.equal(s.money,25);assert.equal(s.planets.venus.owned,true);
     assert.equal(s.planets.venus.departments.fruit.value,1);assert.equal(s.product('venus','fruit').name,'Apple');
     assert.equal(Object.values(s.planets).filter(p=>p.owned).length,1);
-    assert.equal(departments.reduce((n,d)=>n+d.catalog.length,0),350);
+    assert.equal(departments.reduce((n,d)=>n+d.catalog.length,0),450);
     assert.ok(departments.find(d=>d.type==='meat').catalog.some(p=>p.name==='Bigfoot Bites'));
 });
 test('manufacture and departure earn no cash; only an actual arrival pays',()=>{
     const s=new CosmicSimulation();s.advance(3);near(s.report('venus').waiting,2.1);assert.equal(s.money,25);
     s.advance(1);assert.equal(s.cargo.length,1);near(s.cargo[0].quantity,2.8);assert.equal(s.money,25);
-    s.advance(5);assert.equal(s.money,25);s.advance(1);near(s.money,39);near(s.stats.earned,14);
-    assert.ok(s.drainEvents().some(e=>e.kind==='delivery'&&e.value===14));
+    s.advance(5);assert.equal(s.money,25);s.advance(1);near(s.money,27.1);near(s.stats.earned,2.1);
+    assert.ok(s.drainEvents().some(e=>e.kind==='delivery'&&Math.abs(e.value-2.1)<1e-8));
 });
 test('fractional production, FIFO inventory, cargo and receipts conserve quantities and value',()=>{
-    const s=rich();s.buyDepartment('venus','bakery');s.buyUpgrade('venus','fruit','speed',10);s.advance(313);
+    const s=rich();ownDepartment(s,'venus','bakery');s.buyUpgrade('venus','fruit','speed',10);s.advance(313);
     const stock=inventory(s),pending=s.cargo;
     near(s.stats.produced,s.stats.delivered+stock.reduce((n,l)=>n+l.quantity,0)+pending.reduce((n,c)=>n+c.quantity,0));
     near(s.stats.shipped,s.stats.delivered+pending.reduce((n,c)=>n+c.quantity,0));
@@ -40,18 +42,18 @@ test('existing cargo and inventory keep their manufactured value after product u
     assert.ok(s.cargo.some(c=>c.items.some(i=>i.productId!=='apple')));
 });
 test('steady projected exports match capacity allocation for unequal production rates',()=>{
-    const s=rich();s.buyDepartment('venus','bakery');s.buyDepartment('venus','beverage');
+    const s=rich();ownDepartment(s,'venus','bakery');ownDepartment(s,'venus','clothing');
     s.buyUpgrade('venus','fruit','speed',10);s.buyUpgrade('venus','bakery','value',10);
     s.advance(360);near(s.report('venus').deliveredRate,s.projected('venus'));assert.ok(s.report('venus').waiting>0);
     const before=s.projected('venus');s.buyUpgrade('venus','fruit','transport',1);assert.ok(s.projected('venus')>before);
 });
 test('every active department gets cargo capacity under a severe bottleneck',()=>{
-    const s=rich();s.buyDepartment('venus','bakery');s.buyDepartment('venus','beverage');
-    for(const id of ['fruit','bakery','beverage'])s.buyUpgrade('venus',id,'speed',10);
-    s.advance(40);assert.deepEqual(new Set(s.cargo[0].items.map(i=>i.department)),new Set(['fruit','bakery','beverage']));
+    const s=rich();ownDepartment(s,'venus','bakery');ownDepartment(s,'venus','clothing');
+    for(const id of ['fruit','bakery','clothing'])s.buyUpgrade('venus',id,'speed',10);
+    s.advance(40);assert.deepEqual(new Set(s.cargo[0].items.map(i=>i.department)),new Set(['fruit','bakery','clothing']));
 });
 test('simulation has no selected-planet dependency; all owned worlds continue producing',()=>{
-    const s=rich();s.buyPlanet('mars');s.buyPlanet('europa');s.advance(90);
+    const s=rich();ownWorld(s,'mars');ownWorld(s,'europa');s.advance(90);
     for(const p of ['venus','mars','europa'])assert.ok(s.report(p).deliveredRate>0,p);
 });
 test('fixed and irregular elapsed-time chunks produce identical outcomes',()=>{
@@ -66,7 +68,7 @@ test('invalid elapsed time does not mutate the economy',()=>{
 });
 test('offline production plans remain identical to individual ticks across upgrades and research',()=>{
     const a=rich(),b=rich();
-    for(const s of [a,b]){s.buyDepartment('venus','bakery');s.buyUpgrade('venus','fruit','speed',10);s.buyResearch('production');s.buyPlanet('mars');}
+    for(const s of [a,b]){ownDepartment(s,'venus','bakery');s.buyUpgrade('venus','fruit','speed',10);s.buyResearch('production');ownWorld(s,'mars');}
     a.advance(7200);for(let i=0;i<7200;i++)b.tick();assert.deepEqual(a.capture(),b.capture());
     for(const s of [a,b]){s.buyUpgrade('venus','fruit','value',10);s.buyResearch('capacity');}
     a.advance(120);for(let i=0;i<120;i++)b.tick();assert.deepEqual(a.capture(),b.capture());
@@ -79,8 +81,8 @@ test('bulk purchases are atomic; Max buys exactly the affordable levels',()=>{
 });
 test('bulk product discovery remembers intermediate products and emits one latest reveal',()=>{
     const s=rich();s.buyUpgrade('venus','fruit','value',10);const e=s.drainEvents().filter(e=>e.kind==='product');
-    assert.equal(e.length,1);assert.equal(e[0].product.name,'Orange');
-    assert.deepEqual(s.discoveries,['fruit:apple','fruit:banana','fruit:orange']);
+    assert.equal(e.length,1);assert.equal(e[0].product.name,'Banana');
+    assert.deepEqual(s.discoveries,['fruit:apple','fruit:banana']);
 });
 test('upgrade preview matches the purchased result and levels remain bounded',()=>{
     const s=rich();for(const kind of ['value','speed','transport']){
@@ -91,19 +93,19 @@ test('upgrade preview matches the purchased result and levels remain bounded',()
 });
 test('research prerequisites and planet requirements gate Curvature; unlocking it resets nothing',()=>{
     const s=rich();assert.equal(s.buyResearch('curvature'),false);assert.equal(s.buyPlanet('aurora'),false);
-    s.buyPlanet('mars');s.buyPlanet('europa');s.buyUpgrade('venus','fruit','value',10);s.advance(11);
+    ownWorld(s,'mars');ownWorld(s,'europa');s.buyUpgrade('venus','fruit','value',10);s.advance(11);
     for(const id of ['production','materials','capacity','drives','charter','catalog','infrastructure'])assert.equal(s.buyResearch(id),true);
     const before=s.capture();assert.equal(s.buyResearch('curvature'),true);assert.equal(s.researched.at(-1),'curvature');
     assert.deepEqual(s.planets,before.planets);assert.deepEqual(s.cargo,before.cargo);assert.equal(s.galaxy,0);
-    assert.equal(s.buyPlanet('aurora'),true);assert.equal(s.buyResearch('curvature'),false);
+    assert.equal(s.canAccess('aurora'),true);ownWorld(s,'aurora');assert.equal(s.buyResearch('curvature'),false);
 });
 test('research bonuses apply once; exotic matter requires a later galaxy',()=>{
     const s=rich(),base=s.rate('venus','fruit');s.buyResearch('production');near(s.rate('venus','fruit'),base*1.3);
     assert.equal(s.buyResearch('production'),false);assert.equal(s.buyResearch('exotic'),false);
 });
 test('galaxy prestige has explicit gates, resets temporary progression, retains knowledge and awards charters',()=>{
-    const s=rich();assert.equal(s.prestige(),false);s.buyPlanet('mars');s.buyPlanet('europa');completeResearch(s);
-    for(const p of planets)s.buyPlanet(p.id);s.buyUpgrade('venus','fruit','value',10);s.advance(20);s.stats.runEarned=1e7;s.stats.earned=1e7;
+    const s=rich();assert.equal(s.prestige(),false);ownWorld(s,'mars');ownWorld(s,'europa');completeResearch(s);
+    for(const p of planets)ownWorld(s,p.id);s.buyUpgrade('venus','fruit','value',10);s.advance(20);s.stats.runEarned=PROGRESSION.prestigeMinEarned;s.stats.earned=PROGRESSION.prestigeMinEarned;
     const kept=[...s.researched],discoveries=[...s.discoveries];assert.equal(s.prestige(),true);
     assert.equal(s.galaxy,1);assert.equal(s.charters,3);assert.equal(s.money,25);assert.equal(s.cargo.length,0);
     assert.deepEqual(s.researched,kept);assert.deepEqual(s.discoveries,discoveries);assert.equal(s.stats.runEarned,0);
@@ -142,7 +144,7 @@ test('explicit legacy import retains money, department product levels and origin
     const old=new BusinessSimulation(site,createWarehouseLayout(site.warehouse.width,site.warehouse.height));old.money=1e6;
     old.buildStall();for(let i=0;i<9;i++)old.buyUpgrade('product',0);
     const data=captureSave(old),original=JSON.stringify(data),s=await migrateLegacy(data);
-    assert.equal(s.money,old.money);assert.equal(s.planets.venus.departments.fruit.value,10);assert.equal(s.planets.mars.owned,true);
+    assert.equal(s.money,old.money);assert.equal(s.planets.venus.departments.fruit.value,25);assert.equal(s.planets.mars.owned,true);
     assert.equal(s.product('venus','fruit').name,old.getProduct(0).name);assert.equal(JSON.stringify(data),original);
     validateCosmicSave(captureCosmicSave(s));
 });

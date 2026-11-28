@@ -2,7 +2,7 @@ import { AUTO, Game, Scale } from "phaser";
 
 import { CosmicSimulation } from "./simulation.js";
 
-import { createCosmicStore, restoreCosmicSave } from "./save.js";
+import { createCosmicStore, restoreCosmicSave, resetCosmicProgress } from "./save.js";
 
 import { createCosmicUI } from "./ui.js";
 
@@ -38,6 +38,12 @@ export default function startCosmicCorporation() {
             if (scene?.lastClock) scene.lastClock = Date.now();
             writable = true;
             save();
+        },
+        onReset() {
+            resetCosmicProgress(simulation, store);
+            if (scene) scene.lastClock = Date.now();
+            writable = true;
+            storageError = false;
         }
     });
     scene = new CosmicScene(simulation, ui, save);

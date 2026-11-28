@@ -1,6 +1,8 @@
 import { planets, planetById, departmentById, research, systems, galaxyThemes } from "./data.js";
 
-import { productArt, hasNewArt } from "./productArt.js";
+import { productArt, productArtLabel } from "./productArt.js";
+
+import { createArtPreview } from "./artPreview.js";
 
 import { planetPortrait } from "./planetArt.js";
 
@@ -27,6 +29,8 @@ const button = (text, fn, cls = "") => {
 };
 
 const moneyRate = value => `${value < 1e3 ? `$${value.toFixed(1)}` : formatMoney(value)}/s`;
+const tripTime = seconds => `${seconds.toFixed(seconds < 1 ? 2 : 1)}s`;
+const unitMoney = value => value < 100 ? `$${value.toFixed(2)}` : formatMoney(value);
 
 const cleanType = type => departmentById[type].name;
 
@@ -44,7 +48,7 @@ const symbol = id => ({
     galaxy: "✧"
 }[id] ?? "◇");
 
-export function createCosmicUI(simulation, store, {save: save, onImport: onImport} = {}) {
+export function createCosmicUI(simulation, store, {save: save, onImport: onImport, onReset: onReset} = {}) {
     const app = document.getElementById("app");
     app.className = "cosmic-app";
     app.innerHTML = `<header class="command-bar"><div class="corporation-brand"><b class="corp-mark">C<span>✦</span>C</b><div><strong>COSMIC CORPORATION</strong><small id="galaxy-title"></small></div></div><div class="balance"><small>CORPORATE FUNDS</small><strong id="cash">$25</strong></div><div class="income"><small>DELIVERED</small><strong id="income">$0/s</strong></div><nav><button id="research-open">✦ Research</button><button id="data-open">Data / Settings</button></nav></header>\n    <main class="space-stage"><div id="space-container" role="img" aria-label="Planetary corporation. Select a planet to manage departments. Drag to pan and scroll to zoom."></div><div class="space-heading"><small id="system-title"></small><h1>From small beginnings.<br><span>To cosmic possibilities.</span></h1></div><div class="map-help">AUTOMATIC EXPORTS → EARTH HQ</div><div id="planet-shortcuts" class="planet-shortcuts"></div><div class="camera-tools"><button id="zoom-out" aria-label="Zoom out">−</button><button id="map-home">Fit system</button><button id="zoom-in" aria-label="Zoom in">+</button></div><div class="system-switch" id="system-switch"></div><div id="next-goal" class="next-goal"></div></main>\n    <aside id="planet-panel" class="planet-panel" aria-label="Planet management"></aside>\n    <div id="notice" class="game-notice" role="status" aria-live="polite" hidden></div><div id="discovery" class="discovery" role="status" aria-live="polite" hidden></div>\n    <div id="modal" class="modal-backdrop" hidden><section class="modal-window" role="dialog" aria-modal="true" aria-labelledby="modal-title"><header><div><small>CORPORATE COMMAND</small><h2 id="modal-title"></h2></div><button id="modal-close" aria-label="Close panel">×</button></header><div id="modal-body"></div></section></div>`;
@@ -147,8 +151,9 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         return () => {
             const offer = simulation.upgradeOffer(ui.selectedPlanet, ui.selectedDepartment, kind, bulk);
             level.textContent = `LV ${offer.level}${offer.count ? ` → ${offer.nextLevel}` : ""}`;
-            improvement.textContent = kind === "value" ? `${formatMoney(offer.before)} → ${formatMoney(offer.after)} / unit` : kind === "speed" ? `${(offer.before * 60).toFixed(1)} → ${(offer.after * 60).toFixed(1)} units/min` : `${formatNumber(offer.before.capacity)} → ${formatNumber(offer.after.capacity)} cargo / ${offer.before.seconds} → ${offer.after.seconds}s`;
+            improvement.textContent = kind === "value" ? `${unitMoney(offer.before)} → ${unitMoney(offer.after)} / unit` : kind === "speed" ? `${(offer.before * 60).toFixed(1)} → ${(offer.after * 60).toFixed(1)} units/min` : kind === 'engine' ? `${tripTime(offer.before.seconds)} → ${tripTime(offer.after.seconds)} delivery time` : `${formatNumber(offer.before.capacity)} → ${formatNumber(offer.after.capacity)} cargo`;
             potential.textContent = `Potential ${moneyRate(offer.projectedBefore)} → ${moneyRate(offer.projectedAfter)}`;
+            potential.hidden = true;
             buy.textContent = offer.max ? "MAXIMUM" : offer.count ? `+${offer.count}  /  ${formatMoney(offer.cost)}` : "More funds needed";
             buy.disabled = !offer.canBuy;
         };
@@ -190,16 +195,23 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
             }), "buy-button planet-unlock");
             panel.append(unlock);
             refreshPanel = () => {
-                unlock.textContent = simulation.canAccess(id) ? `Establish ${config.name} / ${formatMoney(config.cost)}` : "Research CURVATURE PROPULSION";
-                unlock.disabled = !simulation.canAccess(id) || simulation.money < config.cost;
+                const offer = simulation.planetOffer(id);
+                unlock.textContent = offer.requirement ? `Next: ${offer.requirement}` : `Establish ${config.name} / ${formatMoney(offer.cost)}`;
+                unlock.disabled = !offer.canBuy;
             };
             refreshPanel();
             return;
         }
         const summary = el("div", "planet-summary"), actual = stat("DELIVERED / SEC", "$0"), projected = stat("POTENTIAL EXPORT", "$0"), waiting = stat("WAITING", "0"), transit = stat("IN TRANSIT", "0");
-        summary.append(actual, projected, waiting, transit);
+        summary.append(actual, waiting);
         panel.append(summary);
+        const statistics = el('details', 'production-details'), detailStats = el('div', 'planet-summary');
+        detailStats.append(projected, transit);
+        statistics.append(el('summary', '', 'Production & shipping details'), detailStats,
+            el('p', 'panel-note', 'Potential assumes steady production and available cargo. Only delivered goods pay cash.'));
+        panel.append(statistics);
         const tabs = el("div", "department-tabs");
+        const tabEntries = [];
         panel.append(tabs);
         for (const type of config.departments) {
             const d = departmentById[type], tab = button(d.name, (() => {
@@ -208,6 +220,7 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
             }), `${type === ui.selectedDepartment ? "selected " : ""}${planet.departments[type].owned ? "" : "locked"}`);
             tab.setAttribute("aria-pressed", String(type === ui.selectedDepartment));
             tabs.append(tab);
+            tabEntries.push([type, tab]);
         }
         const type = ui.selectedDepartment, d = planet.departments[type];
         const controls = el("div", "department-controls");
@@ -226,9 +239,9 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
             controls.append(buy);
             refreshPanel = () => {
                 updateSummary();
-                const cost = simulation.departmentCost(id, type);
-                buy.textContent = `Open ${cleanType(type)} / ${formatMoney(cost)}`;
-                buy.disabled = simulation.money < cost;
+                const offer = simulation.departmentOffer(id, type);
+                buy.textContent = offer.requirement ? `Next: ${offer.requirement}` : `Open ${cleanType(type)} / ${formatMoney(offer.cost)}`;
+                buy.disabled = !offer.canBuy;
             };
         } else {
             const hero = el("article", "product-hero"), productImage = el("img"), details = el("div", "product-copy"), productName = el("h3"), value = el("strong", "product-value"), description = el("p"), artTag = el("small", "art-source");
@@ -240,21 +253,40 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
             progress.append(level, track, next);
             controls.append(progress);
             const batch = el("div", "bulk-controls");
+            const batchButtons = [];
+            if (d.value < 25 && ![1, 10].includes(bulk)) bulk = 1;
             for (const amount of [ 1, 10, 100, "max" ]) {
                 const b = button(amount === "max" ? "MAX" : `×${amount}`, (() => {
                     bulk = amount;
                     renderPanel();
                 }), bulk === amount ? "selected" : "");
                 batch.append(b);
+                batchButtons.push([amount, b]);
             }
             controls.append(batch);
             const upgrades = el("div", "upgrade-pair");
             controls.append(upgrades);
             const valueRefresh = attachUpgrade(upgrades, "value", "Product value"), speedRefresh = attachUpgrade(upgrades, "speed", "Production speed");
-            const transportHeading = el("div", "transport-heading");
+            const breakthrough = el('article', 'upgrade-unit'), breakthroughName = el('strong'), breakthroughCopy = el('p', 'panel-note');
+            const breakthroughBuy = button('', () => {
+                const offer = simulation.breakthroughOffer(id, type);
+                if (simulation.buyBreakthrough(id, type)) {
+                    changed();
+                    notify(`${cleanType(type)}: ${offer.name} — ×${offer.multiplier} product value.`);
+                }
+            }, 'buy-button');
+            breakthrough.append(breakthroughName, breakthroughCopy, breakthroughBuy);
+            controls.append(breakthrough);
+            const logistics = el('div', 'logistics-controls'), transportHeading = el("div", "transport-heading");
             transportHeading.append(el("strong", "", "AUTOMATIC TRANSPORT"), el("small", "", "Shared by this planet’s departments"));
-            controls.append(transportHeading);
-            const transportRefresh = attachUpgrade(controls, "transport", "Cargo fleet");
+            logistics.append(transportHeading);
+            controls.append(logistics);
+            const transportRefresh = attachUpgrade(logistics, "transport", "Cargo fleet");
+            const engines = el('details', 'engine-controls');
+            engines.append(el('summary', '', 'Ship engines'));
+            logistics.append(engines);
+            const engineRefresh = attachUpgrade(engines, 'engine', 'Engine speed');
+            engines.append(el('p', 'panel-note', 'Engines reduce delivery time and improve fleet turnaround. Upgrades continue to level 200.'));
             let lastProduct = "";
             refreshPanel = () => {
                 updateSummary();
@@ -265,9 +297,9 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
                     productImage.alt = product.name;
                     productName.textContent = product.name;
                     description.textContent = product.description;
-                    artTag.textContent = hasNewArt(product) ? "ILLUSTRATED COLLECTION / PNG" : "RETAINED ILLUSTRATION / NEW ART PASS PENDING";
+                    artTag.textContent = productArtLabel(product);
                 }
-                value.textContent = `${formatMoney(product.price)} / unit`;
+                value.textContent = `${unitMoney(product.price)} / unit`;
                 level.textContent = p.next ? `Lv ${d.value} / ${p.next.unlockLevel} · Next discovery` : `Lv ${d.value} · Collection complete`;
                 fill.style.width = `${p.fraction * 100}%`;
                 track.setAttribute("role", "progressbar");
@@ -278,10 +310,23 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
                 valueRefresh();
                 speedRefresh();
                 transportRefresh();
+                engineRefresh();
+                logistics.hidden = !simulation.logisticsVisible(id);
+                engines.hidden = planet.transport < 3 && planet.engine === 1;
+                for (const [amount, b] of batchButtons) b.hidden = d.value < 25 && [100, 'max'].includes(amount);
+                const offer = simulation.breakthroughOffer(id, type);
+                breakthrough.hidden = offer.max || d.value < 25 && d.mastery === 0;
+                if (!offer.max) {
+                    breakthroughName.textContent = offer.name;
+                    breakthroughCopy.textContent = offer.requirement || `Breakthrough: ×${offer.multiplier} value for every new ${cleanType(type)} product.`;
+                    breakthroughBuy.hidden = !offer.available;
+                    breakthroughBuy.textContent = `Unlock breakthrough / ${formatMoney(offer.cost)}`;
+                    breakthroughBuy.disabled = !offer.canBuy;
+                }
             };
         }
-        panel.append(el("p", "panel-note", "Potential assumes steady production and current cargo capacity. Only deliveries pay cash."));
         function updateSummary() {
+            for (const [type, tab] of tabEntries) tab.hidden = !simulation.departmentVisible(id, type);
             const r = simulation.report(id);
             actual.querySelector("strong").textContent = moneyRate(r.deliveredRate);
             projected.querySelector("strong").textContent = moneyRate(r.projected);
@@ -309,7 +354,7 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
     }
     function showModal(title) {
         stopHolds();
-        modalFocus = document.activeElement;
+        if (modal.hidden) modalFocus = document.activeElement;
         get("modal-title").textContent = title;
         body.replaceChildren();
         modal.hidden = false;
@@ -411,8 +456,9 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
     function openCollection(type) {
         showModal(`${cleanType(type)} / Product collection`);
         const catalog = departmentById[type].catalog;
-        const note = el("p", "panel-note", "Discoveries are retained across galaxy prestige. Seven illustrations establish the new PNG art standard; remaining items use retained artwork.");
+        const note = el("p", "panel-note", "Discoveries are retained across galaxy prestige. Six products have a new semi-flat art pilot; other artwork is retained pending review.");
         body.append(note);
+        body.append(button("Compare new product art", openArtPreview, "art-preview-open"));
         const grid = el("div", "collection-grid");
         body.append(grid);
         const owned = new Set(simulation.discoveries), current = ui.selectedPlanet ? simulation.product(ui.selectedPlanet, type) : null;
@@ -424,6 +470,10 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
             if (product.id === current?.id) card.classList.add("current");
             grid.append(card);
         }
+    }
+    function openArtPreview() {
+        showModal("Product art / Semi-flat reference set");
+        createArtPreview(body);
     }
     function openPrestige() {
         showModal("Galaxy charter");
@@ -502,12 +552,14 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
             savePrefs();
         }));
         const actions = el("div", "data-actions");
+        actions.append(button("Product art preview", openArtPreview, "art-preview-open"));
         actions.append(button("Export corporation", (() => download(captureCosmicSave(simulation), "cosmic-corporation.json"))));
         const file = el("input");
         file.type = "file";
         file.accept = ".json,application/json";
         file.hidden = true;
         actions.append(button("Import save file", (() => file.click())), file);
+        actions.append(button("Reset progress", showReset));
         body.append(actions);
         file.addEventListener("change", (async () => {
             try {
@@ -535,6 +587,28 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
             body.append(old);
         }
         body.append(button("Galaxy charter / Prestige ›", openPrestige));
+    }
+    function showReset() {
+        showModal("Reset all progress?");
+        body.append(el("p", "panel-note", "This clears your money, worlds, upgrades, research, discoveries and permanent charters. Start again with $25 and Fresh Picks level 1 on Venus. Sound and effects settings are kept."));
+        const actions = el("div", "data-actions");
+        actions.append(button("Cancel", openData));
+        actions.append(button("Export backup", (() => download(captureCosmicSave(simulation), "cosmic-corporation-backup.json"))));
+        actions.append(button("Confirm reset", (() => {
+            try {
+                onReset();
+                clearTimeout(revealTimer);
+                revealAnimation?.cancel();
+                get("discovery").hidden = true;
+                ui.system = "sol";
+                selectPlanet("venus");
+                closeModal();
+                notify("Progress reset. Starting fresh with $25.");
+            } catch (error) {
+                notify(`Progress could not be reset: ${error.message}`, true);
+            }
+        }), "buy-button"));
+        body.append(actions);
     }
     function showImport(data) {
         const valid = validateCosmicSave(data);
@@ -634,6 +708,7 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         get("income").textContent = moneyRate(simulation.deliveredRate());
         const nextResearch = research.filter((r => simulation.researchOffer(r.id).available)).sort(((a, b) => a.cost - b.cost))[0];
         const researchButton = get("research-open");
+        researchButton.hidden = !simulation.researchVisible();
         researchButton.style.setProperty("--funded", `${nextResearch ? Math.min(100, simulation.money / nextResearch.cost * 100) : 100}%`);
         researchButton.title = nextResearch ? `Next research: ${nextResearch.name} / ${formatMoney(nextResearch.cost)} / ${Math.min(100, Math.floor(simulation.money / nextResearch.cost * 100))}% funded` : "All currently available research completed";
         if (lastCash !== simulation.money) {
@@ -649,9 +724,8 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
             cashFrame = requestAnimationFrame(draw);
             get("cash").setAttribute("aria-label", `Available cash ${formatMoney(target)}`);
         }
-        const first = simulation.product("venus", "fruit"), p = simulation.progress("venus", "fruit"), goal = get("next-goal");
-        const nextWorld = planets.find((p => simulation.canAccess(p.id) && !simulation.planets[p.id].owned));
-        goal.textContent = nextWorld && simulation.money >= nextWorld.cost ? `NEXT WORLD  /  ${nextWorld.name} is ready to establish →` : p.next ? `NEXT DISCOVERY  /  Fresh Picks Lv ${p.next.unlockLevel} →` : `${first.name} / Explore another department →`;
+        get('next-goal').textContent = `NEXT GOAL / ${simulation.nextGoal().text} →`;
+        get('system-switch').hidden = !simulation.planets.mars.owned && !simulation.researched.includes('curvature');
         refreshPanel();
         if (!modal.hidden) refreshModal();
         for (const b of get("system-switch").children) {
@@ -661,13 +735,18 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         for (const b of get("planet-shortcuts").children) {
             const id = b.dataset.planet;
             b.classList.toggle("selected", id === ui.selectedPlanet);
-            b.hidden = planetById[id].system !== ui.system;
-            b.classList.toggle("affordable", !simulation.planets[id].owned && simulation.money >= planetById[id].cost);
+            b.hidden = planetById[id].system !== ui.system || id === 'europa' && !simulation.planets.mars.owned && !simulation.planets.europa.owned;
+            b.classList.toggle("affordable", simulation.planetOffer(id).canBuy);
         }
     }
     get("next-goal").addEventListener("click", (() => {
-        const p = planets.find((p => simulation.canAccess(p.id) && !simulation.planets[p.id].owned && simulation.money >= p.cost));
-        selectPlanet(p?.id ?? "venus");
+        const goal = simulation.nextGoal();
+        if (goal.kind === 'research') { openResearch(); return; }
+        selectPlanet(goal.planetId);
+        if (goal.department) {
+            ui.selectedDepartment = goal.department;
+            renderPanel();
+        }
     }));
     get("next-goal").setAttribute("role", "button");
     get("next-goal").tabIndex = 0;

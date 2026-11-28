@@ -1,0 +1,18 @@
+{
+  "checked": 196,
+  "target": 350,
+  "checks": [
+    "unique known product IDs",
+    "PNG / RGBA / 512 x 512",
+    "genuine alpha 0..255",
+    "410 px visible framing",
+    "unique image file hashes"
+  ],
+  "reviewSheets": [
+    "fruit-review.png",
+    "meat-review.png",
+    "bakery-review.png",
+    "beverage-review.png",
+    "footwear-review.png"
+  ]
+}

@@ -38,6 +38,27 @@ try {
     await reloadWithSave(null);
     result.initial = await evaluate(`({title:document.title,canvas:!!document.querySelector('canvas'),cash:document.querySelector('#cash')?.textContent,product:document.querySelector('.product-copy h3')?.textContent,overflow:document.documentElement.scrollWidth>innerWidth})`);
     await screenshot('cosmic-desktop');
+    if(process.env.COSMIC_QA_ART){
+        await click('#data-open');await click('.art-preview-open');await waitFor(`Array.from(document.querySelectorAll('.art-preview-item img')).every(i=>i.complete&&i.naturalWidth===512)`);
+        result.artPreview=await evaluate(`({images:document.querySelectorAll('.art-preview-item img').length,large:Array.from(document.querySelectorAll('.art-preview-row')[0].querySelectorAll('img')).map(i=>i.width),small:Array.from(document.querySelectorAll('.art-preview-row')[1].querySelectorAll('img')).map(i=>i.width),background:document.querySelector('.art-style-preview').dataset.background})`);
+        await screenshot('art-preview-navy');await click('.art-preview-tools [data-background="light"]');await screenshot('art-preview-light');
+        await click('.art-preview-tools [data-background="checker"]');await screenshot('art-preview-transparency');await click('#modal-close');
+        await click('.discovery-progress button');await pause(200);await screenshot('art-collection');
+        result.collection=await evaluate(`({count:document.querySelectorAll('.collection-item').length,apple:document.querySelector('.collection-item img').getAttribute('src'),locked:document.querySelectorAll('.collection-item.unknown').length})`);await click('#modal-close');
+        result.panels=[];
+        for(const [id,planet,department] of [['apple','venus','fruit'],['pineapple','venus','fruit'],['croissant','venus','bakery'],['beef-steak','mars','meat'],['running-shoes','europa','footwear'],['crystal-dragon-fruit','venus','fruit']]){
+            const fixture=await evaluate(`(async()=>{const {CosmicSimulation}=await import('/src/cosmic/simulation.js');const {captureCosmicSave}=await import('/src/cosmic/save.js');const {departmentById}=await import('/src/cosmic/data.js');const s=new CosmicSimulation();s.money=1e30;s.buyPlanet('${planet}');s.buyDepartment('${planet}','${department}');const p=departmentById['${department}'].catalog.find(p=>p.id==='${id}');s.planets['${planet}'].departments['${department}'].value=p.unlockLevel;s.remember('${department}',p.id);return captureCosmicSave(s);})()`);
+            await reloadWithSave(fixture);await click(`[data-planet="${planet}"]`);
+            await evaluate(`Array.from(document.querySelectorAll('.department-tabs button')).find(b=>b.textContent===${JSON.stringify({fruit:'Fresh Picks',bakery:'Golden Crust',meat:'Primal Cuts',footwear:'Sole Society'}[department])}).click()`);
+            await waitFor(`document.querySelector('.product-hero img').complete`);await screenshot(`panel-${id}`);
+            const panel=await evaluate(`({name:document.querySelector('.product-copy h3').textContent,src:document.querySelector('.product-hero img').getAttribute('src'),width:document.querySelector('.product-hero img').naturalWidth,label:document.querySelector('.art-source').textContent})`);
+            assert.match(panel.src,new RegExp('products-v2/'+id+'\\.png$'));assert.equal(panel.width,512);result.panels.push(panel);
+        }
+        await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});await pause(300);await click('#data-open');await click('.art-preview-open');await screenshot('art-preview-mobile');
+        result.mobile=await evaluate(`({width:innerWidth,pageOverflow:document.documentElement.scrollWidth>innerWidth,modalScroll:document.querySelector('#modal-body').scrollWidth>document.querySelector('#modal-body').clientWidth})`);
+        assert.equal(result.artPreview.images,12);assert.deepEqual(result.artPreview.large,[160,160,160,160,160,160]);assert.deepEqual(result.artPreview.small,[64,64,64,64,64,64]);assert.equal(result.collection.count,50);assert.equal(result.collection.locked,49);assert.equal(result.mobile.width,390);assert.equal(result.mobile.pageOverflow,false);assert.deepEqual(errors,[]);
+        console.log(JSON.stringify({...result,errors},null,2));ws.close();await fetch(`http://localhost:9223/json/close/${page.id}`);process.exit(0);
+    }
     // Click the observed Earth center in the actual Phaser canvas.
     await send('Input.dispatchMouseEvent',{type:'mousePressed',x:515,y:458,button:'left',clickCount:1});await send('Input.dispatchMouseEvent',{type:'mouseReleased',x:515,y:458,button:'left',clickCount:1});
     result.canvasSelection=await evaluate(`document.querySelector('#planet-panel h2').textContent`);await click('[data-planet="venus"]');

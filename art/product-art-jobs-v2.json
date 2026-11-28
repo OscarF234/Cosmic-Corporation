@@ -1,0 +1,3152 @@
+[
+  {
+    "id": "apple",
+    "name": "Apple",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "apple",
+    "color": "#ed7168",
+    "index": 0
+  },
+  {
+    "id": "banana",
+    "name": "Banana",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "banana",
+    "color": "#f5ce61",
+    "index": 1
+  },
+  {
+    "id": "orange",
+    "name": "Orange",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "orange",
+    "color": "#f6a052",
+    "index": 2
+  },
+  {
+    "id": "strawberry",
+    "name": "Strawberry",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "strawberry",
+    "color": "#ef7184",
+    "index": 3
+  },
+  {
+    "id": "blueberry",
+    "name": "Blueberry",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "berry",
+    "color": "#7897d6",
+    "index": 4
+  },
+  {
+    "id": "watermelon",
+    "name": "Watermelon",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "melon",
+    "color": "#ef7b88",
+    "index": 5
+  },
+  {
+    "id": "pineapple",
+    "name": "Pineapple",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "pineapple",
+    "color": "#edc76b",
+    "index": 6
+  },
+  {
+    "id": "mango",
+    "name": "Mango",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "mango",
+    "color": "#f5b65c",
+    "index": 7
+  },
+  {
+    "id": "cherry",
+    "name": "Cherry",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "cherry",
+    "color": "#d8667e",
+    "index": 8
+  },
+  {
+    "id": "peach",
+    "name": "Peach",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "peach",
+    "color": "#f4a28d",
+    "index": 9
+  },
+  {
+    "id": "kiwi",
+    "name": "Kiwi",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "kiwi",
+    "color": "#a4cb74",
+    "index": 10
+  },
+  {
+    "id": "grape",
+    "name": "Grape",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "grape",
+    "color": "#a48bd0",
+    "index": 11
+  },
+  {
+    "id": "dragon-fruit",
+    "name": "Dragon Fruit",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "dragon",
+    "color": "#ed8cba",
+    "index": 12
+  },
+  {
+    "id": "pomegranate",
+    "name": "Pomegranate",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "pomegranate",
+    "color": "#d66c81",
+    "index": 13
+  },
+  {
+    "id": "starfruit",
+    "name": "Starfruit",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "star",
+    "color": "#e6ce68",
+    "index": 14
+  },
+  {
+    "id": "passion-fruit",
+    "name": "Passion Fruit",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "passion",
+    "color": "#b68bc8",
+    "index": 15
+  },
+  {
+    "id": "lychee",
+    "name": "Lychee",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "lychee",
+    "color": "#ecb1b8",
+    "index": 16
+  },
+  {
+    "id": "durian",
+    "name": "Durian",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "durian",
+    "color": "#b6c879",
+    "index": 17
+  },
+  {
+    "id": "golden-apple",
+    "name": "Golden Apple",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "apple",
+    "color": "#edc76b",
+    "index": 18
+  },
+  {
+    "id": "ruby-cherry",
+    "name": "Ruby Cherry",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "cherry",
+    "color": "#d9577a",
+    "index": 19
+  },
+  {
+    "id": "crystal-grape",
+    "name": "Crystal Grape",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "grape",
+    "color": "#9ed5dd",
+    "index": 20
+  },
+  {
+    "id": "rainbow-melon",
+    "name": "Rainbow Melon",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "melon",
+    "color": "#c7a0e2",
+    "index": 21
+  },
+  {
+    "id": "frostberry",
+    "name": "Frostberry",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "berry",
+    "color": "#9dd9eb",
+    "index": 22
+  },
+  {
+    "id": "honey-peach",
+    "name": "Honey Peach",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "peach",
+    "color": "#edc476",
+    "index": 23
+  },
+  {
+    "id": "moonberry",
+    "name": "Moonberry",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "berry",
+    "color": "#b6b3e7",
+    "index": 24
+  },
+  {
+    "id": "sunfruit",
+    "name": "Sunfruit",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "orange",
+    "color": "#f4cd6a",
+    "index": 25
+  },
+  {
+    "id": "silver-pear",
+    "name": "Silver Pear",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "pear",
+    "color": "#b9d0d5",
+    "index": 26
+  },
+  {
+    "id": "giant-strawberry",
+    "name": "Giant Strawberry",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "strawberry",
+    "color": "#ef7985",
+    "index": 27
+  },
+  {
+    "id": "emerald-kiwi",
+    "name": "Emerald Kiwi",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "kiwi",
+    "color": "#6cc7a2",
+    "index": 28
+  },
+  {
+    "id": "royal-pineapple",
+    "name": "Royal Pineapple",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "pineapple",
+    "color": "#d7aeeb",
+    "index": 29
+  },
+  {
+    "id": "electric-lemon",
+    "name": "Electric Lemon",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "lemon",
+    "color": "#f5df69",
+    "index": 30
+  },
+  {
+    "id": "bubblegum-grape",
+    "name": "Bubblegum Grape",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "grape",
+    "color": "#e9a4d2",
+    "index": 31
+  },
+  {
+    "id": "glowing-raspberry",
+    "name": "Glowing Raspberry",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "berry",
+    "color": "#eb80b3",
+    "index": 32
+  },
+  {
+    "id": "cotton-candy-melon",
+    "name": "Cotton Candy Melon",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "melon",
+    "color": "#ecb3dd",
+    "index": 33
+  },
+  {
+    "id": "jelly-orange",
+    "name": "Jelly Orange",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "orange",
+    "color": "#f5ae76",
+    "index": 34
+  },
+  {
+    "id": "cloudberry",
+    "name": "Cloudberry",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "berry",
+    "color": "#c5dce9",
+    "index": 35
+  },
+  {
+    "id": "mystery-mango",
+    "name": "Mystery Mango",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "mango",
+    "color": "#bb9cdc",
+    "index": 36
+  },
+  {
+    "id": "prism-apple",
+    "name": "Prism Apple",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "apple",
+    "color": "#9dcfc6",
+    "index": 37
+  },
+  {
+    "id": "sparkling-peach",
+    "name": "Sparkling Peach",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "peach",
+    "color": "#f4b6b0",
+    "index": 38
+  },
+  {
+    "id": "midnight-plum",
+    "name": "Midnight Plum",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "peach",
+    "color": "#8f83bc",
+    "index": 39
+  },
+  {
+    "id": "floating-banana",
+    "name": "Floating Banana",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "banana",
+    "color": "#e9d68d",
+    "index": 40
+  },
+  {
+    "id": "starlight-strawberry",
+    "name": "Starlight Strawberry",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "strawberry",
+    "color": "#c2a6e4",
+    "index": 41
+  },
+  {
+    "id": "phoenix-peach",
+    "name": "Phoenix Peach",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "peach",
+    "color": "#f39c70",
+    "index": 42
+  },
+  {
+    "id": "aurora-berry",
+    "name": "Aurora Berry",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "berry",
+    "color": "#91d4c0",
+    "index": 43
+  },
+  {
+    "id": "crystal-dragon-fruit",
+    "name": "Crystal Dragon Fruit",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "dragon",
+    "color": "#b3c8ec",
+    "index": 44
+  },
+  {
+    "id": "lunar-lychee",
+    "name": "Lunar Lychee",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "lychee",
+    "color": "#d8d5ed",
+    "index": 45
+  },
+  {
+    "id": "meteor-melon",
+    "name": "Meteor Melon",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "melon",
+    "color": "#edaa86",
+    "index": 46
+  },
+  {
+    "id": "enchanted-fig",
+    "name": "Enchanted Fig",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "pear",
+    "color": "#bb91c8",
+    "index": 47
+  },
+  {
+    "id": "dreamfruit",
+    "name": "Dreamfruit",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "star",
+    "color": "#c8b5ed",
+    "index": 48
+  },
+  {
+    "id": "celestial-cherry",
+    "name": "Celestial Cherry",
+    "department": "fruit",
+    "departmentName": "Fresh Picks",
+    "shape": "cherry",
+    "color": "#a2b6eb",
+    "index": 49
+  },
+  {
+    "id": "chicken-breast",
+    "name": "Chicken Breast",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "fillet",
+    "color": "#efb4a7",
+    "index": 0
+  },
+  {
+    "id": "pork-chop",
+    "name": "Pork Chop",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "chop",
+    "color": "#e59c9e",
+    "index": 1
+  },
+  {
+    "id": "ground-beef",
+    "name": "Ground Beef",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "ground",
+    "color": "#d97d88",
+    "index": 2
+  },
+  {
+    "id": "bacon",
+    "name": "Bacon",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "bacon",
+    "color": "#e59b90",
+    "index": 3
+  },
+  {
+    "id": "turkey",
+    "name": "Turkey",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "roast",
+    "color": "#d69a69",
+    "index": 4
+  },
+  {
+    "id": "beef-steak",
+    "name": "Beef Steak",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "steak",
+    "color": "#d67b85",
+    "index": 5
+  },
+  {
+    "id": "lamb-chop",
+    "name": "Lamb Chop",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "chop",
+    "color": "#e7a3a4",
+    "index": 6
+  },
+  {
+    "id": "ham",
+    "name": "Ham",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "ham",
+    "color": "#e69da4",
+    "index": 7
+  },
+  {
+    "id": "beef-brisket",
+    "name": "Beef Brisket",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "steak",
+    "color": "#b97675",
+    "index": 8
+  },
+  {
+    "id": "wagyu-beef",
+    "name": "Wagyu Beef",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "steak",
+    "color": "#dc8998",
+    "index": 9
+  },
+  {
+    "id": "duck-breast",
+    "name": "Duck Breast",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "fillet",
+    "color": "#c8858f",
+    "index": 10
+  },
+  {
+    "id": "venison",
+    "name": "Venison",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "steak",
+    "color": "#b87988",
+    "index": 11
+  },
+  {
+    "id": "bison-steak",
+    "name": "Bison Steak",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "steak",
+    "color": "#b97480",
+    "index": 12
+  },
+  {
+    "id": "wild-boar",
+    "name": "Wild Boar",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "ham",
+    "color": "#ba8177",
+    "index": 13
+  },
+  {
+    "id": "rabbit",
+    "name": "Rabbit",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "fillet",
+    "color": "#efb7b4",
+    "index": 14
+  },
+  {
+    "id": "ostrich-steak",
+    "name": "Ostrich Steak",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "steak",
+    "color": "#c57f91",
+    "index": 15
+  },
+  {
+    "id": "alligator-meat",
+    "name": "Alligator Meat",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "fillet",
+    "color": "#b4bd8b",
+    "index": 16
+  },
+  {
+    "id": "kangaroo-steak",
+    "name": "Kangaroo Steak",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "steak",
+    "color": "#c88f89",
+    "index": 17
+  },
+  {
+    "id": "mystery-meat",
+    "name": "Mystery Meat",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "ground",
+    "color": "#b791bc",
+    "index": 18
+  },
+  {
+    "id": "golden-wagyu",
+    "name": "Golden Wagyu",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "steak",
+    "color": "#e4bf71",
+    "index": 19
+  },
+  {
+    "id": "dodo-drumstick",
+    "name": "Dodo Drumstick",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "drumstick",
+    "color": "#dbad86",
+    "index": 20
+  },
+  {
+    "id": "bigfoot-bites",
+    "name": "Bigfoot Bites",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "nuggets",
+    "color": "#bc9275",
+    "index": 21
+  },
+  {
+    "id": "mammoth-steak",
+    "name": "Mammoth Steak",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "steak",
+    "color": "#b5868d",
+    "index": 22
+  },
+  {
+    "id": "sabertooth-steak",
+    "name": "Sabertooth Steak",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "chop",
+    "color": "#dfab82",
+    "index": 23
+  },
+  {
+    "id": "triceratops-ribs",
+    "name": "Triceratops Ribs",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "ribs",
+    "color": "#c9978f",
+    "index": 24
+  },
+  {
+    "id": "velociraptor-nuggets",
+    "name": "Velociraptor Nuggets",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "nuggets",
+    "color": "#dcb16e",
+    "index": 25
+  },
+  {
+    "id": "pterodactyl-wings",
+    "name": "Pterodactyl Wings",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "wings",
+    "color": "#c3a2c3",
+    "index": 26
+  },
+  {
+    "id": "brontosaurus-steak",
+    "name": "Brontosaurus Steak",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "steak",
+    "color": "#aab68b",
+    "index": 27
+  },
+  {
+    "id": "t-rex-steak",
+    "name": "T-Rex Steak",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "steak",
+    "color": "#bf8e82",
+    "index": 28
+  },
+  {
+    "id": "t-rex-ribs",
+    "name": "T-Rex Ribs",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "ribs",
+    "color": "#cf9b8c",
+    "index": 29
+  },
+  {
+    "id": "giant-scorpion",
+    "name": "Giant Scorpion",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "tail",
+    "color": "#d9b47c",
+    "index": 30
+  },
+  {
+    "id": "wyvern-wings",
+    "name": "Wyvern Wings",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "wings",
+    "color": "#a5b7c8",
+    "index": 31
+  },
+  {
+    "id": "griffin-steak",
+    "name": "Griffin Steak",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "steak",
+    "color": "#d5ad80",
+    "index": 32
+  },
+  {
+    "id": "pegasus-steak",
+    "name": "Pegasus Steak",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "steak",
+    "color": "#d7b9d1",
+    "index": 33
+  },
+  {
+    "id": "unicorn-steak",
+    "name": "Unicorn Steak",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "steak",
+    "color": "#d5b4e5",
+    "index": 34
+  },
+  {
+    "id": "minotaur-steak",
+    "name": "Minotaur Steak",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "chop",
+    "color": "#b88d7f",
+    "index": 35
+  },
+  {
+    "id": "basilisk-fillet",
+    "name": "Basilisk Fillet",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "fillet",
+    "color": "#a4c397",
+    "index": 36
+  },
+  {
+    "id": "chimera-chops",
+    "name": "Chimera Chops",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "chop",
+    "color": "#d4a29f",
+    "index": 37
+  },
+  {
+    "id": "phoenix-wings",
+    "name": "Phoenix Wings",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "wings",
+    "color": "#eca370",
+    "index": 38
+  },
+  {
+    "id": "dragon-steak",
+    "name": "Dragon Steak",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "steak",
+    "color": "#dc8f8d",
+    "index": 39
+  },
+  {
+    "id": "hydra-ribs",
+    "name": "Hydra Ribs",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "ribs",
+    "color": "#99bca8",
+    "index": 40
+  },
+  {
+    "id": "kraken-calamari",
+    "name": "Kraken Calamari",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "rings",
+    "color": "#b8a4d7",
+    "index": 41
+  },
+  {
+    "id": "cerberus-steak",
+    "name": "Cerberus Steak",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "steak",
+    "color": "#b69aae",
+    "index": 42
+  },
+  {
+    "id": "thunderbird-wings",
+    "name": "Thunderbird Wings",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "wings",
+    "color": "#c7b57c",
+    "index": 43
+  },
+  {
+    "id": "behemoth-brisket",
+    "name": "Behemoth Brisket",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "steak",
+    "color": "#b18a9c",
+    "index": 44
+  },
+  {
+    "id": "leviathan-fillet",
+    "name": "Leviathan Fillet",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "fillet",
+    "color": "#98bacc",
+    "index": 45
+  },
+  {
+    "id": "fenrir-steak",
+    "name": "Fenrir Steak",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "chop",
+    "color": "#b4b8cb",
+    "index": 46
+  },
+  {
+    "id": "jörmungandr-steak",
+    "name": "Jörmungandr Steak",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "tail",
+    "color": "#99bea9",
+    "index": 47
+  },
+  {
+    "id": "celestial-dragon-steak",
+    "name": "Celestial Dragon Steak",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "steak",
+    "color": "#b5b1df",
+    "index": 48
+  },
+  {
+    "id": "primordial-beast-steak",
+    "name": "Primordial Beast Steak",
+    "department": "meat",
+    "departmentName": "Primal Cuts",
+    "shape": "steak",
+    "color": "#c39ec6",
+    "index": 49
+  },
+  {
+    "id": "white-bread",
+    "name": "White Bread",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "loaf",
+    "color": "#e6b678",
+    "index": 0
+  },
+  {
+    "id": "baguette",
+    "name": "Baguette",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "baguette",
+    "color": "#dba35c",
+    "index": 1
+  },
+  {
+    "id": "dinner-roll",
+    "name": "Dinner Roll",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "roll",
+    "color": "#dfad68",
+    "index": 2
+  },
+  {
+    "id": "bagel",
+    "name": "Bagel",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "bagel",
+    "color": "#c8965f",
+    "index": 3
+  },
+  {
+    "id": "croissant",
+    "name": "Croissant",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "croissant",
+    "color": "#e3b25b",
+    "index": 4
+  },
+  {
+    "id": "breadstick",
+    "name": "Breadstick",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "breadstick",
+    "color": "#d7b078",
+    "index": 5
+  },
+  {
+    "id": "pretzel",
+    "name": "Pretzel",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "pretzel",
+    "color": "#c38b51",
+    "index": 6
+  },
+  {
+    "id": "sourdough-bread",
+    "name": "Sourdough Bread",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "sourdough",
+    "color": "#bd975e",
+    "index": 7
+  },
+  {
+    "id": "garlic-bread",
+    "name": "Garlic Bread",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "garlic",
+    "color": "#d7ba6f",
+    "index": 8
+  },
+  {
+    "id": "cinnamon-roll",
+    "name": "Cinnamon Roll",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "cinnamon",
+    "color": "#d79a70",
+    "index": 9
+  },
+  {
+    "id": "blueberry-muffin",
+    "name": "Blueberry Muffin",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "muffin",
+    "color": "#c4a0c5",
+    "index": 10
+  },
+  {
+    "id": "chocolate-chip-cookie",
+    "name": "Chocolate Chip Cookie",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "cookie",
+    "color": "#d6aa74",
+    "index": 11
+  },
+  {
+    "id": "donut",
+    "name": "Donut",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "donut",
+    "color": "#ec99bb",
+    "index": 12
+  },
+  {
+    "id": "danish-pastry",
+    "name": "Danish Pastry",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "danish",
+    "color": "#dbaa63",
+    "index": 13
+  },
+  {
+    "id": "banana-bread",
+    "name": "Banana Bread",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "banana-loaf",
+    "color": "#bca06b",
+    "index": 14
+  },
+  {
+    "id": "apple-pie",
+    "name": "Apple Pie",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "pie",
+    "color": "#d49c69",
+    "index": 15
+  },
+  {
+    "id": "chocolate-brownie",
+    "name": "Chocolate Brownie",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "brownie",
+    "color": "#886050",
+    "index": 16
+  },
+  {
+    "id": "cheesecake",
+    "name": "Cheesecake",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "cheesecake",
+    "color": "#f2d7a1",
+    "index": 17
+  },
+  {
+    "id": "strawberry-tart",
+    "name": "Strawberry Tart",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "tart",
+    "color": "#e28d9a",
+    "index": 18
+  },
+  {
+    "id": "eclair",
+    "name": "Éclair",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "eclair",
+    "color": "#997059",
+    "index": 19
+  },
+  {
+    "id": "macaron",
+    "name": "Macaron",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "macaron",
+    "color": "#bd9dce",
+    "index": 20
+  },
+  {
+    "id": "cream-puff",
+    "name": "Cream Puff",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "puff",
+    "color": "#eccca1",
+    "index": 21
+  },
+  {
+    "id": "fruit-danish",
+    "name": "Fruit Danish",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "fruit-danish",
+    "color": "#d7a678",
+    "index": 22
+  },
+  {
+    "id": "black-forest-cake",
+    "name": "Black Forest Cake",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "layer-cake",
+    "color": "#8a5c69",
+    "index": 23
+  },
+  {
+    "id": "red-velvet-cake",
+    "name": "Red Velvet Cake",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "layer-cake",
+    "color": "#be6978",
+    "index": 24
+  },
+  {
+    "id": "tiramisu",
+    "name": "Tiramisu",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "tiramisu",
+    "color": "#b18b75",
+    "index": 25
+  },
+  {
+    "id": "baklava",
+    "name": "Baklava",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "baklava",
+    "color": "#cba65f",
+    "index": 26
+  },
+  {
+    "id": "mille-feuille",
+    "name": "Mille-Feuille",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "mille-feuille",
+    "color": "#e0c49a",
+    "index": 27
+  },
+  {
+    "id": "souffle",
+    "name": "Soufflé",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "souffle",
+    "color": "#e6b67c",
+    "index": 28
+  },
+  {
+    "id": "croquembouche",
+    "name": "Croquembouche",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "tower",
+    "color": "#d5ab70",
+    "index": 29
+  },
+  {
+    "id": "rainbow-macaron",
+    "name": "Rainbow Macaron",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "macaron",
+    "color": "#a4c7dc",
+    "index": 30
+  },
+  {
+    "id": "golden-croissant",
+    "name": "Golden Croissant",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "croissant",
+    "color": "#e8c963",
+    "index": 31
+  },
+  {
+    "id": "honeycomb-cake",
+    "name": "Honeycomb Cake",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "honeycomb",
+    "color": "#d6a94d",
+    "index": 32
+  },
+  {
+    "id": "crystal-cookie",
+    "name": "Crystal Cookie",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "cookie",
+    "color": "#9dcad5",
+    "index": 33
+  },
+  {
+    "id": "frosted-mooncake",
+    "name": "Frosted Mooncake",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "mooncake",
+    "color": "#b8b8df",
+    "index": 34
+  },
+  {
+    "id": "starlight-eclair",
+    "name": "Starlight Éclair",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "eclair",
+    "color": "#a5b5db",
+    "index": 35
+  },
+  {
+    "id": "molten-chocolate-tart",
+    "name": "Molten Chocolate Tart",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "lava-tart",
+    "color": "#a36e5c",
+    "index": 36
+  },
+  {
+    "id": "cloud-bread",
+    "name": "Cloud Bread",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "cloud",
+    "color": "#d5e6e5",
+    "index": 37
+  },
+  {
+    "id": "aurora-cupcake",
+    "name": "Aurora Cupcake",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "cupcake",
+    "color": "#a9d7bb",
+    "index": 38
+  },
+  {
+    "id": "meteor-muffin",
+    "name": "Meteor Muffin",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "muffin",
+    "color": "#d59a86",
+    "index": 39
+  },
+  {
+    "id": "prismatic-donut",
+    "name": "Prismatic Donut",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "donut",
+    "color": "#bc9ed8",
+    "index": 40
+  },
+  {
+    "id": "nebula-cheesecake",
+    "name": "Nebula Cheesecake",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "cheesecake",
+    "color": "#bd9acb",
+    "index": 41
+  },
+  {
+    "id": "solar-souffle",
+    "name": "Solar Soufflé",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "souffle",
+    "color": "#edc766",
+    "index": 42
+  },
+  {
+    "id": "galaxy-swiss-roll",
+    "name": "Galaxy Swiss Roll",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "swiss-roll",
+    "color": "#9189bd",
+    "index": 43
+  },
+  {
+    "id": "lunar-layer-cake",
+    "name": "Lunar Layer Cake",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "layer-cake",
+    "color": "#b6c6df",
+    "index": 44
+  },
+  {
+    "id": "comet-croissant",
+    "name": "Comet Croissant",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "croissant",
+    "color": "#deb388",
+    "index": 45
+  },
+  {
+    "id": "starfall-strudel",
+    "name": "Starfall Strudel",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "strudel",
+    "color": "#c1a6ce",
+    "index": 46
+  },
+  {
+    "id": "celestial-macaron",
+    "name": "Celestial Macaron",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "macaron",
+    "color": "#a7c3e2",
+    "index": 47
+  },
+  {
+    "id": "cosmic-crown-cake",
+    "name": "Cosmic Crown Cake",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "crown-cake",
+    "color": "#cf9fb7",
+    "index": 48
+  },
+  {
+    "id": "eclipse-gateau",
+    "name": "Eclipse Gateau",
+    "department": "bakery",
+    "departmentName": "Golden Crust",
+    "shape": "eclipse",
+    "color": "#82748f",
+    "index": 49
+  },
+  {
+    "id": "bottled-water",
+    "name": "Bottled Water",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "bottle",
+    "color": "#8ecbdd",
+    "index": 0
+  },
+  {
+    "id": "apple-juice",
+    "name": "Apple Juice",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "carton",
+    "color": "#e7b460",
+    "index": 1
+  },
+  {
+    "id": "orange-juice",
+    "name": "Orange Juice",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "carton",
+    "color": "#efa04b",
+    "index": 2
+  },
+  {
+    "id": "lemonade",
+    "name": "Lemonade",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "glass",
+    "color": "#f0d36b",
+    "index": 3
+  },
+  {
+    "id": "milk",
+    "name": "Milk",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "carton",
+    "color": "#eee1be",
+    "index": 4
+  },
+  {
+    "id": "chocolate-milk",
+    "name": "Chocolate Milk",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "carton",
+    "color": "#ad7b64",
+    "index": 5
+  },
+  {
+    "id": "iced-tea",
+    "name": "Iced Tea",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "glass",
+    "color": "#bd8657",
+    "index": 6
+  },
+  {
+    "id": "cola",
+    "name": "Cola",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "can",
+    "color": "#d9757b",
+    "index": 7
+  },
+  {
+    "id": "root-beer",
+    "name": "Root Beer",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "bottle",
+    "color": "#ae855b",
+    "index": 8
+  },
+  {
+    "id": "hot-chocolate",
+    "name": "Hot Chocolate",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "mug",
+    "color": "#936955",
+    "index": 9
+  },
+  {
+    "id": "strawberry-smoothie",
+    "name": "Strawberry Smoothie",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "smoothie",
+    "color": "#e596b0",
+    "index": 10
+  },
+  {
+    "id": "mango-smoothie",
+    "name": "Mango Smoothie",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "smoothie",
+    "color": "#efb45e",
+    "index": 11
+  },
+  {
+    "id": "bubble-tea",
+    "name": "Bubble Tea",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "boba",
+    "color": "#b49a84",
+    "index": 12
+  },
+  {
+    "id": "milkshake",
+    "name": "Milkshake",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "shake",
+    "color": "#e6cad1",
+    "index": 13
+  },
+  {
+    "id": "matcha-latte",
+    "name": "Matcha Latte",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "cup",
+    "color": "#9cba77",
+    "index": 14
+  },
+  {
+    "id": "coconut-water",
+    "name": "Coconut Water",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "coconut",
+    "color": "#b2986c",
+    "index": 15
+  },
+  {
+    "id": "sparkling-water",
+    "name": "Sparkling Water",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "bottle",
+    "color": "#afdce0",
+    "index": 16
+  },
+  {
+    "id": "espresso",
+    "name": "Espresso",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "espresso",
+    "color": "#91665c",
+    "index": 17
+  },
+  {
+    "id": "caramel-frappe",
+    "name": "Caramel Frappé",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "shake",
+    "color": "#cca271",
+    "index": 18
+  },
+  {
+    "id": "fresh-fruit-punch",
+    "name": "Fresh Fruit Punch",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "pitcher",
+    "color": "#e38d83",
+    "index": 19
+  },
+  {
+    "id": "premium-mineral-water",
+    "name": "Premium Mineral Water",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "bottle",
+    "color": "#aad0cf",
+    "index": 20
+  },
+  {
+    "id": "dragon-fruit-smoothie",
+    "name": "Dragon Fruit Smoothie",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "smoothie",
+    "color": "#da81b4",
+    "index": 21
+  },
+  {
+    "id": "rose-lemonade",
+    "name": "Rose Lemonade",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "glass",
+    "color": "#e6a7b7",
+    "index": 22
+  },
+  {
+    "id": "lavender-tea",
+    "name": "Lavender Tea",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "teacup",
+    "color": "#b5a0cf",
+    "index": 23
+  },
+  {
+    "id": "honeydew-milk-tea",
+    "name": "Honeydew Milk Tea",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "boba",
+    "color": "#bbd18d",
+    "index": 24
+  },
+  {
+    "id": "golden-latte",
+    "name": "Golden Latte",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "cup",
+    "color": "#e2c26b",
+    "index": 25
+  },
+  {
+    "id": "rainbow-slushie",
+    "name": "Rainbow Slushie",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "slush",
+    "color": "#d99dc9",
+    "index": 26
+  },
+  {
+    "id": "crystal-clear-soda",
+    "name": "Crystal Clear Soda",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "glass",
+    "color": "#bce0ea",
+    "index": 27
+  },
+  {
+    "id": "glittering-lemonade",
+    "name": "Glittering Lemonade",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "pitcher",
+    "color": "#e6cf83",
+    "index": 28
+  },
+  {
+    "id": "tropical-nectar",
+    "name": "Tropical Nectar",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "flask",
+    "color": "#eab26e",
+    "index": 29
+  },
+  {
+    "id": "blueberry-fizz",
+    "name": "Blueberry Fizz",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "can",
+    "color": "#9596d4",
+    "index": 30
+  },
+  {
+    "id": "electric-lime-soda",
+    "name": "Electric Lime Soda",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "can",
+    "color": "#b6d96d",
+    "index": 31
+  },
+  {
+    "id": "cotton-candy-shake",
+    "name": "Cotton Candy Shake",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "shake",
+    "color": "#c5b2df",
+    "index": 32
+  },
+  {
+    "id": "ruby-pomegranate-juice",
+    "name": "Ruby Pomegranate Juice",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "bottle",
+    "color": "#c66c8d",
+    "index": 33
+  },
+  {
+    "id": "midnight-mocha",
+    "name": "Midnight Mocha",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "mug",
+    "color": "#8b7aab",
+    "index": 34
+  },
+  {
+    "id": "starlight-soda",
+    "name": "Starlight Soda",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "bottle",
+    "color": "#9bbde4",
+    "index": 35
+  },
+  {
+    "id": "moonberry-smoothie",
+    "name": "Moonberry Smoothie",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "smoothie",
+    "color": "#a49acb",
+    "index": 36
+  },
+  {
+    "id": "aurora-tea",
+    "name": "Aurora Tea",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "teacup",
+    "color": "#8dc7b4",
+    "index": 37
+  },
+  {
+    "id": "liquid-sunshine",
+    "name": "Liquid Sunshine",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "flask",
+    "color": "#ebc55e",
+    "index": 38
+  },
+  {
+    "id": "frostfire-slush",
+    "name": "Frostfire Slush",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "slush",
+    "color": "#85c9dd",
+    "index": 39
+  },
+  {
+    "id": "cloud-nine-latte",
+    "name": "Cloud Nine Latte",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "cup",
+    "color": "#d6d9e5",
+    "index": 40
+  },
+  {
+    "id": "meteor-milkshake",
+    "name": "Meteor Milkshake",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "shake",
+    "color": "#c391a5",
+    "index": 41
+  },
+  {
+    "id": "nebula-nectar",
+    "name": "Nebula Nectar",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "flask",
+    "color": "#b191ce",
+    "index": 42
+  },
+  {
+    "id": "lunar-lemonade",
+    "name": "Lunar Lemonade",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "pitcher",
+    "color": "#c9d59a",
+    "index": 43
+  },
+  {
+    "id": "comet-cola",
+    "name": "Comet Cola",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "can",
+    "color": "#aa8dd6",
+    "index": 44
+  },
+  {
+    "id": "prismatic-punch",
+    "name": "Prismatic Punch",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "pitcher",
+    "color": "#9ac9cf",
+    "index": 45
+  },
+  {
+    "id": "solar-flare-soda",
+    "name": "Solar Flare Soda",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "bottle",
+    "color": "#eea36c",
+    "index": 46
+  },
+  {
+    "id": "eclipse-espresso",
+    "name": "Eclipse Espresso",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "espresso",
+    "color": "#8c84b3",
+    "index": 47
+  },
+  {
+    "id": "celestial-smoothie",
+    "name": "Celestial Smoothie",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "smoothie",
+    "color": "#a9bfe5",
+    "index": 48
+  },
+  {
+    "id": "galactic-elixir",
+    "name": "Galactic Elixir",
+    "department": "beverage",
+    "departmentName": "Cosmic Sips",
+    "shape": "flask",
+    "color": "#b88ac6",
+    "index": 49
+  },
+  {
+    "id": "potato-chips",
+    "name": "Potato Chips",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "chips",
+    "color": "#e6bd70",
+    "index": 0
+  },
+  {
+    "id": "salted-pretzels",
+    "name": "Salted Pretzels",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "pretzels",
+    "color": "#c99862",
+    "index": 1
+  },
+  {
+    "id": "butter-popcorn",
+    "name": "Butter Popcorn",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "popcorn",
+    "color": "#efda99",
+    "index": 2
+  },
+  {
+    "id": "cheese-puffs",
+    "name": "Cheese Puffs",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "puffs",
+    "color": "#efa75c",
+    "index": 3
+  },
+  {
+    "id": "tortilla-chips",
+    "name": "Tortilla Chips",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "triangles",
+    "color": "#ddb864",
+    "index": 4
+  },
+  {
+    "id": "trail-mix",
+    "name": "Trail Mix",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "mix",
+    "color": "#ae926d",
+    "index": 5
+  },
+  {
+    "id": "rice-crackers",
+    "name": "Rice Crackers",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "crackers",
+    "color": "#e8cfa2",
+    "index": 6
+  },
+  {
+    "id": "granola-bar",
+    "name": "Granola Bar",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "bar",
+    "color": "#c1a577",
+    "index": 7
+  },
+  {
+    "id": "nachos",
+    "name": "Nachos",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "nachos",
+    "color": "#edb65b",
+    "index": 8
+  },
+  {
+    "id": "caramel-popcorn",
+    "name": "Caramel Popcorn",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "popcorn",
+    "color": "#c99562",
+    "index": 9
+  },
+  {
+    "id": "chocolate-bar",
+    "name": "Chocolate Bar",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "chocolate",
+    "color": "#926858",
+    "index": 10
+  },
+  {
+    "id": "gummy-bears",
+    "name": "Gummy Bears",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "bears",
+    "color": "#df8c9b",
+    "index": 11
+  },
+  {
+    "id": "marshmallows",
+    "name": "Marshmallows",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "marshmallows",
+    "color": "#ecdadb",
+    "index": 12
+  },
+  {
+    "id": "peanut-brittle",
+    "name": "Peanut Brittle",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "brittle",
+    "color": "#d1a566",
+    "index": 13
+  },
+  {
+    "id": "sour-gummies",
+    "name": "Sour Gummies",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "worms",
+    "color": "#bdce7b",
+    "index": 14
+  },
+  {
+    "id": "jelly-beans",
+    "name": "Jelly Beans",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "beans",
+    "color": "#c592c2",
+    "index": 15
+  },
+  {
+    "id": "chocolate-truffles",
+    "name": "Chocolate Truffles",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "truffles",
+    "color": "#9e746a",
+    "index": 16
+  },
+  {
+    "id": "churros",
+    "name": "Churros",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "sticks",
+    "color": "#d8af76",
+    "index": 17
+  },
+  {
+    "id": "candied-almonds",
+    "name": "Candied Almonds",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "almonds",
+    "color": "#c09269",
+    "index": 18
+  },
+  {
+    "id": "wasabi-peas",
+    "name": "Wasabi Peas",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "peas",
+    "color": "#9fc47e",
+    "index": 19
+  },
+  {
+    "id": "spicy-corn-chips",
+    "name": "Spicy Corn Chips",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "triangles",
+    "color": "#d88e5c",
+    "index": 20
+  },
+  {
+    "id": "freeze-dried-strawberries",
+    "name": "Freeze-Dried Strawberries",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "berries",
+    "color": "#dc8c9d",
+    "index": 21
+  },
+  {
+    "id": "matcha-wafer-sticks",
+    "name": "Matcha Wafer Sticks",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "wafers",
+    "color": "#a8bc82",
+    "index": 22
+  },
+  {
+    "id": "honeycomb-candy",
+    "name": "Honeycomb Candy",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "honeycomb",
+    "color": "#e1bd60",
+    "index": 23
+  },
+  {
+    "id": "chocolate-covered-pretzels",
+    "name": "Chocolate-Covered Pretzels",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "pretzels",
+    "color": "#98746d",
+    "index": 24
+  },
+  {
+    "id": "chili-mango-bites",
+    "name": "Chili Mango Bites",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "slices",
+    "color": "#e9ac68",
+    "index": 25
+  },
+  {
+    "id": "rainbow-popcorn",
+    "name": "Rainbow Popcorn",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "popcorn",
+    "color": "#b6c4d4",
+    "index": 26
+  },
+  {
+    "id": "crystal-rock-candy",
+    "name": "Crystal Rock Candy",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "crystals",
+    "color": "#add0df",
+    "index": 27
+  },
+  {
+    "id": "golden-caramel-clusters",
+    "name": "Golden Caramel Clusters",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "clusters",
+    "color": "#dfc16c",
+    "index": 28
+  },
+  {
+    "id": "firecracker-chips",
+    "name": "Firecracker Chips",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "chips",
+    "color": "#e49875",
+    "index": 29
+  },
+  {
+    "id": "dragonfruit-gummies",
+    "name": "Dragonfruit Gummies",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "bears",
+    "color": "#d692c0",
+    "index": 30
+  },
+  {
+    "id": "frosted-mochi-bites",
+    "name": "Frosted Mochi Bites",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "mochi",
+    "color": "#c6c5df",
+    "index": 31
+  },
+  {
+    "id": "volcanic-pepper-crisps",
+    "name": "Volcanic Pepper Crisps",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "chips",
+    "color": "#c47c70",
+    "index": 32
+  },
+  {
+    "id": "glittering-sugar-cubes",
+    "name": "Glittering Sugar Cubes",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "cubes",
+    "color": "#d2d4df",
+    "index": 33
+  },
+  {
+    "id": "electric-sour-strips",
+    "name": "Electric Sour Strips",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "strips",
+    "color": "#b9d882",
+    "index": 34
+  },
+  {
+    "id": "moon-cheese-puffs",
+    "name": "Moon Cheese Puffs",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "puffs",
+    "color": "#e0d5a2",
+    "index": 35
+  },
+  {
+    "id": "stardust-popcorn",
+    "name": "Stardust Popcorn",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "popcorn",
+    "color": "#c2c6e1",
+    "index": 36
+  },
+  {
+    "id": "meteor-crunch-bars",
+    "name": "Meteor Crunch Bars",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "bar",
+    "color": "#bd99a1",
+    "index": 37
+  },
+  {
+    "id": "lunar-rice-crackers",
+    "name": "Lunar Rice Crackers",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "crackers",
+    "color": "#bccbd5",
+    "index": 38
+  },
+  {
+    "id": "comet-candy",
+    "name": "Comet Candy",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "comet",
+    "color": "#c8a6dc",
+    "index": 39
+  },
+  {
+    "id": "plasma-pepper-chips",
+    "name": "Plasma Pepper Chips",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "chips",
+    "color": "#e3a17e",
+    "index": 40
+  },
+  {
+    "id": "nebula-nougat",
+    "name": "Nebula Nougat",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "nougat",
+    "color": "#baa3cf",
+    "index": 41
+  },
+  {
+    "id": "aurora-jelly-cubes",
+    "name": "Aurora Jelly Cubes",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "cubes",
+    "color": "#99cbbb",
+    "index": 42
+  },
+  {
+    "id": "gravity-defying-gummies",
+    "name": "Gravity-Defying Gummies",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "worms",
+    "color": "#b6addf",
+    "index": 43
+  },
+  {
+    "id": "solar-flare-crackers",
+    "name": "Solar Flare Crackers",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "crackers",
+    "color": "#e5bf6c",
+    "index": 44
+  },
+  {
+    "id": "black-hole-bonbons",
+    "name": "Black Hole Bonbons",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "bonbons",
+    "color": "#81759b",
+    "index": 45
+  },
+  {
+    "id": "quantum-crunch",
+    "name": "Quantum Crunch",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "quantum",
+    "color": "#a9cdd3",
+    "index": 46
+  },
+  {
+    "id": "supernova-popcorn",
+    "name": "Supernova Popcorn",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "popcorn",
+    "color": "#e9adbb",
+    "index": 47
+  },
+  {
+    "id": "antimatter-truffles",
+    "name": "Antimatter Truffles",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "truffles",
+    "color": "#ab91c7",
+    "index": 48
+  },
+  {
+    "id": "infinity-bites",
+    "name": "Infinity Bites",
+    "department": "snack",
+    "departmentName": "Crunch Central",
+    "shape": "infinity",
+    "color": "#bdacd9",
+    "index": 49
+  },
+  {
+    "id": "flip-flops",
+    "name": "Flip-Flops",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "sandal",
+    "color": "#dba17e",
+    "index": 0
+  },
+  {
+    "id": "house-slippers",
+    "name": "House Slippers",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "slipper",
+    "color": "#ba9aca",
+    "index": 1
+  },
+  {
+    "id": "canvas-sneakers",
+    "name": "Canvas Sneakers",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "sneaker",
+    "color": "#a4becd",
+    "index": 2
+  },
+  {
+    "id": "rubber-rain-boots",
+    "name": "Rubber Rain Boots",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "boot",
+    "color": "#e5c16d",
+    "index": 3
+  },
+  {
+    "id": "running-shoes",
+    "name": "Running Shoes",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "runner",
+    "color": "#83b9bd",
+    "index": 4
+  },
+  {
+    "id": "high-top-sneakers",
+    "name": "High-Top Sneakers",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "high-top",
+    "color": "#cc8d9e",
+    "index": 5
+  },
+  {
+    "id": "leather-sandals",
+    "name": "Leather Sandals",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "sandal",
+    "color": "#b68d68",
+    "index": 6
+  },
+  {
+    "id": "hiking-boots",
+    "name": "Hiking Boots",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "boot",
+    "color": "#b79577",
+    "index": 7
+  },
+  {
+    "id": "basketball-shoes",
+    "name": "Basketball Shoes",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "high-top",
+    "color": "#d9a269",
+    "index": 8
+  },
+  {
+    "id": "dress-shoes",
+    "name": "Dress Shoes",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "dress",
+    "color": "#8e7c89",
+    "index": 9
+  },
+  {
+    "id": "chelsea-boots",
+    "name": "Chelsea Boots",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "boot",
+    "color": "#a58779",
+    "index": 10
+  },
+  {
+    "id": "cowboy-boots",
+    "name": "Cowboy Boots",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "cowboy",
+    "color": "#c69b75",
+    "index": 11
+  },
+  {
+    "id": "snow-boots",
+    "name": "Snow Boots",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "snow",
+    "color": "#b4c4d4",
+    "index": 12
+  },
+  {
+    "id": "roller-skates",
+    "name": "Roller Skates",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "roller",
+    "color": "#c995b6",
+    "index": 13
+  },
+  {
+    "id": "ice-skates",
+    "name": "Ice Skates",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "skate",
+    "color": "#c6d2df",
+    "index": 14
+  },
+  {
+    "id": "platform-sneakers",
+    "name": "Platform Sneakers",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "platform",
+    "color": "#c7a6c7",
+    "index": 15
+  },
+  {
+    "id": "ballet-shoes",
+    "name": "Ballet Shoes",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "ballet",
+    "color": "#e0adbc",
+    "index": 16
+  },
+  {
+    "id": "cleats",
+    "name": "Cleats",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "cleat",
+    "color": "#9fc285",
+    "index": 17
+  },
+  {
+    "id": "steel-toe-boots",
+    "name": "Steel-Toe Boots",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "steel",
+    "color": "#a69a80",
+    "index": 18
+  },
+  {
+    "id": "designer-sneakers",
+    "name": "Designer Sneakers",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "sneaker",
+    "color": "#b5a7d2",
+    "index": 19
+  },
+  {
+    "id": "luxury-leather-loafers",
+    "name": "Luxury Leather Loafers",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "dress",
+    "color": "#ae8c75",
+    "index": 20
+  },
+  {
+    "id": "diamond-studded-heels",
+    "name": "Diamond-Studded Heels",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "heel",
+    "color": "#a7c9de",
+    "index": 21
+  },
+  {
+    "id": "golden-sandals",
+    "name": "Golden Sandals",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "sandal",
+    "color": "#dfc46e",
+    "index": 22
+  },
+  {
+    "id": "carbon-fiber-runners",
+    "name": "Carbon Fiber Runners",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "runner",
+    "color": "#8997ad",
+    "index": 23
+  },
+  {
+    "id": "smart-sneakers",
+    "name": "Smart Sneakers",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "smart",
+    "color": "#8fb8d3",
+    "index": 24
+  },
+  {
+    "id": "self-lacing-shoes",
+    "name": "Self-Lacing Shoes",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "smart",
+    "color": "#a7b6c9",
+    "index": 25
+  },
+  {
+    "id": "rocket-powered-roller-skates",
+    "name": "Rocket-Powered Roller Skates",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "roller",
+    "color": "#d9997f",
+    "index": 26
+  },
+  {
+    "id": "magnetic-grip-boots",
+    "name": "Magnetic Grip Boots",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "steel",
+    "color": "#8caeae",
+    "index": 27
+  },
+  {
+    "id": "temperature-controlled-boots",
+    "name": "Temperature-Controlled Boots",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "snow",
+    "color": "#a2cbd2",
+    "index": 28
+  },
+  {
+    "id": "holographic-sneakers",
+    "name": "Holographic Sneakers",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "sneaker",
+    "color": "#b6acd8",
+    "index": 29
+  },
+  {
+    "id": "anti-gravity-sandals",
+    "name": "Anti-Gravity Sandals",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "sandal",
+    "color": "#a9c9ca",
+    "index": 30
+  },
+  {
+    "id": "jet-boots",
+    "name": "Jet Boots",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "jet",
+    "color": "#a1adc4",
+    "index": 31
+  },
+  {
+    "id": "lunar-walking-boots",
+    "name": "Lunar Walking Boots",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "space",
+    "color": "#d0d1bd",
+    "index": 32
+  },
+  {
+    "id": "martian-dust-runners",
+    "name": "Martian Dust Runners",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "runner",
+    "color": "#c99583",
+    "index": 33
+  },
+  {
+    "id": "plasma-tread-sneakers",
+    "name": "Plasma-Tread Sneakers",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "smart",
+    "color": "#9fb9d6",
+    "index": 34
+  },
+  {
+    "id": "crystal-glass-slippers",
+    "name": "Crystal Glass Slippers",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "slipper",
+    "color": "#b9d5e5",
+    "index": 35
+  },
+  {
+    "id": "dragonhide-boots",
+    "name": "Dragonhide Boots",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "dragon",
+    "color": "#8db299",
+    "index": 36
+  },
+  {
+    "id": "phoenix-feather-sandals",
+    "name": "Phoenix Feather Sandals",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "sandal",
+    "color": "#dfa47c",
+    "index": 37
+  },
+  {
+    "id": "mermaid-scale-shoes",
+    "name": "Mermaid Scale Shoes",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "dress",
+    "color": "#91bfc2",
+    "index": 38
+  },
+  {
+    "id": "thunderstep-boots",
+    "name": "Thunderstep Boots",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "jet",
+    "color": "#b1a2d2",
+    "index": 39
+  },
+  {
+    "id": "shadow-walkers",
+    "name": "Shadow Walkers",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "sneaker",
+    "color": "#827f9b",
+    "index": 40
+  },
+  {
+    "id": "frostbite-skates",
+    "name": "Frostbite Skates",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "skate",
+    "color": "#a9d1df",
+    "index": 41
+  },
+  {
+    "id": "starlight-slippers",
+    "name": "Starlight Slippers",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "slipper",
+    "color": "#c4bedf",
+    "index": 42
+  },
+  {
+    "id": "meteorite-stompers",
+    "name": "Meteorite Stompers",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "steel",
+    "color": "#a38c9e",
+    "index": 43
+  },
+  {
+    "id": "nebula-runners",
+    "name": "Nebula Runners",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "runner",
+    "color": "#b8a4d0",
+    "index": 44
+  },
+  {
+    "id": "quantum-leap-boots",
+    "name": "Quantum Leap Boots",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "space",
+    "color": "#9dbbcf",
+    "index": 45
+  },
+  {
+    "id": "voidwalker-shoes",
+    "name": "Voidwalker Shoes",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "dress",
+    "color": "#8d83b1",
+    "index": 46
+  },
+  {
+    "id": "time-skip-sneakers",
+    "name": "Time-Skip Sneakers",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "smart",
+    "color": "#a3c4c8",
+    "index": 47
+  },
+  {
+    "id": "dimension-hopping-boots",
+    "name": "Dimension-Hopping Boots",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "space",
+    "color": "#b1a1d6",
+    "index": 48
+  },
+  {
+    "id": "celestial-striders",
+    "name": "Celestial Striders",
+    "department": "footwear",
+    "departmentName": "Sole Society",
+    "shape": "jet",
+    "color": "#c3b5db",
+    "index": 49
+  },
+  {
+    "id": "plain-t-shirt",
+    "name": "Plain T-Shirt",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "shirt",
+    "color": "#9dbfcd",
+    "index": 0
+  },
+  {
+    "id": "cotton-tank-top",
+    "name": "Cotton Tank Top",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "tank",
+    "color": "#e1b3a0",
+    "index": 1
+  },
+  {
+    "id": "polo-shirt",
+    "name": "Polo Shirt",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "polo",
+    "color": "#a5bd91",
+    "index": 2
+  },
+  {
+    "id": "denim-jeans",
+    "name": "Denim Jeans",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "pants",
+    "color": "#829fbd",
+    "index": 3
+  },
+  {
+    "id": "cargo-shorts",
+    "name": "Cargo Shorts",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "shorts",
+    "color": "#b0ac83",
+    "index": 4
+  },
+  {
+    "id": "hoodie",
+    "name": "Hoodie",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "hoodie",
+    "color": "#bc9dca",
+    "index": 5
+  },
+  {
+    "id": "sweatpants",
+    "name": "Sweatpants",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "pants",
+    "color": "#aaa9bc",
+    "index": 6
+  },
+  {
+    "id": "flannel-shirt",
+    "name": "Flannel Shirt",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "flannel",
+    "color": "#c68e94",
+    "index": 7
+  },
+  {
+    "id": "knit-sweater",
+    "name": "Knit Sweater",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "sweater",
+    "color": "#d5b58f",
+    "index": 8
+  },
+  {
+    "id": "denim-jacket",
+    "name": "Denim Jacket",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "jacket",
+    "color": "#91adc4",
+    "index": 9
+  },
+  {
+    "id": "leather-jacket",
+    "name": "Leather Jacket",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "jacket",
+    "color": "#9d877e",
+    "index": 10
+  },
+  {
+    "id": "trench-coat",
+    "name": "Trench Coat",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "coat",
+    "color": "#c0ad8b",
+    "index": 11
+  },
+  {
+    "id": "summer-dress",
+    "name": "Summer Dress",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "dress",
+    "color": "#d5a0b6",
+    "index": 12
+  },
+  {
+    "id": "business-suit",
+    "name": "Business Suit",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "suit",
+    "color": "#8d9caf",
+    "index": 13
+  },
+  {
+    "id": "evening-gown",
+    "name": "Evening Gown",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "gown",
+    "color": "#ada0cb",
+    "index": 14
+  },
+  {
+    "id": "silk-pajamas",
+    "name": "Silk Pajamas",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "pajamas",
+    "color": "#b8c5d9",
+    "index": 15
+  },
+  {
+    "id": "cashmere-sweater",
+    "name": "Cashmere Sweater",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "sweater",
+    "color": "#d6c5aa",
+    "index": 16
+  },
+  {
+    "id": "velvet-blazer",
+    "name": "Velvet Blazer",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "blazer",
+    "color": "#ac879f",
+    "index": 17
+  },
+  {
+    "id": "designer-streetwear-set",
+    "name": "Designer Streetwear Set",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "streetwear",
+    "color": "#a6b9c8",
+    "index": 18
+  },
+  {
+    "id": "luxury-tuxedo",
+    "name": "Luxury Tuxedo",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "tuxedo",
+    "color": "#8c859f",
+    "index": 19
+  },
+  {
+    "id": "sequin-dress",
+    "name": "Sequin Dress",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "dress",
+    "color": "#c7a4cd",
+    "index": 20
+  },
+  {
+    "id": "embroidered-kimono",
+    "name": "Embroidered Kimono",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "kimono",
+    "color": "#b69cc3",
+    "index": 21
+  },
+  {
+    "id": "royal-robe",
+    "name": "Royal Robe",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "robe",
+    "color": "#c6a26f",
+    "index": 22
+  },
+  {
+    "id": "diamond-studded-jacket",
+    "name": "Diamond-Studded Jacket",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "jacket",
+    "color": "#a9bed3",
+    "index": 23
+  },
+  {
+    "id": "golden-silk-gown",
+    "name": "Golden Silk Gown",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "gown",
+    "color": "#e2c475",
+    "index": 24
+  },
+  {
+    "id": "carbon-fiber-jacket",
+    "name": "Carbon Fiber Jacket",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "jacket",
+    "color": "#8f9bab",
+    "index": 25
+  },
+  {
+    "id": "temperature-regulating-suit",
+    "name": "Temperature-Regulating Suit",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "suit",
+    "color": "#9fbac5",
+    "index": 26
+  },
+  {
+    "id": "color-changing-hoodie",
+    "name": "Color-Changing Hoodie",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "hoodie",
+    "color": "#b7adc9",
+    "index": 27
+  },
+  {
+    "id": "holographic-dress",
+    "name": "Holographic Dress",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "dress",
+    "color": "#b1c7d3",
+    "index": 28
+  },
+  {
+    "id": "self-cleaning-uniform",
+    "name": "Self-Cleaning Uniform",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "uniform",
+    "color": "#a5c3b5",
+    "index": 29
+  },
+  {
+    "id": "smart-fabric-jumpsuit",
+    "name": "Smart Fabric Jumpsuit",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "jumpsuit",
+    "color": "#a3b6ce",
+    "index": 30
+  },
+  {
+    "id": "zero-gravity-flight-suit",
+    "name": "Zero-Gravity Flight Suit",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "flight",
+    "color": "#a6bfc4",
+    "index": 31
+  },
+  {
+    "id": "lunar-explorer-suit",
+    "name": "Lunar Explorer Suit",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "space",
+    "color": "#d0d0b8",
+    "index": 32
+  },
+  {
+    "id": "martian-desert-cloak",
+    "name": "Martian Desert Cloak",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "cloak",
+    "color": "#c69783",
+    "index": 33
+  },
+  {
+    "id": "plasma-weave-jacket",
+    "name": "Plasma-Weave Jacket",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "jacket",
+    "color": "#a4b8d7",
+    "index": 34
+  },
+  {
+    "id": "crystal-thread-gown",
+    "name": "Crystal-Thread Gown",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "gown",
+    "color": "#b7d2e0",
+    "index": 35
+  },
+  {
+    "id": "dragon-scale-armor",
+    "name": "Dragon Scale Armor",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "armor",
+    "color": "#96b99c",
+    "index": 36
+  },
+  {
+    "id": "phoenix-feather-robe",
+    "name": "Phoenix Feather Robe",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "robe",
+    "color": "#dea283",
+    "index": 37
+  },
+  {
+    "id": "mermaid-silk-dress",
+    "name": "Mermaid Silk Dress",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "dress",
+    "color": "#9cc5c3",
+    "index": 38
+  },
+  {
+    "id": "enchanted-wizard-robe",
+    "name": "Enchanted Wizard Robe",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "wizard",
+    "color": "#ada0cf",
+    "index": 39
+  },
+  {
+    "id": "shadowweave-cloak",
+    "name": "Shadowweave Cloak",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "cloak",
+    "color": "#89869f",
+    "index": 40
+  },
+  {
+    "id": "frost-queens-gown",
+    "name": "Frost Queen's Gown",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "gown",
+    "color": "#b2d0df",
+    "index": 41
+  },
+  {
+    "id": "thunderlords-mantle",
+    "name": "Thunderlord's Mantle",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "mantle",
+    "color": "#b0a0cb",
+    "index": 42
+  },
+  {
+    "id": "starlight-kimono",
+    "name": "Starlight Kimono",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "kimono",
+    "color": "#bcb6dc",
+    "index": 43
+  },
+  {
+    "id": "nebula-silk-suit",
+    "name": "Nebula Silk Suit",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "suit",
+    "color": "#b5a5d1",
+    "index": 44
+  },
+  {
+    "id": "voidwalker-cloak",
+    "name": "Voidwalker Cloak",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "cloak",
+    "color": "#9385b3",
+    "index": 45
+  },
+  {
+    "id": "timeweaver-robe",
+    "name": "Timeweaver Robe",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "robe",
+    "color": "#a9c3c8",
+    "index": 46
+  },
+  {
+    "id": "dimensional-royal-attire",
+    "name": "Dimensional Royal Attire",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "royal",
+    "color": "#b9a3d5",
+    "index": 47
+  },
+  {
+    "id": "galactic-emperors-regalia",
+    "name": "Galactic Emperor's Regalia",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "royal",
+    "color": "#c4a6b7",
+    "index": 48
+  },
+  {
+    "id": "celestial-sovereigns-garments",
+    "name": "Celestial Sovereign's Garments",
+    "department": "clothing",
+    "departmentName": "Aesthetic Attires",
+    "shape": "celestial",
+    "color": "#c7bddf",
+    "index": 49
+  }
+]

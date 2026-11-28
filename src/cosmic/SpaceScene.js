@@ -7,17 +7,13 @@ import { createPlanetTextures } from "./planetArt.js";
 import { preloadProductArt } from "./productArt.js";
 
 import { formatMoney } from "../game/ui/formatNumber.js";
-
-const ease = t => t * t * (3 - 2 * t);
+import { createOrbits, orbitPosition, orbitBounds, cargoPoint } from './spaceMotion.js';
+import { SpaceEffects, TrailHistory } from './spaceEffects.js';
+import { DeliveryFeedback } from './deliveryFeedback.js';
+import './spaceFeel.css';
 
 export function cargoPosition(config, progress) {
-    const t = Math.max(0, Math.min(1, progress)), at = ease(t);
-    const bend = Math.sin(Math.PI * at) * 35;
-    return {
-        x: config.x + (headquarters.x - config.x) * at,
-        y: config.y + (headquarters.y - config.y) * at - bend,
-        angle: Math.atan2(headquarters.y - config.y - Math.cos(Math.PI * at) * 70, headquarters.x - config.x)
-    };
+    return cargoPoint(config, headquarters, progress);
 }
 
 export class CosmicScene extends Scene {
@@ -33,12 +29,13 @@ export class CosmicScene extends Scene {
     create() {
         createPlanetTextures(this, [ headquarters, ...planets ]);
         this.world = this.add.graphics().setDepth(-5);
-        this.effects = this.add.graphics().setDepth(15);
+        this.feel = new SpaceEffects(this, this.ui.settings);
         this.nodes = new Map;
         this.ships = new Map;
-        this.particles = [];
-        this.pool = [];
-        this.floats = [];
+        this.shipPool = [];
+        this.orbits = createOrbits(planets, headquarters);
+        this.motionSeconds = 0;
+        this.orbitalBounds = orbitBounds(planets, this.orbits, headquarters);
         this.target = {
             x: 550,
             y: 430,
@@ -70,6 +67,7 @@ export class CosmicScene extends Scene {
                 image: image,
                 text: text,
                 status: status,
+                position: {x: config.x, y: config.y},
                 scale: image.scaleX
             };
             this.nodes.set(config.id, node);
@@ -81,6 +79,7 @@ export class CosmicScene extends Scene {
             }));
         }
         this.ui.bindScene(this);
+        this.deliveries = new DeliveryFeedback(this,this.ui.settings,headquarters,new Map(planets.map(p=>[p.id,p.name])));
         this.input.setDefaultCursor("grab");
         this.input.addPointer(1);
         this.input.on("pointerdown", (p => {
@@ -137,28 +136,39 @@ export class CosmicScene extends Scene {
             document.removeEventListener("visibilitychange", this.visibility);
             window.removeEventListener("pagehide", this.pagehide);
             this.scale.off("resize", this.fit, this);
+            this.feel.destroy();
+            this.deliveries.destroy();
             this.ui.destroy();
         }));
     }
     fit() {
         const {width: width, height: height} = this.scale;
         this.cameras.main.setSize(width, height);
-        this.compact = width < 1500 && height < 900;
-        this.target.y = this.compact ? 570 : 430;
-        this.baseZoom = Math.min(width / 1120, (height - 100) / 900);
- // Reserve space for map controls.
-                this.target.zoom = Math.max(.65, Math.min(2.2, this.baseZoom));
+        const density = width / Math.max(1, this.game.canvas.getBoundingClientRect().width);
+        this.smallMap = width / density < 700;
+        // Reserve screen pixels for the heading, labels and bottom map controls.
+        this.baseZoom = Math.max(.18,Math.min((width - 50 * density) / this.orbitalBounds.width,
+            (height - (this.smallMap ? 115 : 215) * density) / this.orbitalBounds.height));
+        this.target.zoom = Math.max(.18, Math.min(2.2, this.baseZoom));
+        this.target.x = headquarters.x;
+        this.target.y = headquarters.y;
         this.cameras.main.setZoom(this.target.zoom);
         this.cameras.main.centerOn(this.target.x, this.target.y);
     }
     zoom(factor) {
-        this.target.zoom = PhaserMath.Clamp(this.target.zoom * factor, .45, 3.2);
+        this.target.zoom = PhaserMath.Clamp(this.target.zoom * factor, Math.min(.45, this.baseZoom), 3.2);
     }
     focus(id) {
         const node = this.nodes.get(id ?? "earth");
         if (node) {
-            this.target.x = 550;
-            this.target.y = this.compact ? 570 : 430;
+            if (id == null) this.fit();
+            else {
+                const position=orbitPosition(this.orbits.get(id),this.motionSeconds,headquarters);
+                if(!this.cameras.main.worldView.contains(position.x,position.y)) {
+                    this.target.x=position.x;
+                    this.target.y=position.y;
+                }
+            }
             this.pop(node, .04);
         }
     }
@@ -185,74 +195,31 @@ export class CosmicScene extends Scene {
         });
     }
     burst(x, y, color, count = 8) {
-        if (this.ui.settings.intensity === "reduced") return;
-        const limit = this.ui.settings.intensity === "high" ? 64 : 32;
-        for (let i = 0; i < count && this.particles.length < limit; i++) {
-            const p = this.pool.pop() ?? {}, a = i / count * Math.PI * 2;
-            Object.assign(p, {
-                x: x,
-                y: y,
-                vx: Math.cos(a) * 32,
-                vy: Math.sin(a) * 32,
-                age: 0,
-                life: .65,
-                color: color
-            });
-            this.particles.push(p);
-        }
-    }
-    floating(x, y, text, color = "#a9f0ca") {
-        if (this.floats.length >= 5) return;
-        const label = this.add.text(x, y, text, {
-            fontFamily: "Arial, sans-serif",
-            fontSize: "15px",
-            fontStyle: "bold",
-            color: color,
-            stroke: "#0b1a2b",
-            strokeThickness: 4,
-            resolution: 2
-        }).setOrigin(.5).setDepth(25);
-        const item = {
-            label: label,
-            life: 1.4
-        };
-        this.floats.push(item);
-        if (this.ui.settings.intensity !== "reduced") this.tweens.add({
-            targets: label,
-            y: y - 28,
-            alpha: 0,
-            duration: 1400,
-            ease: "Sine.Out"
-        });
+        this.feel.burst(x,y,color,count);
     }
     receive(events) {
-        const receipts = new Map;
+        if(events.some(e=>e.kind==='prestige'))this.deliveries.clear();
+        this.deliveries.receive(events);
         for (const event of events) {
             const node = this.nodes.get(event.planetId);
-            if (event.kind === "delivery") receipts.set(event.planetId, (receipts.get(event.planetId) ?? 0) + event.value);
             if (node && [ "product", "planet", "department", "upgrade" ].includes(event.kind)) {
                 this.pop(node, event.kind === "upgrade" ? .04 : .12);
-                this.burst(node.config.x, node.config.y, parseInt(node.config.accent.slice(1), 16), event.kind === "upgrade" ? 3 : 14);
+                this.burst(node.position.x, node.position.y, parseInt(node.config.accent.slice(1), 16), event.kind === "upgrade" ? 3 : 14);
             }
-            if (node && event.kind === "departure") this.burst(node.config.x, node.config.y, 7657681, 3);
-        }
-        for (const [id, value] of receipts) {
-            const node = this.nodes.get(id);
-            if (node.config.system !== this.ui.system) continue;
-            this.floating(node.config.x, node.config.y - node.config.radius - 28, `+${formatMoney(value)} delivered`);
-            this.pop(node, .025);
-            this.burst(headquarters.x, headquarters.y, 9103828, 4);
+            if (node && event.kind === "departure" && node.config.system === this.ui.system) this.burst(node.position.x, node.position.y, 7657681, 3);
         }
     }
     update(time) {
         this.step();
         const now = this.simulation.elapsed + this.simulation.fraction;
-        const dt = Math.min(.05, Math.max(0, (time - this.lastFrame) / 1e3));
+        const frameSeconds = Math.max(0, (time - this.lastFrame) / 1e3);
+        const dt = Math.min(.1, frameSeconds);
         this.lastFrame = time;
+        this.motionSeconds += Math.min(.25,frameSeconds);
         const c = this.cameras.main, mix = 1 - Math.exp(-10 * dt);
         c.setZoom(PhaserMath.Linear(c.zoom, this.target.zoom, mix));
-        this.target.x = PhaserMath.Clamp(this.target.x, 150, 950);
-        this.target.y = PhaserMath.Clamp(this.target.y, 100, 700);
+        this.target.x = PhaserMath.Clamp(this.target.x, this.orbitalBounds.x, this.orbitalBounds.x + this.orbitalBounds.width);
+        this.target.y = PhaserMath.Clamp(this.target.y, this.orbitalBounds.y, this.orbitalBounds.y + this.orbitalBounds.height);
         c.centerOn(PhaserMath.Linear(c.midPoint.x, this.target.x, mix), PhaserMath.Linear(c.midPoint.y, this.target.y, mix));
         const g = this.world;
         g.clear();
@@ -274,85 +241,80 @@ export class CosmicScene extends Scene {
         if (!this.backdrop) this.backdrop = this.add.image(550, 390, backdropKey).setDepth(-4.5).setDisplaySize(1800, 1500); else this.backdrop.setTexture(backdropKey);
         for (let i = 0; i < 160; i++) {
             const x = (i * 193 + 37) % 1600 - 250, y = (i * 113 + 71) % 1200 - 200;
-            g.fillStyle(i % 9 ? 7902128 : 12708069, i % 9 ? .28 : .65).fillCircle(x, y, i % 9 ? 1 : 1.7);
+            const twinkle=this.ui.settings.intensity==='reduced'?1:.85+.15*Math.sin(this.motionSeconds*.4+i);
+            g.fillStyle(i % 9 ? 7902128 : 12708069, (i % 9 ? .28 : .65)*twinkle).fillCircle(x, y, i % 9 ? 1 : 1.7);
         }
         for (const config of planets) {
             const node = this.nodes.get(config.id), visible = config.system === this.ui.system, owned = this.simulation.planets[config.id].owned;
             node.image.setVisible(visible);
             node.text.setVisible(visible);
-            node.status.setVisible(visible);
+            node.status.setVisible(visible && !this.smallMap);
             if (!visible) continue;
+            const orbit = this.orbits.get(config.id);
+            const position = orbitPosition(orbit, this.motionSeconds, headquarters);
+            node.position = position;
+            node.image.setPosition(position.x, position.y);
+            g.lineStyle(1, 0x638899, .09);
+            g.strokeEllipse(headquarters.x, headquarters.y, orbit.radius * 2, orbit.radius * orbit.flattening * 2);
             node.image.setAlpha(owned ? 1 : .3);
             node.text.setAlpha(owned ? 1 : .65);
             if (owned) {
                 g.lineStyle(1, parseInt(config.accent.slice(1), 16), .16);
                 g.beginPath();
-                g.moveTo(config.x, config.y);
+                g.moveTo(position.x, position.y);
                 g.lineTo(headquarters.x, headquarters.y);
                 g.strokePath();
             }
             if (this.ui.selectedPlanet === config.id) {
                 g.lineStyle(2, parseInt(config.accent.slice(1), 16), .65);
-                g.strokeEllipse(config.x, config.y, config.radius * 2 + 22, config.radius * 2 + 22);
+                g.strokeEllipse(position.x, position.y, config.radius * 2 + 22, config.radius * 2 + 22);
             }
             if (owned) {
                 const pulse = this.ui.settings.intensity === "reduced" ? 1 : .6 + .4 * Math.sin(now * 2 + config.x);
-                g.fillStyle(9102011, pulse).fillCircle(config.x + config.radius * .75, config.y - config.radius * .6, 4);
+                g.fillStyle(9102011, pulse).fillCircle(position.x + config.radius * .75, position.y - config.radius * .6, 4);
             }
         }
         for (const node of this.nodes.values()) {
-            const scale = Math.max(1, 1.5 / c.zoom);
+            const scale = Math.max(1, (this.smallMap ? 1.1 : 1.5) / c.zoom);
             node.text.setScale(scale);
             node.status.setScale(scale);
-            node.text.setY(node.config.y + node.config.radius + 18 / c.zoom);
-            node.status.setY(node.text.y + 34 * scale);
+            const above = node.config.id !== 'earth' && node.position.y < headquarters.y - 20;
+            const labelY = above
+                ? node.position.y - node.config.radius - (node.status.visible ? 70 : 40) * scale
+                : node.position.y + node.config.radius + 18 / c.zoom;
+            node.text.setPosition(node.position.x, labelY);
+            node.status.setPosition(node.position.x, node.text.y + 34 * scale);
         }
-        this.effects.clear();
+        this.nodes.get('earth').status.setVisible(!this.smallMap);
+        this.feel.beginFrame(this.nodes,this.motionSeconds,c.zoom);
         const alive = new Set;
         for (const batch of this.simulation.cargo) {
             if (planets.find((p => p.id === batch.planetId)).system !== this.ui.system) continue;
+            if (alive.size >= this.feel.shipLimit) break;
             alive.add(batch.id);
             let ship = this.ships.get(batch.id);
             if (!ship) {
-                ship = this.add.image(0, 0, "cargo-ship").setDisplaySize(37, 21).setDepth(10);
+                ship = this.shipPool.pop() ?? this.add.image(0, 0, "cargo-ship").setDepth(10);
+                ship.trail ??= new TrailHistory();
+                ship.trail.clear();
+                ship.setVisible(true);
                 this.ships.set(batch.id, ship);
             }
-            const config = this.nodes.get(batch.planetId).config, t = (now - batch.departedAt) / (batch.arrivesAt - batch.departedAt), p = cargoPosition(config, t);
+            const config = this.nodes.get(batch.planetId).position, t = (now - batch.departedAt) / (batch.arrivesAt - batch.departedAt), p = cargoPosition(config, t);
             ship.setPosition(p.x, p.y).setRotation(p.angle);
-            if (this.ui.settings.intensity !== "reduced") {
-                const tail = cargoPosition(config, Math.max(0, t - .035));
-                this.effects.lineStyle(3, 6543833, .15);
-                this.effects.beginPath();
-                this.effects.moveTo(tail.x, tail.y);
-                this.effects.lineTo(p.x, p.y);
-                this.effects.strokePath();
-                this.effects.fillStyle(8186329, .4).fillCircle(p.x - Math.cos(p.angle) * 15, p.y - Math.sin(p.angle) * 15, 4);
-            }
+            const size=Math.max(43,22/c.zoom);
+            ship.setDisplaySize(size,size*25/43);
+            this.feel.drawShip(ship,this.motionSeconds,c.zoom);
         }
         for (const [id, ship] of this.ships) if (!alive.has(id)) {
-            ship.destroy();
+            ship.setVisible(false);
+            ship.trail.clear();
+            this.shipPool.push(ship);
             this.ships.delete(id);
         }
-        for (let i = this.particles.length - 1; i >= 0; i--) {
-            const p = this.particles[i];
-            p.age += dt;
-            if (p.age >= p.life || this.ui.settings.intensity === "reduced") {
-                this.particles.splice(i, 1);
-                this.pool.push(p);
-                continue;
-            }
-            p.x += p.vx * dt;
-            p.y += p.vy * dt;
-            this.effects.fillStyle(p.color, 1 - p.age / p.life).fillRect(p.x, p.y, 3, 3);
-        }
-        for (let i = this.floats.length - 1; i >= 0; i--) {
-            const f = this.floats[i];
-            f.life -= dt;
-            if (f.life <= 0) {
-                f.label.destroy();
-                this.floats.splice(i, 1);
-            }
-        }
+        this.feel.update(dt,c.zoom);
+        const density=this.scale.width/Math.max(1,this.game.canvas.getBoundingClientRect().width);
+        this.deliveries.update(dt,c,density);
         if (time - this.lastLabels > 250) {
             this.lastLabels = time;
             this.ui.update();

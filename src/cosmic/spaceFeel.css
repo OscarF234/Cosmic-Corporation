@@ -1,0 +1,22 @@
+/* Separate from product/collection styling so this pass does not conflict with it. */
+.command-bar .balance { position: relative; }
+.command-bar .balance::after {
+    content: '';
+    position: absolute;
+    inset: -7px -9px;
+    pointer-events: none;
+    border-bottom: 2px solid #85ffdc;
+    background: linear-gradient(0deg, #65f3d51a, transparent 70%);
+    opacity: 0;
+}
+.command-bar .balance.delivery-credit::after {
+    animation: delivery-credit 650ms ease-out;
+}
+@keyframes delivery-credit {
+    0% { opacity: 0; transform: scaleX(.7); }
+    20% { opacity: var(--delivery-strength, .7); transform: scaleX(1); }
+    100% { opacity: 0; transform: scaleX(1.04); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .command-bar .balance.delivery-credit::after { animation: none; }
+}

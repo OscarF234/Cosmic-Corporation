@@ -1,6 +1,14 @@
-import { departments } from "../game/data/departments.js";
+import { departments as factoryDepartments } from "../game/data/departments.js";
+import { frostDepartment } from "../game/data/frost.js";
+import { toyDepartment } from "../game/data/toys.js";
+import { PROGRESSION, progressionCatalog, previousProgressionCatalog } from "./progression.js";
 
-export { departments };
+// Keep archived catalogs unchanged; only the active game uses the shorter curve.
+export const legacyDepartmentById = Object.fromEntries(factoryDepartments.map(d => [d.type, d]));
+export const previousDepartmentById = Object.fromEntries([...factoryDepartments, frostDepartment, toyDepartment].map(d => [d.type, { ...d, catalog: previousProgressionCatalog(d.catalog) }]));
+export const departments = [...factoryDepartments, frostDepartment, toyDepartment].map(d => ({
+    ...d, saleMultiplier: PROGRESSION.departmentValues[d.type], catalog: progressionCatalog(d.catalog)
+}));
 
 export const departmentById = Object.fromEntries(departments.map((d => [ d.type, d ])));
 
@@ -8,8 +16,9 @@ export const RULES = {
     startingCash: 25,
     tick: 1,
     offlineSeconds: 8 * 3600,
-    maxSpeed: 50,
-    maxTransport: 50
+    maxSpeed: 100,
+    maxTransport: 100,
+    maxEngine: 200
 };
 
 export const headquarters = {
@@ -36,19 +45,19 @@ export const systems = [ {
 export const planets = [ {
     id: "venus",
     name: "Venus",
-    title: "Cloud gardens",
+    title: "Cloud gardens & couture",
     system: "sol",
     x: 240,
     y: 190,
     radius: 61,
-    cost: 0,
+    cost: PROGRESSION.worldCosts.venus,
     factor: 1,
     trip: 6,
     kind: "garden",
     palette: [ "#65cda5", "#224c55", "#c2f0c6" ],
     accent: "#80e8b6",
-    departments: [ "fruit", "bakery", "beverage" ],
-    description: "Sunlit growing platforms above a sea of jade clouds."
+    departments: [ "fruit", "bakery", "clothing" ],
+    description: "Fresh produce, warm ovens and ambitious fashion above a sea of jade clouds."
 }, {
     id: "mars",
     name: "Mars",
@@ -57,30 +66,30 @@ export const planets = [ {
     x: 860,
     y: 260,
     radius: 66,
-    cost: 800,
+    cost: PROGRESSION.worldCosts.mars,
     factor: 2,
     trip: 8,
     kind: "desert",
     palette: [ "#e59066", "#6f3948", "#ffd497" ],
     accent: "#ffb47d",
-    departments: [ "meat", "snack", "beverage" ],
+    departments: [ "meat", "footwear", "snack" ],
     description: "Warm industrial outposts supplying the next frontier."
 }, {
     id: "europa",
     name: "Europa",
-    title: "The orbital atelier",
+    title: "Frozen fun frontier",
     system: "sol",
     x: 800,
     y: 660,
     radius: 57,
-    cost: 12e3,
+    cost: PROGRESSION.worldCosts.europa,
     factor: 4,
     trip: 10,
     kind: "ice",
     palette: [ "#8abddc", "#3f477b", "#e0eafa" ],
     accent: "#abb9ff",
-    departments: [ "footwear", "clothing", "bakery" ],
-    description: "Precision workshops beneath ribbons of blue ice."
+    departments: [ "beverage", "frost", "toy" ],
+    description: "Cosmic drinks, frozen discoveries and imaginative toys beneath ribbons of blue ice."
 }, {
     id: "aurora",
     name: "Aurora",
@@ -89,7 +98,7 @@ export const planets = [ {
     x: 240,
     y: 190,
     radius: 68,
-    cost: 3e5,
+    cost: PROGRESSION.worldCosts.aurora,
     factor: 12,
     trip: 10,
     kind: "garden",
@@ -105,7 +114,7 @@ export const planets = [ {
     x: 860,
     y: 260,
     radius: 64,
-    cost: 9e5,
+    cost: PROGRESSION.worldCosts.cinder,
     factor: 18,
     trip: 12,
     kind: "desert",
@@ -121,7 +130,7 @@ export const planets = [ {
     x: 800,
     y: 660,
     radius: 60,
-    cost: 25e5,
+    cost: PROGRESSION.worldCosts.elysium,
     factor: 25,
     trip: 14,
     kind: "ice",
@@ -138,7 +147,7 @@ export const research = [ {
     name: "Precision Assembly",
     branch: "Manufacturing",
     icon: "gear",
-    cost: 150,
+    cost: PROGRESSION.researchCosts.production,
     requires: [],
     effects: {
         production: 1.3
@@ -149,7 +158,7 @@ export const research = [ {
     name: "Advanced Materials",
     branch: "Manufacturing",
     icon: "crystal",
-    cost: 8e3,
+    cost: PROGRESSION.researchCosts.materials,
     requires: [ "production" ],
     effects: {
         value: 1.6
@@ -160,7 +169,7 @@ export const research = [ {
     name: "Expanded Cargo Bays",
     branch: "Logistics",
     icon: "cargo",
-    cost: 250,
+    cost: PROGRESSION.researchCosts.capacity,
     requires: [],
     effects: {
         capacity: 1.8
@@ -171,7 +180,7 @@ export const research = [ {
     name: "Ion Drives",
     branch: "Logistics",
     icon: "ship",
-    cost: 1500,
+    cost: PROGRESSION.researchCosts.drives,
     requires: [ "capacity" ],
     effects: {
         speed: 1.5
@@ -182,7 +191,7 @@ export const research = [ {
     name: "Corporate Charter",
     branch: "Business",
     icon: "chart",
-    cost: 500,
+    cost: PROGRESSION.researchCosts.charter,
     requires: [],
     effects: {
         value: 1.2
@@ -193,7 +202,7 @@ export const research = [ {
     name: "Catalog Intelligence",
     branch: "Business",
     icon: "catalog",
-    cost: 4e3,
+    cost: PROGRESSION.researchCosts.catalog,
     requires: [ "charter" ],
     effects: {
         cost: .8
@@ -204,7 +213,7 @@ export const research = [ {
     name: "Orbital Infrastructure",
     branch: "Space Technology",
     icon: "orbit",
-    cost: 3e4,
+    cost: PROGRESSION.researchCosts.infrastructure,
     requires: [ "materials", "drives" ],
     effects: {
         capacity: 2
@@ -215,7 +224,7 @@ export const research = [ {
     name: "CURVATURE PROPULSION",
     branch: "Space Technology",
     icon: "warp",
-    cost: 25e4,
+    cost: PROGRESSION.researchCosts.curvature,
     requires: [ "infrastructure", "catalog" ],
     planets: 3,
     effects: {
@@ -227,7 +236,7 @@ export const research = [ {
     name: "Interstellar Commerce",
     branch: "Space Technology",
     icon: "galaxy",
-    cost: 2e6,
+    cost: PROGRESSION.researchCosts.commerce,
     requires: [ "curvature" ],
     effects: {
         value: 2
@@ -238,7 +247,7 @@ export const research = [ {
     name: "Exotic Matter",
     branch: "Manufacturing",
     icon: "crystal",
-    cost: 5e4,
+    cost: PROGRESSION.researchCosts.exotic,
     requires: [ "materials" ],
     galaxy: 1,
     effects: {

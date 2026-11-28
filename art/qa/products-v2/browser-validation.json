@@ -1,0 +1,24 @@
+{
+  "loaded": 196,
+  "panels": [
+    {
+      "name": "Celestial Macaron",
+      "src": "./assets/products-v2/celestial-macaron.png",
+      "width": 512,
+      "overflow": false
+    },
+    {
+      "name": "Ground Beef",
+      "src": "./assets/products-v2/ground-beef.png",
+      "width": 512,
+      "overflow": false
+    },
+    {
+      "name": "Comet Cola",
+      "src": "./assets/products-v2/comet-cola.png",
+      "width": 512,
+      "overflow": false
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,322 @@
+{
+  "orbits": {
+    "initial": [
+      {
+        "id": "earth",
+        "x": 550,
+        "y": 390,
+        "inside": true
+      },
+      {
+        "id": "venus",
+        "x": 375.13404276937774,
+        "y": 273.8561502244902,
+        "inside": true
+      },
+      {
+        "id": "mars",
+        "x": 916.4926577634355,
+        "y": 240.04639062837515,
+        "inside": true
+      },
+      {
+        "id": "europa",
+        "x": 916.778595681717,
+        "y": 792.061877325349,
+        "inside": true
+      }
+    ],
+    "moved": [
+      {
+        "id": "earth",
+        "x": 550,
+        "y": 390,
+        "inside": true
+      },
+      {
+        "id": "venus",
+        "x": 565.2492041430743,
+        "y": 199.06034509304817,
+        "inside": true
+      },
+      {
+        "id": "mars",
+        "x": 943.7283411181538,
+        "y": 472.54917143571083,
+        "inside": true
+      },
+      {
+        "id": "europa",
+        "x": 642.2701177702188,
+        "y": 896.9840372043607,
+        "inside": true
+      }
+    ]
+  },
+  "trails": {
+    "ships": 2,
+    "history": [
+      24,
+      8
+    ],
+    "particles": 0,
+    "objects": 30
+  },
+  "counterStart": {
+    "actual": 29.200000000000003,
+    "displayed": "$29"
+  },
+  "delivery": {
+    "actual": 29.200000000000003,
+    "earned": 4.199999999999999,
+    "received": 4.199999999999999,
+    "shown": 4.199999999999999,
+    "last": {
+      "value": 2.0999999999999996,
+      "count": 1,
+      "sources": [
+        "venus"
+      ]
+    },
+    "popups": [
+      {
+        "amount": "+$2.1",
+        "source": "Venus → HQ · delivered",
+        "scale": 0.74
+      }
+    ],
+    "displayed": "$29",
+    "pulseObserved": true
+  },
+  "phone": [
+    {
+      "id": "earth",
+      "x": 550,
+      "y": 390,
+      "inside": true
+    },
+    {
+      "id": "venus",
+      "x": 584.698017009068,
+      "y": 200.99553327956312,
+      "inside": true
+    },
+    {
+      "id": "mars",
+      "x": 937.2234274920856,
+      "y": 493.2445432923694,
+      "inside": true
+    },
+    {
+      "id": "europa",
+      "x": 615.2088692994715,
+      "y": 900.1552728010656,
+      "inside": true
+    }
+  ],
+  "tablet": [
+    {
+      "id": "earth",
+      "x": 550,
+      "y": 390,
+      "inside": true
+    },
+    {
+      "id": "venus",
+      "x": 586.8837212245501,
+      "y": 201.30907146838828,
+      "inside": true
+    },
+    {
+      "id": "mars",
+      "x": 936.3966593452682,
+      "y": 495.5630253662503,
+      "inside": true
+    },
+    {
+      "id": "europa",
+      "x": 612.137682838409,
+      "y": 900.4453249334038,
+      "inside": true
+    }
+  ],
+  "busy": {
+    "earned": 33.49448136017588,
+    "received": 33.49448136017588,
+    "pending": 0,
+    "shown": 33.49448136017588,
+    "last": {
+      "value": 25.09448136017588,
+      "count": 2,
+      "sources": [
+        "venus",
+        "mars"
+      ]
+    },
+    "objects": 34,
+    "ships": 4,
+    "pooledShips": 2,
+    "particles": 9,
+    "labels": 2
+  },
+  "frames": [
+    {
+      "objects": 34,
+      "ships": 3,
+      "pool": 3,
+      "particles": 0,
+      "labels": 2,
+      "overlap": false
+    },
+    {
+      "objects": 34,
+      "ships": 5,
+      "pool": 1,
+      "particles": 6,
+      "labels": 1,
+      "overlap": false
+    },
+    {
+      "objects": 34,
+      "ships": 5,
+      "pool": 1,
+      "particles": 6,
+      "labels": 1,
+      "overlap": false
+    },
+    {
+      "objects": 34,
+      "ships": 5,
+      "pool": 1,
+      "particles": 2,
+      "labels": 0,
+      "overlap": false
+    },
+    {
+      "objects": 34,
+      "ships": 4,
+      "pool": 2,
+      "particles": 9,
+      "labels": 1,
+      "overlap": false
+    },
+    {
+      "objects": 34,
+      "ships": 4,
+      "pool": 2,
+      "particles": 9,
+      "labels": 1,
+      "overlap": false
+    },
+    {
+      "objects": 34,
+      "ships": 4,
+      "pool": 2,
+      "particles": 3,
+      "labels": 1,
+      "overlap": false
+    },
+    {
+      "objects": 34,
+      "ships": 3,
+      "pool": 3,
+      "particles": 7,
+      "labels": 2,
+      "overlap": false
+    },
+    {
+      "objects": 34,
+      "ships": 3,
+      "pool": 3,
+      "particles": 2,
+      "labels": 2,
+      "overlap": false
+    },
+    {
+      "objects": 34,
+      "ships": 5,
+      "pool": 1,
+      "particles": 6,
+      "labels": 1,
+      "overlap": false
+    },
+    {
+      "objects": 34,
+      "ships": 5,
+      "pool": 1,
+      "particles": 6,
+      "labels": 1,
+      "overlap": false
+    },
+    {
+      "objects": 34,
+      "ships": 5,
+      "pool": 1,
+      "particles": 0,
+      "labels": 1,
+      "overlap": false
+    }
+  ],
+  "reduced": {
+    "particles": 0,
+    "pulse": null,
+    "trails": [
+      0,
+      0,
+      0
+    ],
+    "received": 434.2358373631072,
+    "shown": 434.2358373631072,
+    "pending": 0
+  },
+  "fullOrbitFraming": [
+    {
+      "width": 1440,
+      "height": 900,
+      "samples": 14,
+      "passed": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "samples": 14,
+      "passed": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "samples": 14,
+      "passed": true
+    }
+  ],
+  "interstellar": {
+    "satisfied": true,
+    "nodes": [
+      {
+        "id": "earth",
+        "x": 550,
+        "y": 390,
+        "inside": true
+      },
+      {
+        "id": "aurora",
+        "x": 373.8516695544381,
+        "y": 275.3322650257213,
+        "inside": true
+      },
+      {
+        "id": "cinder",
+        "x": 431.14927723377184,
+        "y": 726.8366605088804,
+        "inside": true
+      },
+      {
+        "id": "elysium",
+        "x": 793.031664128728,
+        "y": 857.7296798191328,
+        "inside": true
+      }
+    ]
+  },
+  "errors": []
+}

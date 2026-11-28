@@ -3,9 +3,11 @@ from pathlib import Path
 from PIL import Image
 import json
 import shutil
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-manifest = json.loads((ROOT / 'art/product-art-v1.json').read_text(encoding='utf-8'))
+manifest_path = sys.argv[1] if len(sys.argv) > 1 else 'art/product-art-v1.json'
+manifest = json.loads((ROOT / manifest_path).read_text(encoding='utf-8'))
 for asset in manifest['assets']:
     source, output = ROOT / asset['source'], ROOT / asset['runtime']
     source.parent.mkdir(parents=True, exist_ok=True)
