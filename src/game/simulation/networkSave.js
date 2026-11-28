@@ -45,6 +45,7 @@ export function validateNetworkSave(data) {
     check(data.policy.priority==='balanced' || Object.hasOwn(cargoProfiles,data.policy.priority));
     for (const key of ['produced','delivered','grossRevenue','freightExpense','netRevenue']) check(number(data.stats?.[key]));
     check(array(data.recent,60) && data.recent.every(r=>['revenue','expense','produced','delivered'].every(k=>number(r[k]))));
+    check(data.recent.every(r=>r.departments===undefined||(r.departments&&typeof r.departments==='object'&&!Array.isArray(r.departments)&&Object.entries(r.departments).every(([id,value])=>Object.hasOwn(cargoProfiles,id)&&number(value)))));
     check(data.nodeRevenue && typeof data.nodeRevenue==='object' && !Array.isArray(data.nodeRevenue) && Object.entries(data.nodeRevenue).every(([id,v])=>nodeIds.has(id)&&number(v)));
     check(number(data.expenseWindow,1e12) && number(data.expenseCommitted));
     check(array(data.lastDeliveries,12) && data.lastDeliveries.every(d=>nodeIds.has(d.to) && products.has(d.productId) && number(d.quantity,1e9) && number(d.net)));

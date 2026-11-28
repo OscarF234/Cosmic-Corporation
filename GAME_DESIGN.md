@@ -122,6 +122,15 @@ is required for this milestone.
 
 ## Next milestones
 
+The Fresh Picks presentation milestone now separates actual manufacturing,
+dispatch and paid delivery events. Product scans/pop, small particles, cargo signals,
+named sale receipts and delivery-only cash feedback illustrate this loop. Compact
+stock/transit, rolling delivered profit, explicitly potential income and unlock
+progress make the source of money inspectable in the world. Effects never award
+cash or drive production. Other departments will adopt distinct animation patterns
+after Fresh Picks is evaluated. Reduced effects, volume/mute, pooling, cooldowns,
+coalescing and no screen shake remain requirements. Synthesized audio is temporary.
+
 1. A second visually distinct colonizable planet: significant explicit cost, one hub,
    independent production/storage, specialization and supplier comparisons.
 2. More deliberate department machinery and destination identities; transport

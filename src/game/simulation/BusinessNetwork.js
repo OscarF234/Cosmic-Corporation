@@ -26,12 +26,22 @@ export class BusinessNetwork {
         this.stats = { produced: 0, delivered: 0, grossRevenue: 0, freightExpense: 0, operatingExpense: 0, importExpense: 0, netRevenue: 0 };
         this.recent = []; this.nodeRevenue = {}; this.expenseWindow = 0; this.expenseCommitted = 0;
         this.lastDeliveries = []; this.revision = 0;
+        // Bounded, disposable presentation events. Never saved or used by economy.
+        this.feedback = new Map();
         this.routes.push({ id: 'home-market', from: HOME_FACTORY_ID, to: STARTER_MARKET_ID, technology: 'shuttle', quality: 1,
             refrigerated: true, distance: distanceKm(this.node(HOME_FACTORY_ID), this.node(STARTER_MARKET_ID)), capacity: 1,
             invested: 0, paused: false, builtin: true, lastUsed: 0 });
         for (const department of Object.keys(cargoProfiles)) this.assignSupplier({factoryId:HOME_FACTORY_ID,marketId:STARTER_MARKET_ID,department,mode:'excess',priority:0});
     }
     node(id) { return this.nodes.find(node => node.id === id); }
+    emitFeedback(kind, data) {
+        const key=`${kind}|${data.factoryId}|${data.productId}|${data.displayIndex??''}`;
+        const previous=this.feedback.get(key);
+        this.feedback.set(key,{...data,kind,at:this.elapsed,
+            quantity:(previous?.quantity??0)+data.quantity,net:(previous?.net??0)+(data.net??0)});
+        if(this.feedback.size>96)this.feedback.delete(this.feedback.keys().next().value);
+    }
+    drainFeedback() { const events=[...this.feedback.values()];this.feedback.clear();return events; }
     profile(department) { return cargoProfiles[department] ?? { mass: 1, refrigerated: false, handling: 1 }; }
     active(node) { return node && ((node.kind === 'market' && !node.accessCost) || this.owned.has(node.id)); }
     connected(id) {
@@ -168,6 +178,8 @@ export class BusinessNetwork {
         this.wallet.money+=net;this.wallet.sales+=batch.quantity;
         activity.revenue+=net;activity.expense+=freight+operating+imports;activity.freight+=freight;activity.delivered+=batch.quantity;
         activity.markets[batch.to]=(activity.markets[batch.to]??0)+batch.quantity;
+        activity.departments[batch.department]=(activity.departments[batch.department]??0)+net;
+        this.emitFeedback('sold',{factoryId:batch.from,department:batch.department,productId:batch.productId,quantity:batch.quantity,net});
         this.stats.grossRevenue+=gross;this.stats.freightExpense+=freight;this.stats.operatingExpense+=operating;this.stats.importExpense+=imports;this.stats.netRevenue+=net;this.stats.delivered+=batch.quantity;
         this.nodeRevenue[batch.to]=(this.nodeRevenue[batch.to]??0)+net;
         const changes={gross,freight,operating,imports,net,units:batch.quantity};
@@ -179,7 +191,7 @@ export class BusinessNetwork {
     }
     tick() {
         this.elapsed++;
-        const activity={revenue:0,expense:0,freight:0,produced:0,delivered:0,markets:{}};
+        const activity={revenue:0,expense:0,freight:0,produced:0,delivered:0,markets:{},departments:{}};
         if(Math.floor(this.elapsed/60)!==this.expenseWindow){this.expenseWindow=Math.floor(this.elapsed/60);this.expenseCommitted=0;}
         for(const [id,batch]of this.deliveries)if(batch.arrivesAt<=this.elapsed){this.settle(batch,activity);this.deliveries.delete(id);}
         const lines=this.production(),capacities=new Map(),stored=new Map();
@@ -187,7 +199,8 @@ export class BusinessNetwork {
         for(const item of this.stock.values())stored.set(item.factoryId,(stored.get(item.factoryId)??0)+item.quantity);
         for(const line of lines){
             const quantity=Math.max(0,Math.min(line.rate,(capacities.get(line.factoryId)??0)-(stored.get(line.factoryId)??0)));
-            if(quantity>0){this.addStock(line,quantity);stored.set(line.factoryId,(stored.get(line.factoryId)??0)+quantity);activity.produced+=quantity;this.stats.produced+=quantity;}
+            if(quantity>0){this.addStock(line,quantity);stored.set(line.factoryId,(stored.get(line.factoryId)??0)+quantity);activity.produced+=quantity;this.stats.produced+=quantity;
+                this.emitFeedback('produced',{factoryId:line.factoryId,department:line.department,productId:line.productId,shopIndex:line.shopIndex,displayIndex:line.displayIndex,quantity});}
         }
         const markets=this.nodes.filter(n=>n.kind==='market');
         for(const market of markets)for(const department of Object.keys(cargoProfiles)){
@@ -223,6 +236,7 @@ export class BusinessNetwork {
             item.quantity=Math.max(0,item.quantity-quantity);exportable.set(item.factoryId,exportable.get(item.factoryId)-quantity);
             this.demand.set(demandKey,Math.max(0,this.demand.get(demandKey)-quantity));this.markets.reserve(market,item.department,quantity,this.elapsed);
             assignment.shipped+=quantity;this.expenseCommitted+=unitExpense*quantity;
+            this.emitFeedback('shipped',{factoryId:item.factoryId,department:item.department,productId:item.productId,quantity});
             for(const route of path){route.lastUsed+=quantity*mass;remaining.set(route.id,Math.max(0,remaining.get(route.id)-quantity*mass));}
             const arrivesAt=Math.ceil((this.elapsed+path.reduce((sum,r)=>sum+this.travelSeconds(r),0))/rules.deliveryBucketSeconds)*rules.deliveryBucketSeconds;
             const batchId=`${item.factoryId}|${market.id}|${item.productId}|${path.map(r=>r.id).join(',')}|${arrivesAt}`,batch=this.deliveries.get(batchId);
@@ -248,6 +262,7 @@ export class BusinessNetwork {
             expenseWindow: this.expenseWindow, expenseCommitted: this.expenseCommitted, lastDeliveries: this.lastDeliveries });
     }
     restore(data) {
+        this.feedback.clear();
         // Input is validated by validateNetworkSave before it reaches the model.
         validatePlanetHubs(this.nodes);
         this.owned = new Set(data.owned); this.routes = copy(data.routes); this.stock = new Map(data.stock.map(item=>[`${item.factoryId}|${item.productId}`,{...item}]));

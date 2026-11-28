@@ -143,16 +143,17 @@ export function createUpgradeScreen(simulation, { onChanged = () => {}, onSystem
             const stallIndex = screens[selected].stallIndex;
             const oldProduct = productBeforeBatch;
             productBeforeBatch = null;
-            onChanged();
+            onChanged({purchase:true,kind:upgrade.id,stallIndex,displayIndex,count});
             update();
-            if (oldProduct.id !== simulation.getProduct(stallIndex, undefined, displayIndex).id && !globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
-                productImage.animate?.([{ transform: 'translateY(8px) scale(0.8)', opacity: 0.4 }, { transform: 'translateY(-5px) scale(1.06)', opacity: 1 }, { transform: 'none' }], { duration: 480, easing: 'ease-out' });
+            const reduced=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches||document.getElementById('app')?.dataset?.effects==='reduced';
+            if (oldProduct.id !== simulation.getProduct(stallIndex, undefined, displayIndex).id && !reduced) {
+                productImage.animate?.([{ transform: 'scale(1)', opacity: .85 },{ transform: 'translateY(3px) scale(.9)',offset:.2 }, { transform: 'translateY(-4px) scale(1.1)', opacity: 1,offset:.65 }, { transform: 'none' }], { duration: 560, easing: 'cubic-bezier(.2,.8,.25,1)' });
             }
             // Detailed confirmation remains available to screen readers, without extra on-screen copy.
             feedback.textContent = upgrade.id === 'product'
                 ? `${simulation.getProduct(stallIndex, undefined, displayIndex).name}, level ${(simulation.isSpaceship ? simulation.getDisplayLevels(stallIndex, displayIndex).product : simulation.stalls[stallIndex].upgradeLevels.product)}, $${simulation.getProduct(stallIndex, undefined, displayIndex).price} per sale.`
                 : upgrade.id === 'workers' ? 'Second server hired. Both lines are open.' : `${upgrade.name} upgraded.`;
-            if (count === 1) card.animate?.([{ transform: 'scale(0.98)' }, { transform: 'scale(1)' }], { duration: 180 });
+            if (count === 1&&!reduced) card.animate?.([{ transform: 'scale(0.98)' }, { transform: 'scale(1)' }], { duration: 180 });
         } });
         card.append(header, effect, visual, buy);
         list.append(card);

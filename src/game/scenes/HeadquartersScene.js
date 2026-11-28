@@ -15,6 +15,7 @@ import { planetFactoryCameraLimits as headquartersCameraLimits, clampPlanetFacto
 import { createFleetScreen } from '../ui/fleetScreen.js';
 import { createShipSystemsScreen } from '../ui/shipSystemsScreen.js';
 import { createBusinessNetworkView } from '../ui/businessNetworkView.js';
+import { createGameFeelUI } from '../ui/gameFeel.js';
 
 export class HeadquartersScene extends Scene {
     constructor() {
@@ -34,8 +35,10 @@ export class HeadquartersScene extends Scene {
         this.offlineNotice = document.createElement('div'); this.offlineNotice.className='offline-notice'; this.offlineNotice.hidden=true;
         this.offlineNotice.setAttribute('role','status'); document.getElementById('app').append(this.offlineNotice);
         this.simulationClock = new SimulationClock(this.simulation);
-        this.worldRenderer = new PlanetFactoryRenderer(this);
-        const changed = () => {
+        this.gameFeel=createGameFeelUI();
+        this.worldRenderer = new PlanetFactoryRenderer(this,{settings:this.gameFeel.settings,sound:kind=>this.gameFeel.sounds.play(kind),reveal:details=>this.gameFeel.reveal(details)});
+        const changed = (event={}) => {
+            if(event.purchase||(this.lastMoney!==null&&this.simulation.money<this.lastMoney))this.gameFeel.purchase();
             this.saveGame();
             const view = buildingView(this.simulation);
             const size = `${view.width}:${view.height}`;
@@ -53,6 +56,7 @@ export class HeadquartersScene extends Scene {
             onSelect: kind => this.systemScreen.open(kind),
             onChanged: changed,
             onBuilt: kind => {
+                if(kind==='stall')this.gameFeel.sounds.play('department');
                 if (kind === 'stall') this.switchBuilding(departmentShip(this.simulation.stalls.length - 1));
                 this.updateShelfStock();
                 if (kind === 'stall') this.focusShop(this.simulation.stalls.length - 1);
@@ -112,7 +116,7 @@ export class HeadquartersScene extends Scene {
         }, 1000);
         this.networkView = createBusinessNetworkView(this.simulation, {
             onChanged: changed,
-            beforeOpen: () => { this.upgradeScreen.close(); this.systemScreen.close(false); this.buildScreen.close(false); this.fleetScreen.close(false); },
+            beforeOpen: () => { this.worldRenderer.feel.clear();this.upgradeScreen.close(); this.systemScreen.close(false); this.buildScreen.close(false); this.fleetScreen.close(false); },
             onFactory: () => { this.switchBuilding(0); this.focusShop(0); }
         });
         this.networkView.open();
@@ -129,6 +133,7 @@ export class HeadquartersScene extends Scene {
             this.networkView.destroy();
             this.offlineNotice.remove(); document.getElementById('app').inert=false;
             this.worldRenderer.destroy();
+            this.gameFeel.destroy();
             this.saveControls.destroy();
             this.stopPan();
             this.scale.off('resize', this.resizeCamera, this);
@@ -145,11 +150,17 @@ export class HeadquartersScene extends Scene {
     }
 
     advanceSimulation() {
+        const wasOffline=this.simulation.network.pendingOffline>0;
         const pending=this.simulation.network.processOffline(300);
         document.getElementById('app').inert=pending>0;
         this.offlineNotice.hidden=pending<=0;
         if(pending>0)this.offlineNotice.textContent=`Catching up on ${Math.ceil(pending/60)} minutes away...`;
         const catchingUp = this.simulationClock.advance();
+        const events=this.simulation.network.drainFeedback();
+        if(!document.hidden&&!wasOffline&&!catchingUp){
+            this.gameFeel.cash(events);
+            if(!this.networkView?.opened)this.worldRenderer.receive(events);
+        }
         const sales = this.simulation.drainSaleEvents();
         if (!document.hidden && !catchingUp) {
             for (const sale of sales) if ((sale.shipId ?? 0) === this.simulation.selectedShip) this.showSaleText(sale);
@@ -196,7 +207,7 @@ export class HeadquartersScene extends Scene {
     updateMoneyDisplay() {
         if (this.lastMoney === this.simulation.money) return;
         this.lastMoney = this.simulation.money;
-        if (this.moneyLabel) this.moneyLabel.textContent = formatMoney(this.lastMoney);
+        if (this.moneyLabel) this.gameFeel?.money(this.moneyLabel,this.lastMoney,this.tweens);
     }
 
     switchBuilding(id) {

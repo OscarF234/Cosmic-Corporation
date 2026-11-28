@@ -61,6 +61,66 @@ reservations, so use a disposable test save.
 
 ## Architecture and tuning
 
+### Fresh Picks game-feel milestone
+
+Checkpoint before this polish pass: **c77abe5**. The factory/economy/layout are
+preserved. Fresh Picks is the reference implementation; other departments retain
+their existing presentation rather than receiving identical effects everywhere.
+
+To test:
+
+1. Enter Aster Vale's factory from the network. Watch Fresh Picks for about 10-15
+   seconds. Its scan and product pulse follow actual numerical manufacturing;
+   completion effects aggregate whole manufactured units. Ready stock, in-transit
+   goods and the current product/next-unlock level are shown above the machine.
+2. A real dispatch sends a green cargo signal to the port. This is **not income**.
+   Only a completed delivery creates a named sale receipt and cash-counter pulse.
+   **NET / MIN** and **DELIVERED NET / MIN** are actual rolling delivered profit.
+   **POTENTIAL** is an upper bound at current recipe prices and nominal output;
+   demand, budgets and shared route capacity can reduce it. It is not earned cash.
+3. Buy product levels in Fresh Picks. A small purchase pulse is followed by updated
+   value/output readouts. At level 5, Banana replaces Apple with anticipation,
+   a Phaser bounce, accent particles and a non-blocking ~2.4-second discovery
+   notice showing unit value and production rate. Later discoveries use the same
+   data-driven reveal. Held upgrades coalesce effects instead of queuing explosions.
+4. Pause the home-market route and let shared storage fill. The processing display
+   pauses and reports storage full; no manufactured or fake money events appear.
+   Resume the route to release stock and eventually receive real delivery income.
+5. Use **FX / AUDIO** for Reduced/Normal/High effects, volume and mute. Preferences
+   are separate from the corporation save. Reduced is the initial choice for OS
+   reduced-motion preference. It removes particles, bounce, moving cargo signals
+   and nonessential motion while retaining labels, stock and income information.
+6. Reload a save. Offline settlement resumes without replaying old celebrations;
+   existing progress must not fire a product-unlock effect merely because it loaded.
+
+Reusable presentation code:
+
+- `src/game/rendering/FactoryFeel.js`: Phaser anticipation/pop/pulse, pooled accent
+  particles, bounded floating receipts and cargo signals in one drawing layer.
+- `src/game/rendering/factoryReadout.js`: read-only production/inventory/transit,
+  delivered department profit, potential output and unlock progress.
+- `src/game/ui/gameFeel.js`: discovery notices, counter easing, preferences and
+  **simple synthesized sound prototypes**, not final recorded sound assets. Cues
+  cover production, cargo, payment, upgrades, discoveries and future milestones;
+  cooldowns and a six-voice cap prevent overlap. Audio starts after a user gesture.
+- `BusinessNetwork` emits bounded, coalesced transient produced/shipped/sold events.
+  They never determine economic results and are never saved. Its existing rolling
+  activity now optionally records delivered net by department, compatible with old
+  saves. Older histories warm up this readout as new deliveries arrive.
+
+Evaluation: the actual Chrome factory was inspected at normal camera scale.
+The view revealed receipt/readout overlap; receipts were moved into the department
+header, the readout font was increased, and delivered-net labeling was clarified.
+Browser input was interrupted, and the isolated browser host was unavailable, so
+the complete interactive unlock sequence remains a manual visual check. The tab
+was muted; sound envelopes/limits are tested programmatically, not auditioned.
+Automated checks cover exact delivery credit, no production-only income, full
+storage, save compatibility, unlock anticipation, particle/tween bounds and mute.
+
+Next: evaluate the full Fresh Picks loop in play before adopting this system for
+Primal Cuts' chilled packaging and Golden Crust's heat/oven animations. Do not
+describe all departments as fully polished yet.
+
 - `src/game/data/planets.js`: colony identity, single factory/port, specializations.
 - `src/game/data/businessNetwork.js`: destinations, transport tiers, cargo classes,
   range, capacity and manufacturing/warehouse coefficients. Distances are fictional
