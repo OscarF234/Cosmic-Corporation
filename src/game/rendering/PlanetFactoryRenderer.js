@@ -2,13 +2,14 @@ import { planetFactoryLayout, productionFixture } from '../data/planetFactory.js
 import { departmentStyles } from '../data/headquarters.js';
 import { departments } from '../data/departments.js';
 import { formatMoney } from '../ui/formatNumber.js';
+import { drawModularMachine, machineProductSlot, drawConveyor, machineThemes } from '../art/modularMachines.js';
 
 const ink=0x152339,teal=0x62ddce;
 const inside=(point,r)=>point.x>=r.x&&point.x<=r.x+r.width&&point.y>=r.y&&point.y<=r.y+r.height;
 const panel=(g,r,color)=>{g.fillStyle(ink).fillRect(r.x,r.y,r.width,r.height);g.fillStyle(color).fillRect(r.x+3,r.y+3,r.width-6,r.height-6);};
 
-// Actual modular PNG walls/machinery, with structural beams and numerical-flow
-// animations. No people, spatial economy or physical package simulation.
+// Modular rectangular machinery frames the detailed product textures. Economy
+// remains numerical; these conveyor/cargo animations do not simulate shipments.
 export class PlanetFactoryRenderer {
     constructor(scene) {
         this.scene=scene;this.static=[];this.products=[];this.targets=[];
@@ -26,7 +27,9 @@ export class PlanetFactoryRenderer {
         this.static.forEach(s=>s.destroy());this.static=[];this.targets=[];this.structure.clear();this.backing.clear();
         const layout=this.layout=planetFactoryLayout(simulation),g=this.structure;
         const height=Math.max(1120,1420-layout.top+400),width=height*16/9;
-        this.image('av-aster-surface',80+layout.width/2-width/2,1420-height*.86,width,height,-30);
+        const backgroundX=80+layout.width/2-width/2,backgroundY=1420-height*.86;
+        this.image('av-aster-surface',backgroundX,backgroundY,width,height,-30);
+        this.backing.fillStyle(0x101c2e,.48).fillRect(backgroundX,backgroundY,width,height);
         panel(this.backing,{x:64,y:layout.top-12,width:layout.width+32,height:1448-layout.top},0x354c62);
         panel(this.backing,{x:56,y:layout.top-30,width:layout.width+48,height:23},0xb7c5c6);
         this.label(83,layout.top-75,simulation.selectedShip?'ASTER VALE / ATELIER WING':'ASTER VALE / PROVISION WORKS',22,'#e7f4e7');
@@ -44,12 +47,15 @@ export class PlanetFactoryRenderer {
     }
     room(room,simulation) {
         const g=this.structure,theme=departmentStyles[room.index]??departmentStyles[0],floor=room.y+room.height;
-        const tiles=Math.ceil(room.width/480),tileWidth=room.width/tiles;
-        for(let i=0;i<tiles;i++)this.image('av-factory-wall',room.x+i*tileWidth,room.y+33,tileWidth,180,-5);
+        // Quiet architectural modules; machines and products carry the identity.
+        g.fillStyle(0x1c2d40).fillRect(room.x,room.y+34,room.width,room.height-34);
+        g.fillStyle(0x273c4d).fillRect(room.x+8,room.y+43,room.width-16,room.height-52);
+        g.fillStyle(0x314859).fillRect(room.x+8,room.y+43,room.width-16,2);
+        g.fillStyle(0x1e3141).fillRect(room.x+8,floor-31,room.width-16,30);
         panel(g,{x:room.x,y:room.y,width:room.width,height:34},room.shop?theme.dark:0x34475b);
         this.label(room.x+13,room.y+7,room.name,19,room.shop?'#f0f5ea':'#9bb1be');
-        g.fillStyle(theme.accent).fillRect(room.x,room.y+31,room.width,3);
-        panel(g,{x:room.x-2,y:floor,width:room.width+4,height:18},0x829da5);g.fillStyle(0xd7d9bc).fillRect(room.x, floor,room.width,3);
+        g.fillStyle(machineThemes[room.index]?.neon??teal,.65).fillRect(room.x,room.y+31,room.width,2);
+        panel(g,{x:room.x-2,y:floor,width:room.width+4,height:18},0x4c6675);g.fillStyle(0x718a96).fillRect(room.x, floor,room.width,2);
         if(!room.shop){
             g.fillStyle(0x15263a,.83).fillRect(room.x,room.y+34,room.width,room.height-34);
             panel(g,{x:room.x+48,y:room.y+76,width:room.width-96,height:107},0x3d5366);
@@ -64,15 +70,7 @@ export class PlanetFactoryRenderer {
         this.targets.push({x:room.x+12,y:floor-98,width:76,height:98,id:departments[room.index].id});
         for(let line=0;line<shop.displaysBuilt;line++){
             const fixture=productionFixture(room,line);
-            const key=room.index===0?'av-hydroponic-line':room.index===1?'hq-meat':room.index===2?'hq-bakery':null;
-            if(key)this.image(key,fixture.x,fixture.y,fixture.width,fixture.height,2);
-            else {
-                // Retained department equipment is an explicitly temporary art pass.
-                panel(g,{x:fixture.x,y:fixture.y+34,width:fixture.width,height:72},theme.dark);
-                g.fillStyle(0xe2dfc3).fillRoundedRect(fixture.x+5,fixture.y+29,fixture.width-10,13,3);
-                for(let j=0;j<3;j++)panel(g,{x:fixture.x+19+j*48,y:fixture.y+2,width:33,height:32},theme.accent);
-                g.fillStyle(teal).fillRect(fixture.x+18,fixture.y+76,fixture.width-36,5);
-            }
+            drawModularMachine(g,fixture,room.index);
             this.targets.push({...fixture,id:`${departments[room.index].id}${line?':'+line:''}`});
         }
         // A room click opens its real department, including its next line purchase.
@@ -98,7 +96,8 @@ export class PlanetFactoryRenderer {
         if(recipes!==this.lastProducts){this.lastProducts=recipes;this.products.forEach(s=>s.destroy());this.products=[];
             for(const room of this.layout.rooms)if(room.shop)for(let j=0;j<room.shop.displaysBuilt;j++){
                 const f=productionFixture(room,j),product=simulation.getProduct(room.index,undefined,j);
-                this.image(`hq-product-${product.id}`,f.x+70,f.y-34,36,36,8,this.products);
+                const slot=machineProductSlot(f,room.index);
+                this.image(`hq-product-${product.id}`,slot.x,slot.y,slot.width,slot.height,8,this.products);
             }
         }
     }
@@ -106,10 +105,7 @@ export class PlanetFactoryRenderer {
         this.sync(simulation);const g=this.effects;g.clear();
         for(const room of this.layout.rooms)if(room.shop)for(let j=0;j<room.shop.displaysBuilt;j++){
             const f=productionFixture(room,j),phase=(time*(.18+room.shop.displayLevels[j].servers*.04)+j*.2)%1;
-            g.fillStyle(ink).fillRect(f.x,f.y+f.height+3,f.width,11);g.fillStyle(0x79979e).fillRect(f.x+2,f.y+f.height+5,f.width-4,4);
-            for(let i=0;i<8;i++)g.fillStyle(0xc1ccc2).fillCircle(f.x+10+i*22,f.y+f.height+8,2);
-            const x=f.x+phase*(f.width-17);g.fillStyle(0xd3b17a).fillRoundedRect(x,f.y+f.height-11,18,17,2);g.fillStyle(0xf7df9f).fillRect(x+7,f.y+f.height-10,3,14);
-            g.fillStyle(teal,.7).fillRect(f.x+5,f.y+f.height+19,(f.width-10)*phase,3);
+            drawConveyor(g,f,phase,room.index);
         }
         const lift=this.layout.lift,levels=simulation.selectedShip?simulation.wingLiftLevels:simulation.liftLevels;
         const y=lift.y+80+(lift.height-155)*(Math.sin(time*.22*(1+levels.speed*.3))*.5+.5),width=44+levels.capacity*12;

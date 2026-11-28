@@ -98,13 +98,26 @@ Runtime textures are in `public/assets/aster-vale/`; originals are in
 These are smooth cartoon images, not pixel art. Furniture, products and walls stay
 separate layers; no whole-room flattened illustration replaces interactions.
 
-The active factory has a new compact composition and Fresh Picks art pass.
-Primal Cuts and Golden Crust reuse existing equipment art. Later departments and
-some support equipment remain **temporary art**, identified in the colony panel;
-this is not a claim that every department has final commercial-quality assets.
-Destination markets currently share one station sprite. Layout previews under
-`art/previews/planet-factory-*.png` replay renderer commands; they are not browser
-screenshots or substitutes for browser interaction testing.
+The active factory now uses **product-first modular machinery** for all seven
+departments. Shared beveled panels, dark display chambers, pipes, vents and a few
+neon strips form distinct silhouettes. Detailed product textures sit inside each
+machine at 56-70 world pixels (previously 36), rasterized at 128px for smooth zoom.
+Walls are quiet structural panels; the exterior landscape is subdued. Detailed
+old room/machine PNGs remain archived but are not loaded by the active factory.
+Destination markets still share one station sprite.
+
+Edit `src/game/art/modularMachines.js` to change:
+
+- `machineThemes`: body, bevel, neon and secondary accent colors per department.
+- `machineDesigns`: local rectangular part recipes within a 180 x 112 unit.
+- Each design's `product`: product position and size inside its window.
+- Shared helpers: panel bevels, light-strip glow and conveyor style.
+
+Products use the existing `cartoonProducts.js` collection. Room structure and hit
+targets remain in `PlanetFactoryRenderer.js` and `planetFactory.js`. The art recipes
+contain no economy settings. Layout previews under `art/previews/planet-factory-*.png`
+replay renderer commands; they are not browser screenshots. The checkpoint before
+this modular art pass is **52f4814**.
 
 One playable colony includes Provision Works and Atelier Wing inside the **same
 factory hub**. There is no separate factory at each market, second colonizable

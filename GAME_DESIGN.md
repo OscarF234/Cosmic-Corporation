@@ -95,11 +95,18 @@ suppliers and profitability. Overview, investment and distribution are collapsib
 Enter the factory from Aster Vale; return via Trade network. No bottom view tabs.
 Keep angular/beveled dark navy UI with restrained cyan, teal and violet glows.
 
-Use smooth dimensional cartoon artwork, controlled contrast, quiet backgrounds,
-recognizable equipment and consistent silhouettes. Actual modular PNGs establish
-Aster Vale and Fresh Picks. Do not confuse increased detail with quality. Other
-rooms currently reuse retained or temporary assets; they need deliberate art passes
-before the factory can be described as visually finished.
+Use smooth, dimensional, product-first cartoon artwork. Machines are joined
+rectangular modules with subtle bevels, quiet solid bodies, dark product chambers
+and a few integrated neon accents. Reuse panels, windows, vents, pipes, light strips
+and conveyors. Products are the detailed visual stars, displayed prominently in
+machine windows rather than floating as small labels above decorative equipment.
+
+Department identity comes from silhouette, accent color and one or two signature
+modules: green/cyan produce chamber, pink chilled case, amber oven/storage unit,
+turquoise twin liquid tanks, orange/lime hopper-packager, purple/cyan fabrication
+plinth, and magenta/blue garment press. Structural room backgrounds stay subdued.
+No noisy illustrated room walls or detailed machine PNGs are used in the active
+factory. Planet and station artwork remains separate from this equipment style.
 
 ## Persistence and implementation boundaries
 

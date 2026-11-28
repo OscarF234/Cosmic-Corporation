@@ -8,6 +8,8 @@ import { networkLocations, CURVATURE_PROPULSION } from '../src/game/data/busines
 import { validatePlanetHubs } from '../src/game/data/planets.js';
 import { planetFactoryLayout, productionFixture } from '../src/game/data/planetFactory.js';
 import { PlanetFactoryRenderer } from '../src/game/rendering/PlanetFactoryRenderer.js';
+import { machineDesigns, machineProductSlot } from '../src/game/art/modularMachines.js';
+import { preloadPlanetFactoryArt } from '../src/game/art/headquartersAssets.js';
 
 const fixture=JSON.parse(readFileSync(new URL('./fixtures/earth-network-v2.json',import.meta.url),'utf8'));
 
@@ -57,20 +59,37 @@ test('active factory rendering keeps equipment clickable at every purchased size
     const object=()=>{const o={setDepth(v){this.depth=v;return this;},setOrigin(){return this;},setDisplaySize(w,h){assert.ok(w>0&&h>0);return this;},setText(){return this;},destroy(){this.dead=true;}};objects.push(o);return o;};
     const graphic=()=>{const g=object();for(const method of ['clear','fillStyle'])g[method]=()=>g;
         for(const method of ['fillRect','fillRoundedRect','fillCircle'])g[method]=(...args)=>{assert.ok(args.every(Number.isFinite));return g;};return g;};
-    const scene={textures:{get(){return{setFilter(){}};}},add:{graphics:graphic,image:object,text:object}};
+    const scene={textures:{get(){return{setFilter(){}};}},add:{graphics:graphic,image(x,y,key){return Object.assign(object(),{x,y,key});},text:object}};
     const s=new EmpireSimulation(),r=new PlanetFactoryRenderer(scene);r.update(s,0);
     assert.equal(s.customers.length,0);assert.equal(s.employees.length,0);
     assert.equal(r.pick({x:r.layout.rooms[1].x+80,y:980}),'build');
-    assert.ok(r.backing.depth < -5 && r.structure.depth > -5,'Walls belong between the backing and scanner/shutter graphics');
+    assert.ok(r.backing.depth < r.structure.depth,'Structural backplates stay behind interactive fixtures');
     s.money=1e12;while(s.buildStall()){}s.buyShip();while(s.buildStall()){}
     for(let i=0;i<7;i++){while(s.expandShop(i)){}while(s.buildDisplay(i)){}while(s.buildCashier(i)){}}
     for(const wing of [0,1,0]){
         s.selectShip(wing);r.update(s,130);const layout=planetFactoryLayout(s);
+        const before=captureSave(s);
         for(const room of layout.rooms)if(room.shop)for(let line=0;line<5;line++){
             const f=productionFixture(room,line);assert.ok(f.x+f.width<room.x+room.width);
             assert.equal(r.pick({x:f.x+10,y:f.y+10}),`${['apple','meat','bakery','beverage','snack','footwear','clothing'][room.index]}${line?':'+line:''}`);
+            const slot=machineProductSlot(f,room.index),product=s.getProduct(room.index,undefined,line);
+            assert.ok(r.products.some(p=>p.key===`hq-product-${product.id}`&&p.x===slot.x&&p.y===slot.y));
         }
         assert.equal(r.pick({x:layout.lift.x+40,y:layout.lift.y+70}),wing?'wingLift':'lift');
+        r.update(s,131);assert.deepEqual(captureSave(s),before,'Rendering never changes production or revenue');
     }
+    assert.ok(r.static.every(o=>!['av-factory-wall','av-hydroponic-line','hq-meat','hq-bakery'].includes(o.key)));
     r.destroy();assert.ok(objects.every(o=>o.dead),'Scene replacement disposes every texture object and drawing layer');
+});
+
+test('every department keeps its larger product inside a display chamber and uses sharp shared product textures',()=>{
+    for(const design of machineDesigns){
+        const p=design.product,w=design.parts.find(part=>part.type==='window');
+        assert.ok(p.size>=56&&p.size<=w.width&&p.size<=w.height);
+        assert.ok(p.x>=w.x&&p.y>=w.y&&p.x+p.size<=w.x+w.width&&p.y+p.size<=w.y+w.height,design.name);
+    }
+    const images=[],products=[];
+    preloadPlanetFactoryArt({load:{image(key){images.push(key);},svg(key,url,size){products.push(key);assert.deepEqual(size,{width:128,height:128});}}});
+    assert.equal(new Set(products).size,350);
+    assert.deepEqual(images,['av-aster-vale','av-trading-station','av-aster-surface']);
 });

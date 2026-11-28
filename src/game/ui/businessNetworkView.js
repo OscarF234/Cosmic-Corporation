@@ -106,7 +106,6 @@ export function createBusinessNetworkView(simulation, { onChanged = () => {}, on
             const portrait=make('img','colony-portrait');portrait.src=homePlanet.artwork;portrait.alt='Aster Vale and its integrated factory spaceport';context.prepend(portrait);
             paragraph('ESTABLISHED / FACTORY + SPACEPORT','colony-status');
             paragraph('Hydroponics specialization / +10% food output.','network-muted');
-            paragraph('Art pass 01: Fresh Picks has new production artwork. Other department equipment uses temporary retained visuals.','network-muted');
             selection.refresh=()=>{const summary=model.summary();production.textContent=`${summary.departments} departments / ${summary.productionPerMinute.toFixed(1)} products/min`;inventory.textContent=`${summary.stock.toFixed(1)} in warehouse / ${summary.inTransit.toFixed(1)} in transit`;};
             action('Enter Aster Vale factory',()=>{close();onFactory();});
         } else if(node.accessCost&&!model.active(node)) {
