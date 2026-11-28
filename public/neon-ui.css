@@ -53,7 +53,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visib
 .network-route-facts,.network-quote{background:#192e40;border-color:#31546b;border-left-color:#55cccb;color:#b8e7e3;}.network-quote small,.network-muted{color:#7e9faf;}
 .network-policies summary{color:#b9d8e7;}.network-policies label,.network-draft-controls label{color:#85adbf;}.network-feedback{color:#75dfba;}.network-warning{color:#f3ad87;}
 .network-check input{accent-color:#53d8ca;}.network-legend{color:#7eacc0;}.empire-view-switch{border-color:#375975;box-shadow:0 0 16px #51dcda22,0 3px #030912;}
-.empire-view-switch button{background:#111e32;color:#83b2c8;}.empire-view-switch button+button{border-color:#375975;}.empire-view-switch button[aria-pressed=true]{background:#203e50;color:#affff1;box-shadow:inset 0 -3px #5be5d3;}
 .market-management h2{margin-bottom:12px;}.market-cycle{font-size:10px!important;color:#7fabc0;}.market-event{padding:9px;border:1px solid #bd8f57;background:#382c30;color:#ffd39b;font-size:12px;box-shadow:0 0 12px #ffbd7015;}
 .market-event[hidden]{display:none;}.market-demand-list{display:grid;gap:5px;}
 .market-demand-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:3px 8px;padding:7px 8px;background:#17273b;border-left:3px solid #66cfa6;font-size:11px;}
@@ -68,3 +67,29 @@ button:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visib
 
 .network-legend i{background:#ffd27c;}.network-legend i:nth-of-type(2){background:#54e0dd;}.network-legend i:nth-of-type(3){background:#ba99ff;}
 .shop-build-detail{color:#8eafc3;}.fleet-mini{border-color:#4d697e;background:repeating-linear-gradient(to bottom,#20364c 0 24px,#38586d 24px 31px);}
+
+/* Aster Vale art pass: illustration-led colony and orbital-market panels. */
+.colony-portrait{display:block;width:176px;height:176px;object-fit:contain;margin:0 auto 12px;filter:drop-shadow(0 0 18px #49c6a52e);}
+.market-portrait{float:right;width:94px;height:67px;object-fit:contain;margin:-4px -4px 5px 10px;filter:drop-shadow(0 5px 9px #0005);}
+.market-management>h2{min-height:46px;margin-top:8px;}.market-cycle{clear:both;}
+.network-screen select,.network-screen input{box-shadow:inset 0 2px 5px #02091470,0 1px #7998b70e;border-top-color:#263d57;border-bottom-color:#4a6e85;}
+.network-screen .market-supplier-form{padding:12px 9px;background:#14283c;border:1px solid #315971;border-top:2px solid #54a8b0;box-shadow:inset 0 1px #77e2d426;}
+.network-map-heading h1{font-size:clamp(17px,1.8vw,25px);}.network-map-heading .network-eyebrow{letter-spacing:1.8px;}
+@media(max-width:650px){.colony-portrait{width:130px;height:130px;float:right;margin:0 0 10px 10px;}.network-context>h2{min-height:45px;}.network-map-heading h1{font-size:17px;}}
+
+/* Full-viewport navigation: no bottom tabs or framed map gutter. */
+.network-screen{inset:0;border:0;box-shadow:none;grid-template-columns:minmax(0,1fr) 310px;}
+.network-sidebar{margin:72px 12px 12px 0;padding:13px;border:1px solid #31536e;background:#101c2df5;box-shadow:0 8px 24px #02071388;}
+.network-map-heading{top:78px;left:20px;right:18px;}.network-map-heading h1{font-size:24px;margin:5px 0;}.network-map-tools{top:140px;}
+.network-map-footer{bottom:51px;}.network-map-filters{bottom:12px;}.network-open #build-open,.network-open #fleet-open{display:none;}
+.colony-portrait{float:right;display:block;width:76px;height:76px;margin:-3px -1px 8px 10px;filter:drop-shadow(0 0 9px #49c6a52e);}
+.market-portrait{width:64px;height:46px;margin:0 0 6px 9px;}.network-context{padding-top:14px;}.network-context h2{font-size:23px;min-height:33px;}
+.colony-status{clear:both;font-size:9px!important;letter-spacing:.6px;color:#6dd8bc!important;}.network-context>p.network-muted{font-size:10px;line-height:1.5;}
+.network-policies{padding:10px 0;}.network-policies summary{font-size:12px;margin-bottom:0;}.network-policies[open] summary{margin-bottom:10px;}
+.network-summary strong{font-size:18px;}.network-context>button{font-size:12px;}.market-demand-row[hidden]{display:none;}
+.network-screen .market-expand{width:100%;margin-top:5px;min-height:25px;padding:3px;font-size:10px;background:transparent;border-color:#294456;color:#85b5c3;box-shadow:none;}
+.market-supplier-form label[hidden]{display:none;}.market-management>h2{min-height:35px;}.market-finances{padding:8px;}.market-finances strong{font-size:13px;}
+.factory-network-back{position:fixed;z-index:4;top:12px;left:148px;min-height:44px;padding:8px 13px;border:1px solid #4d98a7;border-radius:1px;background:#142a3e;color:#b4f5ea;box-shadow:inset 0 1px #7ad9d82a,0 0 12px #5edee919;font:700 12px Arial,sans-serif;}
+.factory-network-back[hidden]{display:none;}
+@media(max-width:950px){.network-screen{inset:0;grid-template-columns:minmax(0,1fr) 280px;}.network-map-tools{top:140px;}.network-map-heading{display:block;}.network-scale{display:none;}.network-sidebar{margin-top:72px;}}
+@media(max-width:650px){.network-screen{inset:0;grid-template-columns:1fr;grid-template-rows:minmax(300px,1fr) minmax(170px,33%);}.network-sidebar{margin:0;border-width:1px 0 0;padding:11px 14px;}.network-map-heading{top:72px;left:14px;}.network-map-heading h1{font-size:21px;}.network-map-tools{top:125px;left:12px;}.network-map-footer{bottom:43px;}.colony-portrait{width:68px;height:68px;}.factory-network-back{left:12px;top:65px;min-height:34px;font-size:11px;}}

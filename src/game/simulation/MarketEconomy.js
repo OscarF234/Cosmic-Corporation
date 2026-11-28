@@ -23,7 +23,7 @@ export class MarketEconomy {
         const key=`${market.id}|${cycle}`;
         if(!this.eventSchedules.has(key)) {
             if(this.eventSchedules.size>1000)this.eventSchedules.clear();
-            const definition=marketNoise(this.seed,market.id,cycle,'event')>MARKET_RULES.eventChance?null:marketEvents[Math.floor(marketNoise(this.seed,market.id,cycle,'event-kind')*marketEvents.length)];
+            const definition=marketNoise(this.seed,market.demandKey??market.id,cycle,'event')>MARKET_RULES.eventChance?null:marketEvents[Math.floor(marketNoise(this.seed,market.demandKey??market.id,cycle,'event-kind')*marketEvents.length)];
             this.eventSchedules.set(key,definition);
         }
         const definition=this.eventSchedules.get(key);if(!definition)return null;
@@ -36,7 +36,7 @@ export class MarketEconomy {
     snapshot(market,category,elapsed) {
         const now=this.time(elapsed),cycle=this.cycle(elapsed),phase=(now/this.cycleSeconds)%1;
         const baseline=this.profile(market).categories[category]??1;
-        const n=(c,key)=>marketNoise(this.seed,market.id,category,c,key)*2-1;
+        const n=(c,key)=>marketNoise(this.seed,market.demandKey??market.id,category,c,key)*2-1;
         const slow=now/(this.cycleSeconds*4),slowCycle=Math.floor(slow);
         const curveKey=`${market.id}|${category}|${cycle}`;
         if(!this.curves.has(curveKey)){

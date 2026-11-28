@@ -1,9 +1,9 @@
-# IdleEmpire - Specialized Factories & Dynamic Markets
+# IdleEmpire - Aster Vale Trade Network
 
-A Phaser / JavaScript / Vite idle manufacturing game. One memorable Canadian
-factory supplies many destinations through shared logistics infrastructure.
-Factory art is smooth cartoon 2D with machinery and no humanoids. UI is now dark,
-angular and accented with restrained cyan, teal and violet neon glows.
+A Phaser / JavaScript / Vite idle space-business game. Start on **Aster Vale**, a
+fictional colony in Lumen Reach. One factory complex and its integrated Vale
+Spaceport supply several orbital destination markets. Fewer memorable production
+hubs, many markets, and standing logistics policies keep expansion manageable.
 
 ## Run
 
@@ -14,113 +14,107 @@ npm.cmd install
 npm.cmd run dev-nolog
 ```
 
-Open **http://localhost:8080** (or the port Vite prints).
-`npm.cmd test` runs regressions; `npm.cmd run build-nolog` creates `dist/`.
+Open **http://localhost:8080**, or the port Vite prints.
+`npm.cmd test` runs regressions. `npm.cmd run build-nolog` builds `dist/`.
 No runtime dependencies were added.
 
-Git checkpoint immediately before the specialized-market changes: **f691392**.
-Earlier original-project checkpoint: **607b209**.
+Checkpoint before this planet migration and visual pass: **21b8a50**.
+Earlier working-network checkpoints: `f691392` and `607b209`.
 
 ## Test the playable milestone
 
-1. Start or import an existing save. Canada HQ manufactures owned products and
-   exports to Montreal through a starter refrigerated road link, earning from $0.
-2. On **Network**, drag Canada HQ onto United States or Europe. Check source,
-   destination, technology, construction price, capacity, delivery time and freight
-   estimate. Road suits local trade; air reaches overseas. **Cancel** spends nothing;
-   **Confirm** purchases infrastructure and opens the destination panel.
-3. In that market panel choose Canada HQ, a department or exact current product,
-   a standing policy and priority. Inspect estimated unit profit including freight,
-   production and import fees. **Save supplier assignment** starts automatic exports.
-   Infrastructure alone does not opt a new market into supply.
-4. Try fixed maximum units/minute, a share of factory output, or excess inventory.
-   Edit/remove suppliers without rebuilding routes. Remaining demand, inventory,
-   shared capacity, cold equipment, budgets and positive margin constrain shipments.
-5. For cheaper ocean freight, construct Halifax, connect Canada by road and Halifax
-   to Europe/Africa by sea. Meat needs refrigeration on **every** leg. Assign suppliers
-   to those destinations. Higher-priority destinations receive available goods first.
-6. Click markets to compare category demand, limited forecasts, price estimates,
-   current suppliers, inbound products and delivered revenue/cost/net breakdowns.
-   Four-hour cycles and occasional event badges create opportunities. No reroll
-   occurs on reload, and in-flight prices remain locked through demand changes.
-7. Scroll/pinch to zoom, drag empty map space to pan, or focus the canvas and use
-   arrows. Region/Earth/Sol summaries aggregate the same graph. Recent places,
-   route picker, Bottlenecks, Empire overview and corporate policies stay accessible.
-8. Switch to **Factory**. Existing departments, all 350 products, independent line
-   levels, five-line limit, hold upgrades, Build and Manage remain. Click machines,
-   cargo lift, supply room or control room for upgrades. Both building views produce.
-9. Build > Save exports/imports/resets progress. Reload after a break: production,
-   demand cycles, pending shipments, policies, stock and balances resume, with a
-   catch-up notice for longer absences. Purchases wait until catch-up completes.
+1. The fullscreen network starts at Aster Vale with a free refrigerated shuttle
+   connection to **Luma Exchange**. Fresh Picks produces and earns automatically.
+2. Drag Aster Vale to **Helio Bazaar** or **Velour Arcade**. Inspect construction
+   cost, freight estimate, delivery time, capacity and cold-chain equipment.
+   Cancel spends nothing; Confirm purchases infrastructure. Short-range shuttles,
+   high-capacity freighters and fast couriers have different tradeoffs.
+3. Click a connected market. Select goods and save a supplier assignment. A route
+   alone does not automatically add a new market to the shipping policy. One link
+   carries multiple categories using shared capacity. Meat needs refrigeration on
+   every leg. Market demand and purchasing capacity are finite.
+4. Try Adjust to demand, Fixed maximum/minute, and Allocate excess inventory.
+   Edit priorities and minimum profit. Inventory, route capacity, freight budget
+   and demand limit dispatch; unprofitable/excess goods stay in storage.
+5. Inspect delivered revenue, freight, operating costs, import fees, net profit,
+   inbound products, demand trends and events. Four-hour demand is deterministic
+   from the saved seed and clock; reload does not reroll it. In-flight prices lock.
+6. Scroll/pinch to zoom, drag empty space to pan, or focus the canvas and use arrow
+   keys. Wider views aggregate destinations into sectors and the same star-system
+   network. Recent locations, route inspection and bottleneck shortcuts remain.
+7. Select Aster Vale and choose **Enter Aster Vale factory**. Click a production
+   line, scanner, cargo lift, automation room or hub control to upgrade. Build
+   retains department purchases and factory-wing access. Manage switches wings.
+   **Trade network** returns to the map; there are no bottom Factory/Network tabs.
+8. Sidebar portraits are compact. Active departments appear first; **All 7
+   departments** reveals the full demand/supplier list. Corporate distribution,
+   empire overview and group investment are collapsed until needed.
+9. Build > Save exports/imports/resets progress. Old Earth/Canada saves migrate
+   locations and vehicles while retaining money, products, upgrades, inventory,
+   assignments, route investments and in-flight quotes. Offline time resumes
+   numerical production and deliveries; longer absences process in chunks.
 
-To test expansion quickly, export a save, edit top-level `money`, then import.
-To observe cycles quickly in a test save, change `network.markets.cycleSeconds`
-to `120`. Production defaults remain four hours; saved games retain their configured
-interval. Changing it is a local tuning/test action and re-bases cycle reservations.
+For quick testing, export a backup, edit top-level `money`, and import it. To test
+short demand cycles, change `network.markets.cycleSeconds` to `120` in a test save.
+The production default is four hours. Changing the cycle duration re-bases demand
+reservations, so use a disposable test save.
 
-## Editing and architecture
+## Architecture and tuning
 
-- `src/game/data/markets.js`: four-hour interval, demand/trend/event tuning, regional
-  baselines/import fees, Canada specialization and operating-cost rate.
-- `src/game/data/businessNetwork.js`: location nodes, road/sea/air tuning, cargo
-  profiles, capacities, manufacturing/warehouse coefficients.
-- `src/game/simulation/MarketEconomy.js`: saved seed/clock, smooth demand, temporary
-  events, limited forecast and shared cycle purchasing reservations.
-- `src/game/simulation/ShippingAssignments.js`: category/product supplier policies,
-  priorities, allocation percentages and per-minute limits.
-- `src/game/simulation/BusinessNetwork.js`: inventory, eligible routing, shared
-  capacity, dispatch, locked transit quotes, profit ledgers and offline chunks.
-- `src/game/simulation/EmpireSimulation.js`: existing catalog/equipment state to
-  production descriptors; specialization, inventory and bulk product investment.
-- `src/game/simulation/networkGraph.js`: Dijkstra and semantic aggregation.
-- `src/game/simulation/networkSave.js`, `saveGame.js`: validation and legacy migration.
-- `src/game/ui/marketManagement.js`: compact market and supplier controls.
-- `src/game/ui/businessNetworkView.js`: map input, construction preview/confirmation,
-  selectors, filters, overview, corporate controls and event badges.
-- `public/neon-ui.css`: dark/neon skin for network, upgrade, build and management UI.
-- `public/network.css`, `public/network/atlas.svg`: responsive map layout/base art.
-- `src/game/rendering/HeadquartersRenderer.js`, `FactoryAutomationArt.js`: industrial
-  cutaway, fixture art, current products, conveyors, cargo lifts and pallet robots.
-- `src/game/data/`: preserved product catalogs, descriptions and unlock requirements.
+- `src/game/data/planets.js`: colony identity, single factory/port, specializations.
+- `src/game/data/businessNetwork.js`: destinations, transport tiers, cargo classes,
+  range, capacity and manufacturing/warehouse coefficients. Distances are fictional
+  lane units. Historical `*Km` API field names remain internal compatibility keys.
+- `src/game/data/markets.js`: four-hour demand interval, gentle trends, baselines,
+  purchasing capacities, fees, operating costs and temporary event definitions.
+- `src/game/simulation/MarketEconomy.js`: deterministic demand and reservations.
+- `src/game/simulation/ShippingAssignments.js`: supplier/category/product policies.
+- `src/game/simulation/BusinessNetwork.js`: inventory, routing, shared capacity,
+  dispatch, locked shipment quotes, revenue/expense ledgers and offline chunks.
+- `src/game/simulation/EmpireSimulation.js`: preserved equipment/catalog progression
+  becomes numerical production. No human or humanoid agents are simulated.
+- `src/game/simulation/planetMigration.js`, `networkSave.js`, `saveGame.js`: migration
+  and validation. The outer save version/storage key remain unchanged; current
+  network state is version 3. Existing versions 1 and 2 are migrated on import/load.
+- `src/game/simulation/networkGraph.js`: pathfinding and semantic aggregation of
+  the same underlying graph, without separate economies at each zoom level.
+- `src/game/data/planetFactory.js`, `rendering/PlanetFactoryRenderer.js`: compact
+  department layout, modular art assembly, cargo/conveyor animation and hit targets.
+- `src/game/ui/businessNetworkView.js`, `marketManagement.js`: map gestures, explicit
+  route confirmation, compact market controls and aggregated management.
+- `public/neon-ui.css`: angular dark frames with cyan/teal/violet accents.
 
-The UI never calculates income or reserves shipments. The centralized numerical
-simulation owns those operations; cargo animations only represent it. Historical
-ship/cashier/stocker identifiers remain internal compatibility keys for buildings,
-dispatch equipment and cargo automation. Old people renderers are inactive.
+The centralized simulation determines income, inventory and shipping. Animations
+represent that numerical state and never determine economic accuracy. Historical
+ship/cashier/stocker identifiers remain internal contracts for saved building wings,
+scanners and cargo automation. Legacy scene code is retained but inactive.
 
-## Current scope and limits
+## Art and current limits
 
-One playable Canada factory includes the two preserved building groups; there is
-no factory at every market. All seven current departments remain usable. Canada
-has +10% food output. Germany/Japan/Brazil/Mars facilities are future investments,
-not fake selectable factories. The logistics model supports multiple supplier
-factories, covered by tests; buying/configuring a second facility is next.
+Generated **actual PNG assets** using the built-in `image_gen` tool: Aster Vale,
+orbital station, hydroponic production line, modular wall and matching landscape.
+Runtime textures are in `public/assets/aster-vale/`; originals are in
+`art/source/aster-vale/`. Full prompts and provenance: `art/aster-vale-prompts.json`.
+These are smooth cartoon images, not pixel art. Furniture, products and walls stay
+separate layers; no whole-room flattened illustration replaces interactions.
 
-Markets have finite category and total unit capacity per cycle. Unsold products
-stay in the warehouse. Every shipment must have positive estimated profit and
-meet its assignment's minimum. Operating expense is attached to stock and deducted
-when sold; no fixed wage/debt drain exists. Freight budgets cover newly committed
-freight; imports/production costs are separately accounted at delivery. Costs,
-travel times and units are fictional game tuning. The balance needs playtesting.
+The active factory has a new compact composition and Fresh Picks art pass.
+Primal Cuts and Golden Crust reuse existing equipment art. Later departments and
+some support equipment remain **temporary art**, identified in the colony panel;
+this is not a claim that every department has final commercial-quality assets.
+Destination markets currently share one station sprite. Layout previews under
+`art/previews/planet-factory-*.png` replay renderer commands; they are not browser
+screenshots or substitutes for browser interaction testing.
 
-Earlier factory and network saves migrate. Network schema v2 persists seed, clock,
-reservations, suppliers, inventory/transit, expense accounts, wall time and pending
-catch-up. Imported old market net survives; old per-market cost breakdowns cannot
-be reconstructed. Full simulation snapshots stay deterministic after reload.
-Closed-session catch-up is exact one-second accounting in bounded chunks; very
-long absences can take time. Bulk investment currently caps at 1,000 upgrades/action.
+One playable colony includes Provision Works and Atelier Wing inside the **same
+factory hub**. There is no separate factory at each market, second colonizable
+planet, full galaxy, product loss during transit, or automatic infrastructure
+construction. The model and supplier interface accept multiple factories, but the
+current playable production provider is Aster Vale only. Market-first controllers,
+unique-planet hub validation and system IDs prepare the next step.
 
-The dispatcher is a priority/profit heuristic, not a global optimizer. No raw
-material chains, extra factories, discoverable market gates, space facilities,
-research or prestige were added. Curvature Propulsion remains the exact planned
-interstellar milestone, preserving the corporation rather than resetting it.
-
-Next: a German specialist factory with independent manufacturing and a distinctive
-world theme; more destinations after that. See **GAME_DESIGN.md** for the updated
-few-factories/many-markets design.
-
-Model and real UI-controller tests cover demand stability/events, two-factory
-shared demand, assignment editing, conservation, margin/capacity limits, cold chain,
-save migration and offline continuation. Factory render-command PNGs in `art/previews/`
-are layout previews, not browser screenshots. Real browser/touch rasterization still
-needs a manual visual pass.
+Recommended next milestone: a distinct second colonizable planet with an explicit
+construction investment, independent department/inventory progression, local bonuses
+and visible supplier comparison. Later: more destination art, transport upgrades,
+planet-scale aggregates and **CURVATURE PROPULSION** for interstellar connections.
+It unlocks capabilities without resetting the existing corporation.

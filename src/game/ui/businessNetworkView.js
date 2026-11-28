@@ -1,3 +1,4 @@
+import { HOME_FACTORY_ID, homePlanet } from '../data/planets.js';
 import { transportTechnologies, cargoProfiles } from '../data/businessNetwork.js';
 import { aggregateNetwork, semanticLevel } from '../simulation/networkGraph.js';
 import { networkIllustrations } from './networkIllustrations.js';
@@ -16,25 +17,25 @@ export function createBusinessNetworkView(simulation, { onChanged = () => {}, on
     const model = simulation.network;
     const root = make('section','network-screen'); root.hidden = true; root.setAttribute('aria-label','Business network');
     root.innerHTML = `<div class="network-map-area">
-      <header class="network-map-heading"><div><span class="network-eyebrow">IDLEEMPIRE / BUSINESS NETWORK</span><h1>From Canada, everywhere.</h1></div><span id="network-scale" class="network-scale"></span></header>
-      <div class="network-map-tools"><button type="button" id="network-home">Canada HQ</button><button type="button" id="network-alerts">Bottlenecks</button><select id="network-recent" aria-label="Recently inspected locations"><option value="">Recent locations</option></select><select id="network-route-picker" aria-label="Inspect infrastructure"><option value="">Infrastructure</option></select></div>
+      <header class="network-map-heading"><div><span class="network-eyebrow">ASTER VALE / TRADE NETWORK</span><h1>Lumen Reach</h1></div><span id="network-scale" class="network-scale"></span></header>
+      <div class="network-map-tools"><button type="button" id="network-home">Aster Vale</button><button type="button" id="network-alerts">Bottlenecks</button><select id="network-recent" aria-label="Recently inspected locations"><option value="">Recent locations</option></select><select id="network-route-picker" aria-label="Inspect infrastructure"><option value="">Infrastructure</option></select></div>
       <canvas class="network-canvas" tabindex="0" aria-label="Interactive logistics map. Drag a factory to a destination to plan infrastructure. Drag the background to pan; scroll or pinch to zoom."></canvas>
-      <div class="network-map-footer"><span id="network-hint">Drag Canada HQ to a market to plan a route.</span><div><button type="button" id="network-zoom-out" aria-label="Zoom out">−</button><button type="button" id="network-overview">Overview</button><button type="button" id="network-zoom-in" aria-label="Zoom in">+</button></div></div>
-      <div class="network-map-filters"><select id="network-transport-filter" aria-label="Transport filter"><option value="all">All transport</option><option value="road">Road freight</option><option value="sea">Sea freight</option><option value="air">Air cargo</option></select><select id="network-product-filter" aria-label="Cargo filter"><option value="all">All products</option></select><span class="network-legend"><i></i>ROAD <i></i>SEA <i></i>AIR</span></div>
+      <div class="network-map-footer"><span id="network-hint">Drag Aster Vale to a market to plan a route.</span><div><button type="button" id="network-zoom-out" aria-label="Zoom out">−</button><button type="button" id="network-overview">Overview</button><button type="button" id="network-zoom-in" aria-label="Zoom in">+</button></div></div>
+      <div class="network-map-filters"><select id="network-transport-filter" aria-label="Transport filter"><option value="all">All transport</option><option value="shuttle">Cargo shuttles</option><option value="freighter">Bulk freighters</option><option value="courier">Express couriers</option></select><select id="network-product-filter" aria-label="Cargo filter"><option value="all">All products</option></select><span class="network-legend"><i></i>SHUTTLE <i></i>FREIGHTER <i></i>COURIER</span></div>
     </div><aside class="network-sidebar">
       <div class="network-summary"><div><small>PRODUCTION</small><strong id="network-production"></strong></div><div><small>NET / MIN</small><strong id="network-revenue"></strong></div><div><small>IN TRANSIT</small><strong id="network-transit"></strong></div></div>
       <select id="network-location-picker" aria-label="Inspect or focus a location"></select>
       <div id="network-context" class="network-context"></div>
       <details class="network-policies"><summary>Empire overview</summary><div id="network-empire-overview"></div></details>
-      <details class="network-policies" open><summary>Corporate distribution</summary>
-       <label class="network-check"><input id="network-exports" type="checkbox" checked> Automatic international exports</label>
+      <details class="network-policies"><summary>Corporate distribution</summary>
+       <label class="network-check"><input id="network-exports" type="checkbox" checked> Automatic off-colony exports</label>
        <label>Freight budget / minute <input id="network-budget" type="number" min="0" max="1000000000000" step="10" value="30"></label>
        <label>Allocation priority <select id="network-priority"><option value="balanced">Balanced allocation</option></select></label>
        <label>Warehouse reserve <select id="network-reserve"><option value="0">Ship available stock</option><option value="0.2">Keep 20%</option><option value="0.5">Keep 50%</option></select></label>
        <button id="network-policy-apply" type="button">Apply distribution policy</button>
       </details>
       <details class="network-policies"><summary>Group investment</summary>
-       <label>Factory group <select id="network-bulk-scope"><option value="corporation">Entire corporation</option><option value="canada">Canada</option></select></label>
+       <label>Factory group <select id="network-bulk-scope"><option value="corporation">Entire corporation</option><option value="aster-vale">Aster Vale</option></select></label>
        <label>Maximum one-time spend <input id="network-bulk-budget" type="number" min="0" max="1000000000000" value="100" step="50"></label>
        <button id="network-bulk-buy" class="upgrade-buy" type="button">Upgrade product levels in group</button><p>Prioritizes the lowest-level production lines. No automatic construction or recurring investment.</p>
       </details>
@@ -43,16 +44,16 @@ export function createBusinessNetworkView(simulation, { onChanged = () => {}, on
     document.getElementById('app').append(root);
     const el = id => root.querySelector(`#network-${id}`), canvas = root.querySelector('canvas'), ctx = canvas.getContext('2d');
     const context = el('context'), feedback = el('feedback');
-    const switcher = make('nav','empire-view-switch'); switcher.setAttribute('aria-label','Game view');
-    const factoryButton = make('button','','Factory'), networkButton = make('button','','Network');
-    factoryButton.type = networkButton.type = 'button'; switcher.append(factoryButton,networkButton); document.getElementById('app').append(switcher);
-    const atlas = new Image(); atlas.src = './network/atlas.svg';
+    const returnButton=make('button','factory-network-back','\u2190 Trade network');returnButton.type='button';
+    document.getElementById('app').append(returnButton);
+    const planetArt=new Image();planetArt.src='./assets/aster-vale/aster-vale.png';
+    const stationArt=new Image();stationArt.src='./assets/aster-vale/trading-station.png';
     const icons = Object.fromEntries(Object.entries(networkIllustrations).map(([id,src])=>{const image = new Image();image.src=src;return[id,image];}));
-    const camera = { x:760,y:440,zoom:1.12 }, target = { ...camera };
-    let width=1,height=1,opened=false,frameId=0,gesture=null,preview=null,source=null,selection={kind:'node',id:'canada-hq'},graph=null,screenNodes=[],screenEdges=[],lastUI=0,lastRevision=-1,lastProducts='',alertIndex=0;
+    const camera = { x:850,y:440,zoom:1.05 }, target = { ...camera };
+    let width=1,height=1,opened=false,frameId=0,gesture=null,preview=null,source=null,selection={kind:'node',id:HOME_FACTORY_ID},graph=null,screenNodes=[],screenEdges=[],lastUI=0,lastRevision=-1,lastProducts='',alertIndex=0,hovered=null;
     const pointers = new Map(), recent=[];
     const routeBirth=new Map(model.routes.map(route=>[route.id,-Infinity]));
-    const options = { technology:'road',quality:1,refrigerated:false };
+    const options = { technology:'shuttle',quality:1,refrigerated:false };
     let cargoDepartment='fruit', shipmentSize=10;
     const input = event => {const r=canvas.getBoundingClientRect();return{x:event.clientX-r.left,y:event.clientY-r.top};};
     function notify(text) { feedback.textContent=text; }
@@ -79,15 +80,15 @@ export function createBusinessNetworkView(simulation, { onChanged = () => {}, on
         context.replaceChildren();
         if(selection.kind==='draft') {renderDraft();return;}
         if(selection.kind==='route') {
-            const route=model.routes.find(r=>r.id===selection.id);if(!route){selectNode('canada-hq');return;}
+            const route=model.routes.find(r=>r.id===selection.id);if(!route){selectNode(HOME_FACTORY_ID);return;}
             context.append(make('span','network-eyebrow','SHARED INFRASTRUCTURE'),make('h2','',`${model.node(route.from).name} → ${model.node(route.to).name}`));
             paragraph(`${transportTechnologies[route.technology].name} / ${route.refrigerated?'refrigerated':'standard'} / tier ${route.quality}`);
-            paragraph(`${route.distance.toLocaleString()} km · ${route.capacity.toFixed(1)} capacity/s · ${model.travelSeconds(route).toFixed(0)}s delivery`, 'network-route-facts');
+            paragraph(`${route.distance.toLocaleString()} lane units · ${route.capacity.toFixed(1)} capacity/s · ${model.travelSeconds(route).toFixed(0)}s delivery`, 'network-route-facts');
             paragraph('Carries every eligible product automatically. Capacity is shared; changing the cargo filter does not create another route.');
             const offer=model.routeUpgrade(route.id);
             const upgradeButton=action(offer.maxed?'Capacity tier 3':`Upgrade capacity ${money(offer.cost)}`,()=>{if(model.upgradeRoute(route.id)){onChanged();renderContext();notify('Route capacity increased.');}},'upgrade-buy');upgradeButton.disabled=!offer.canBuy;
             action(route.paused?'Resume new freight':'Pause new freight',()=>{model.toggleRoute(route.id);onChanged();renderContext();});
-            if(!route.builtin)action(`Dismantle / recover ${money(route.invested)}`,()=>{model.removeRoute(route.id);onChanged();selectNode('canada-hq');notify('Construction investment recovered. In-transit deliveries still finish.');});
+            if(!route.builtin)action(`Dismantle / recover ${money(route.invested)}`,()=>{model.removeRoute(route.id);onChanged();selectNode(HOME_FACTORY_ID);notify('Construction investment recovered. In-transit deliveries still finish.');});
             const load=paragraph('', 'network-muted'); selection.refresh=()=>{upgradeButton.disabled=!model.routeUpgrade(route.id)?.canBuy;load.textContent=`Current load: ${(route.lastUsed/route.capacity*100).toFixed(0)}%`;}; selection.refresh();return;
         }
         if(selection.kind==='group') {
@@ -102,20 +103,23 @@ export function createBusinessNetworkView(simulation, { onChanged = () => {}, on
         if(node.kind==='factory') {
             const summary=model.summary();const production=paragraph(`${summary.departments} departments · ${summary.productionPerMinute.toFixed(1)} products/min`,'network-route-facts');
             const inventory=paragraph(`${summary.stock.toFixed(1)} in warehouse · ${summary.inTransit.toFixed(1)} in transit`);
-            paragraph('Canada specializes in food and everyday goods: +10% food output. Operating costs are settled with deliveries. Product upgrades raise newly manufactured stock value.');
+            const portrait=make('img','colony-portrait');portrait.src=homePlanet.artwork;portrait.alt='Aster Vale and its integrated factory spaceport';context.prepend(portrait);
+            paragraph('ESTABLISHED / FACTORY + SPACEPORT','colony-status');
+            paragraph('Hydroponics specialization / +10% food output.','network-muted');
+            paragraph('Art pass 01: Fresh Picks has new production artwork. Other department equipment uses temporary retained visuals.','network-muted');
             selection.refresh=()=>{const summary=model.summary();production.textContent=`${summary.departments} departments / ${summary.productionPerMinute.toFixed(1)} products/min`;inventory.textContent=`${summary.stock.toFixed(1)} in warehouse / ${summary.inTransit.toFixed(1)} in transit`;};
-            action('Inspect Canadian factory',()=>{close();onFactory();});
-        } else if(node.kind==='hub') {
-            paragraph('A port hub connects inexpensive land freight to ocean infrastructure. Products share its connections automatically.');
-            if(!model.owned.has(node.id)){const hubButton=action(`Construct hub ${money(node.cost)}`,()=>{if(model.buyHub(node.id)){onChanged();renderContext();notify('Halifax distribution hub commissioned.');}},'upgrade-buy');hubButton.disabled=simulation.money<node.cost;selection.refresh=()=>{hubButton.disabled=simulation.money<node.cost;};}
-            else paragraph('Hub commissioned. Connect Canada HQ by road, then connect Europe or Africa by sea.','network-route-facts');
+            action('Enter Aster Vale factory',()=>{close();onFactory();});
+        } else if(node.accessCost&&!model.active(node)) {
+            paragraph('An independent cargo consortium. Purchase its trading contract to reach a new market; no factory is built here.');
+            const buy=action(`Open trading access ${money(node.accessCost)}`,()=>{if(model.buyHub(node.id)){onChanged();renderContext();notify('Trading access established. Build a freight lane and assign a supplier.');}},'upgrade-buy');
+            selection.refresh=()=>{buy.disabled=simulation.money<node.accessCost;};selection.refresh();
         } else {
             context.replaceChildren();
             const management=createMarketManagement(context,model,node.id,{onChanged,notify});selection.refresh=management.update;
         }
         if(model.active(node)&&model.connected(node.id))action('Connect from this location',()=>{source=node.id;target.x=node.x;target.y=node.y;target.zoom=Math.max(1.15,target.zoom);el('hint').textContent=`Choose a destination for ${node.name}, or press Escape.`;});
-        if(node.id!=='canada-hq')action('Plan connection from Canada',()=>draft('canada-hq',node.id));
-        paragraph('Drag a connected location onto a destination to preview construction. Nothing is purchased until you confirm.','network-muted');
+        if(node.id!==HOME_FACTORY_ID)action('Plan connection from Aster Vale',()=>draft(HOME_FACTORY_ID,node.id));
+
     }
     function draft(from,to) {source=null;preview=null;selection={kind:'draft',from,to};renderContext();}
     function renderDraft() {
@@ -135,14 +139,14 @@ export function createBusinessNetworkView(simulation, { onChanged = () => {}, on
         function updateQuote() {
             report.replaceChildren();const q=model.quote(selection.from,selection.to,options,selectedCargo(),shipmentSize);
             if(!q.valid){report.append(make('p','network-warning',q.reason));confirm.disabled=true;return;}
-            report.append(make('strong','',`Build once: ${money(q.cost)}`),make('p','',`${q.distance.toLocaleString()} km · ${q.capacity.toFixed(1)} capacity/s`),make('p','',`Recurring freight: ${money(q.shipmentExpense)} / ${shipmentSize} units`),make('p','',`Estimated delivery: ${q.seconds.toFixed(0)}s · ${money(q.unitExpense)} per unit`),make('small','','Freight expense is deducted from delivery revenue. These are game-scaled costs and times.'));
+            report.append(make('strong','',`Build once: ${money(q.cost)}`),make('p','',`${q.distance.toLocaleString()} lane units · ${q.capacity.toFixed(1)} capacity/s`),make('p','',`Recurring freight: ${money(q.shipmentExpense)} / ${shipmentSize} units`),make('p','',`Estimated delivery: ${q.seconds.toFixed(0)}s · ${money(q.unitExpense)} per unit`),make('small','','Freight expense is deducted from delivery revenue. These are game-scaled costs and times.'));
             if(!q.cargoAllowed)report.append(make('p','network-warning','This product requires refrigerated equipment.'));
             if(!q.affordable)report.append(make('p','network-muted','Save more money before confirming.'));
             confirm.disabled=!q.cargoAllowed||!q.affordable;confirm.textContent=`Confirm ${money(q.cost)}`;
         }
         selection.updateQuote=updateQuote;updateQuote();
     }
-    const hitNode=p=>screenNodes.find(n=>Math.hypot(p.x-n.sx,p.y-n.sy)<39);
+    const hitNode=p=>screenNodes.find(n=>Math.hypot(p.x-n.sx,p.y-n.sy)<(n.kind==='factory'?87:52));
     function hitEdge(p){return screenEdges.find(edge=>{for(let i=0;i<=24;i++){const at=curve(edge.a,edge.b,i/24);if(Math.hypot(p.x-at.x,p.y-at.y)<7)return true;}return false;});}
     const down=event=>{
         if(event.button!==0&&event.pointerType!=='touch')return;const p=input(event);pointers.set(event.pointerId,p);canvas.setPointerCapture(event.pointerId);
@@ -152,7 +156,7 @@ export function createBusinessNetworkView(simulation, { onChanged = () => {}, on
     const move=event=>{
         const p=input(event);if(pointers.has(event.pointerId))pointers.set(event.pointerId,p);
         if(gesture?.kind==='pinch'&&pointers.size===2){const[a,b]=[...pointers.values()],mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2};target.zoom=clampZoom(gesture.zoom*Math.hypot(a.x-b.x,a.y-b.y)/gesture.distance);target.x=gesture.anchor.x-(mid.x-width/2)/target.zoom;target.y=gesture.anchor.y-(mid.y-height/2)/target.zoom;return;}
-        if(!gesture){canvas.style.cursor=hitNode(p)?'pointer':hitEdge(p)?'pointer':'grab';return;}
+        if(!gesture){hovered=hitNode(p)?.id??null;canvas.style.cursor=hovered?'pointer':hitEdge(p)?'pointer':'grab';return;}
         gesture.moved ||= Math.hypot(p.x-gesture.start.x,p.y-gesture.start.y)>6;
         if(gesture.kind==='node'&&gesture.moved&&gesture.node.members.length===1&&model.active(gesture.node.members[0])&&model.connected(gesture.node.members[0].id)){
             const to=hitNode(p);preview={from:gesture.node.members[0].id,p,to:to?.members.length===1?to.members[0].id:null};canvas.style.cursor='crosshair';
@@ -180,9 +184,15 @@ export function createBusinessNetworkView(simulation, { onChanged = () => {}, on
         target.x=Math.max(-100,Math.min(1900,target.x));target.y=Math.max(-50,Math.min(1050,target.y));
         ctx.clearRect(0,0,width,height);ctx.fillStyle='#090f20';ctx.fillRect(0,0,width,height);
         const level=semanticLevel(camera.zoom);graph=aggregateNetwork(model.nodes,model.routes,level);
-        el('scale').textContent=level==='locations'?'LOCAL LOGISTICS':level==='regions'?'EARTH / REGIONS':level==='planets'?'EARTH / AGGREGATED':'SOLAR SYSTEM / AGGREGATED';
-        if((level==='locations'||level==='regions')&&atlas.complete&&atlas.naturalWidth){const p=project({x:0,y:0});ctx.globalAlpha=.9;ctx.drawImage(atlas,p.x,p.y,1800*camera.zoom,1000*camera.zoom);ctx.globalAlpha=1;}
-        else {for(let i=0;i<70;i++){ctx.fillStyle=i%4?'#396376':'#79adba';ctx.beginPath();ctx.arc((i*173+37)%width,(i*97+21)%height,i%4?.8:1.3,0,Math.PI*2);ctx.fill();}}
+        el('scale').textContent=level==='locations'?'LUMEN REACH / TRADE LANES':level==='regions'?'SECTOR OVERVIEW':level==='planets'?'LUMEN REACH / SYSTEM':'DAWN REACH / NETWORK';
+        // A quiet starfield supports the illustrated world and stations.
+        for(let i=0;i<120;i++){
+            const p=project({x:(i*173+37)%1800,y:(i*97+21)%1000});ctx.fillStyle=i%5?'#385473':'#8ab8cb';
+            ctx.beginPath();ctx.arc(p.x,p.y,i%5?.7:1.3,0,Math.PI*2);ctx.fill();
+        }
+        if(level==='locations'){
+            ctx.font='bold 11px Arial';ctx.fillStyle='#4c7187';ctx.textAlign='left';const title=project({x:470,y:190});ctx.fillText('LUMEN REACH / ORBITAL COMMERCE',title.x,title.y);
+        }
         const nodes=new Map(graph.nodes.map(n=>[n.id,{...n,...project(n)}]));screenNodes=graph.nodes.map(n=>{const p=project(n);return{...n,sx:p.x,sy:p.y};});screenEdges=[];
         const filter=el('transport-filter').value,productFilter=el('product-filter').value;
         for(const edge of graph.edges){
@@ -206,12 +216,16 @@ export function createBusinessNetworkView(simulation, { onChanged = () => {}, on
             if(node.sx < -100||node.sx > width+100||node.sy < -100||node.sy > height+100)continue;
             const selected=selection.kind==='node'?node.members.some(n=>n.id===selection.id):selection.kind==='group'&&selection.group.id===node.id;
             const active=node.members.some(n=>model.active(n)),busy=node.members.some(n=>model.routes.some(r=>r.lastUsed>.0001&&(r.from===n.id||r.to===n.id)));
-            const size=node.kind==='planet'||node.kind==='system'?88:66,x=node.sx-size/2,y=node.sy-size/2;
-            ctx.shadowColor=selected?'#65f5de':busy?'#45c9cf':'#051722';ctx.shadowBlur=selected?22:10;ctx.fillStyle=selected?'#213d52':'#16253b';ctx.strokeStyle=selected?'#a5ead6':active?'#6e9fa6':'#4c727e';ctx.lineWidth=selected?2.5:1.5;
-            ctx.beginPath();ctx.moveTo(x+10,y);ctx.lineTo(x+size-10,y);ctx.lineTo(x+size,y+10);ctx.lineTo(x+size,y+size-10);ctx.lineTo(x+size-10,y+size);ctx.lineTo(x+10,y+size);ctx.lineTo(x,y+size-10);ctx.lineTo(x,y+10);ctx.closePath();ctx.fill();ctx.stroke();ctx.shadowBlur=0;
-            const image=icons[node.kind]??icons.region;if(image.complete&&image.naturalWidth)ctx.drawImage(image,x+3,y+3,size-6,size-6);
-            ctx.fillStyle=busy?'#99ddad':active?'#e9c574':'#6c8790';ctx.beginPath();ctx.arc(x+size-3,y+5,4,0,Math.PI*2);ctx.fill();
-            ctx.font='bold 13px Arial';const label=node.name,w=ctx.measureText(label).width+18;ctx.fillStyle='#0b2230e8';ctx.fillRect(node.sx-w/2,y+size+5,w,25);ctx.fillStyle=selected?'#fff0c6':'#c6dddc';ctx.textAlign='center';ctx.fillText(label,node.sx,y+size+22);
+            const home=node.kind==='factory',size=home?178:node.kind==='system'?100:112;
+            const art=home?planetArt:node.kind==='market'||node.kind==='region'?stationArt:icons.system;
+            const h=home?size:node.kind==='system'?100:size*2/3,x=node.sx-size/2,y=node.sy-h/2;
+            const hover=hovered===node.id;
+            ctx.shadowColor=selected||hover?'#66f0d5':busy?'#43b9d2':'#051722';ctx.shadowBlur=selected?25:hover?17:7;
+            if(art.complete&&art.naturalWidth)ctx.drawImage(art,x,y,size,h);ctx.shadowBlur=0;
+            if(selected||hover){ctx.strokeStyle=selected?'#95edcf':'#658baf';ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(node.sx,node.sy+h*.43,size*.53,11,0,0,Math.PI*2);ctx.stroke();}
+            ctx.fillStyle=busy?'#81edc0':active?'#e9c574':'#6c8790';ctx.beginPath();ctx.arc(x+size-7,y+h*.3,4,0,Math.PI*2);ctx.fill();
+            ctx.font=`bold ${home?16:13}px Arial`;const label=node.name,w=ctx.measureText(label).width+18;ctx.fillStyle='#091a2be8';ctx.fillRect(node.sx-w/2,y+h+7,w,25);ctx.fillStyle=selected?'#fff0c6':'#c6dddc';ctx.textAlign='center';ctx.fillText(label,node.sx,y+h+25);
+            if(home){ctx.font='10px Arial';ctx.fillStyle='#6ac5b5';ctx.fillText('COLONY / FACTORY / SPACEPORT',node.sx,y+h+43);}
             const event=node.members.map(n=>n.kind==='market'?model.markets.event(n,model.elapsed):null).find(Boolean);
             if(event){ctx.fillStyle=event.color;ctx.shadowColor=event.color;ctx.shadowBlur=10;ctx.fillRect(x-5,y-6,16,19);ctx.shadowBlur=0;ctx.fillStyle='#101525';ctx.font='bold 13px Arial';ctx.fillText('!',x+3,y+8);}
             if(node.members.length>1){ctx.font='11px Arial';ctx.fillStyle='#89adaf';ctx.fillText(`${node.members.length} locations · ${model.routes.filter(r=>node.members.some(n=>n.id===r.from||n.id===r.to)).length} connections`,node.sx,y+size+44);}
@@ -233,14 +247,14 @@ export function createBusinessNetworkView(simulation, { onChanged = () => {}, on
     el('location-picker').addEventListener('change',event=>focus(event.target.value));
     el('recent').addEventListener('change',event=>{if(event.target.value)focus(event.target.value);});
     el('route-picker').addEventListener('change',event=>{if(!event.target.value)return;selection={kind:'route',id:event.target.value};renderContext();});
-    el('home').addEventListener('click',()=>focus('canada-hq'));
-    el('overview').addEventListener('click',()=>{Object.assign(target,{x:790,y:440,zoom:Math.min(.9,(width-150)/1200)});});
+    el('home').addEventListener('click',()=>focus(HOME_FACTORY_ID));
+    el('overview').addEventListener('click',()=>{Object.assign(target,{x:850,y:440,zoom:Math.max(.48,Math.min(1.05,(width-180)/900))});});
     el('zoom-in').addEventListener('click',()=>zoomTo(target.zoom*1.4));el('zoom-out').addEventListener('click',()=>zoomTo(target.zoom/1.4));
     el('alerts').addEventListener('click',()=>{const bottlenecks=model.summary().bottlenecks;if(!bottlenecks.length){notify('No saturated connections. Inspect production or increase market coverage if inventory builds up.');return;}const r=bottlenecks[alertIndex++%bottlenecks.length];selection={kind:'route',id:r.id};const a=model.node(r.from),b=model.node(r.to);Object.assign(target,{x:(a.x+b.x)/2,y:(a.y+b.y)/2,zoom:1});renderContext();});
     el('policy-apply').addEventListener('click',()=>{model.setPolicy({exports:el('exports').checked,freightBudget:Number(el('budget').value),priority:el('priority').value,reserve:Number(el('reserve').value)});onChanged();notify('Distribution policy applied. No infrastructure purchases are automated.');});
     el('bulk-buy').addEventListener('click',()=>{const result=simulation.bulkUpgrade(Number(el('bulk-budget').value),el('bulk-scope').value);onChanged();notify(`${result.count} product upgrades purchased for ${money(result.spent)}. Budget respected.`);});
-    function open() {beforeOpen();opened=true;root.hidden=false;document.getElementById('game-container').inert=true;factoryButton.setAttribute('aria-pressed','false');networkButton.setAttribute('aria-pressed','true');el('exports').checked=model.policy.exports;el('budget').value=model.policy.freightBudget;el('priority').value=model.policy.priority;el('reserve').value=String(model.policy.reserve);resize();renderContext();update();cancelAnimationFrame(frameId);frameId=requestAnimationFrame(draw);}
-    function close() {opened=false;root.hidden=true;cancel();cancelAnimationFrame(frameId);document.getElementById('game-container').inert=false;factoryButton.setAttribute('aria-pressed','true');networkButton.setAttribute('aria-pressed','false');}
-    factoryButton.addEventListener('click',close);networkButton.addEventListener('click',open);close();
-    return {open,close,update,get opened(){return opened;},destroy(){close();observer.disconnect();canvas.removeEventListener('pointerdown',down);canvas.removeEventListener('pointermove',move);canvas.removeEventListener('pointerup',up);canvas.removeEventListener('pointercancel',cancel);canvas.removeEventListener('wheel',wheel);document.removeEventListener('keydown',key);switcher.remove();root.remove();}};
+    function open() {beforeOpen();opened=true;root.hidden=false;document.getElementById('game-container').inert=true;returnButton.hidden=true;document.getElementById('app').classList.add('network-open');el('exports').checked=model.policy.exports;el('budget').value=model.policy.freightBudget;el('priority').value=model.policy.priority;el('reserve').value=String(model.policy.reserve);resize();renderContext();update();cancelAnimationFrame(frameId);frameId=requestAnimationFrame(draw);}
+    function close() {opened=false;root.hidden=true;cancel();cancelAnimationFrame(frameId);document.getElementById('game-container').inert=false;returnButton.hidden=false;document.getElementById('app').classList.remove('network-open');}
+    returnButton.addEventListener('click',open);close();
+    return {open,close,update,get opened(){return opened;},destroy(){close();observer.disconnect();canvas.removeEventListener('pointerdown',down);canvas.removeEventListener('pointermove',move);canvas.removeEventListener('pointerup',up);canvas.removeEventListener('pointercancel',cancel);canvas.removeEventListener('wheel',wheel);document.removeEventListener('keydown',key);returnButton.remove();root.remove();}};
 }

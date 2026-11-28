@@ -1,8 +1,8 @@
 import { Scene } from 'phaser';
 import { departmentShip } from '../data/spaceship.js';
-import { buildingView, buildingFocus, buildingPoint } from '../data/headquarters.js';
-import { preloadHeadquartersArt } from '../art/headquartersAssets.js';
-import { HeadquartersRenderer } from '../rendering/HeadquartersRenderer.js';
+import { factoryView as buildingView, factoryFocus as buildingFocus } from '../data/planetFactory.js';
+import { preloadPlanetFactoryArt } from '../art/headquartersAssets.js';
+import { PlanetFactoryRenderer } from '../rendering/PlanetFactoryRenderer.js';
 import { EmpireSimulation } from '../simulation/EmpireSimulation.js';
 import { SimulationClock } from '../simulation/SimulationClock';
 import { createUpgradeScreen } from '../ui/upgradeScreen';
@@ -11,7 +11,7 @@ import { formatMoney } from '../ui/formatNumber.js';
 import { pointerToWorld, isFixtureClick } from '../ui/fixtureInteractions';
 import { captureSave, restoreSave, createSaveStore } from '../simulation/saveGame.js';
 import { createSaveControls } from '../ui/saveControls.js';
-import { headquartersCameraLimits, clampHeadquartersCenter, initialHeadquartersCamera } from '../ui/headquartersCamera.js';
+import { planetFactoryCameraLimits as headquartersCameraLimits, clampPlanetFactoryCenter as clampHeadquartersCenter, initialPlanetFactoryCamera as initialHeadquartersCamera } from '../ui/planetFactoryCamera.js';
 import { createFleetScreen } from '../ui/fleetScreen.js';
 import { createShipSystemsScreen } from '../ui/shipSystemsScreen.js';
 import { createBusinessNetworkView } from '../ui/businessNetworkView.js';
@@ -21,7 +21,7 @@ export class HeadquartersScene extends Scene {
         super('Headquarters');
     }
 
-    preload() { preloadHeadquartersArt(this); }
+    preload() { preloadPlanetFactoryArt(this); }
 
     create() {
         this.simulation = new EmpireSimulation();
@@ -34,7 +34,7 @@ export class HeadquartersScene extends Scene {
         this.offlineNotice = document.createElement('div'); this.offlineNotice.className='offline-notice'; this.offlineNotice.hidden=true;
         this.offlineNotice.setAttribute('role','status'); document.getElementById('app').append(this.offlineNotice);
         this.simulationClock = new SimulationClock(this.simulation);
-        this.worldRenderer = new HeadquartersRenderer(this);
+        this.worldRenderer = new PlanetFactoryRenderer(this);
         const changed = () => {
             this.saveGame();
             const view = buildingView(this.simulation);
@@ -179,7 +179,7 @@ export class HeadquartersScene extends Scene {
     }
 
     showSaleText(sale) {
-        const at = buildingPoint({ x: sale.x, y: sale.y - 52 });
+        const at = buildingFocus(this.simulation.selectedShip?5:0,this.simulation);
         const text = this.add.text(at.x, at.y, `+${formatMoney(sale.amount)}`, {
             fontFamily: 'Arial, sans-serif', fontSize: '17px', fontStyle: 'bold',
             color: '#276b52', stroke: '#f5f2df', strokeThickness: 3,
@@ -222,8 +222,8 @@ export class HeadquartersScene extends Scene {
     }
 
     focusShop(index) {
-        const focus = buildingFocus(index);
-        if (this.scale.gameSize.width * this.scale.zoom < 650) focus.x -= 185;
+        const focus = buildingFocus(index,this.simulation);
+        if (this.scale.gameSize.width * this.scale.zoom < 650) focus.x -= 30;
         this.setCameraCenter(focus);
     }
 

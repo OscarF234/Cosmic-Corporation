@@ -1,16 +1,18 @@
+import { migratePlanetNetwork } from './planetMigration.js';
 import { networkLocations, cargoProfiles, transportTechnologies } from '../data/businessNetwork.js';
 import { departments } from '../data/departments.js';
 
 // Keep new network state optional so all version-1 factory saves still import.
 // Reject malformed accounting data rather than dropping assets or crediting it.
 export function validateNetworkSave(data) {
-    if (!data || ![1,2].includes(data.version)) throw new Error('Unsupported network save.');
+    data=migratePlanetNetwork(data);
+    if (!data || ![1,3].includes(data.version)) throw new Error('Unsupported network save.');
     const nodeIds = new Set(networkLocations.map(n=>n.id));
     const products = new Map(departments.flatMap(d=>d.catalog.map(p=>[p.id,d.type])));
     const check = (ok) => { if (!ok) throw new Error('Invalid network save.'); };
     const number = (v, max = 1e100) => Number.isFinite(v) && v >= 0 && v <= max;
     const array = (v,max) => Array.isArray(v) && v.length <= max;
-    check(array(data.owned,networkLocations.length) && data.owned.includes('canada-hq') && data.owned.every(id=>nodeIds.has(id)));
+    check(array(data.owned,networkLocations.length) && data.owned.includes('aster-vale') && data.owned.every(id=>nodeIds.has(id)));
     check(array(data.routes,1000) && new Set(data.routes.map(r=>r.id)).size === data.routes.length);
     const pairs = new Set();
     for (const route of data.routes) {
@@ -19,7 +21,7 @@ export function validateNetworkSave(data) {
         check(Object.hasOwn(transportTechnologies,route.technology) && [1,2,3].includes(route.quality));
         check(number(route.capacity,100) && route.capacity > 0 && number(route.distance,50000) && number(route.invested,1e12) && number(route.lastUsed,100));
         check(typeof route.paused === 'boolean' && typeof route.refrigerated === 'boolean');
-        if (route.id === 'home-market') check(route.from === 'canada-hq' && route.to === 'montreal' && route.builtin === true);
+        if (route.id === 'home-market') check(route.from === 'aster-vale' && route.to === 'luma-exchange' && route.builtin === true);
     }
     check(data.routes.some(r=>r.id==='home-market'));
     check(array(data.stock,10000));
@@ -46,7 +48,7 @@ export function validateNetworkSave(data) {
     check(data.nodeRevenue && typeof data.nodeRevenue==='object' && !Array.isArray(data.nodeRevenue) && Object.entries(data.nodeRevenue).every(([id,v])=>nodeIds.has(id)&&number(v)));
     check(number(data.expenseWindow,1e12) && number(data.expenseCommitted));
     check(array(data.lastDeliveries,12) && data.lastDeliveries.every(d=>nodeIds.has(d.to) && products.has(d.productId) && number(d.quantity,1e9) && number(d.net)));
-    if(data.version===2) {
+    if(data.version===3) {
         const m=data.markets;
         check(m && Number.isInteger(m.seed) && number(m.seed,4294967295) && number(m.clockOrigin,1e12) && number(m.cycleSeconds,604800) && m.cycleSeconds>=10);
         check(array(m.reservations,10000) && m.reservations.every(entry=>{

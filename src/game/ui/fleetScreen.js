@@ -11,16 +11,16 @@ export function createFleetScreen(simulation, { beforeOpen = () => {}, onSelecte
     const panel = make('section', 'upgrade-screen fleet-screen'); panel.hidden = true;
     panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'true'); panel.setAttribute('aria-labelledby', 'fleet-title');
     const content = make('div', 'upgrade-content'), header = make('div', 'upgrade-header');
-    const title = make('h1', '', 'Manage campus'); title.id = 'fleet-title';
+    const title = make('h1', '', simulation.isEmpire?'Factory wings':'Manage campus'); title.id = 'fleet-title';
     const close = make('button', '', '\u2190'); close.type = 'button'; close.setAttribute('aria-label', 'Back to building');
-    const intro = make('p', 'system-intro', 'One company. Shared balance. Both buildings keep trading.');
+    const intro = make('p', 'system-intro', simulation.isEmpire?'Aster Vale has one factory and one spaceport. Switch its working wings; all production continues.':'One company. Shared balance. Both buildings keep trading.');
     const list = make('div', 'fleet-list'); header.append(title, close); content.append(header, intro, list); panel.append(content);
     document.getElementById('app').append(panel);
     let opened = false;
     const cards = FLEET.map(ship => {
         const card = make('article', 'fleet-card'); card.dataset.ship = String(ship.id);
         const preview = make('div', `fleet-mini fleet-mini-${ship.id}`); preview.setAttribute('aria-hidden', 'true');
-        const name = make('h2', '', BUILDINGS[ship.id].name), subtitle = make('p', 'fleet-subtitle', BUILDINGS[ship.id].subtitle);
+        const name = make('h2', '', simulation.isEmpire?(ship.id?'Atelier Wing':'Provision Works'):BUILDINGS[ship.id].name), subtitle = make('p', 'fleet-subtitle', BUILDINGS[ship.id].subtitle);
         const shops = make('p', 'fleet-shops'), status = make('span', 'fleet-status');
         const button = make('button', 'upgrade-buy'); button.type = 'button';
         const select = () => {
@@ -38,7 +38,7 @@ export function createFleetScreen(simulation, { beforeOpen = () => {}, onSelecte
             const count = simulation.stalls.filter((_, i) => departmentShip(i) === view.ship.id).length;
             view.shops.textContent = owned ? `${count}/${view.ship.shops.length} departments open` : 'Footwear + clothing / purchase in Build';
             view.status.textContent = !owned ? 'Not purchased' : simulation.selectedShip === view.ship.id ? 'Viewing' : 'Trading';
-            view.button.textContent = !owned ? 'Purchase in Build' : simulation.selectedShip === view.ship.id ? '\u2713 Current building' : 'View building';
+            view.button.textContent = !owned ? 'Purchase in Build' : simulation.selectedShip === view.ship.id ? '\u2713 Current building' : simulation.isEmpire?'View wing':'View building';
             view.button.disabled = !owned || simulation.selectedShip === view.ship.id;
         }
     }

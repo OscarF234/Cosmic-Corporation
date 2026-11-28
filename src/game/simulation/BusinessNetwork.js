@@ -1,3 +1,4 @@
+import { HOME_FACTORY_ID, STARTER_MARKET_ID, validatePlanetHubs } from '../data/planets.js';
 import { networkLocations, transportTechnologies, cargoProfiles, NETWORK_RULES as rules, distanceKm, CURVATURE_PROPULSION } from '../data/businessNetwork.js';
 import { MarketEconomy } from './MarketEconomy.js';
 import { ShippingAssignments } from './ShippingAssignments.js';
@@ -17,44 +18,43 @@ export class BusinessNetwork {
         this.marketAccounts = {}; this.factoryAccounts = {};
         this.lastWallTime = marketOptions.clockOrigin ?? 0; this.pendingOffline = 0;
         this.nodes = networkLocations.map(node => ({ ...node }));
-        this.owned = new Set(['canada-hq']); this.routes = [];
+        validatePlanetHubs(this.nodes);
+        this.owned = new Set([HOME_FACTORY_ID]); this.routes = [];
         this.stock = new Map(); this.deliveries = new Map(); this.demand = new Map();
         this.elapsed = 0; this.fraction = 0; this.nextRouteId = 1;
         this.policy = { exports: true, freightBudget: rules.startingFreightBudget, priority: 'balanced', reserve: 0 };
         this.stats = { produced: 0, delivered: 0, grossRevenue: 0, freightExpense: 0, operatingExpense: 0, importExpense: 0, netRevenue: 0 };
         this.recent = []; this.nodeRevenue = {}; this.expenseWindow = 0; this.expenseCommitted = 0;
         this.lastDeliveries = []; this.revision = 0;
-        this.routes.push({ id: 'home-market', from: 'canada-hq', to: 'montreal', technology: 'road', quality: 1,
-            refrigerated: true, distance: distanceKm(this.node('canada-hq'), this.node('montreal')), capacity: 1,
+        this.routes.push({ id: 'home-market', from: HOME_FACTORY_ID, to: STARTER_MARKET_ID, technology: 'shuttle', quality: 1,
+            refrigerated: true, distance: distanceKm(this.node(HOME_FACTORY_ID), this.node(STARTER_MARKET_ID)), capacity: 1,
             invested: 0, paused: false, builtin: true, lastUsed: 0 });
-        for (const department of Object.keys(cargoProfiles)) this.assignSupplier({factoryId:'canada-hq',marketId:'montreal',department,mode:'excess',priority:0});
+        for (const department of Object.keys(cargoProfiles)) this.assignSupplier({factoryId:HOME_FACTORY_ID,marketId:STARTER_MARKET_ID,department,mode:'excess',priority:0});
     }
     node(id) { return this.nodes.find(node => node.id === id); }
     profile(department) { return cargoProfiles[department] ?? { mass: 1, refrigerated: false, handling: 1 }; }
-    active(node) { return node && (node.kind === 'market' || this.owned.has(node.id)); }
+    active(node) { return node && ((node.kind === 'market' && !node.accessCost) || this.owned.has(node.id)); }
     connected(id) {
         return this.nodes.filter(n=>n.kind==='factory'&&this.owned.has(n.id)).some(factory=>id===factory.id||!!cheapestPath(factory.id,id,this.routes.map(r=>({...r,paused:false})),()=>1));
     }
     buyHub(id) {
         const node = this.node(id);
-        if (!node || node.kind !== 'hub' || this.owned.has(id) || this.wallet.money < node.cost) return false;
-        this.wallet.money -= node.cost; this.owned.add(id); this.revision++; return true;
+        if (!node || !(node.kind==='market'&&node.accessCost) || this.owned.has(id) || this.wallet.money < node.accessCost) return false;
+        this.wallet.money -= node.accessCost; this.owned.add(id); this.revision++; return true;
     }
     quote(fromId, toId, options = {}, cargo = { department: 'fruit', value: 5 }, quantity = 10) {
-        const from = this.node(fromId), to = this.node(toId), technology = options.technology ?? 'road';
+        const from = this.node(fromId), to = this.node(toId), technology = options.technology ?? 'shuttle';
         const tech = transportTechnologies[technology], quality = Math.max(1, Math.min(3, Math.floor(options.quality ?? 1)));
         const refrigerated = options.refrigerated === true;
         const fail = reason => ({ valid: false, reason });
         if (!Number.isFinite(quality) || !Number.isFinite(quantity) || quantity <= 0) return fail('Choose a valid vehicle tier and shipment size.');
         if (!from || !to || from === to || !Object.hasOwn(transportTechnologies, technology)) return fail('Choose two different locations and a transport technology.');
         if (from.system !== to.system) return fail(`Interstellar trade requires ${CURVATURE_PROPULSION}.`);
-        if (from.planet !== to.planet) return fail('Interplanetary freight is a future technology.');
-        if (!this.active(from) || !this.active(to)) return fail('Construct the distribution hub before connecting it.');
-        if (!this.connected(fromId)) return fail('Start from a location connected to Canada HQ.');
+        if (!this.active(from) || !this.active(to)) return fail('Purchase destination access before connecting it.');
+        if (!this.connected(fromId)) return fail('Start from an established colony or connected destination.');
         if (this.routes.some(r => [r.from,r.to].includes(fromId) && [r.from,r.to].includes(toId))) return fail('Infrastructure already connects these locations. Select that route to upgrade it.');
         const distance = distanceKm(from, to);
-        if (technology === 'road' && (from.continent !== to.continent || distance > tech.maxDistance)) return fail('Road freight needs a land connection. Use Halifax sea freight or air cargo across oceans.');
-        if (tech.portRequired && (!from.port || !to.port)) return fail('Sea freight requires ports at both ends. Halifax is Canada’s Atlantic hub.');
+        if(distance>tech.maxDistance)return fail('Beyond this vehicle range. Choose a freighter or express courier.');
         const route = { from: fromId, to: toId, technology, quality, refrigerated, distance, capacity: tech.capacity * quality };
         const cost = Math.ceil((tech.baseCost + distance * tech.costPerKm) * (1 + (quality - 1) * .55) + (refrigerated ? 65 : 0));
         const unitExpense = this.shippingExpense(route, cargo.department);
@@ -112,7 +112,7 @@ export class BusinessNetwork {
             existing.quantity += quantity;
         } else this.stock.set(id, { factoryId: line.factoryId, productId: line.productId, department: line.department, value: line.value, operatingCost: line.operatingCost??0, quantity });
     }
-    inventory(factoryId = 'canada-hq') { return [...this.stock.values()].filter(s => s.factoryId === factoryId); }
+    inventory(factoryId = HOME_FACTORY_ID) { return [...this.stock.values()].filter(s => s.factoryId === factoryId); }
     path(from, to, department, remaining) {
         const profile = this.profile(department);
         return cheapestPath(from, to, this.routes, r => this.shippingExpense(r, department),
@@ -143,7 +143,7 @@ export class BusinessNetwork {
         return {market,event:this.markets.event(market,this.elapsed),accounts:this.marketAccounts[marketId]??{},suppliers,
             imports:[...this.deliveries.values()].filter(b=>b.to===marketId),
             categories:departments.map(d=>({department:d.type,name:d.name,...this.markets.snapshot(market,d.type,this.elapsed),
-                quote:this.shipmentQuote('canada-hq',marketId,d.type)}))};
+                quote:this.shipmentQuote(HOME_FACTORY_ID,marketId,d.type)}))};
     }
     overview() {
         const markets=this.nodes.filter(n=>n.kind==='market');
@@ -242,20 +242,21 @@ export class BusinessNetwork {
             bottlenecks: this.routes.filter(r=>!r.paused && r.lastUsed/r.capacity > .9) };
     }
     capture() {
-        return copy({ version: 2, markets:this.markets.capture(), assignments:this.assignments.capture(), marketAccounts:this.marketAccounts, factoryAccounts:this.factoryAccounts, lastWallTime:this.lastWallTime, pendingOffline:this.pendingOffline, owned: [...this.owned], routes: this.routes, stock: [...this.stock.values()], deliveries: [...this.deliveries.entries()],
+        return copy({ version: 3, markets:this.markets.capture(), assignments:this.assignments.capture(), marketAccounts:this.marketAccounts, factoryAccounts:this.factoryAccounts, lastWallTime:this.lastWallTime, pendingOffline:this.pendingOffline, owned: [...this.owned], routes: this.routes, stock: [...this.stock.values()], deliveries: [...this.deliveries.entries()],
             demand: [...this.demand], elapsed: this.elapsed, fraction: this.fraction, nextRouteId: this.nextRouteId,
             policy: this.policy, stats: this.stats, recent: this.recent, nodeRevenue: this.nodeRevenue,
             expenseWindow: this.expenseWindow, expenseCommitted: this.expenseCommitted, lastDeliveries: this.lastDeliveries });
     }
     restore(data) {
         // Input is validated by validateNetworkSave before it reaches the model.
+        validatePlanetHubs(this.nodes);
         this.owned = new Set(data.owned); this.routes = copy(data.routes); this.stock = new Map(data.stock.map(item=>[`${item.factoryId}|${item.productId}`,{...item}]));
         this.deliveries = new Map(copy(data.deliveries)); this.demand = new Map(data.demand);
         for (const key of ['elapsed','fraction','nextRouteId','policy','stats','recent','nodeRevenue','expenseWindow','expenseCommitted','lastDeliveries']) this[key] = copy(data[key]);
-        if(data.version===2){this.markets.restore(data.markets);this.assignments.restore(data.assignments);this.marketAccounts=copy(data.marketAccounts);this.factoryAccounts=copy(data.factoryAccounts);this.lastWallTime=data.lastWallTime;this.pendingOffline=data.pendingOffline;}
+        if(data.version===3){this.markets.restore(data.markets);this.assignments.restore(data.assignments);this.marketAccounts=copy(data.marketAccounts);this.factoryAccounts=copy(data.factoryAccounts);this.lastWallTime=data.lastWallTime;this.pendingOffline=data.pendingOffline;}
         else {
             // Existing infrastructure keeps its automatic exports when importing the first network milestone.
-            for(const market of this.nodes.filter(n=>n.kind==='market'&&this.connected(n.id)))for(const department of Object.keys(cargoProfiles))this.assignSupplier({factoryId:'canada-hq',marketId:market.id,department,mode:'excess',priority:0});
+            for(const market of this.nodes.filter(n=>n.kind==='market'&&this.connected(n.id)))for(const department of Object.keys(cargoProfiles))this.assignSupplier({factoryId:HOME_FACTORY_ID,marketId:market.id,department,mode:'excess',priority:0});
             this.stats.operatingExpense??=0;this.stats.importExpense??=0;
             for(const recent of this.recent)recent.markets??={};
             for(const [id,net]of Object.entries(this.nodeRevenue))this.marketAccounts[id]={gross:net,net,freight:0,operating:0,imports:0,units:0};

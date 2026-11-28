@@ -26,7 +26,7 @@ export function createBuildScreen(simulation, { beforeOpen = () => {}, onBuilt =
     let shipButton, dockButton, dockDetail, fleetBuy, fleetDetail;
     if (simulation.isSpaceship) {
         const fleetCard = document.createElement('article'); fleetCard.className = 'build-card fleet-purchase';
-        const fleetHeading = document.createElement('h2'); fleetHeading.textContent = 'New building: Atelier Works';
+        const fleetHeading = document.createElement('h2'); fleetHeading.textContent = simulation.isEmpire?'Expand factory: Atelier Wing':'New building: Atelier Works';
         fleetDetail = document.createElement('p');
         fleetBuy = document.createElement('button'); fleetBuy.type = 'button'; fleetBuy.className = 'upgrade-buy';
         fleetBuy.addEventListener('click', purchaseShip);
@@ -52,7 +52,7 @@ export function createBuildScreen(simulation, { beforeOpen = () => {}, onBuilt =
     function purchaseShip() {
         if (!simulation.buyShip()) return;
         onChanged(); lastState = ''; update();
-        feedback.textContent = 'Atelier Works purchased. Use Manage to switch buildings, then fit out Sole Society.';
+        feedback.textContent = simulation.isEmpire?'Atelier Wing opened inside the Aster Vale factory. Manage switches wings.':'Atelier Works purchased. Use Manage to switch buildings, then fit out Sole Society.';
         onBuilt('ship');
     }
     function selectShip() { dismiss(false); onSelect('ship'); }
@@ -84,12 +84,12 @@ export function createBuildScreen(simulation, { beforeOpen = () => {}, onBuilt =
         document.getElementById('build-sale-badge').textContent = `${formatMultiplier(offer.saleMultiplier)} sales`;
         document.getElementById('build-sale-value').textContent = formatMoney(preview.price);
         buildButton(buy, offer, `Build ${offer.name}`);
-        if (offer.locked) { buy.textContent = 'Buy Atelier Works first'; buy.setAttribute('aria-label', 'Purchase Atelier Works to unlock this department'); }
+        if (offer.locked) { buy.textContent = simulation.isEmpire?'Open Atelier Wing first':'Buy Atelier Works first'; buy.setAttribute('aria-label', 'Purchase Atelier Works to unlock this department'); }
         if (fleetBuy) {
             const ship = simulation.getShipOffer();
-            fleetDetail.textContent = ship.built ? 'Owned. Switch buildings with Manage.' : ship.locked
-                ? `Open the first five departments: ${simulation.stalls.length}/5` : 'A fashion building for Sole Society and Aesthetic Attires. Shared company balance.';
-            fleetBuy.textContent = ship.built ? '\u2713 Owned' : ship.locked ? 'Requires five departments' : `Buy building ${formatMoney(ship.cost)}`;
+            fleetDetail.textContent = ship.built ? simulation.isEmpire?'Part of Aster Vale. Switch wings with Manage.':'Owned. Switch buildings with Manage.' : ship.locked
+                ? `Open the first five departments: ${simulation.stalls.length}/5` : simulation.isEmpire?'An atelier wing for Sole Society and Aesthetic Attires inside your existing colony factory.':'A fashion building for Sole Society and Aesthetic Attires. Shared company balance.';
+            fleetBuy.textContent = ship.built ? '\u2713 Owned' : ship.locked ? 'Requires five departments' : `${simulation.isEmpire?'Expand wing':'Buy building'} ${formatMoney(ship.cost)}`;
             fleetBuy.disabled = !ship.canBuy;
         }
         const cashier = simulation.getCashierBuildOffer();

@@ -10,3 +10,9 @@ export function preloadHeadquartersArt(scene) {
         scene.load.svg(`hq-product-${product.id}`, `data:image/svg+xml;base64,${btoa(svg)}`, { width: 64, height: 64 });
     }
 }
+
+export const planetAssets=['aster-vale','trading-station','hydroponic-line','factory-wall','aster-surface'];
+export function preloadPlanetFactoryArt(scene) {
+    preloadHeadquartersArt(scene);
+    for(const id of planetAssets)scene.load.image(`av-${id}`,`./assets/aster-vale/${id}.png`);
+}

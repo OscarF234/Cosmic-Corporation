@@ -1,3 +1,4 @@
+import { HOME_FACTORY_ID } from '../data/planets.js';
 import { HeadquartersSimulation } from './HeadquartersSimulation.js';
 import { BusinessNetwork } from './BusinessNetwork.js';
 import { factoryProfiles } from '../data/markets.js';
@@ -13,15 +14,17 @@ export class EmpireSimulation extends HeadquartersSimulation {
         this.network = new BusinessNetwork(this, () => this.productionLines(), {seed:Math.floor(Math.random()*4294967296),clockOrigin:Date.now()/1000,...marketOptions});
         this.seedInventory(); this.mirrorStock();
     }
+    getBuildOffer() { const offer=super.getBuildOffer();return {...offer,location:`Aster Vale / ${this.stalls.length>=5?'Atelier Wing':'Provision Works'}`}; }
+    getShipOffer() { return {...super.getShipOffer(),name:'Atelier Wing'}; }
     get employees() { return []; }
     get agents() { return []; }
     productionLines() {
         return this.stalls.flatMap((shop, shopIndex) => shop.displayLevels.map((_, displayIndex) => {
             const product = this.getProduct(shopIndex, undefined, displayIndex), robot = shop.operations.stockers[0];
             const lift = departmentShip(shopIndex) ? this.wingLiftLevels : this.liftLevels;
-            const profile=factoryProfiles['canada-hq'];
+            const profile=factoryProfiles[HOME_FACTORY_ID];
             const ports = this.checkouts.filter(p => p.stallIndex === shopIndex).length;
-            return { factoryId: 'canada-hq', shopIndex, displayIndex, department: shop.type, productId: product.id, value: product.price, operatingCost: product.price*profile.operatingRate,
+            return { factoryId: HOME_FACTORY_ID, shopIndex, displayIndex, department: shop.type, productId: product.id, value: product.price, operatingCost: product.price*profile.operatingRate,
                 rate: NETWORK_RULES.productionPerLine * NETWORK_RULES.baseServiceSeconds / this.serviceSeconds('servers', undefined, shopIndex, displayIndex)
                     * (1+(profile.productionBonus[shop.type]??0))
                     * (1 + shop.upgradeLevels.cashiers * NETWORK_RULES.dispatchSpeedBonus + (ports - 1) * NETWORK_RULES.extraScannerBonus
@@ -49,7 +52,7 @@ export class EmpireSimulation extends HeadquartersSimulation {
         this.mirrorStock();
     }
     bulkUpgrade(budget, scope = 'corporation') {
-        if (!['corporation','canada'].includes(scope) || !Number.isFinite(budget) || budget <= 0) return { count: 0, spent: 0 };
+        if (!['corporation',HOME_FACTORY_ID,'canada'].includes(scope) || !Number.isFinite(budget) || budget <= 0) return { count: 0, spent: 0 };
         const limit = Math.min(this.money, budget), upgrade = upgrades.find(u=>u.id==='product');
         let spent = 0, count = 0;
         while (count < 1000) {

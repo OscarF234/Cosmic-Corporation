@@ -25,7 +25,7 @@ export function semanticLevel(zoom) { return zoom >= 1.05 ? 'locations' : zoom >
 // Cluster membership is derived from the same nodes. No parallel economy or
 // copied location graph is created when changing visual scale.
 export function aggregateNetwork(nodes, routes, level) {
-    const key = node => level === 'locations' ? node.id : level === 'regions' ? `region:${node.region}` : level === 'planets' ? `planet:${node.planet}` : `system:${node.system}`;
+    const key = node => level === 'locations' ? node.id : level === 'regions' ? (node.kind==='factory'?node.id:`region:${node.region}`) : level === 'planets' ? `system:${node.system}` : `cluster:${node.cluster??node.system}`;
     const groups = new Map(), lookup = new Map();
     for (const node of nodes) {
         const id = key(node); lookup.set(node.id, id);
@@ -36,9 +36,9 @@ export function aggregateNetwork(nodes, routes, level) {
         const first = group.members[0];
         group.x = group.members.reduce((sum,n) => sum+n.x,0)/group.members.length;
         group.y = group.members.reduce((sum,n) => sum+n.y,0)/group.members.length;
-        if (level === 'regions') { const region = networkRegions.find(r => r.id === first.region); Object.assign(group, { name: region?.name ?? first.region, x: region?.x ?? group.x, y: region?.y ?? group.y, kind: 'region' }); }
-        if (level === 'planets') Object.assign(group, { name: first.planet === 'earth' ? 'Earth' : first.planet, kind: 'planet', x: 800, y: 450 });
-        if (level === 'systems') Object.assign(group, { name: first.system === 'sol' ? 'Solar System' : first.system, kind: 'system', x: 800, y: 450 });
+        if (level === 'regions' && first.kind!=='factory') { const region = networkRegions.find(r => r.id === first.region); Object.assign(group, { name: region?.name ?? first.region, x: region?.x ?? group.x, y: region?.y ?? group.y, kind: 'region' }); }
+        if (level === 'planets') Object.assign(group, { name: first.system==='lumen-reach'?'Lumen Reach':first.system,kind:'system' });
+        if (level === 'systems') Object.assign(group, { name: 'Dawn Reach',kind:'system' });
     }
     const edges = new Map();
     for (const route of routes) {

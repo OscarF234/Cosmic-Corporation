@@ -1,41 +1,34 @@
-// Fictional game parameters, not real-world shipping prices. Tune here.
-export const networkLocations = [
-    { id: 'canada-hq', name: 'Canada HQ', short: 'Canada', kind: 'factory', region: 'canada', continent: 'north-america', planet: 'earth', system: 'sol', lat: 43.65, lon: -79.38, x: 445, y: 330, owned: true, port: false },
-    { id: 'montreal', name: 'Montréal', short: 'Home market', kind: 'market', region: 'canada', continent: 'north-america', planet: 'earth', system: 'sol', lat: 45.5, lon: -73.57, x: 540, y: 275, demand: .65, prices: 1, port: false },
-    { id: 'halifax', name: 'Halifax', short: 'Atlantic hub', kind: 'hub', region: 'canada', continent: 'north-america', planet: 'earth', system: 'sol', lat: 44.65, lon: -63.57, x: 665, y: 335, cost: 180, port: true },
-    { id: 'united-states', name: 'United States', short: 'New York market', kind: 'market', region: 'usa', continent: 'north-america', planet: 'earth', system: 'sol', lat: 40.71, lon: -74.01, x: 510, y: 445, demand: .8, prices: 1.15, port: true },
-    { id: 'europe', name: 'Europe', short: 'Rotterdam market', kind: 'market', region: 'europe', continent: 'europe', planet: 'earth', system: 'sol', lat: 51.92, lon: 4.48, x: 1110, y: 300, demand: 1.1, prices: 1.5, port: true },
-    { id: 'africa', name: 'Africa', short: 'Lagos market', kind: 'market', region: 'africa', continent: 'africa', planet: 'earth', system: 'sol', lat: 6.52, lon: 3.38, x: 1080, y: 630, demand: 1.3, prices: 1.65, port: true },
+import { HOME_FACTORY_ID, HOME_SYSTEM_ID, STARTER_MARKET_ID } from './planets.js';
+// Fictional lane units, not astronomical distances or real-world shipping prices.
+const system={system:HOME_SYSTEM_ID,cluster:'dawn-reach',port:true};
+export const networkLocations=[
+    {...system,id:HOME_FACTORY_ID,name:'Aster Vale',short:'Home colony',kind:'factory',planet:'aster-vale',region:'vale-lanes',x:480,y:470,owned:true,colonization:'established',art:'aster-vale'},
+    {...system,id:STARTER_MARKET_ID,name:'Luma Exchange',short:'Orbital food market',kind:'market',planet:null,region:'vale-lanes',x:720,y:300,demand:.65,prices:1,demandKey:'montreal',art:'trading-station'},
+    {...system,id:'kite-anchorage',name:'Kite Anchorage',short:'Cargo consortium',kind:'market',planet:null,region:'vale-lanes',x:835,y:490,demand:.7,prices:1.25,accessCost:180,demandKey:'halifax',art:'trading-station'},
+    {...system,id:'helio-bazaar',name:'Helio Bazaar',short:'Everyday goods exchange',kind:'market',planet:null,region:'sunward-lanes',x:1030,y:300,demand:.8,prices:1.15,demandKey:'united-states',art:'trading-station'},
+    {...system,id:'velour-arcade',name:'Velour Arcade',short:'Premium trading station',kind:'market',planet:null,region:'velour-lanes',x:1240,y:455,demand:1.1,prices:1.5,demandKey:'europe',art:'trading-station'},
+    {...system,id:'ember-caravan',name:'Ember Caravan',short:'Frontier market flotilla',kind:'market',planet:null,region:'ember-lanes',x:1070,y:620,demand:1.3,prices:1.65,demandKey:'africa',art:'trading-station'},
 ];
-export const networkRegions = [
-    { id: 'canada', name: 'Canada', x: 515, y: 300, planet: 'earth', system: 'sol' },
-    { id: 'usa', name: 'United States', x: 510, y: 445, planet: 'earth', system: 'sol' },
-    { id: 'europe', name: 'Europe', x: 1110, y: 300, planet: 'earth', system: 'sol' },
-    { id: 'africa', name: 'Africa', x: 1080, y: 630, planet: 'earth', system: 'sol' },
+export const networkRegions=[
+    {id:'vale-lanes',name:'Vale Lanes',x:600,y:420},
+    {id:'sunward-lanes',name:'Sunward Lanes',x:1030,y:300},
+    {id:'velour-lanes',name:'Velour Lanes',x:1240,y:455},
+    {id:'ember-lanes',name:'Ember Lanes',x:1070,y:620},
 ];
-export const transportTechnologies = {
-    road: { name: 'Road freight', color: '#ffd27c', baseCost: 45, costPerKm: .065, unitKmCost: .000055, capacity: .8, kmPerSecond: 40, maxDistance: 5500 },
-    sea: { name: 'Coastal freighter', color: '#54e0dd', baseCost: 170, costPerKm: .025, unitKmCost: .000025, capacity: 1.8, kmPerSecond: 130, portRequired: true },
-    air: { name: 'Air cargo', color: '#ba99ff', baseCost: 270, costPerKm: .045, unitKmCost: .00019, capacity: .7, kmPerSecond: 700 },
+export const transportTechnologies={
+    shuttle:{name:'Cargo shuttle',color:'#ffd27c',baseCost:45,costPerKm:.065,unitKmCost:.000055,capacity:.8,kmPerSecond:180,maxDistance:2500},
+    freighter:{name:'Bulk freighter',color:'#54e0dd',baseCost:170,costPerKm:.025,unitKmCost:.000025,capacity:1.8,kmPerSecond:130,maxDistance:12000},
+    courier:{name:'Express courier',color:'#ba99ff',baseCost:270,costPerKm:.045,unitKmCost:.00019,capacity:.7,kmPerSecond:700,maxDistance:16000},
 };
-export const cargoProfiles = {
-    fruit: { mass: .7, refrigerated: false, handling: 1.05 },
-    meat: { mass: 1, refrigerated: true, handling: 1.2 },
-    bakery: { mass: .6, refrigerated: false, handling: 1.1 },
-    beverage: { mass: 1.6, refrigerated: false, handling: 1.05 },
-    snack: { mass: .4, refrigerated: false, handling: 1 },
-    footwear: { mass: .5, refrigerated: false, handling: 1 },
-    clothing: { mass: .3, refrigerated: false, handling: 1 },
+export const cargoProfiles={
+    fruit:{mass:.7,refrigerated:false,handling:1.05},meat:{mass:1,refrigerated:true,handling:1.2},
+    bakery:{mass:.6,refrigerated:false,handling:1.1},beverage:{mass:1.6,refrigerated:false,handling:1.05},
+    snack:{mass:.4,refrigerated:false,handling:1},footwear:{mass:.5,refrigerated:false,handling:1},clothing:{mass:.3,refrigerated:false,handling:1},
 };
-export const NETWORK_RULES = {
-    tickSeconds: 1, productionPerLine: .24, storagePerLine: 70, demandBuffer: 18,
-    startingFreightBudget: 30, recoveryFraction: 1, deliveryBucketSeconds: 5,
-    baseServiceSeconds: 1.2, dispatchSpeedBonus: .1, extraScannerBonus: .08,
-    cargoSpeedBonus: .04, liftSpeedBonus: .03, cargoStoragePerLevel: 10, liftStoragePerLevel: 5,
-};
-export const CURVATURE_PROPULSION = 'CURVATURE PROPULSION';
-export function distanceKm(a, b) {
-    const rad = v => v * Math.PI / 180, dLat = rad(b.lat - a.lat), dLon = rad(b.lon - a.lon);
-    const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLon / 2) ** 2;
-    return Math.round(6371 * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(Math.max(0, 1 - h))));
-}
+export const NETWORK_RULES={tickSeconds:1,productionPerLine:.24,storagePerLine:70,demandBuffer:18,
+    startingFreightBudget:30,recoveryFraction:1,deliveryBucketSeconds:5,baseServiceSeconds:1.2,
+    dispatchSpeedBonus:.1,extraScannerBonus:.08,cargoSpeedBonus:.04,liftSpeedBonus:.03,cargoStoragePerLevel:10,liftStoragePerLevel:5};
+export const CURVATURE_PROPULSION='CURVATURE PROPULSION';
+export const distanceUnits=(a,b)=>Math.round(Math.hypot(b.x-a.x,b.y-a.y)*4);
+// Retain this exported identifier for the existing cost/quote API.
+export const distanceKm=distanceUnits;

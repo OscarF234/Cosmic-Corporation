@@ -1,0 +1,1976 @@
+{
+  "version": 1,
+  "money": 9816825.107980883,
+  "sales": 82.40571428571427,
+  "advertisingLevel": 0,
+  "cashiers": 1,
+  "checkoutLevel": 0,
+  "ship": {
+    "secondShip": true,
+    "lift": {
+      "speed": 0,
+      "capacity": 0
+    },
+    "wingLift": {
+      "speed": 0,
+      "capacity": 0
+    },
+    "shops": [
+      {
+        "expansion": 1,
+        "displays": 2,
+        "displayLevels": [
+          {
+            "product": 2,
+            "servers": 0
+          },
+          {
+            "product": 1,
+            "servers": 0
+          }
+        ],
+        "cashiers": 1,
+        "stocker": {
+          "speed": 0,
+          "capacity": 0
+        }
+      },
+      {
+        "expansion": 0,
+        "displays": 1,
+        "displayLevels": [
+          {
+            "product": 1,
+            "servers": 0
+          }
+        ],
+        "cashiers": 1,
+        "stocker": {
+          "speed": 0,
+          "capacity": 0
+        }
+      },
+      {
+        "expansion": 0,
+        "displays": 1,
+        "displayLevels": [
+          {
+            "product": 1,
+            "servers": 0
+          }
+        ],
+        "cashiers": 1,
+        "stocker": {
+          "speed": 0,
+          "capacity": 0
+        }
+      },
+      {
+        "expansion": 0,
+        "displays": 1,
+        "displayLevels": [
+          {
+            "product": 1,
+            "servers": 0
+          }
+        ],
+        "cashiers": 1,
+        "stocker": {
+          "speed": 0,
+          "capacity": 0
+        }
+      },
+      {
+        "expansion": 0,
+        "displays": 1,
+        "displayLevels": [
+          {
+            "product": 1,
+            "servers": 0
+          }
+        ],
+        "cashiers": 1,
+        "stocker": {
+          "speed": 0,
+          "capacity": 0
+        }
+      },
+      {
+        "expansion": 0,
+        "displays": 1,
+        "displayLevels": [
+          {
+            "product": 1,
+            "servers": 0
+          }
+        ],
+        "cashiers": 1,
+        "stocker": {
+          "speed": 0,
+          "capacity": 0
+        }
+      },
+      {
+        "expansion": 0,
+        "displays": 1,
+        "displayLevels": [
+          {
+            "product": 1,
+            "servers": 0
+          }
+        ],
+        "cashiers": 1,
+        "stocker": {
+          "speed": 0,
+          "capacity": 0
+        }
+      }
+    ]
+  },
+  "network": {
+    "version": 2,
+    "markets": {
+      "seed": 42,
+      "clockOrigin": 1000,
+      "cycleSeconds": 14400,
+      "reservations": [
+        [
+          "europe|meat",
+          {
+            "cycle": 0,
+            "quantity": 19.271999999999977
+          }
+        ],
+        [
+          "montreal|clothing",
+          {
+            "cycle": 0,
+            "quantity": 17.520000000000003
+          }
+        ],
+        [
+          "montreal|footwear",
+          {
+            "cycle": 0,
+            "quantity": 17.520000000000003
+          }
+        ],
+        [
+          "montreal|snack",
+          {
+            "cycle": 0,
+            "quantity": 19.271999999999977
+          }
+        ],
+        [
+          "montreal|beverage",
+          {
+            "cycle": 0,
+            "quantity": 19.271999999999977
+          }
+        ],
+        [
+          "montreal|bakery",
+          {
+            "cycle": 0,
+            "quantity": 19.271999999999977
+          }
+        ],
+        [
+          "montreal|fruit",
+          {
+            "cycle": 0,
+            "quantity": 12.681142857142866
+          }
+        ]
+      ]
+    },
+    "assignments": [
+      {
+        "id": "canada-hq|montreal|fruit|*",
+        "factoryId": "canada-hq",
+        "marketId": "montreal",
+        "department": "fruit",
+        "productId": null,
+        "mode": "excess",
+        "priority": 0,
+        "allocation": 1,
+        "unitsPerMinute": 12,
+        "minProfit": 0,
+        "window": 1,
+        "shipped": 2.431999999999999
+      },
+      {
+        "id": "canada-hq|montreal|meat|*",
+        "factoryId": "canada-hq",
+        "marketId": "montreal",
+        "department": "meat",
+        "productId": null,
+        "mode": "excess",
+        "priority": 0,
+        "allocation": 1,
+        "unitsPerMinute": 12,
+        "minProfit": 0,
+        "window": 1,
+        "shipped": 0
+      },
+      {
+        "id": "canada-hq|montreal|bakery|*",
+        "factoryId": "canada-hq",
+        "marketId": "montreal",
+        "department": "bakery",
+        "productId": null,
+        "mode": "excess",
+        "priority": 0,
+        "allocation": 1,
+        "unitsPerMinute": 12,
+        "minProfit": 0,
+        "window": 1,
+        "shipped": 3.6960000000000015
+      },
+      {
+        "id": "canada-hq|montreal|beverage|*",
+        "factoryId": "canada-hq",
+        "marketId": "montreal",
+        "department": "beverage",
+        "productId": null,
+        "mode": "excess",
+        "priority": 0,
+        "allocation": 1,
+        "unitsPerMinute": 12,
+        "minProfit": 0,
+        "window": 1,
+        "shipped": 3.6960000000000015
+      },
+      {
+        "id": "canada-hq|montreal|snack|*",
+        "factoryId": "canada-hq",
+        "marketId": "montreal",
+        "department": "snack",
+        "productId": null,
+        "mode": "excess",
+        "priority": 0,
+        "allocation": 1,
+        "unitsPerMinute": 12,
+        "minProfit": 0,
+        "window": 1,
+        "shipped": 3.6960000000000015
+      },
+      {
+        "id": "canada-hq|montreal|footwear|*",
+        "factoryId": "canada-hq",
+        "marketId": "montreal",
+        "department": "footwear",
+        "productId": null,
+        "mode": "excess",
+        "priority": 0,
+        "allocation": 1,
+        "unitsPerMinute": 12,
+        "minProfit": 0,
+        "window": 1,
+        "shipped": 3.360000000000001
+      },
+      {
+        "id": "canada-hq|montreal|clothing|*",
+        "factoryId": "canada-hq",
+        "marketId": "montreal",
+        "department": "clothing",
+        "productId": null,
+        "mode": "excess",
+        "priority": 0,
+        "allocation": 1,
+        "unitsPerMinute": 12,
+        "minProfit": 0,
+        "window": 1,
+        "shipped": 3.360000000000001
+      },
+      {
+        "id": "canada-hq|europe|meat|*",
+        "factoryId": "canada-hq",
+        "marketId": "europe",
+        "department": "meat",
+        "productId": null,
+        "mode": "demand",
+        "priority": 2,
+        "allocation": 1,
+        "unitsPerMinute": 12,
+        "minProfit": 0,
+        "window": 1,
+        "shipped": 3.6960000000000015
+      }
+    ],
+    "marketAccounts": {
+      "montreal": {
+        "gross": 8783.946401322053,
+        "freight": 1.6480449216000004,
+        "operating": 218.19037552119028,
+        "imports": 0,
+        "net": 8564.107980879264,
+        "units": 82.40571428571427
+      }
+    },
+    "factoryAccounts": {
+      "canada-hq": {
+        "gross": 8783.946401322053,
+        "freight": 1.6480449216000004,
+        "operating": 218.19037552119028,
+        "imports": 0,
+        "net": 8564.107980879264,
+        "units": 82.40571428571427
+      }
+    },
+    "lastWallTime": 1000,
+    "pendingOffline": 0,
+    "owned": [
+      "canada-hq",
+      "halifax"
+    ],
+    "routes": [
+      {
+        "id": "home-market",
+        "from": "canada-hq",
+        "to": "montreal",
+        "technology": "road",
+        "quality": 1,
+        "refrigerated": true,
+        "distance": 504,
+        "capacity": 1,
+        "invested": 0,
+        "paused": false,
+        "builtin": true,
+        "lastUsed": 1
+      },
+      {
+        "from": "canada-hq",
+        "to": "halifax",
+        "technology": "road",
+        "quality": 1,
+        "refrigerated": true,
+        "distance": 1264,
+        "capacity": 0.8,
+        "id": "route-1",
+        "invested": 193,
+        "paused": false,
+        "lastUsed": 0.264
+      },
+      {
+        "from": "halifax",
+        "to": "europe",
+        "technology": "sea",
+        "quality": 1,
+        "refrigerated": true,
+        "distance": 4912,
+        "capacity": 1.8,
+        "id": "route-2",
+        "invested": 358,
+        "paused": false,
+        "lastUsed": 0.264
+      }
+    ],
+    "stock": [
+      {
+        "factoryId": "canada-hq",
+        "productId": "apple",
+        "department": "fruit",
+        "value": 5.788498538134465,
+        "operatingCost": 0.1447124634533616,
+        "quantity": 39.86285714285724
+      },
+      {
+        "factoryId": "canada-hq",
+        "productId": "chicken-breast",
+        "department": "meat",
+        "value": 10,
+        "operatingCost": 0.25,
+        "quantity": 0
+      },
+      {
+        "factoryId": "canada-hq",
+        "productId": "white-bread",
+        "department": "bakery",
+        "value": 20,
+        "operatingCost": 0.5,
+        "quantity": 0
+      },
+      {
+        "factoryId": "canada-hq",
+        "productId": "bottled-water",
+        "department": "beverage",
+        "value": 40,
+        "operatingCost": 1,
+        "quantity": 0
+      },
+      {
+        "factoryId": "canada-hq",
+        "productId": "potato-chips",
+        "department": "snack",
+        "value": 80,
+        "operatingCost": 2,
+        "quantity": 0
+      },
+      {
+        "factoryId": "canada-hq",
+        "productId": "flip-flops",
+        "department": "footwear",
+        "value": 160,
+        "operatingCost": 4,
+        "quantity": 0
+      },
+      {
+        "factoryId": "canada-hq",
+        "productId": "plain-t-shirt",
+        "department": "clothing",
+        "value": 320,
+        "operatingCost": 8,
+        "quantity": 0
+      }
+    ],
+    "deliveries": [
+      [
+        "canada-hq|europe|chicken-breast|route-1,route-2|75",
+        {
+          "from": "canada-hq",
+          "to": "europe",
+          "productId": "chicken-breast",
+          "department": "meat",
+          "quantity": 1.32,
+          "unitValue": 15.206027403317867,
+          "unitExpense": 0.3346367999999999,
+          "unitOperatingCost": 0.25,
+          "unitImportCost": 0.38015068508294675,
+          "arrivesAt": 75,
+          "path": [
+            "route-1",
+            "route-2"
+          ],
+          "departedAt": 1
+        }
+      ],
+      [
+        "canada-hq|europe|chicken-breast|route-1,route-2|80",
+        {
+          "from": "canada-hq",
+          "to": "europe",
+          "productId": "chicken-breast",
+          "department": "meat",
+          "quantity": 1.32,
+          "unitValue": 15.206003843840046,
+          "unitExpense": 0.3346367999999999,
+          "unitOperatingCost": 0.25,
+          "unitImportCost": 0.38015009609600114,
+          "arrivesAt": 80,
+          "path": [
+            "route-1",
+            "route-2"
+          ],
+          "departedAt": 6
+        }
+      ],
+      [
+        "canada-hq|europe|chicken-breast|route-1,route-2|85",
+        {
+          "from": "canada-hq",
+          "to": "europe",
+          "productId": "chicken-breast",
+          "department": "meat",
+          "quantity": 1.32,
+          "unitValue": 15.205980175858667,
+          "unitExpense": 0.3346367999999999,
+          "unitOperatingCost": 0.25,
+          "unitImportCost": 0.38014950439646666,
+          "arrivesAt": 85,
+          "path": [
+            "route-1",
+            "route-2"
+          ],
+          "departedAt": 11
+        }
+      ],
+      [
+        "canada-hq|europe|chicken-breast|route-1,route-2|90",
+        {
+          "from": "canada-hq",
+          "to": "europe",
+          "productId": "chicken-breast",
+          "department": "meat",
+          "quantity": 1.32,
+          "unitValue": 15.205956399459325,
+          "unitExpense": 0.3346367999999999,
+          "unitOperatingCost": 0.25,
+          "unitImportCost": 0.38014890998648315,
+          "arrivesAt": 90,
+          "path": [
+            "route-1",
+            "route-2"
+          ],
+          "departedAt": 16
+        }
+      ],
+      [
+        "canada-hq|europe|chicken-breast|route-1,route-2|95",
+        {
+          "from": "canada-hq",
+          "to": "europe",
+          "productId": "chicken-breast",
+          "department": "meat",
+          "quantity": 1.32,
+          "unitValue": 15.205932514727614,
+          "unitExpense": 0.3346367999999999,
+          "unitOperatingCost": 0.25,
+          "unitImportCost": 0.38014831286819034,
+          "arrivesAt": 95,
+          "path": [
+            "route-1",
+            "route-2"
+          ],
+          "departedAt": 21
+        }
+      ],
+      [
+        "canada-hq|europe|chicken-breast|route-1,route-2|100",
+        {
+          "from": "canada-hq",
+          "to": "europe",
+          "productId": "chicken-breast",
+          "department": "meat",
+          "quantity": 1.32,
+          "unitValue": 15.205908521749135,
+          "unitExpense": 0.3346367999999999,
+          "unitOperatingCost": 0.25,
+          "unitImportCost": 0.38014771304372835,
+          "arrivesAt": 100,
+          "path": [
+            "route-1",
+            "route-2"
+          ],
+          "departedAt": 26
+        }
+      ],
+      [
+        "canada-hq|europe|chicken-breast|route-1,route-2|105",
+        {
+          "from": "canada-hq",
+          "to": "europe",
+          "productId": "chicken-breast",
+          "department": "meat",
+          "quantity": 1.32,
+          "unitValue": 15.205884420609479,
+          "unitExpense": 0.3346367999999999,
+          "unitOperatingCost": 0.25,
+          "unitImportCost": 0.38014711051523703,
+          "arrivesAt": 105,
+          "path": [
+            "route-1",
+            "route-2"
+          ],
+          "departedAt": 31
+        }
+      ],
+      [
+        "canada-hq|europe|chicken-breast|route-1,route-2|110",
+        {
+          "from": "canada-hq",
+          "to": "europe",
+          "productId": "chicken-breast",
+          "department": "meat",
+          "quantity": 1.32,
+          "unitValue": 15.20586021139425,
+          "unitExpense": 0.3346367999999999,
+          "unitOperatingCost": 0.25,
+          "unitImportCost": 0.3801465052848563,
+          "arrivesAt": 110,
+          "path": [
+            "route-1",
+            "route-2"
+          ],
+          "departedAt": 36
+        }
+      ],
+      [
+        "canada-hq|europe|chicken-breast|route-1,route-2|115",
+        {
+          "from": "canada-hq",
+          "to": "europe",
+          "productId": "chicken-breast",
+          "department": "meat",
+          "quantity": 1.32,
+          "unitValue": 15.205835894189038,
+          "unitExpense": 0.3346367999999999,
+          "unitOperatingCost": 0.25,
+          "unitImportCost": 0.3801458973547259,
+          "arrivesAt": 115,
+          "path": [
+            "route-1",
+            "route-2"
+          ],
+          "departedAt": 41
+        }
+      ],
+      [
+        "canada-hq|europe|chicken-breast|route-1,route-2|120",
+        {
+          "from": "canada-hq",
+          "to": "europe",
+          "productId": "chicken-breast",
+          "department": "meat",
+          "quantity": 1.32,
+          "unitValue": 15.205811469079443,
+          "unitExpense": 0.3346367999999999,
+          "unitOperatingCost": 0.25,
+          "unitImportCost": 0.380145286726986,
+          "arrivesAt": 120,
+          "path": [
+            "route-1",
+            "route-2"
+          ],
+          "departedAt": 46
+        }
+      ],
+      [
+        "canada-hq|europe|chicken-breast|route-1,route-2|125",
+        {
+          "from": "canada-hq",
+          "to": "europe",
+          "productId": "chicken-breast",
+          "department": "meat",
+          "quantity": 1.32,
+          "unitValue": 15.205786936151059,
+          "unitExpense": 0.3346367999999999,
+          "unitOperatingCost": 0.25,
+          "unitImportCost": 0.3801446734037765,
+          "arrivesAt": 125,
+          "path": [
+            "route-1",
+            "route-2"
+          ],
+          "departedAt": 51
+        }
+      ],
+      [
+        "canada-hq|europe|chicken-breast|route-1,route-2|130",
+        {
+          "from": "canada-hq",
+          "to": "europe",
+          "productId": "chicken-breast",
+          "department": "meat",
+          "quantity": 1.32,
+          "unitValue": 15.205762295489485,
+          "unitExpense": 0.3346367999999999,
+          "unitOperatingCost": 0.25,
+          "unitImportCost": 0.38014405738723706,
+          "arrivesAt": 130,
+          "path": [
+            "route-1",
+            "route-2"
+          ],
+          "departedAt": 56
+        }
+      ],
+      [
+        "canada-hq|montreal|plain-t-shirt|home-market|75",
+        {
+          "from": "canada-hq",
+          "to": "montreal",
+          "productId": "plain-t-shirt",
+          "department": "clothing",
+          "quantity": 1.2,
+          "unitValue": 323.11464145082067,
+          "unitExpense": 0.008316,
+          "unitOperatingCost": 8,
+          "unitImportCost": 0,
+          "arrivesAt": 75,
+          "path": [
+            "home-market"
+          ],
+          "departedAt": 58
+        }
+      ],
+      [
+        "canada-hq|montreal|flip-flops|home-market|75",
+        {
+          "from": "canada-hq",
+          "to": "montreal",
+          "productId": "flip-flops",
+          "department": "footwear",
+          "quantity": 1.2,
+          "unitValue": 161.9944044086422,
+          "unitExpense": 0.01386,
+          "unitOperatingCost": 4,
+          "unitImportCost": 0,
+          "arrivesAt": 75,
+          "path": [
+            "home-market"
+          ],
+          "departedAt": 58
+        }
+      ],
+      [
+        "canada-hq|montreal|potato-chips|home-market|75",
+        {
+          "from": "canada-hq",
+          "to": "montreal",
+          "productId": "potato-chips",
+          "department": "snack",
+          "quantity": 1.32,
+          "unitValue": 80.18408095061716,
+          "unitExpense": 0.011088,
+          "unitOperatingCost": 2,
+          "unitImportCost": 0,
+          "arrivesAt": 75,
+          "path": [
+            "home-market"
+          ],
+          "departedAt": 58
+        }
+      ],
+      [
+        "canada-hq|montreal|bottled-water|home-market|75",
+        {
+          "from": "canada-hq",
+          "to": "montreal",
+          "productId": "bottled-water",
+          "department": "beverage",
+          "quantity": 1.32,
+          "unitValue": 38.8705353840576,
+          "unitExpense": 0.0465696,
+          "unitOperatingCost": 1,
+          "unitImportCost": 0,
+          "arrivesAt": 75,
+          "path": [
+            "home-market"
+          ],
+          "departedAt": 58
+        }
+      ],
+      [
+        "canada-hq|montreal|white-bread|home-market|75",
+        {
+          "from": "canada-hq",
+          "to": "montreal",
+          "productId": "white-bread",
+          "department": "bakery",
+          "quantity": 1.32,
+          "unitValue": 20.08440922064634,
+          "unitExpense": 0.0182952,
+          "unitOperatingCost": 0.5,
+          "unitImportCost": 0,
+          "arrivesAt": 75,
+          "path": [
+            "home-market"
+          ],
+          "departedAt": 58
+        }
+      ],
+      [
+        "canada-hq|montreal|apple|home-market|75",
+        {
+          "from": "canada-hq",
+          "to": "montreal",
+          "productId": "apple",
+          "department": "fruit",
+          "quantity": 0.8685714285714283,
+          "unitValue": 5.678837525180556,
+          "unitExpense": 0.020374200000000002,
+          "unitOperatingCost": 0.14365110342536008,
+          "unitImportCost": 0,
+          "arrivesAt": 75,
+          "path": [
+            "home-market"
+          ],
+          "departedAt": 58
+        }
+      ],
+      [
+        "canada-hq|europe|chicken-breast|route-1,route-2|135",
+        {
+          "from": "canada-hq",
+          "to": "europe",
+          "productId": "chicken-breast",
+          "department": "meat",
+          "quantity": 1.32,
+          "unitValue": 15.205737547180314,
+          "unitExpense": 0.3346367999999999,
+          "unitOperatingCost": 0.25,
+          "unitImportCost": 0.3801434386795078,
+          "arrivesAt": 135,
+          "path": [
+            "route-1",
+            "route-2"
+          ],
+          "departedAt": 61
+        }
+      ],
+      [
+        "canada-hq|montreal|plain-t-shirt|home-market|80",
+        {
+          "from": "canada-hq",
+          "to": "montreal",
+          "productId": "plain-t-shirt",
+          "department": "clothing",
+          "quantity": 1.2,
+          "unitValue": 323.1148593512839,
+          "unitExpense": 0.008316,
+          "unitOperatingCost": 8,
+          "unitImportCost": 0,
+          "arrivesAt": 80,
+          "path": [
+            "home-market"
+          ],
+          "departedAt": 63
+        }
+      ],
+      [
+        "canada-hq|montreal|flip-flops|home-market|80",
+        {
+          "from": "canada-hq",
+          "to": "montreal",
+          "productId": "flip-flops",
+          "department": "footwear",
+          "quantity": 1.2,
+          "unitValue": 161.99388631260993,
+          "unitExpense": 0.01386,
+          "unitOperatingCost": 4,
+          "unitImportCost": 0,
+          "arrivesAt": 80,
+          "path": [
+            "home-market"
+          ],
+          "departedAt": 63
+        }
+      ],
+      [
+        "canada-hq|montreal|potato-chips|home-market|80",
+        {
+          "from": "canada-hq",
+          "to": "montreal",
+          "productId": "potato-chips",
+          "department": "snack",
+          "quantity": 1.32,
+          "unitValue": 80.18385462920415,
+          "unitExpense": 0.011088,
+          "unitOperatingCost": 2,
+          "unitImportCost": 0,
+          "arrivesAt": 80,
+          "path": [
+            "home-market"
+          ],
+          "departedAt": 63
+        }
+      ],
+      [
+        "canada-hq|montreal|bottled-water|home-market|80",
+        {
+          "from": "canada-hq",
+          "to": "montreal",
+          "productId": "bottled-water",
+          "department": "beverage",
+          "quantity": 1.32,
+          "unitValue": 38.87070911075047,
+          "unitExpense": 0.0465696,
+          "unitOperatingCost": 1,
+          "unitImportCost": 0,
+          "arrivesAt": 80,
+          "path": [
+            "home-market"
+          ],
+          "departedAt": 63
+        }
+      ],
+      [
+        "canada-hq|montreal|white-bread|home-market|80",
+        {
+          "from": "canada-hq",
+          "to": "montreal",
+          "productId": "white-bread",
+          "department": "bakery",
+          "quantity": 1.32,
+          "unitValue": 20.084369343979187,
+          "unitExpense": 0.0182952,
+          "unitOperatingCost": 0.5,
+          "unitImportCost": 0,
+          "arrivesAt": 80,
+          "path": [
+            "home-market"
+          ],
+          "departedAt": 63
+        }
+      ],
+      [
+        "canada-hq|montreal|apple|home-market|80",
+        {
+          "from": "canada-hq",
+          "to": "montreal",
+          "productId": "apple",
+          "department": "fruit",
+          "quantity": 0.8685714285714283,
+          "unitValue": 5.6964959192568525,
+          "unitExpense": 0.020374200000000002,
+          "unitOperatingCost": 0.1440975786321849,
+          "unitImportCost": 0,
+          "arrivesAt": 80,
+          "path": [
+            "home-market"
+          ],
+          "departedAt": 63
+        }
+      ],
+      [
+        "canada-hq|europe|chicken-breast|route-1,route-2|140",
+        {
+          "from": "canada-hq",
+          "to": "europe",
+          "productId": "chicken-breast",
+          "department": "meat",
+          "quantity": 1.32,
+          "unitValue": 15.205712691309147,
+          "unitExpense": 0.3346367999999999,
+          "unitOperatingCost": 0.25,
+          "unitImportCost": 0.38014281728272864,
+          "arrivesAt": 140,
+          "path": [
+            "route-1",
+            "route-2"
+          ],
+          "departedAt": 66
+        }
+      ],
+      [
+        "canada-hq|montreal|plain-t-shirt|home-market|85",
+        {
+          "from": "canada-hq",
+          "to": "montreal",
+          "productId": "plain-t-shirt",
+          "department": "clothing",
+          "quantity": 1.2,
+          "unitValue": 323.1150781945477,
+          "unitExpense": 0.008316,
+          "unitOperatingCost": 8,
+          "unitImportCost": 0,
+          "arrivesAt": 85,
+          "path": [
+            "home-market"
+          ],
+          "departedAt": 68
+        }
+      ],
+      [
+        "canada-hq|montreal|flip-flops|home-market|85",
+        {
+          "from": "canada-hq",
+          "to": "montreal",
+          "productId": "flip-flops",
+          "department": "footwear",
+          "quantity": 1.2,
+          "unitValue": 161.99336596308052,
+          "unitExpense": 0.01386,
+          "unitOperatingCost": 4,
+          "unitImportCost": 0,
+          "arrivesAt": 85,
+          "path": [
+            "home-market"
+          ],
+          "departedAt": 68
+        }
+      ],
+      [
+        "canada-hq|montreal|potato-chips|home-market|85",
+        {
+          "from": "canada-hq",
+          "to": "montreal",
+          "productId": "potato-chips",
+          "department": "snack",
+          "quantity": 1.32,
+          "unitValue": 80.18362733085465,
+          "unitExpense": 0.011088,
+          "unitOperatingCost": 2,
+          "unitImportCost": 0,
+          "arrivesAt": 85,
+          "path": [
+            "home-market"
+          ],
+          "departedAt": 68
+        }
+      ],
+      [
+        "canada-hq|montreal|bottled-water|home-market|85",
+        {
+          "from": "canada-hq",
+          "to": "montreal",
+          "productId": "bottled-water",
+          "department": "beverage",
+          "quantity": 1.32,
+          "unitValue": 38.870883592631124,
+          "unitExpense": 0.0465696,
+          "unitOperatingCost": 1,
+          "unitImportCost": 0,
+          "arrivesAt": 85,
+          "path": [
+            "home-market"
+          ],
+          "departedAt": 68
+        }
+      ],
+      [
+        "canada-hq|montreal|white-bread|home-market|85",
+        {
+          "from": "canada-hq",
+          "to": "montreal",
+          "productId": "white-bread",
+          "department": "bakery",
+          "quantity": 1.32,
+          "unitValue": 20.08432929368711,
+          "unitExpense": 0.0182952,
+          "unitOperatingCost": 0.5,
+          "unitImportCost": 0,
+          "arrivesAt": 85,
+          "path": [
+            "home-market"
+          ],
+          "departedAt": 68
+        }
+      ],
+      [
+        "canada-hq|montreal|apple|home-market|85",
+        {
+          "from": "canada-hq",
+          "to": "montreal",
+          "productId": "apple",
+          "department": "fruit",
+          "quantity": 0.8685714285714283,
+          "unitValue": 5.71217362452366,
+          "unitExpense": 0.020374200000000002,
+          "unitOperatingCost": 0.1444939485479949,
+          "unitImportCost": 0,
+          "arrivesAt": 85,
+          "path": [
+            "home-market"
+          ],
+          "departedAt": 68
+        }
+      ],
+      [
+        "canada-hq|europe|chicken-breast|route-1,route-2|145",
+        {
+          "from": "canada-hq",
+          "to": "europe",
+          "productId": "chicken-breast",
+          "department": "meat",
+          "quantity": 0.792,
+          "unitValue": 15.205692732089306,
+          "unitExpense": 0.33463679999999996,
+          "unitOperatingCost": 0.25,
+          "unitImportCost": 0.3801423183022326,
+          "arrivesAt": 145,
+          "path": [
+            "route-1",
+            "route-2"
+          ],
+          "departedAt": 71
+        }
+      ],
+      [
+        "canada-hq|montreal|plain-t-shirt|home-market|90",
+        {
+          "from": "canada-hq",
+          "to": "montreal",
+          "productId": "plain-t-shirt",
+          "department": "clothing",
+          "quantity": 0.24,
+          "unitValue": 323.11520991506586,
+          "unitExpense": 0.008316,
+          "unitOperatingCost": 8,
+          "unitImportCost": 0,
+          "arrivesAt": 90,
+          "path": [
+            "home-market"
+          ],
+          "departedAt": 73
+        }
+      ],
+      [
+        "canada-hq|montreal|flip-flops|home-market|90",
+        {
+          "from": "canada-hq",
+          "to": "montreal",
+          "productId": "flip-flops",
+          "department": "footwear",
+          "quantity": 0.24,
+          "unitValue": 161.99305276243282,
+          "unitExpense": 0.01386,
+          "unitOperatingCost": 4,
+          "unitImportCost": 0,
+          "arrivesAt": 90,
+          "path": [
+            "home-market"
+          ],
+          "departedAt": 73
+        }
+      ],
+      [
+        "canada-hq|montreal|potato-chips|home-market|90",
+        {
+          "from": "canada-hq",
+          "to": "montreal",
+          "productId": "potato-chips",
+          "department": "snack",
+          "quantity": 0.264,
+          "unitValue": 80.18349052228346,
+          "unitExpense": 0.011088,
+          "unitOperatingCost": 2,
+          "unitImportCost": 0,
+          "arrivesAt": 90,
+          "path": [
+            "home-market"
+          ],
+          "departedAt": 73
+        }
+      ],
+      [
+        "canada-hq|montreal|bottled-water|home-market|90",
+        {
+          "from": "canada-hq",
+          "to": "montreal",
+          "productId": "bottled-water",
+          "department": "beverage",
+          "quantity": 0.264,
+          "unitValue": 38.870988613836545,
+          "unitExpense": 0.0465696,
+          "unitOperatingCost": 1,
+          "unitImportCost": 0,
+          "arrivesAt": 90,
+          "path": [
+            "home-market"
+          ],
+          "departedAt": 73
+        }
+      ],
+      [
+        "canada-hq|montreal|white-bread|home-market|90",
+        {
+          "from": "canada-hq",
+          "to": "montreal",
+          "productId": "white-bread",
+          "department": "bakery",
+          "quantity": 0.264,
+          "unitValue": 20.08430518716316,
+          "unitExpense": 0.0182952,
+          "unitOperatingCost": 0.5,
+          "unitImportCost": 0,
+          "arrivesAt": 90,
+          "path": [
+            "home-market"
+          ],
+          "departedAt": 73
+        }
+      ],
+      [
+        "canada-hq|montreal|apple|home-market|90",
+        {
+          "from": "canada-hq",
+          "to": "montreal",
+          "productId": "apple",
+          "department": "fruit",
+          "quantity": 0.17371428571428565,
+          "unitValue": 5.720817031819456,
+          "unitExpense": 0.020374200000000002,
+          "unitOperatingCost": 0.1447124634533616,
+          "unitImportCost": 0,
+          "arrivesAt": 90,
+          "path": [
+            "home-market"
+          ],
+          "departedAt": 73
+        }
+      ]
+    ],
+    "demand": [
+      [
+        "montreal|fruit",
+        17.826285714285714
+      ],
+      [
+        "montreal|meat",
+        18
+      ],
+      [
+        "montreal|bakery",
+        17.736
+      ],
+      [
+        "montreal|beverage",
+        17.005034398472393
+      ],
+      [
+        "montreal|snack",
+        17.736
+      ],
+      [
+        "montreal|footwear",
+        17.76
+      ],
+      [
+        "montreal|clothing",
+        17.76
+      ],
+      [
+        "united-states|fruit",
+        18
+      ],
+      [
+        "united-states|meat",
+        18
+      ],
+      [
+        "united-states|bakery",
+        18
+      ],
+      [
+        "united-states|beverage",
+        18
+      ],
+      [
+        "united-states|snack",
+        18
+      ],
+      [
+        "united-states|footwear",
+        18
+      ],
+      [
+        "united-states|clothing",
+        18
+      ],
+      [
+        "europe|fruit",
+        18
+      ],
+      [
+        "europe|meat",
+        17.736
+      ],
+      [
+        "europe|bakery",
+        18
+      ],
+      [
+        "europe|beverage",
+        18
+      ],
+      [
+        "europe|snack",
+        18
+      ],
+      [
+        "europe|footwear",
+        18
+      ],
+      [
+        "europe|clothing",
+        18
+      ],
+      [
+        "africa|fruit",
+        18
+      ],
+      [
+        "africa|meat",
+        18
+      ],
+      [
+        "africa|bakery",
+        18
+      ],
+      [
+        "africa|beverage",
+        18
+      ],
+      [
+        "africa|snack",
+        18
+      ],
+      [
+        "africa|footwear",
+        18
+      ],
+      [
+        "africa|clothing",
+        18
+      ]
+    ],
+    "elapsed": 73,
+    "fraction": 0.25,
+    "nextRouteId": 3,
+    "policy": {
+      "exports": true,
+      "freightBudget": 30,
+      "priority": "balanced",
+      "reserve": 0
+    },
+    "stats": {
+      "produced": 150.67200000000003,
+      "delivered": 82.40571428571427,
+      "grossRevenue": 8783.946401322053,
+      "freightExpense": 1.6480449216000004,
+      "operatingExpense": 218.19037552119028,
+      "importExpense": 0,
+      "netRevenue": 8564.107980879264
+    },
+    "recent": [
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 300.3453684453025,
+        "expense": 7.709718857235328,
+        "freight": 0.0578261376,
+        "produced": 2.064,
+        "delivered": 2.8914285714285715,
+        "markets": {
+          "montreal": 2.8914285714285715
+        }
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 750.9524958689617,
+        "expense": 19.27661708108204,
+        "freight": 0.144565344,
+        "produced": 2.064,
+        "delivered": 7.228571428571429,
+        "markets": {
+          "montreal": 7.228571428571429
+        }
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 751.0548320924354,
+        "expense": 19.2792847426198,
+        "freight": 0.144565344,
+        "produced": 2.064,
+        "delivered": 7.228571428571429,
+        "markets": {
+          "montreal": 7.228571428571429
+        }
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 751.1342765740309,
+        "expense": 19.281358348318648,
+        "freight": 0.144565344,
+        "produced": 2.064,
+        "delivered": 7.228571428571429,
+        "markets": {
+          "montreal": 7.228571428571429
+        }
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 751.197388771927,
+        "expense": 19.283008135995907,
+        "freight": 0.144565344,
+        "produced": 2.064,
+        "delivered": 7.228571428571429,
+        "markets": {
+          "montreal": 7.228571428571429
+        }
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 751.2484928223432,
+        "expense": 19.28434633005457,
+        "freight": 0.144565344,
+        "produced": 2.064,
+        "delivered": 7.228571428571429,
+        "markets": {
+          "montreal": 7.228571428571429
+        }
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 751.2905434054605,
+        "expense": 19.285449613346916,
+        "freight": 0.144565344,
+        "produced": 2.064,
+        "delivered": 7.228571428571429,
+        "markets": {
+          "montreal": 7.228571428571429
+        }
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 751.3256211892331,
+        "expense": 19.286371985452167,
+        "freight": 0.144565344,
+        "produced": 2.064,
+        "delivered": 7.228571428571429,
+        "markets": {
+          "montreal": 7.228571428571429
+        }
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 751.3552294525783,
+        "expense": 19.287152460951845,
+        "freight": 0.144565344,
+        "produced": 2.064,
+        "delivered": 7.228571428571429,
+        "markets": {
+          "montreal": 7.228571428571429
+        }
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 751.3804786173484,
+        "expense": 19.28781985859592,
+        "freight": 0.144565344,
+        "produced": 2.064,
+        "delivered": 7.228571428571429,
+        "markets": {
+          "montreal": 7.228571428571429
+        }
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 751.4022048896584,
+        "expense": 19.28839588040592,
+        "freight": 0.144565344,
+        "produced": 2.064,
+        "delivered": 7.228571428571429,
+        "markets": {
+          "montreal": 7.228571428571429
+        }
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 751.4210487499845,
+        "expense": 19.28889714873133,
+        "freight": 0.144565344,
+        "produced": 2.064,
+        "delivered": 7.228571428571429,
+        "markets": {
+          "montreal": 7.228571428571429
+        }
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      },
+      {
+        "revenue": 0,
+        "expense": 0,
+        "freight": 0,
+        "produced": 2.064,
+        "delivered": 0,
+        "markets": {}
+      }
+    ],
+    "nodeRevenue": {
+      "montreal": 8564.107980879264
+    },
+    "expenseWindow": 1,
+    "expenseCommitted": 1.6416005759999992,
+    "lastDeliveries": [
+      {
+        "to": "montreal",
+        "productId": "plain-t-shirt",
+        "quantity": 1.2,
+        "net": 378.1270709776693
+      },
+      {
+        "to": "montreal",
+        "productId": "flip-flops",
+        "quantity": 1.2,
+        "net": 189.57788859995756
+      },
+      {
+        "to": "montreal",
+        "productId": "potato-chips",
+        "quantity": 1.32,
+        "net": 103.18894431031885
+      },
+      {
+        "to": "montreal",
+        "productId": "bottled-water",
+        "quantity": 1.32,
+        "net": 49.92717919011441
+      },
+      {
+        "to": "montreal",
+        "productId": "white-bread",
+        "quantity": 1.32,
+        "net": 25.8273750934058
+      },
+      {
+        "to": "montreal",
+        "productId": "apple",
+        "quantity": 0.8685714285714283,
+        "net": 4.753746718192423
+      },
+      {
+        "to": "montreal",
+        "productId": "plain-t-shirt",
+        "quantity": 1.2,
+        "net": 378.127330192718
+      },
+      {
+        "to": "montreal",
+        "productId": "flip-flops",
+        "quantity": 1.2,
+        "net": 189.57727229933755
+      },
+      {
+        "to": "montreal",
+        "productId": "potato-chips",
+        "quantity": 1.32,
+        "net": 103.18864814843425
+      },
+      {
+        "to": "montreal",
+        "productId": "bottled-water",
+        "quantity": 1.32,
+        "net": 49.92740651334031
+      },
+      {
+        "to": "montreal",
+        "productId": "white-bread",
+        "quantity": 1.32,
+        "net": 25.82732291509542
+      },
+      {
+        "to": "montreal",
+        "productId": "apple",
+        "quantity": 0.8685714285714283,
+        "net": 4.773068681058928
+      }
+    ]
+  },
+  "stalls": [
+    {
+      "type": "fruit",
+      "levels": {
+        "product": 2,
+        "servers": 0,
+        "workers": 0,
+        "cashiers": 0
+      },
+      "stock": 28
+    },
+    {
+      "type": "meat",
+      "levels": {
+        "product": 1,
+        "servers": 0,
+        "workers": 0,
+        "cashiers": 0
+      },
+      "stock": 0
+    },
+    {
+      "type": "bakery",
+      "levels": {
+        "product": 1,
+        "servers": 0,
+        "workers": 0,
+        "cashiers": 0
+      },
+      "stock": 0
+    },
+    {
+      "type": "beverage",
+      "levels": {
+        "product": 1,
+        "servers": 0,
+        "workers": 0,
+        "cashiers": 0
+      },
+      "stock": 0
+    },
+    {
+      "type": "snack",
+      "levels": {
+        "product": 1,
+        "servers": 0,
+        "workers": 0,
+        "cashiers": 0
+      },
+      "stock": 0
+    },
+    {
+      "type": "footwear",
+      "levels": {
+        "product": 1,
+        "servers": 0,
+        "workers": 0,
+        "cashiers": 0
+      },
+      "stock": 0
+    },
+    {
+      "type": "clothing",
+      "levels": {
+        "product": 1,
+        "servers": 0,
+        "workers": 0,
+        "cashiers": 0
+      },
+      "stock": 0
+    }
+  ]
+}

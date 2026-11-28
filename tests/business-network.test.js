@@ -11,46 +11,46 @@ import { networkScreenPoint, networkWorldPoint } from '../src/game/ui/businessNe
 import { SimulationClock } from '../src/game/simulation/SimulationClock.js';
 
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-7, `${a} ~= ${b}`);
-const descriptor=(index=0,rate=.4)=>({ factoryId:'canada-hq',productId:departments[index].catalog[0].id,department:departments[index].type,value:5+index*10,rate,capacity:300 });
-function setup(lines=[descriptor()]) {const wallet={money:1e5,sales:0};const n=new BusinessNetwork(wallet,()=>lines);for(const m of n.nodes.filter(n=>n.kind==='market'))for(const department of Object.keys(cargoProfiles))n.assignSupplier({factoryId:'canada-hq',marketId:m.id,department,mode:'excess',priority:0});return {wallet,n,lines};}
+const descriptor=(index=0,rate=.4)=>({ factoryId:'aster-vale',productId:departments[index].catalog[0].id,department:departments[index].type,value:5+index*10,rate,capacity:300 });
+function setup(lines=[descriptor()]) {const wallet={money:1e5,sales:0};const n=new BusinessNetwork(wallet,()=>lines);for(const m of n.nodes.filter(n=>n.kind==='market'))for(const department of Object.keys(cargoProfiles))n.assignSupplier({factoryId:'aster-vale',marketId:m.id,department,mode:'excess',priority:0});return {wallet,n,lines};}
 function atlantic(n,cold=true) {
- assert.ok(n.buyHub('halifax'));
- assert.ok(n.buildRoute('canada-hq','halifax',{technology:'road',refrigerated:cold}));
- assert.ok(n.buildRoute('halifax','europe',{technology:'sea',refrigerated:cold}));
- assert.ok(n.buildRoute('halifax','africa',{technology:'sea',refrigerated:cold}));
+ assert.ok(n.buyHub('kite-anchorage'));
+ assert.ok(n.buildRoute('aster-vale','kite-anchorage',{technology:'shuttle',refrigerated:cold}));
+ assert.ok(n.buildRoute('kite-anchorage','velour-arcade',{technology:'freighter',refrigerated:cold}));
+ assert.ok(n.buildRoute('kite-anchorage','ember-caravan',{technology:'freighter',refrigerated:cold}));
 }
 
-test('a new Canadian factory earns from zero through the home market without people',()=>{
- const s=new EmpireSimulation();assert.equal(s.money,0);assert.equal(s.network.node('canada-hq').region,'canada');
+test('a new Aster Vale factory earns from zero through the home market without people',()=>{
+ const s=new EmpireSimulation();assert.equal(s.money,0);assert.equal(s.network.node('aster-vale').region,'vale-lanes');
  s.update(120);assert.ok(s.money>0);assert.ok(s.network.stats.delivered>0);assert.deepEqual(s.agents,[]);assert.deepEqual(s.employees,[]);assert.deepEqual(s.customers,[]);
  near(s.money,s.network.stats.netRevenue);near(s.network.stats.netRevenue,s.network.stats.grossRevenue-s.network.stats.freightExpense-s.network.stats.operatingExpense-s.network.stats.importExpense);
 });
 
 test('route preview is free; explicit construction charges once and duplicate/invalid routes do not charge',()=>{
  const {n,wallet}=setup();const initial=wallet.money;
- const q=n.quote('canada-hq','united-states',{technology:'road'});assert.ok(q.valid&&q.affordable);assert.equal(wallet.money,initial);assert.equal(n.routes.length,1);
- assert.ok(n.buildRoute('canada-hq','united-states',{technology:'road'}));near(wallet.money,initial-q.cost);
- assert.equal(n.buildRoute('united-states','canada-hq',{technology:'air'}),false);near(wallet.money,initial-q.cost);
- for(const options of [{technology:'bogus'},{technology:'__proto__'},{quality:NaN}])assert.equal(n.quote('canada-hq','europe',options).valid,false);
- assert.equal(n.quote('canada-hq','europe',{technology:'road'}).valid,false);
- assert.equal(n.quote('canada-hq','europe',{technology:'sea'}).valid,false);
- assert.equal(n.quote('canada-hq','halifax',{technology:'road'}).valid,false);
- wallet.money=0;assert.equal(n.buildRoute('canada-hq','europe',{technology:'air'}),false);assert.equal(wallet.money,0);
+ const q=n.quote('aster-vale','helio-bazaar',{technology:'shuttle'});assert.ok(q.valid&&q.affordable);assert.equal(wallet.money,initial);assert.equal(n.routes.length,1);
+ assert.ok(n.buildRoute('aster-vale','helio-bazaar',{technology:'shuttle'}));near(wallet.money,initial-q.cost);
+ assert.equal(n.buildRoute('helio-bazaar','aster-vale',{technology:'courier'}),false);near(wallet.money,initial-q.cost);
+ for(const options of [{technology:'bogus'},{technology:'__proto__'},{quality:NaN}])assert.equal(n.quote('aster-vale','velour-arcade',options).valid,false);
+ assert.equal(n.quote('aster-vale','velour-arcade',{technology:'shuttle'}).valid,false);
+ assert.equal(n.quote('aster-vale','velour-arcade',{technology:'freighter'}).valid,true);
+ assert.equal(n.quote('aster-vale','kite-anchorage',{technology:'shuttle'}).valid,false);
+ wallet.money=0;assert.equal(n.buildRoute('aster-vale','velour-arcade',{technology:'courier'}),false);assert.equal(wallet.money,0);
 });
 
 test('costs distinguish one-time infrastructure, cargo type, equipment, size and vehicle quality',()=>{
- const {n}=setup();const fruit=n.quote('canada-hq','europe',{technology:'air'}, {department:'fruit',value:5},10);
- const meat=n.quote('canada-hq','europe',{technology:'air'}, {department:'meat',value:10},10);
+ const {n}=setup();const fruit=n.quote('aster-vale','velour-arcade',{technology:'courier'}, {department:'fruit',value:5},10);
+ const meat=n.quote('aster-vale','velour-arcade',{technology:'courier'}, {department:'meat',value:10},10);
  assert.ok(fruit.valid&&meat.valid);assert.equal(meat.cargoAllowed,false);assert.ok(fruit.cargoAllowed);
- const cold=n.quote('canada-hq','europe',{technology:'air',refrigerated:true}, {department:'meat',value:10},20);
+ const cold=n.quote('aster-vale','velour-arcade',{technology:'courier',refrigerated:true}, {department:'meat',value:10},20);
  assert.ok(cold.cargoAllowed);assert.ok(cold.cost>fruit.cost);assert.ok(cold.unitExpense>fruit.unitExpense);near(cold.shipmentExpense,cold.unitExpense*20);
- const better=n.quote('canada-hq','europe',{technology:'air',quality:3});assert.ok(better.capacity>fruit.capacity);assert.ok(better.seconds<fruit.seconds);assert.ok(better.unitExpense<fruit.unitExpense);assert.ok(better.cost>fruit.cost);
+ const better=n.quote('aster-vale','velour-arcade',{technology:'courier',quality:3});assert.ok(better.capacity>fruit.capacity);assert.ok(better.seconds<fruit.seconds);assert.ok(better.unitExpense<fruit.unitExpense);assert.ok(better.cost>fruit.cost);
 });
 
 test('automatic distribution uses multi-hop shared infrastructure to reach Europe and Africa',()=>{
  const {n}=setup([descriptor(0,2),descriptor(1,1)]);atlantic(n);n.upgradeRoute(n.routes[1].id);n.upgradeRoute(n.routes[1].id);n.setPolicy({freightBudget:1e5});
  for(let i=0;i<600;i++)n.advance(1);
- assert.ok(n.nodeRevenue.europe>0);assert.ok(n.nodeRevenue.africa>0);
+ assert.ok(n.nodeRevenue['velour-arcade']>0);assert.ok(n.nodeRevenue['ember-caravan']>0);
  assert.ok(n.lastDeliveries.some(d=>d.productId===departments[1].catalog[0].id));
  assert.equal(n.routes.length,4,'No product-specific routes are created');
  for(const r of n.routes)assert.ok(r.lastUsed<=r.capacity+1e-9);
@@ -59,8 +59,8 @@ test('automatic distribution uses multi-hop shared infrastructure to reach Europ
 
 test('meat cannot cross a standard connection while footwear can',()=>{
  const {n}=setup([descriptor(1),descriptor(5)]);n.toggleRoute('home-market');
- assert.ok(n.buildRoute('canada-hq','europe',{technology:'air'}));n.setPolicy({freightBudget:1e5});n.advance(120);
- assert.ok(n.nodeRevenue.europe>0);
+ assert.ok(n.buildRoute('aster-vale','velour-arcade',{technology:'courier'}));n.setPolicy({freightBudget:1e5});n.advance(120);
+ assert.ok(n.nodeRevenue['velour-arcade']>0);
  assert.ok(n.lastDeliveries.every(d=>d.productId===departments[5].catalog[0].id));
  assert.ok(n.inventory().find(s=>s.department==='meat').quantity>0);
 });
@@ -87,7 +87,7 @@ test('one-second economy is deterministic across different frame partitions',()=
 
 test('pausing and dismantling preserve in-transit deliveries and refund recoverable infrastructure',()=>{
  const {n,wallet,lines}=setup();n.toggleRoute('home-market');const initial=wallet.money;
- n.buildRoute('canada-hq','europe',{technology:'air'});const route=n.routes.at(-1);const invested=route.invested;
+ n.buildRoute('aster-vale','velour-arcade',{technology:'courier'});const route=n.routes.at(-1);const invested=route.invested;
  n.advance(5);assert.ok(n.deliveries.size>0);const expected=[...n.deliveries.values()].reduce((s,b)=>s+b.quantity*(b.unitValue-b.unitExpense-(b.unitOperatingCost??0)-(b.unitImportCost??0)),0);
  n.toggleRoute(route.id);lines.length=0;assert.ok(n.removeRoute(route.id));near(wallet.money,initial);
  n.advance(120);near(wallet.money,initial+expected);const paid=wallet.money;n.advance(120);near(wallet.money,paid);
@@ -95,15 +95,15 @@ test('pausing and dismantling preserve in-transit deliveries and refund recovera
 });
 
 test('freight budget, export policy and reserve constrain automatic allocation without construction',()=>{
- const {n}=setup([descriptor(0,2)]);n.buildRoute('canada-hq','europe',{technology:'air'});const routes=n.routes.length;
+ const {n}=setup([descriptor(0,2)]);n.buildRoute('aster-vale','velour-arcade',{technology:'courier'});const routes=n.routes.length;
  n.setPolicy({freightBudget:.05});n.advance(59);assert.ok(n.expenseCommitted<=.05+1e-10);
- n.setPolicy({exports:false,freightBudget:100});n.advance(1);assert.ok([...n.deliveries.values()].filter(b=>b.departedAt>=60).every(b=>b.to==='montreal'));
+ n.setPolicy({exports:false,freightBudget:100});n.advance(1);assert.ok([...n.deliveries.values()].filter(b=>b.departedAt>=60).every(b=>b.to==='luma-exchange'));
  n.setPolicy({reserve:.5});n.stock.clear();n.advance(5);assert.equal(n.routes[0].lastUsed,0);assert.ok(n.summary().stock>0);
  assert.equal(n.routes.length,routes);
 });
 
 test('capacity upgrades are bounded and raise invested value for recovery',()=>{
- const {n,wallet}=setup();n.buildRoute('canada-hq','united-states',{technology:'road'});const r=n.routes.at(-1),initial=wallet.money+r.invested;
+ const {n,wallet}=setup();n.buildRoute('aster-vale','helio-bazaar',{technology:'shuttle'});const r=n.routes.at(-1),initial=wallet.money+r.invested;
  assert.ok(n.upgradeRoute(r.id));assert.ok(n.upgradeRoute(r.id));assert.equal(n.upgradeRoute(r.id),false);assert.equal(r.quality,3);near(r.capacity,2.4);
  n.removeRoute(r.id);near(wallet.money,initial);
 });
@@ -140,7 +140,7 @@ test('malformed network saves cannot overwrite a valid existing save',()=>{
 test('semantic zoom conserves membership and combines infrastructure without changing underlying state',()=>{
  const {n}=setup();atlantic(n);const original=n.capture();
  assert.equal(semanticLevel(1.5),'locations');assert.equal(semanticLevel(.8),'regions');assert.equal(semanticLevel(.3),'planets');assert.equal(semanticLevel(.16),'systems');
- for(const [level,count]of [['locations',6],['regions',4],['planets',1],['systems',1]]){
+ for(const [level,count]of [['locations',6],['regions',5],['planets',1],['systems',1]]){
   const g=aggregateNetwork(n.nodes,n.routes,level);assert.equal(g.nodes.length,count);assert.equal(g.nodes.reduce((s,g)=>s+g.members.length,0),6);
   for(const e of g.edges)near(e.capacity,e.routes.reduce((s,r)=>s+r.capacity,0));
  }
@@ -161,7 +161,7 @@ test('routing chooses the cheapest eligible path and ignores paused or incompati
 
 test('interstellar capabilities remain gated by the exact planned technology name',()=>{
  assert.equal(CURVATURE_PROPULSION,'CURVATURE PROPULSION');const {n}=setup();n.nodes.push({...networkLocations[3],id:'future',system:'alpha-centauri'});
- const quote=n.quote('canada-hq','future',{technology:'air'});assert.equal(quote.valid,false);assert.match(quote.reason,/CURVATURE PROPULSION/);
+ const quote=n.quote('aster-vale','future',{technology:'courier'});assert.equal(quote.valid,false);assert.match(quote.reason,/CURVATURE PROPULSION/);
 });
 
 test('numerical background catchup retains elapsed time without double counting',()=>{

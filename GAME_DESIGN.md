@@ -1,195 +1,128 @@
-# IdleEmpire - Specialized Factories & Dynamic Markets
+# IdleEmpire - Planet Hubs, Markets and Logistics
 
-## Identity
+## Identity and player experience
 
-**Factories provide progression and identity. Markets provide changing
-opportunities. Logistics provides meaningful decisions.**
+Unique factory hubs -> exciting products -> changing market opportunities ->
+logistics decisions -> colonization -> a larger space corporation.
 
-The company begins in Canada and grows into a global, planetary and eventually
-interstellar corporation. Own a limited, memorable collection of specialist
-factories supplying many simpler destinations. Do not build a factory in every
-country or turn expansion into thousands of identical purchases. Products remain
-the heart of progression: current seven departments and all 350 products survive;
-roughly 30 departments with ordinary-to-cosmic catalogs are a long-term ambition.
+Start on the fictional planet **Aster Vale**, never Earth. A small collection of
+memorable colony factories supplies many simpler destination markets. Each planet
+has **one main factory complex, one integrated spaceport and one network node**.
+Factory wings are internal views of the same hub, not additional map locations.
 
-Optimization rewards strategy without demanding constant intervention. Poor
-investments are recoverable, shipping policies remain useful through demand
-changes, and manual control is optional. More reach must mean more possibilities,
-not more repetitive clicking.
+More expansion must mean more possibilities, not more repetitive clicking.
+Standing policies handle routine distribution. Optimization rewards strategy;
+unprofitable shipments wait, investments are recoverable and imperfect layouts
+remain viable. Players make major construction/colonization decisions explicitly.
 
-## Factory view and specialization
+## Current playable milestone
 
-Smooth colorful cartoon side-view industrial cutaway: quiet steel/concrete walls,
-readable equipment, animated conveyors, cargo lifts, scanners and wheeled pallet
-robots. **No humans or humanoid characters; no pixel art or spaceship hull.**
-Original equipment art and strong silhouettes provide department identity.
-Angular UI now uses dark navy frames, cyan/teal and violet accents, restrained
-neon glows, clear typography and rigid purchase controls. World art remains colorful.
+- Aster Vale: hydroponics/everyday goods, +10% food manufacturing output, one port.
+- Luma Exchange: nearby starter destination with a free refrigerated shuttle link.
+- Kite Anchorage: cargo consortium requiring a one-time trading-access contract.
+- Helio Bazaar: everyday goods market.
+- Velour Arcade: premium trading station.
+- Ember Caravan: frontier market flotilla.
 
-Canada HQ specializes in food/everyday goods, with +10% food manufacturing output.
-Existing fashion ownership remains valid. It currently contains both saved building
-groups: Foundry House and Atelier Works. These are two views of one Canadian
-manufacturing location, not newly invented international factories.
+All are in **Lumen Reach**. Stations are destinations, not additional owned planets
+or factory hubs. No colonization purchase is simulated yet. System identity and
+single-hub validation support a later, meaningful second colony milestone.
 
-Foundry House retains Fresh Picks / Primal Cuts, Golden Crust / Cosmic Sips, and
-Crunch Central / maintenance. Logistics and operations support every department.
-Atelier Works retains Sole Society and Aesthetic Attires. Existing unlock order,
-prices, 50-product catalogs, independent line levels, speed upgrades, building
-ownership and five-line limit remain. Inactive building views keep manufacturing.
-Unused bays stay shuttered instead of stretching the exterior.
+## Departments and production
 
-Potential future investments: Germany (apparel/luxury), Japan (electronics/gaming/
-robotics), Brazil (agriculture/natural products), Mars (advanced industry).
-Specialization bonuses encourage choices; they should not make alternatives
-useless. New facilities need distinctive art, bonuses, department opportunities,
-construction costs, inventory and profit accounting. None are playable yet.
+Preserve the existing seven departments and 350 products:
+Fresh Picks, Primal Cuts, Golden Crust, Cosmic Sips, Crunch Central, Sole Society
+and Aesthetic Attires. Existing unlock order, costs, independent product levels,
+processing upgrades, five-line limit and hold-to-upgrade behavior remain.
 
-## Network and infrastructure
+Provision Works contains paired food floors; Atelier Wing contains footwear and
+clothing within the same complex. Cargo automation, scanners, lifts and production
+lines influence aggregate manufacturing/storage. Both wings produce while inactive.
+Specializations are bonuses, not restrictive category bans.
 
-One pan/zoom network displays factories, hubs and market destinations. Original
-illustrations, color-coded capacity-weighted links, animated representative cargo,
-labels, selection glows and event badges keep it game-like. Source/destination
-controls supplement drag connections. Canada, recent places, route inspection and
-bottleneck shortcuts avoid excessive drill-down.
+Factory rendering is a compact 2D side-view cutaway. Automated machinery,
+conveyors, cargo lifts, products and low wheeled pallet systems provide motion.
+**No humans, humanoid robots, pixel art, shopping crowds or spaceship hull.**
+Rooms appear at a readable scale; construction reveals additional floors and
+purchased lines expand usable floor space. The camera pans rather than shrinking
+all future content into one tiny screen.
 
-A physical connection carries many categories. Construction is quoted separately
-from freight expenses, with technology, quality, distance, time, capacity, sample
-shipment cost and refrigerated equipment. **Only explicit Confirm spends money.**
-No policy constructs expensive connections automatically.
+## Markets and demand
 
-Road, sea and air each have tradeoffs. Cargo mass, handling and cold-chain needs
-change expense/capacity. Meat requires refrigeration on every leg. Quality increases
-capacity and speed and improves efficiency within that transport type; air does
-not become universally cheaper than ships. Routes can pause, upgrade, or dismantle
-with full construction recovery. Dispatched deliveries still complete.
+Markets have category baselines, prices, import fees and finite purchasing capacity.
+Demand combines deterministic gradual trends, bounded fluctuations and temporary
+category events. The saved seed plus elapsed real-world game clock determines
+four-hour cycles; reloads cannot reroll demand. Forecasts show limited trend direction.
 
-The home road link to Montreal supports progress from zero cash. United States,
-Europe and Africa are destinations, not factories. Halifax is an optional purchased
-Atlantic hub. Land freight to Halifax plus ocean freight competes with direct air.
-All costs/times are forgiving fictional game values, not real logistics estimates.
+Events are data-driven: Food Festival, Fashion Boom, Supply Shortage, Economic
+Slowdown and Luxury Craze. Definitions specify categories, duration, demand and
+price effects; the scheduler supplies market identity/start/end. Future categories
+can add Technology Rush without changing the scheduler.
 
-## Dynamic markets
+Reserve demand at dispatch across all suppliers. In-flight shipment prices lock.
+No infinite full-price sales: excess inventory waits when demand, route capacity,
+budgets or profitability disallow dispatch. Combined suppliers share remaining
+market demand. No destructive oversupply penalties are required.
 
-Every destination has category baseline demand, purchasing capacity, selling-price
-modifiers, import fees and its own active suppliers. `MARKET_RULES.cycleSeconds`
-defaults to **14,400 seconds / four real-world hours**. A saved seed and saved clock
-origin drive deterministic keyed noise, slow trends and smoothly interpolated
-fluctuations. Reloading does not reroll demand. New cycles evolve opportunities;
-modest price changes and limited slowdowns preserve viable ordinary routes.
+## Infrastructure and shipment assignments
 
-Data-driven temporary events include Food Festival, Fashion Boom, Supply Shortage
-and Economic Slowdown. Definitions specify category lists, demand/price factors,
-duration and color. Seeded schedules give events a start/end and affected market;
-short ramps avoid abrupt shocks. Map badges and market panels expose active events.
-Forecasts show only rising/easing/steady tendencies, not complete future prices.
+Infrastructure is a shared physical connection, independent of products. Create it
+by dragging between nodes, inspect the quote, then Confirm or Cancel. Quotes show
+technology, range, construction cost, capacity, delivery time and sample freight.
+Cargo shuttles favor short-range low-cost trade; bulk freighters carry more cargo;
+express couriers trade expense for speed. Cold-chain requirements apply on every leg.
 
-Purchasing capacity is measured in aggregate units per cycle, both by category
-and across the market. A short replenishing demand allowance prevents an entire
-cycle being sold instantly. Dispatch reserves remaining demand across **all**
-suppliers. Extra goods stay in inventory; no forced dumping or huge oversupply
-penalty. Trend changes can pause new orders without undoing promised deliveries.
+A shipment assignment selects factory, market, category or current product,
+priority, allocation/quantity and minimum profit. Standing policies adjust to demand,
+maintain a fixed maximum rate, or allocate excess. Routing uses existing eligible
+connections; automation never buys expensive infrastructure without a future explicit
+budget policy. Routes can be paused, upgraded or dismantled with investment recovery.
 
-## Standing suppliers and automatic logistics
+Production, inventory, operating cost, freight, imports and delivered net revenue
+are centralized numerical calculations. Visual cargo is representative, not an
+individual package simulation. Offline progress resumes the same calculations.
 
-Shipping assignments are separate from infrastructure. Each instruction contains:
-factory ID, market ID, category, optional exact product, policy, destination priority,
-output share / quantity cap, and minimum net profit. One factory can supply many
-markets; a market can accept many factories. Multiple products share physical routes.
+## Map, UI and visual direction
 
-Policies:
-- Demand responsive: automatically fill demand up to a percentage of factory output.
-- Fixed maximum: ship at most a configured quantity per simulated minute.
-- Excess inventory: use stock left after higher-priority instructions.
-- Every policy checks positive margin, inventory, cold chain, shared route capacity,
-  remaining market demand, corporate reserve and freight budget.
+A fullscreen space network is the primary navigation surface. Smooth pan/zoom,
+illustrated planet/station nodes, colored capacity-weighted routes, cargo markers,
+events, hover/selection glows and clear labels support strategic play. Wider scales
+aggregate the same graph into sectors/system/network groups. Future distant systems
+must retain policy controls without forcing planet-by-planet menu traversal.
 
-The deterministic dispatcher ranks explicit priorities and category preferences,
-then profit. It chooses cheapest eligible paths through existing infrastructure;
-it is not a global optimizer. Percentage limits are maximum allocations, not promises
-or guaranteed equal shares. Unused quota is harmless. All unfinished goods remain
-available, and standing instructions survive demand cycles and reloads.
+A compact sidebar shows active categories first, small portraits, market reports,
+suppliers and profitability. Overview, investment and distribution are collapsible.
+Enter the factory from Aster Vale; return via Trade network. No bottom view tabs.
+Keep angular/beveled dark navy UI with restrained cyan, teal and violet glows.
 
-New markets require supplier assignments after infrastructure construction. The
-home market has starter excess policies so a fresh company works immediately.
-Importing the earlier network save automatically preserves its connected exports.
-Players can inspect, edit or remove instructions without rebuilding physical routes.
+Use smooth dimensional cartoon artwork, controlled contrast, quiet backgrounds,
+recognizable equipment and consistent silhouettes. Actual modular PNGs establish
+Aster Vale and Fresh Picks. Do not confuse increased detail with quality. Other
+rooms currently reuse retained or temporary assets; they need deliberate art passes
+before the factory can be described as visually finished.
 
-## Production, costs and accounting
+## Persistence and implementation boundaries
 
-`EmpireSimulation` converts the existing purchased equipment/catalog state into
-production descriptors. Canada food bonuses and machinery levels affect rates.
-Line speed, dispatch scanners, cargo handling and lift speed improve throughput;
-capacity upgrades enlarge numerical storage. The warehouse is shared across lines.
-Production pauses at capacity. World displays and portraits show current recipes.
+Preserve outer save keys, money, department upgrades and product catalogs. Network
+version 3 migrates Earth-era nodes/vehicles to their fictional equivalents while
+preserving numerical investments, stock, assignments, seed/clock and transit quotes.
+Keep migration separate from world data, simulation, rendering and UI.
 
-Stock carries weighted manufacturing value and operating cost; later upgrades do
-not reprice old stock. Delivery quotes lock selling price, freight, production cost
-and import fees when dispatched. Arrival credits **gross revenue minus all costs**
-once. Operating cost is a configurable percentage of manufactured base value and
-is accounted when sold; there is no wage/debt drain on a paused factory. Costs of
-unsold stock remain attached to inventory. This is a simplified, forgiving economy.
-
-The market panel shows current demand/trend, price estimates, remaining cycle
-units, purchasing capacity, inbound products, active/potential suppliers, shipping
-capacity and net margin. Empire overview shows production, delivered net income,
-factory accounts, strongest markets, underserved markets, bottlenecks and events.
-
-## Architecture, time and saves
-
-| Responsibility | Owner |
-| --- | --- |
-| Catalogs, product progression and equipment purchases | Existing department/upgrade systems |
-| Production and specialization | EmpireSimulation + factoryProfiles |
-| Numerical stock, routes, capacity, dispatch and revenue | BusinessNetwork |
-| Seeded demand, events, reservations and forecasts | MarketEconomy |
-| Supplier instructions and quota state | ShippingAssignments |
-| Cheapest paths / semantic grouping | networkGraph |
-| View and controls | Phaser factory renderer + DOM/Canvas network UI |
-| Save validation/migration | networkSave + saveGame |
-
-Production/delivery advance in deterministic one-second numerical ticks; five-second
-arrival buckets aggregate cargo. There are no physical box/vehicle simulations.
-Noise/event schedules and reservation totals are cached without changing results.
-A saved wall timestamp and pending-absence counter resume closed-session idle time
-in bounded chunks. Catch-up retains unfinished work in saves and blocks purchases
-until the backlog finishes, preventing new upgrades from applying retroactively.
-There is no offline income cap. Very long absences take time to process; batch
-fast-forward is future work. Active/inactive views use the same simulation clock.
-
-Browser key/top-level save version stay compatible. Optional network schema v2
-adds demand seed/clock, cycle reservations, supplier policies, separate expense
-accounts, wall time and pending offline work. Old factory and v1 network saves
-migrate without losing balances, catalogs, upgrades or built routes. Historical
-market net is retained on migration; pre-milestone market expense detail is not
-reconstructed. Exports/imports/reset remain in Build > Save.
-
-## Semantic zoom and long-term scope
-
-The same graph groups locations into regions, then Earth, then Sol. Nodes retain
-factory/region/planet/system IDs; links aggregate capacities and hide internal
-connections. Higher-level corporate policies remain available without drill-down.
-Current Earth/Sol nodes are summaries, not new playable space content.
-
-Later add Lunar/Martian markets before requiring local factories. A Martian facility
-is a major investment, weighed against costly imports. Orbital hubs, planetary
-specialization and transport types extend the existing factory-market model.
-
-Interstellar trade requires **CURVATURE PROPULSION**. Energy, aerospace, research,
-space manufacturing and corporate milestones make it a major breakthrough.
-It unlocks capabilities without resetting the corporation. Star systems become
-summarized networks supplied by a small strategic factory portfolio. Routine
-management stays automatic. No galaxy, research tree or prestige is implemented.
+Current scope is one working colony, five markets, shared infrastructure, standing
+suppliers, deterministic demand/events, numerical profits and aggregated controls.
+No new departments, entire galaxy, factory blueprints or expansive policy framework
+is required for this milestone.
 
 ## Next milestones
 
-1. Balance/playtest Canadian production, forecasts, allocations and market clarity.
-2. Add a distinctive German specialist factory as a meaningful purchase, with
-   independent inventory/department configuration and direct supplier selection.
-3. Add more discoverable destinations and richer production machines; improve
-   recommendations, forecasts and long-absence fast-forward after measurement.
-4. Add planetary destinations and specialized interplanetary infrastructure.
-5. Implement research and CURVATURE PROPULSION, then aggregated interstellar trade.
+1. A second visually distinct colonizable planet: significant explicit cost, one hub,
+   independent production/storage, specialization and supplier comparisons.
+2. More deliberate department machinery and destination identities; transport
+   efficiency/capacity choices and clear bottleneck feedback.
+3. Budgeted automation, group investment targets and reusable factory policies,
+   driven by actual player repetition rather than speculative abstractions.
+4. Interplanetary network growth, mature-colony aggregation and additional markets.
+5. **CURVATURE PROPULSION**: a major research/infrastructure breakthrough enabling
+   interstellar freight without prestige resets or loss of the existing corporation.
 
-Reusable configurations and inherited group policies remain useful later, but
-hundreds of cloned factories are no longer a design goal. No new departments or
-factories have been added simply to inflate content in this milestone.
+Large networks should become more strategic, not more demanding to operate.
