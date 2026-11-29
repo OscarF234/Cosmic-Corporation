@@ -51,7 +51,7 @@ export const planets = [ {
     y: 190,
     radius: 61,
     cost: PROGRESSION.worldCosts.venus,
-    factor: 1,
+    factor: PROGRESSION.worldValues.venus,
     trip: 6,
     kind: "garden",
     palette: [ "#65cda5", "#224c55", "#c2f0c6" ],
@@ -67,7 +67,7 @@ export const planets = [ {
     y: 260,
     radius: 66,
     cost: PROGRESSION.worldCosts.mars,
-    factor: 2,
+    factor: PROGRESSION.worldValues.mars,
     trip: 8,
     kind: "desert",
     palette: [ "#e59066", "#6f3948", "#ffd497" ],
@@ -83,7 +83,7 @@ export const planets = [ {
     y: 660,
     radius: 57,
     cost: PROGRESSION.worldCosts.europa,
-    factor: 4,
+    factor: PROGRESSION.worldValues.europa,
     trip: 10,
     kind: "ice",
     palette: [ "#8abddc", "#3f477b", "#e0eafa" ],
@@ -99,7 +99,7 @@ export const planets = [ {
     y: 190,
     radius: 68,
     cost: PROGRESSION.worldCosts.aurora,
-    factor: 12,
+    factor: PROGRESSION.worldValues.aurora,
     trip: 10,
     kind: "garden",
     palette: [ "#9b8ae0", "#413c76", "#c9f3cf" ],
@@ -115,7 +115,7 @@ export const planets = [ {
     y: 260,
     radius: 64,
     cost: PROGRESSION.worldCosts.cinder,
-    factor: 18,
+    factor: PROGRESSION.worldValues.cinder,
     trip: 12,
     kind: "desert",
     palette: [ "#cb788c", "#493253", "#ffbd89" ],
@@ -131,7 +131,7 @@ export const planets = [ {
     y: 660,
     radius: 60,
     cost: PROGRESSION.worldCosts.elysium,
-    factor: 25,
+    factor: PROGRESSION.worldValues.elysium,
     trip: 14,
     kind: "ice",
     palette: [ "#7bbae0", "#344a76", "#bdf3e4" ],
@@ -141,6 +141,8 @@ export const planets = [ {
 } ];
 
 export const planetById = Object.fromEntries(planets.map((p => [ p.id, p ])));
+
+const researchOrder = ['production', 'capacity', 'charter', 'drives', 'catalog', 'materials', 'infrastructure', 'curvature', 'commerce', 'exotic'];
 
 export const research = [ {
     id: "production",
@@ -256,6 +258,9 @@ export const research = [ {
     description: "A new-galaxy breakthrough: double production."
 } ];
 
+// Keep historical `requires` for validating existing branch-era saves. New
+// purchases additionally require every preceding entry in this ordered list.
+research.sort((a, b) => researchOrder.indexOf(a.id) - researchOrder.indexOf(b.id));
 export const researchById = Object.fromEntries(research.map((r => [ r.id, r ])));
 
 export const galaxyThemes = [ {

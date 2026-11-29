@@ -94,7 +94,7 @@ test('upgrade preview matches the purchased result and levels remain bounded',()
 test('research prerequisites and planet requirements gate Curvature; unlocking it resets nothing',()=>{
     const s=rich();assert.equal(s.buyResearch('curvature'),false);assert.equal(s.buyPlanet('aurora'),false);
     ownWorld(s,'mars');ownWorld(s,'europa');s.buyUpgrade('venus','fruit','value',10);s.advance(11);
-    for(const id of ['production','materials','capacity','drives','charter','catalog','infrastructure'])assert.equal(s.buyResearch(id),true);
+    for(const tech of research.slice(0,research.findIndex(row=>row.id==='curvature')))assert.equal(s.buyResearch(tech.id),true);
     const before=s.capture();assert.equal(s.buyResearch('curvature'),true);assert.equal(s.researched.at(-1),'curvature');
     assert.deepEqual(s.planets,before.planets);assert.deepEqual(s.cargo,before.cargo);assert.equal(s.galaxy,0);
     assert.equal(s.canAccess('aurora'),true);ownWorld(s,'aurora');assert.equal(s.buyResearch('curvature'),false);

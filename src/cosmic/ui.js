@@ -18,6 +18,8 @@ import {UIFeel} from "./uiFeel.js";
 import {ProductionMeter} from "./productionMeter.js";
 import {goalProgress} from "./goalProgress.js";
 import {mapPlanetRevealed} from "./mapProgression.js";
+import {purchaseAlerts, markAffordable} from "./purchaseAlerts.js";
+import {BackgroundMusic} from "./backgroundMusic.js";
 
 const el = (tag, cls = "", text = "") => {
     const e = document.createElement(tag);
@@ -62,19 +64,21 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
     try {
         const old = JSON.parse(localStorage.getItem("cosmic-presentation"));
         if (old) {
-            Object.assign(settings,feelPreferences(old,motionReduced(settings)));
             if ([ "system", "reduced", "normal", "high" ].includes(old.intensity)) settings.intensity = old.intensity;
+            Object.assign(settings,feelPreferences(old,motionReduced(settings)));
             if (Number.isFinite(old.volume)) settings.volume = Math.max(0, Math.min(1, old.volume));
             settings.muted = old.muted === true;
         }
     } catch {}
     app.dataset.effects = motionReduced(settings)?'reduced':settings.intensity;
     const sounds = new GameSounds(settings);
+    const music = new BackgroundMusic(settings);
     const feel = new UIFeel(settings), unlocks = new UnlockTracker(simulation);
     const ui = {
         simulation: simulation,
         settings: settings,
         sounds: sounds,
+        music: music,
         selectedPlanet: "venus",
         selectedDepartment: "fruit",
         bindScene(scene) {
@@ -89,7 +93,7 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
     };
     let lastGoal = null;
     let holds = [], productionFrame = () => {}, refreshPanel = () => {}, refreshModal = () => {}, bulk = 1, noticeTimer, revealTimer, modalFocus, revealAnimation;
-    const unlockAudio = () => sounds.unlock();
+    const unlockAudio = () => { sounds.unlock(); music.unlock(); };
     document.addEventListener("pointerdown", unlockAudio, {
         capture: true
     });
@@ -157,6 +161,7 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
             feel.number(improvement,[metric(offer.before),metric(offer.after)],values=>`${format(values[0])} \u2192 ${format(values[1])}${unit}`);
             buy.textContent = offer.max ? "MAXIMUM" : offer.count ? `+${offer.count}  /  ${formatMoney(offer.cost)}` : "More funds needed";
             buy.disabled = !offer.canBuy;
+            markAffordable(buy, offer.canBuy);
         };
     }
     function renderPanel() {
@@ -191,7 +196,7 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
                 preview.append(row);
             }
             panel.append(preview);
-            panel.append(el("p", "panel-note", "One world. Three departments. Automatic exports to Earth."));
+            panel.append(el("p", "panel-note", `World value \u00d7${config.factor}. Three departments. Automatic exports to Earth.`));
             const unlock = button("", (() => {
                 if (simulation.buyPlanet(id)) {
                     changed();
@@ -203,6 +208,7 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
                 const offer = simulation.planetOffer(id);
                 unlock.textContent = offer.requirement ? `Next: ${offer.requirement}` : `Establish ${config.name} / ${formatMoney(offer.cost)}`;
                 unlock.disabled = !offer.canBuy;
+                markAffordable(unlock, offer.canBuy);
             };
             refreshPanel();
             return;
@@ -230,6 +236,7 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
             img.src = productArt(departmentById[type].catalog[0]);
             img.alt = departmentById[type].catalog[0].name;
             controls.append(img);
+            controls.append(el('p', 'panel-note', `Department value \u00d7${departmentById[type].saleMultiplier}. Later discoveries earn even stronger product bonuses.`));
             const buy = button("", (() => {
                 if (simulation.buyDepartment(id, type)) {
                     changed();
@@ -242,6 +249,7 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
                 const offer = simulation.departmentOffer(id, type);
                 buy.textContent = offer.requirement ? `Next: ${offer.requirement}` : `Open ${cleanType(type)} / ${formatMoney(offer.cost)}`;
                 buy.disabled = !offer.canBuy;
+                markAffordable(buy, offer.canBuy);
             };
         } else {
             const productSection = el('section', 'dock-product'), upgradeSection = el('section', 'dock-upgrades');
@@ -324,7 +332,10 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
             };
         }
         function updateSummary() {
-            for (const [type, tab] of tabEntries) tab.hidden = !simulation.departmentVisible(id, type);
+            for (const [type, tab] of tabEntries) {
+                tab.hidden = !simulation.departmentVisible(id, type);
+                markAffordable(tab, ui.attention?.planets[id]?.departments[type] ?? false);
+            }
             const r = simulation.report(id);
             actual.querySelector("strong").textContent = moneyRate(r.deliveredRate);
             projected.querySelector("strong").textContent = moneyRate(r.projected);
@@ -389,64 +400,41 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
     };
     document.addEventListener("keydown", key);
     function openResearch() {
-        showModal("Research & breakthroughs");
-        body.append(el("p", "panel-note", "Choose your next advantage. Research is permanent, including across galaxy prestige."));
-        const board = el("div", "research-board"), svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-        svg.classList.add("research-links");
-        board.append(svg);
-        body.append(board);
-        const grid = el("div", "research-grid");
-        board.append(grid);
+        showModal("Research");
+        body.append(el("p", "panel-note", "Buy research in order. Every earlier upgrade must be completed before the next. Research stays permanent across galaxy prestige."));
+        const list = el('ol', 'research-list');
+        body.append(list);
         const cards = new Map;
-        for (const branch of [ "Manufacturing", "Logistics", "Business", "Space Technology" ]) {
-            const column = el("section", "research-column");
-            column.append(el("h3", "", branch));
-            grid.append(column);
-            for (const tech of research.filter((r => r.branch === branch))) {
-                const card = el("article", "research-node"), title = el("h4");
+        for (const [index, tech] of research.entries()) {
+                const card = el("li", "research-node research-row"), title = el("h4");
                 card.dataset.research = tech.id;
-                title.append(el("span", "research-symbol", symbol(tech.icon)), document.createTextNode(tech.name));
+                const copy = el('div', 'research-copy'), actions = el('div', 'research-actions');
+                title.append(el("span", "research-symbol", symbol(tech.icon)), el('span', '', tech.name));
                 const requirement = el("small", "research-requirement"), buy = button("", (() => {
                     if (simulation.buyResearch(tech.id)) {
                         feel.upgrade(card,'research');
                         changed();
                     }
                 }), "research-buy");
-                card.append(title, el("p", "", tech.description), requirement, buy);
-                column.append(card);
+                copy.append(title, el("p", "", tech.description));
+                actions.append(requirement, buy);
+                card.append(el('span', 'research-step', String(index + 1)), copy, actions);
+                list.append(card);
                 cards.set(tech.id, {
                     card: card,
                     buy: buy,
                     requirement: requirement
                 });
-            }
         }
-        const connect = () => {
-            const bounds = board.getBoundingClientRect();
-            svg.setAttribute("width", String(board.scrollWidth));
-            svg.setAttribute("height", String(board.scrollHeight));
-            svg.replaceChildren();
-            for (const tech of research) for (const parent of tech.requires) {
-                const a = cards.get(parent).card.getBoundingClientRect(), b = cards.get(tech.id).card.getBoundingClientRect(), path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-                const x1 = a.left - bounds.left + a.width / 2, y1 = a.bottom - bounds.top, x2 = b.left - bounds.left + b.width / 2, y2 = b.top - bounds.top;
-                path.setAttribute("d", `M${x1},${y1} C${x1},${y1 + 20} ${x2},${y2 - 20} ${x2},${y2}`);
-                path.setAttribute("fill", "none");
-                path.setAttribute("stroke", simulation.researched.includes(parent) ? "#63bda9" : "#3b4a68");
-                path.setAttribute("stroke-width", "2");
-                svg.append(path);
-            }
-        };
         refreshModal = () => {
             for (const tech of research) {
                 const offer = simulation.researchOffer(tech.id), v = cards.get(tech.id);
-                v.card.className = `research-node ${offer.done ? "researched" : offer.available ? "available" : "locked"}`;
+                v.card.className = `research-node research-row ${offer.done ? "researched" : offer.available ? "available" : "locked"}`;
                 v.requirement.textContent = offer.requirement;
                 v.buy.textContent = offer.done ? "✓ RESEARCHED" : `Research / ${formatMoney(tech.cost)}`;
                 v.buy.disabled = !offer.canBuy;
+                markAffordable(v.buy, offer.canBuy);
             }
-            requestAnimationFrame((() => {
-                if (!modal.hidden) connect();
-            }));
         };
         refreshModal();
     }
@@ -524,13 +512,18 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         const shakeLabel=el('label','','Screen shake');shakeLabel.append(shake);section.append(shakeLabel);
         const effectStatus=el('small','panel-note');effectStatus.id='effects-status';
         section.append(effectStatus);
-        const updateEffectStatus=()=>effectStatus.textContent=motionReduced(settings)
-            ?'Motion effects are disabled. Select Normal or High to enable them.'
-            :settings.particles==='off'?'Motion effects are on. Particles are switched off.':'Motion effects and particles are on.';
+        const testShake = button('Test camera shake', () => ui.scene?.previewShake());
+        const updateEffectStatus=()=>{
+            effectStatus.textContent=motionReduced(settings)
+                ?'Motion effects are disabled. Select Normal or High to enable them.'
+                :`Motion effects are on. Screen shake is ${settings.shake ? 'on' : 'off'}. Particles are ${settings.particles === 'off' ? 'off' : 'on'}.`;
+            testShake.disabled = motionReduced(settings) || !settings.shake;
+        };
         updateEffectStatus();
         const enableEffects=button('Enable effects',()=>{
-            settings.intensity='normal';settings.particles='normal';intensity.value='normal';particles.value='normal';savePrefs();
-        });section.append(enableEffects);
+            settings.intensity='normal';settings.particles='normal';settings.shake=true;shake.checked=true;
+            intensity.value='normal';particles.value='normal';savePrefs();
+        });section.append(enableEffects,testShake);
         const volume = el("input");
         volume.type = "range";
         volume.min = "0";
@@ -545,8 +538,9 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
             mute.textContent = settings.muted ? "Unmute" : "Mute";
             savePrefs();
         }));
-        section.append(mute, el("small", "panel-note", "Lightweight synthesized sound prototypes. Volume affects new cues."));
+        section.append(mute, el("small", "panel-note", "Volume and mute control background music and sound effects."));
         const savePrefs = () => {
+            music.update();
             feel.preferencesChanged();
             updateEffectStatus();
             app.dataset.effects = motionReduced(settings)?'reduced':settings.intensity;
@@ -662,6 +656,8 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         if (feedback.some((e => e.kind === "planet" || e.kind === "department"))) {
             sounds.play("department");
             if (ui.selectedPlanet) renderPanel();
+            const opened = feedback.filter(event => event.kind === 'department').at(-1);
+            if (opened) notify(`${cleanType(opened.department)} opened! Department value \u00d7${departmentById[opened.department].saleMultiplier}.`);
         }
         if (events.some((e => e.kind === "departure"))) sounds.play("cargo");
         const milestone = events.find((e => e.kind === "milestone" || e.kind === "prestige"));
@@ -714,7 +710,7 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         notice.replaceChildren();notice.hidden=false;notice.style.setProperty('--accent',config.accent);
         const image=el('img');image.src=planetPortrait(config);image.alt=config.name;
         const copy=el('div');
-        copy.append(el('small','eyebrow','NEW PLANET ESTABLISHED'),el('strong','',config.name),el('span','','Automatic exports to Earth are online.'));
+        copy.append(el('small','eyebrow','NEW PLANET ESTABLISHED'),el('strong','',config.name),el('span','',`World value \u00d7${config.factor}. Automatic exports to Earth are online.`));
         notice.append(image,copy);
         revealAnimation=feel.animate(notice,'announcement',[{opacity:0,transform:'translateY(8px) scale(.94)'},{opacity:1,transform:'none'}],{duration:FEEL.planet.reveal,easing:'cubic-bezier(.2,.8,.2,1)'});
         feel.product(notice,null,null,null,config.accent);
@@ -727,10 +723,12 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         feel.clear();
     }
     function update() {
+        ui.attention = purchaseAlerts(simulation);
         get("income").textContent = moneyRate(simulation.deliveredRate());
         const nextResearch = research.filter((r => simulation.researchOffer(r.id).available)).sort(((a, b) => a.cost - b.cost))[0];
         const researchButton = get("research-open");
         researchButton.hidden = false;
+        markAffordable(researchButton, ui.attention.research);
         researchButton.style.setProperty("--funded", `${nextResearch ? Math.min(100, simulation.money / nextResearch.cost * 100) : 100}%`);
         researchButton.title = nextResearch ? `Next research: ${nextResearch.name} / ${formatMoney(nextResearch.cost)} / ${Math.min(100, Math.floor(simulation.money / nextResearch.cost * 100))}% funded` : "All currently available research completed";
         feel.balance(get("cash"),simulation.money);
@@ -771,6 +769,7 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         feel.destroy();
         revealAnimation?.cancel();
         sounds.destroy();
+        music.destroy();
         document.removeEventListener("pointerdown", unlockAudio, {
             capture: true
         });

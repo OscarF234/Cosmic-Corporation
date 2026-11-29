@@ -4,6 +4,7 @@ import {mkdir, writeFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {formatMoney} from '../src/game/ui/formatNumber.js';
 import {formatDelivery} from '../src/cosmic/deliveryFeedback.js';
+import {FEEL} from '../src/cosmic/feelTuning.js';
 const output='art/qa/juice';
 const base=process.env.COSMIC_QA_BASE??'http://localhost:8080';
 await mkdir(output,{recursive:true});
@@ -37,7 +38,7 @@ try {
     await send('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
     await send('Page.addScriptToEvaluateOnNewDocument',{source:`localStorage.removeItem('cosmic-corporation-save-v1');localStorage.removeItem('cosmic-corporation-save-v1-backup');localStorage.setItem('cosmic-presentation',JSON.stringify({intensity:'normal',particles:'normal',shake:true,muted:true,volume:0}));`});
     await send('Page.navigate',{url:base});await pause(2500);await hook();
-    await evaluate(`(()=>{const s=window.__cosmicQA;s.__shakes=[];s.cameras.main.on('camerashakestart',(_,effect,duration)=>s.__shakes.push(duration));s.simulation.money=1e9;s.ui.update();})()`);
+    await evaluate(`(()=>{const s=window.__cosmicQA;s.__shakes=[];s.__shakePixels=[];s.cameras.main.on('camerashakestart',(_,effect,duration)=>s.__shakes.push(duration));s.game.events.on('postrender',()=>{const c=s.cameras.main,e=c.shakeEffect;if(e.isRunning){const density=s.scale.width/s.game.canvas.getBoundingClientRect().width;s.__shakePixels.push(Math.hypot(e._offsetX,e._offsetY)*c.zoom/density);}});s.simulation.money=1e9;s.ui.update();})()`);
     await pause(300);
     await evaluate(`(async()=>{const url=performance.getEntriesByType('resource').find(r=>r.name.includes('/src/cosmic/uiFeel.js')).name;const {UIFeel}=await import(url);const burst=UIFeel.prototype.burst;window.__goalSparks=0;UIFeel.prototype.burst=function(node,...args){if(node?.id==='goal-track')window.__goalSparks++;return burst.call(this,node,...args);};})()`);
     result.cleaned=await evaluate(`(()=>{const right=document.querySelector('.hud-actions').getBoundingClientRect(),map=document.querySelector('.space-stage').getBoundingClientRect(),goal=document.querySelector('#next-goal').getBoundingClientRect(),money=document.querySelector('.hud-readouts').getBoundingClientRect();return{removed:['planet-shortcuts','zoom-in','zoom-out','map-home'].every(id=>!document.getElementById(id)),noExports:!document.querySelector('.map-help'),sidebarTop:document.querySelector('.planet-title').getBoundingClientRect().top,between:goal.left>money.right&&goal.right<right.left,buttonsInMap:right.right<=map.right};})()`);
@@ -52,18 +53,32 @@ try {
     for(let i=0;i<12;i++) {await pause(100);result.production.push(await evaluate(`({progress:document.querySelector('.production-track').getAttribute('aria-valuenow'),produced:window.__cosmicQA.simulation.productionUnits.get('venus:fruit'),sparks:document.querySelectorAll('.feel-ui-particles i:not([hidden])').length})`));}
     assert.ok(new Set(result.production.map(p=>p.progress)).size>1);assert.ok(result.production.some(p=>p.sparks>0));
     await screenshot('compact-hud');
-    // Native purchase handlers: buy x10 value and discover Banana using the real simulation.
-    await evaluate(`document.querySelectorAll('.bulk-controls button')[1].click()`);
+    // Nine single upgrades discover Banana but do not shake; the tenth does.
+    await evaluate(`(()=>{const buy=document.querySelector('[data-upgrade="value"] .buy-button');for(let i=0;i<9;i++)buy.click();})()`);
+    await pause(100);
+    result.nineUpgrades=await evaluate(`({level:window.__cosmicQA.simulation.planets.venus.departments.fruit.value,shakes:[...window.__cosmicQA.__shakes]})`);
+    assert.equal(result.nineUpgrades.level,10);assert.deepEqual(result.nineUpgrades.shakes,[]);
     await evaluate(`document.querySelector('[data-upgrade="value"] .buy-button').click()`);
     await pause(100);
     result.product=await evaluate(`(()=>{const s=window.__cosmicQA;return{level:s.simulation.planets.venus.departments.fruit.value,notice:document.querySelector('#discovery').textContent,shakes:s.__shakes,stat:document.querySelector('[data-upgrade="value"] .upgrade-improvement').textContent,animations:document.getAnimations().length,uiParticles:document.querySelectorAll('.feel-ui-particles i:not([hidden])').length,waves:s.feel.waves.length};})()`);
     assert.ok(await evaluate('window.__goalSparks>0'),'An actual upgrade must spark the goal progress bar');
     assert.equal(await evaluate(`document.querySelector('#goal-percent').textContent`),'44%');
     assert.equal(result.product.level,11);assert.match(result.product.notice,/NEW PRODUCT UNLOCKED/);assert.match(result.product.notice,/Banana/);
-    assert.ok(result.product.shakes.includes(150));assert.ok(result.product.uiParticles>0);assert.ok(result.product.waves>0);
+    assert.ok(result.product.shakes.includes(FEEL.product.shake));assert.ok(result.product.uiParticles>0);assert.ok(result.product.waves>0);
     await screenshot('product-unlock');await pause(600);
     result.settled=await evaluate(`({cash:document.querySelector('#cash').textContent,actual:window.__cosmicQA.simulation.money,stat:document.querySelector('[data-upgrade="value"] .upgrade-improvement').textContent})`);
     assert.equal(result.settled.cash,formatMoney(result.settled.actual));
+    assert.ok(await evaluate(`Math.max(...window.__cosmicQA.__shakePixels)>0.3`),'Product unlock must visibly displace the rendered camera');
+    await evaluate(`document.querySelectorAll('.bulk-controls button')[1].click()`);
+    // Open a department using its real purchase handler, then return to Fresh Picks.
+    await evaluate(`(()=>{const s=window.__cosmicQA;s.simulation.planets.venus.departments.fruit.value=25;s.__shakePixels=[];s.ui.update();[...document.querySelectorAll('.department-tabs button')].find(b=>b.textContent==='Golden Crust').click();document.querySelector('.department-controls>.buy-button').click();})()`);
+    await pause(100);
+    result.department=await evaluate(`(()=>{const s=window.__cosmicQA;return{owned:s.simulation.planets.venus.departments.bakery.owned,shakes:[...s.__shakes],pixels:Math.max(...s.__shakePixels),dock:document.querySelector('.planet-panel').getBoundingClientRect().top};})()`);
+    assert.equal(result.department.owned,true);assert.ok(result.department.shakes.includes(FEEL.department.shake));assert.ok(result.department.pixels>0.3);
+    await pause(250);
+    const departmentShakes=await evaluate(`window.__cosmicQA.__shakes.length`);
+    await evaluate(`window.__cosmicQA.ui.selectPlanet('venus');document.querySelectorAll('.department-tabs button')[1].click();window.__cosmicQA.ui.selectPlanet('venus');`);
+    assert.equal(await evaluate(`window.__cosmicQA.__shakes.length`),departmentShakes,'Viewing a department must not replay its shake');
     // Purchase stat and button effects are coalesced; rapid speed upgrades cannot leak animations.
     await evaluate(`(()=>{const button=document.querySelector('[data-upgrade="speed"] .buy-button');for(let i=0;i<15;i++)button.click();})()`);
     await pause(300);
@@ -75,7 +90,7 @@ try {
     await evaluate(`(()=>{const s=window.__cosmicQA;s.simulation.planets.venus.departments.fruit.value=100;s.simulation.planets.venus.departments.bakery.owned=true;s.simulation.planets.venus.departments.bakery.value=75;s.simulation.planets.venus.transport=5;s.ui.selectPlanet('mars');s.__shakes=[];})()`);
     await evaluate(`document.querySelector('.planet-unlock').click()`);await pause(100);
     result.planet=await evaluate(`(()=>{const s=window.__cosmicQA;return{owned:s.simulation.planets.mars.owned,notice:document.querySelector('#discovery').textContent,shakes:s.__shakes,waves:s.feel.waves.length,particles:s.feel.particles.length};})()`);
-    assert.equal(result.planet.owned,true);assert.match(result.planet.notice,/NEW PLANET ESTABLISHED/);assert.ok(result.planet.shakes.includes(300));
+    assert.equal(result.planet.owned,true);assert.match(result.planet.notice,/NEW PLANET ESTABLISHED/);assert.ok(result.planet.shakes.includes(FEEL.planet.shake));
     await screenshot('planet-unlock');await pause(3600);
     const beforeSelection=await evaluate('window.__cosmicQA.__shakes.length');
     await evaluate(`window.__cosmicQA.ui.selectPlanet('venus');window.__cosmicQA.ui.selectPlanet('mars')`);

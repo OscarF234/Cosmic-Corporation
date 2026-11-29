@@ -1,4 +1,4 @@
-import { planets, planetById, departmentById, researchById, RULES } from "./data.js";
+import { planets, planetById, departmentById, research, researchById, RULES } from "./data.js";
 
 import { PROGRESSION, productionRate, discoveryEffort, unitValueAtLevel, valueCostPressure, breakthroughGain, breakthroughValue } from "./progression.js";
 import { planetPreparations, departmentPreparations, breakthroughTracks, breakthroughIndex } from "./campaign.js";
@@ -316,9 +316,9 @@ export class CosmicSimulation {
     }
     researchOffer(id) {
         const r = researchById[id], done = this.researched.includes(id);
-        const missing = r.requires.filter((req => !this.researched.includes(req)));
+        const missing = research.slice(0, research.findIndex(tech => tech.id === id)).filter(tech => !this.researched.includes(tech.id));
         const owned = Object.values(this.planets).filter((p => p.owned)).length;
-        const requirement = missing.length ? `Requires ${missing.map((key => researchById[key].name)).join(" + ")}` : this.galaxy < (r.galaxy ?? 0) ? "Requires the next galaxy" : owned < (r.planets ?? 0) ? `Establish ${r.planets} worlds` : "";
+        const requirement = done ? '' : missing.length ? `Complete earlier research: ${missing[0].name}` : this.galaxy < (r.galaxy ?? 0) ? "Requires the next galaxy" : owned < (r.planets ?? 0) ? `Establish ${r.planets} worlds` : "";
         return {
             ...r,
             done: done,
@@ -509,8 +509,7 @@ export class CosmicSimulation {
     }
     frontierGoal(id) {
         if (!this.canAccess(id)) {
-            let tech = researchById.curvature;
-            while (tech.requires.some(key => !this.researched.includes(key))) tech = researchById[tech.requires.find(key => !this.researched.includes(key))];
+            const tech = research.slice(0, research.findIndex(row => row.id === 'curvature') + 1).find(row => !this.researched.includes(row.id)) ?? researchById.curvature;
             return { planetId: 'europa', kind: 'research', research: tech.id, text: `Prepare interstellar travel: ${tech.name}` };
         }
         const offer = this.planetOffer(id);

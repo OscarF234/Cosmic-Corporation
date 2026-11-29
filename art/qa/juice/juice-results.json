@@ -21,33 +21,38 @@
     ],
     "solLabel": false,
     "special": false,
-    "discovery": "Lv 1 / 10 · Next discovery ×1.99"
+    "discovery": "Lv 1 / 10 · Next discovery ×2.33"
   },
   "production": [
     {
-      "progress": "46",
+      "progress": "45",
       "produced": 1.4,
       "sparks": 4
     },
     {
-      "progress": "59",
+      "progress": "55",
       "produced": 1.4,
       "sparks": 4
     },
     {
-      "progress": "67",
+      "progress": "63",
       "produced": 1.4,
       "sparks": 4
     },
     {
-      "progress": "80",
+      "progress": "72",
+      "produced": 1.4,
+      "sparks": 4
+    },
+    {
+      "progress": "82",
       "produced": 1.4,
       "sparks": 2
     },
     {
-      "progress": "94",
+      "progress": "91",
       "produced": 1.4,
-      "sparks": 0
+      "sparks": 1
     },
     {
       "progress": "99",
@@ -55,7 +60,12 @@
       "sparks": 0
     },
     {
-      "progress": "19",
+      "progress": "11",
+      "produced": 2.0999999999999996,
+      "sparks": 4
+    },
+    {
+      "progress": "21",
       "produced": 2.0999999999999996,
       "sparks": 4
     },
@@ -65,33 +75,27 @@
       "sparks": 4
     },
     {
-      "progress": "43",
+      "progress": "40",
       "produced": 2.0999999999999996,
       "sparks": 4
     },
     {
-      "progress": "58",
+      "progress": "48",
       "produced": 2.0999999999999996,
-      "sparks": 1
-    },
-    {
-      "progress": "73",
-      "produced": 2.0999999999999996,
-      "sparks": 0
-    },
-    {
-      "progress": "88",
-      "produced": 2.8,
-      "sparks": 0
+      "sparks": 2
     }
   ],
+  "nineUpgrades": {
+    "level": 10,
+    "shakes": []
+  },
   "product": {
     "level": 11,
-    "notice": "NEW PRODUCT UNLOCKED / Fresh PicksBanana$0.75 → $1.54 / unit · 42.0/min",
+    "notice": "NEW PRODUCT UNLOCKED / Fresh PicksBanana$1.03 → $1.75 / unit · 42.0/min",
     "shakes": [
-      150
+      180
     ],
-    "stat": "$0.75 → $1.54 / unit",
+    "stat": "$1.78 → $1.84 / unit",
     "animations": 13,
     "uiParticles": 24,
     "waves": 1
@@ -99,34 +103,43 @@
   "settled": {
     "cash": "$1B",
     "actual": 999999969,
-    "stat": "$1.54 → $2.05 / unit"
+    "stat": "$1.81 → $1.87 / unit"
+  },
+  "department": {
+    "owned": true,
+    "shakes": [
+      180,
+      240
+    ],
+    "pixels": 3.490859190905032,
+    "dock": 668
   },
   "bulk": {
-    "animations": 4,
+    "animations": 3,
     "uiParticles": 24,
-    "worldParticles": 9
+    "worldParticles": 13
   },
   "planet": {
     "owned": true,
-    "notice": "NEW PLANET ESTABLISHEDMarsAutomatic exports to Earth are online.",
+    "notice": "NEW PLANET ESTABLISHEDMarsWorld value ×4. Automatic exports to Earth are online.",
     "shakes": [
-      300
+      320
     ],
     "waves": 1,
-    "particles": 37
+    "particles": 34
   },
   "upgrades": [
     {
       "kind": "value",
-      "particles": 6
+      "particles": 8
     },
     {
       "kind": "speed",
-      "particles": 16
+      "particles": 13
     },
     {
       "kind": "transport",
-      "particles": 22
+      "particles": 18
     },
     {
       "kind": "engine",
@@ -196,7 +209,7 @@
   },
   "automaticBonus": {
     "mastery": 1,
-    "price": 213.95051327218746,
+    "price": 555.64683838,
     "card": false
   },
   "phone": [
@@ -209,28 +222,28 @@
       "bottom": 52
     },
     {
-      "label": "$150.1/s",
+      "label": "$83.5/s",
       "inside": true,
       "top": 58,
       "left": 12,
-      "right": 80.375,
+      "right": 73.46875,
       "bottom": 95
     },
     {
       "label": "Settings",
       "inside": true,
       "top": 12,
-      "left": 312.1875,
+      "left": 273,
       "right": 378,
-      "bottom": 47
+      "bottom": 56
     },
     {
       "label": "Research",
       "inside": true,
-      "top": 52,
-      "left": 312.1875,
+      "top": 64,
+      "left": 273,
       "right": 378,
-      "bottom": 87
+      "bottom": 108
     }
   ],
   "unified": [
@@ -242,38 +255,38 @@
     },
     {
       "id": "venus",
-      "x": 437.6098018616091,
-      "y": 225.46084119271003,
+      "x": 428.1851921004388,
+      "y": 230.61858205840974,
       "inside": true
     },
     {
       "id": "mars",
-      "x": 946.819634500551,
-      "y": 319.53978724064746,
+      "x": 944.059480069269,
+      "y": 308.6555761209836,
       "inside": true
     },
     {
       "id": "europa",
-      "x": 831.7629731104438,
-      "y": 840.9837210633682,
+      "x": 843.6135036454451,
+      "y": 835.2250908474007,
       "inside": true
     },
     {
       "id": "aurora",
-      "x": -1.1231751496579818,
-      "y": -84.04083500878795,
+      "x": -10.882222940944757,
+      "y": -75.29640907956843,
       "inside": true
     },
     {
       "id": "cinder",
-      "x": 1457.4098072302063,
-      "y": 117.35882069127393,
+      "x": 1452.6441853138624,
+      "y": 105.63710330834863,
       "inside": true
     },
     {
       "id": "elysium",
-      "x": 1176.5177693348032,
-      "y": 1223.7943492704244,
+      "x": 1188.5945021930802,
+      "y": 1216.8305621787233,
       "inside": true
     }
   ],
@@ -285,12 +298,12 @@
     "shake": false
   },
   "off": {
-    "shakes": 2,
+    "shakes": 3,
     "worldParticles": 0,
     "uiParticles": 0
   },
   "systemReduced": {
-    "shakes": 2,
+    "shakes": 3,
     "particles": 0,
     "waves": 0,
     "animations": 0,

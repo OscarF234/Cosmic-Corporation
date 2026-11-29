@@ -11,7 +11,8 @@ import { orbitPosition, cargoPoint } from './spaceMotion.js';
 import { createDiscoveryOrbits, discoveryMapView, discoveryMapKey, mapPlanetRevealed } from './mapProgression.js';
 import { SpaceEffects, TrailHistory } from './spaceEffects.js';
 import { DeliveryFeedback } from './deliveryFeedback.js';
-import { FEEL, motionReduced, UnlockTracker, shakeCamera } from './feelTuning.js';
+import { FEEL, motionReduced, UnlockTracker, UpgradeShakeMeter, shakeCamera, strongerUnlock } from './feelTuning.js';
+import { UpgradeUnlockTracker } from './upgradeUnlocks.js';
 import './spaceFeel.css';
 
 export function cargoPosition(config, progress) {
@@ -33,6 +34,8 @@ export class CosmicScene extends Scene {
         this.world = this.add.graphics().setDepth(-5);
         this.feel = new SpaceEffects(this, this.ui.settings);
         this.unlocks = new UnlockTracker(this.simulation);
+        this.upgradeShakes = new UpgradeShakeMeter();
+        this.upgradeUnlocks = new UpgradeUnlockTracker(this.simulation);
         this.wasReduced = motionReduced(this.ui.settings);
         this.nodes = new Map;
         this.ships = new Map;
@@ -75,6 +78,10 @@ export class CosmicScene extends Scene {
                 scale: image.scaleX
             };
             this.nodes.set(config.id, node);
+            if (config.id !== 'earth') node.badge = this.add.text(0, 0, '!', {
+                fontFamily: 'Arial, sans-serif', fontSize: '27px', fontStyle: 'bold',
+                color: '#ff4356', stroke: '#091322', strokeThickness: 5, resolution: 2
+            }).setOrigin(.5).setDepth(15).setVisible(false);
             const visible = config.id === 'earth' || mapPlanetRevealed(this.simulation, config.id);
             image.setVisible(visible);
             text.setVisible(visible);
@@ -231,10 +238,17 @@ export class CosmicScene extends Scene {
     }
     resetFeedback() {
         this.deliveries.clear();this.feel.clear();this.unlocks.reset(this.simulation);
+        this.upgradeShakes.reset();
+        this.upgradeUnlocks.reset(this.simulation);
         this.cameras.main.shakeEffect.reset();
         for(const node of this.nodes.values()) {
             this.tweens.killTweensOf(node.image);node.image.setScale(node.scale);
         }
+    }
+    previewShake() {
+        if (motionReduced(this.ui.settings) || this.ui.settings.shake === false) return false;
+        this.cameras.main.shakeEffect.reset();
+        return shakeCamera(this, this.ui.settings, 'planet');
     }
     receive(events) {
         if(events.some(e=>e.kind==='prestige')) {
@@ -243,11 +257,17 @@ export class CosmicScene extends Scene {
         const feedback=events.filter(event=>this.unlocks.accept(event));
         this.deliveries.receive(events);
         // One strongest shake per event batch; bulk upgrades never stack shakes.
-        let celebration=null;
+        const upgradeOptions=events.some(event=>['upgrade','department','planet'].includes(event.kind))
+            ?this.upgradeUnlocks.collect(this.simulation):[];
+        let celebration=upgradeOptions.length?'product':null;
         const upgraded=new Set();
         for (const event of feedback) {
             const node = this.nodes.get(event.planetId);
             if(!node)continue;
+            const upgradeMilestone=this.upgradeShakes.accept(event);
+            const shakeKind=['product','department','planet'].includes(event.kind)?event.kind:
+                upgradeMilestone?'upgrade':null;
+            celebration=strongerUnlock(celebration,shakeKind);
             if(event.kind==='product'||event.kind==='planet') {
                 if(!motionReduced(this.ui.settings)) {
                     this.tweens.killTweensOf(node.image);
@@ -256,7 +276,6 @@ export class CosmicScene extends Scene {
                         duration:FEEL[event.kind].reveal,ease:'Back.Out'});
                 }
                 this.feel.celebrate(node,event.kind);
-                if(celebration!=='planet')celebration=event.kind;
             } else if ([ "department", "upgrade", "breakthrough" ].includes(event.kind)&&!upgraded.has(event.planetId)) {
                 upgraded.add(event.planetId);
                 this.pop(node,event.kind==='upgrade'?.04:.1);
@@ -314,6 +333,7 @@ export class CosmicScene extends Scene {
         for (const config of planets) {
             const node = this.nodes.get(config.id), visible = mapPlanetRevealed(this.simulation, config.id), owned = this.simulation.planets[config.id].owned;
             node.image.setVisible(visible);
+            node.badge?.setVisible(visible && !!this.ui.attention?.planets[config.id]?.any);
             if (node.image.input) node.image.input.enabled = visible;
             node.text.setVisible(visible);
             node.status.setVisible(false);
@@ -322,6 +342,8 @@ export class CosmicScene extends Scene {
             const position = orbitPosition(orbit, this.motionSeconds, headquarters);
             node.position = position;
             node.image.setPosition(position.x, position.y);
+            node.badge?.setPosition(position.x + config.radius * .85, position.y - config.radius * .85);
+            node.badge?.setScale(1.25 / c.zoom);
             g.lineStyle(1, 0x638899, .09);
             g.strokeEllipse(headquarters.x, headquarters.y, orbit.radius * 2, orbit.radius * orbit.flattening * 2);
             node.image.setAlpha(owned ? 1 : .3);

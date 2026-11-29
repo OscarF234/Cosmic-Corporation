@@ -39,14 +39,15 @@ The first Apple is worth $0.75 rather than $5. The initial production rate is
 still 0.7 units/sec. Manufacturing and departures do not credit cash; the first
 arrival delivers 2.8 Apples for $2.10 after ten seconds.
 
-Active department multipliers are now close together: fruit 1, bakery 1.6,
-clothing 2.4, meat 2, footwear 2.8, snack 2.2, beverage 2.5, frost 3 and toy 3.5.
-This removes the old 64-times clothing advantage. World factors remain separate.
+Department multipliers give new openings a stronger payoff: fruit 1, bakery 3.2,
+clothing 6, meat 4, footwear 6.5, snack 8, beverage 7, frost 10 and toy 14.
+World factors are Venus 1, Mars 4, Europa 12, Aurora 32, Cinder 64 and Elysium 128.
+These factors also scale local investment costs, keeping progression staged.
 
 Discovery levels begin 1, 10, 25, 50, 75, 100, 150, 200, 250 and 300. Later gaps
 are 75, then 100, then 150 levels. All fifty products remain in their original
 order, with the final discovery at level 4,800. Product multipliers grow by
-1.45 per discovery instead of doubling. Ordinary levels add $0.035 to base
+1.7 per discovery. Ordinary levels add $0.035 to base
 value before product and department multipliers.
 
 Value upgrades use half the previous base cost, with a $3 minimum instead of $4.
@@ -58,10 +59,19 @@ relative economic falloff, with no time decay or punishment for going offline.
 
 ## Breakthroughs bring departments back
 
-Each department has a separately purchased breakthrough track. A breakthrough
-requires discovering its named product. Its first tier multiplies the value of
-new goods by four; later tiers multiply it by two. Existing stock and cargo keep
-their manufacture values. Subsequent milestones come every five products.
+Each department has an automatic product milestone track. Discovering its named
+product grants the bonus through the normal value upgrade. Its first tier
+multiplies the value of new goods by four; later tiers multiply it by two.
+Existing stock and cargo keep their manufacture values. Subsequent milestones
+come every five products. Previously paid bonuses remain honored.
+
+Stronger discovery growth lets older collections temporarily take the lead.
+At equal throughput, Golden Crust's Croissant beats Fresh Picks' Watermelon;
+Fresh Picks' Pineapple then beats Croissant; bakery's next product takes the lead
+back. A later Fresh Picks discovery can likewise overtake an earlier Mars product
+before Primal Cuts advances again. Tests check both sequences using actual unit
+values, including automatic bonuses, rather than permanently boosting only the
+newest department. Goods never lose value simply because time passes.
 
 Golden Crust begins at Croissant, level 75, with **Artisan ovens**. Fresh Picks
 gets **Orchard renewal** at Pineapple, level 150. The stagger lets bakery lead,
@@ -70,10 +80,9 @@ Bakery returns again with **Pastry workshop** and **Celebration kitchen**.
 Other tracks include Prime selection, Crunch lab, Precision soles, Tailoring
 studio, Blending studio, Sundae workshop and Imagination workshop.
 
-The next breakthrough is one card, introduced after level 25. Its required
-product is shown before it becomes purchasable. A first breakthrough costs 30
-units of its milestone product's value; later costs scale with existing
-breakthroughs. They are meaningful investments, not automatic multipliers.
+Product progress previews the next discovery's multiplier. New planet reveals
+show their world multiplier, and new departments announce their department
+multiplier. There is no separate purchase needed to collect milestone bonuses.
 
 ## Home departments and opening costs
 
@@ -82,7 +91,7 @@ Earth remains headquarters. There are 450 distinct products across nine catalogs
 | World | Department order | Opening costs after the first department |
 |---|---|---|
 | Venus | Fresh Picks, Golden Crust, Aesthetic Attires | $50, $10,000 |
-| Mars | Primal Cuts, Sole Society, Crunch Central | $4,000, $800 |
+| Mars | Primal Cuts, Sole Society, Crunch Central | $4,000, $1,600 |
 | Europa | Cosmic Sips, Frost & Freeze, Toy Galaxy | $3,600, $12,000 |
 
 Opening a department also requires relevant products in an earlier department.
@@ -169,23 +178,61 @@ validated. These are automated measurements, not human playtest guarantees.
 |---|---|
 | Banana | 0:15 |
 | Orange | 1:10 |
-| Open Golden Crust | 1:35 |
+| Open Golden Crust | 1:30 |
 | Croissant | 4:30 |
-| Artisan ovens | 4:50 |
-| Mars | 6:25 |
-| Europa | 16:55 |
-| Toy Galaxy | 19:20 |
-| Aurora | 22:15 |
-| Cinder | 28:40 |
-| Elysium | 36:40 |
+| Artisan ovens (automatic) | 4:30 |
+| Mars | 6:00 |
+| Europa | 15:35 |
+| Toy Galaxy | 18:25 |
+| Aurora | 21:45 |
+| Cinder | 30:15 |
+| Elysium | 37:15 |
 
-It has 22 distinct discoveries at ten minutes, 61 at twenty, 73 at thirty and
-121 at sixty, with no completed catalog. Its longest interval between purchase
-decisions is 25 seconds; most decisions are five seconds apart. A regression
+It has 28 distinct discoveries at ten minutes, 69 at twenty, 73 at thirty and
+126 at sixty, with no completed catalog. Its longest interval between purchase
+decisions is 20 seconds; most decisions are five seconds apart. A regression
 test checks a fresh twenty-minute run for frequent purchases, early discoveries
 and distinct Mars/Europa chapters. The separate Fresh Picks-only probe tests
 sustained investment without relying on opening other departments. Human
 choices, bulk purchasing and offline play will change these timings.
+
+## Purchase indicators
+
+Settings and Research use larger stacked buttons. An affordable upgrade shows
+a red exclamation badge at its top right; the Research button also marks
+available research. Department selectors mark either an affordable opening or
+an affordable product/production upgrade in that department. Planet markers
+aggregate these purchases and visible shipping upgrades, or mark a planet ready
+to establish. Hidden planets, unmet requirements and completed upgrades do not
+produce alerts. Indicators are computed together in `purchaseAlerts.js` and
+refresh as cash or prerequisites change. Their scoped styles live in
+`purchaseAlerts.css`. Desktop and phone browser checks verify the stacked button
+sizes, real badges, and absence of horizontal overflow.
+
+Camera feedback now also shakes for new products, with stronger movement for
+departments and planets. Ordinary upgrades still shake once per ten purchased
+levels, including bulk purchases. Settings > Enable effects turns screen shake
+on along with motion effects, and Test camera shake previews it immediately.
+Explicit Reduced motion and the Screen shake off switch remain respected.
+Shake displacement is corrected against the live camera zoom during map refits.
+`scripts/cosmic-camera-shake-check.mjs` samples actual rendered camera positions
+after preview, product discovery and upgrade purchases, checking visible motion
+and a stable camera target after the effect settles.
+
+## Ordered research
+
+Research is a single scrollable list of long numbered cards. Purchases follow
+this order: Precision Assembly, Expanded Cargo Bays, Corporate Charter, Ion
+Drives, Catalog Intelligence, Advanced Materials, Orbital Infrastructure,
+Curvature Propulsion, Interstellar Commerce, then Exotic Matter. A new purchase
+requires every earlier entry, plus its existing world/galaxy requirements.
+This is enforced by the simulation as well as disabled buttons and badges.
+Interstellar preparation goals follow the first incomplete research step.
+
+Existing branch-era saves keep their researched entries and bonuses; later
+purchases must fill any earlier gaps. Historical prerequisite metadata remains
+available to validate those saves without granting free research or rejecting
+previously valid progress. The list presentation is in `researchList.css`.
 
 ## Where to tweak
 

@@ -1,0 +1,56 @@
+.cosmic-app .compact-hud .hud-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: stretch;
+}
+
+.cosmic-app .compact-hud .hud-actions button {
+    min-width: 128px;
+    min-height: 48px;
+    padding: 12px 22px;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.cosmic-app button[data-affordable],
+.cosmic-app #research-open[data-affordable] {
+    position: relative;
+    overflow: visible;
+}
+
+.cosmic-app button[data-affordable="true"]::after,
+.cosmic-app #research-open[data-affordable="true"]::after {
+    content: "!";
+    position: absolute;
+    top: -7px;
+    right: -7px;
+    width: 19px;
+    height: 19px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #e73d4f;
+    border: 2px solid #101e2c;
+    color: white;
+    font: 800 14px/1 Arial, sans-serif;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Research already uses its funded percentage for a bottom strip. */
+.cosmic-app #research-open[data-affordable="true"]::after {
+    bottom: auto;
+    left: auto;
+    transform: none;
+}
+
+@media (max-width: 700px) {
+    .cosmic-app .compact-hud .hud-actions { gap: 8px; }
+    .cosmic-app .compact-hud .hud-actions button {
+        min-width: 105px;
+        min-height: 44px;
+        padding: 10px 14px;
+        font-size: 14px;
+    }
+}

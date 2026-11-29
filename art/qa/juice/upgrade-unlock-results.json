@@ -1,0 +1,13 @@
+{
+  "engine": {
+    "shakes": [
+      240
+    ],
+    "pixels": 3.076683406174903,
+    "pending": 1,
+    "visible": true
+  },
+  "disabled": [],
+  "reduced": [],
+  "errors": []
+}

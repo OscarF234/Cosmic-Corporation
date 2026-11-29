@@ -6,6 +6,7 @@ import { CosmicSimulation } from '../src/cosmic/simulation.js';
 import { planets, headquarters, galaxyThemes } from '../src/cosmic/data.js';
 import { orbitPosition } from '../src/cosmic/spaceMotion.js';
 import { createDiscoveryOrbits, discoveryMapView, discoveryMapKey, mapPlanetRevealed } from '../src/cosmic/mapProgression.js';
+import { purchaseAlerts } from '../src/cosmic/purchaseAlerts.js';
 
 function sceneAdapter() {
     // Run the actual scene methods with graphics adapters, avoiding a Phaser
@@ -33,7 +34,7 @@ function sceneAdapter() {
         scale: { width: 1800, height: 1200 }, game: { canvas: { getBoundingClientRect: () => ({ width: 900 }) } },
         cameras: { main: camera }, orbits: createDiscoveryOrbits(), mapKey: '', target: { x: 0, y: 0, zoom: 1 },
         nodes: new Map([headquarters, ...planets].map(config => [config.id, {
-            config, position: { x: config.x, y: config.y }, image: drawing(), text: drawing(), status: drawing()
+            config, position: { x: config.x, y: config.y }, image: drawing(), text: drawing(), status: drawing(), badge: drawing()
         }])),
         motionSeconds: 0, lastFrame: 0, lastLabels: 0, wasReduced: true, step() {}, pop() {},
         world: drawing(), backdrop: drawing(), textures: { exists: () => true },
@@ -100,4 +101,20 @@ test('rendered map and input reveal the outer worlds together after Europa and h
     assert.equal(scene.target.y, position.y);
     simulation.restore(new CosmicSimulation().capture());
     check(['venus', 'mars']);
+});
+
+test('planet exclamation marks follow real affordable purchases and stay attached to the moving planet', () => {
+    const { scene, simulation } = sceneAdapter();
+    simulation.money = 0;
+    scene.ui.attention = purchaseAlerts(simulation);
+    scene.update(16);
+    assert.equal(scene.nodes.get('venus').badge.visible, false);
+    simulation.money = 3;
+    scene.ui.attention = purchaseAlerts(simulation);
+    scene.update(16);
+    const node = scene.nodes.get('venus');
+    assert.equal(node.badge.visible, true);
+    assert.ok(node.badge.x > node.position.x && node.badge.y < node.position.y);
+    assert.equal(scene.nodes.get('mars').badge.visible, false);
+    assert.equal(scene.nodes.get('aurora').badge.visible, false);
 });

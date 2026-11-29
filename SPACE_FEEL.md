@@ -270,6 +270,18 @@ Purchase buttons, product discovery and department tabs align at the dock's
 bottom edge. The existing transport/engine unlock conditions are unchanged;
 phones use two card columns in the scrollable dock.
 
+Shakes are camera-only: every ten purchased upgrade levels use 180ms / 4px,
+departments 240ms / 6px, and planets 320ms / 9px, with smooth falloff.
+`UpgradeShakeMeter` counts actual upgrade events across categories, preserves
+the remainder of bulk purchases, and emits at most one shake per event batch.
+Product discoveries retain their other celebrations without an independent
+shake. The visual counter resets on load/import/prestige and does not alter saves.
+`FEEL.upgrade.shakeEvery` in `feelTuning.js` controls the ten-level threshold.
+The strongest unlock wins within each event
+batch, and smaller unlocks cannot interrupt a larger ongoing shake. Department
+ownership is tracked alongside products and planets to avoid replay on reload
+or repeated events. Reduced motion and Settings > Screen shake remain respected.
+
 The 310-test suite and production build pass. Isolated browser QA covers desktop
 and phone layout, upgrades, particles, native selection on both the outer map
 and Earth, and all seven discovered worlds fitting the same map. It validates

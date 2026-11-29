@@ -1,0 +1,42 @@
+.research-list {
+    display: grid;
+    gap: 12px;
+    padding: 0;
+    margin: 18px 0 0;
+    list-style: none;
+}
+
+.research-list .research-row {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr) 210px;
+    align-items: center;
+    gap: 16px;
+    min-height: 110px;
+    padding: 18px;
+}
+
+.research-step {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid #57728a;
+    color: #9bbed0;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.research-list .researched .research-step { color: #a3f3d3; border-color: #70bca5; }
+.research-copy { min-width: 0; }
+.research-list .research-row h4 { min-height: 0; margin: 0; font-size: 16px; }
+.research-list .research-row p { margin: 8px 0 0; font-size: 12px; }
+.research-actions { display: grid; gap: 8px; min-width: 0; }
+.research-list .research-requirement { min-height: 0; font-size: 11px; }
+.research-list .research-buy { min-height: 42px; padding: 10px; font-size: 12px; }
+
+@media (max-width: 700px) {
+    .research-list .research-row { grid-template-columns: 28px minmax(0, 1fr); gap: 12px; padding: 14px; }
+    .research-step { width: 28px; height: 28px; }
+    .research-actions { grid-column: 2; }
+    .research-list .research-row h4 { font-size: 14px; }
+}

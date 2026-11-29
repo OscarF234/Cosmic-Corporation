@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { createCosmicUI } from '../src/cosmic/ui.js';
 import { CosmicSimulation } from '../src/cosmic/simulation.js';
 import { createCosmicStore, resetCosmicProgress } from '../src/cosmic/save.js';
+import { research } from '../src/cosmic/data.js';
 
 // Exercise real UI event handlers with a small DOM/Canvas adapter. This verifies
 // reset behavior, not browser layout or rendering.
@@ -195,4 +196,85 @@ test('Europa reveals outer planet previews while establishment still requires re
         unlock.click();
         assert.equal(simulation.planets[id].owned, false);
     }
+});
+
+test('upgrade, department and research buttons mark only affordable valid purchases', t => {
+    const env = environment(), simulation = new CosmicSimulation();
+    let ui;
+    t.after(() => { ui?.destroy(); env.restore(); });
+    ui = createCosmicUI(simulation, createCosmicStore());
+    const valueBuy = () => env.nodes().find(node => node.dataset.upgrade === 'value').querySelector('button');
+    const bakeryTab = () => env.nodes().find(node => node.tagName === 'button' && node.textContent === 'Golden Crust');
+    simulation.money = 0;
+    ui.update();
+    assert.equal(valueBuy().dataset.affordable, 'false');
+    assert.equal(bakeryTab().dataset.affordable, 'false');
+    simulation.money = 3;
+    ui.update();
+    assert.equal(valueBuy().dataset.affordable, 'true');
+    assert.equal(valueBuy().attributes['aria-description'], 'Available to buy');
+    simulation.planets.venus.departments.fruit.value = 25;
+    simulation.money = 50;
+    ui.update();
+    assert.equal(bakeryTab().dataset.affordable, 'true');
+    simulation.money = 150;
+    ui.update();
+    assert.equal(env.document.getElementById('research-open').dataset.affordable, 'true');
+    simulation.money = 0;
+    ui.update();
+    assert.equal(env.document.getElementById('research-open').dataset.affordable, 'false');
+});
+
+test('research is one ordered list of cards and only the next purchase is enabled', t => {
+    const env = environment(), simulation = new CosmicSimulation();
+    let ui;
+    t.after(() => { ui?.destroy(); env.restore(); });
+    simulation.money = 1e30;
+    ui = createCosmicUI(simulation, createCosmicStore());
+    env.click('Research');
+    const list = env.nodes().find(node => node.className === 'research-list');
+    assert.ok(list);
+    assert.equal(list.tagName, 'ol');
+    assert.equal(list.children.length, research.length);
+    assert.deepEqual(list.children.map(row => row.dataset.research), research.map(tech => tech.id));
+    assert.equal(env.nodes().some(node => ['research-grid', 'research-board', 'research-links'].includes(node.className)), false);
+    for (const [index, row] of list.children.entries()) assert.equal(row.querySelector('button').disabled, index !== 0);
+    list.children[0].querySelector('button').click();
+    assert.deepEqual(simulation.researched, [research[0].id]);
+    assert.equal(list.children[0].querySelector('button').disabled, true);
+    assert.equal(list.children[1].querySelector('button').disabled, false);
+    assert.equal(list.children[2].querySelector('button').disabled, true);
+});
+
+test('Enable effects turns screen shake back on and exposes a working preview button', t => {
+    const env = environment(), simulation = new CosmicSimulation();
+    let ui, previews = 0;
+    t.after(() => { ui?.destroy(); env.restore(); });
+    localStorage.setItem('cosmic-presentation', JSON.stringify({ intensity: 'reduced', shake: false, muted: true }));
+    ui = createCosmicUI(simulation, createCosmicStore());
+    ui.bindScene({ previewShake() { previews++; } });
+    env.click('Settings');
+    const preview = () => env.nodes().find(node => node.textContent === 'Test camera shake');
+    assert.equal(preview().disabled, true);
+    env.click('Enable effects');
+    assert.equal(ui.settings.intensity, 'normal');
+    assert.equal(ui.settings.shake, true);
+    assert.equal(env.document.getElementById('screen-shake').checked, true);
+    assert.equal(JSON.parse(localStorage.getItem('cosmic-presentation')).shake, true);
+    assert.equal(preview().disabled, false);
+    env.click('Test camera shake');
+    assert.equal(previews, 1);
+});
+
+test('an older explicit Normal preference defaults shake on even when the OS prefers reduced motion', t => {
+    const env = environment(), previous = globalThis.matchMedia;
+    let ui;
+    t.after(() => {
+        ui?.destroy(); env.restore();
+        if (previous === undefined) delete globalThis.matchMedia; else globalThis.matchMedia = previous;
+    });
+    globalThis.matchMedia = () => ({ matches: true });
+    localStorage.setItem('cosmic-presentation', JSON.stringify({ intensity: 'normal', muted: true }));
+    ui = createCosmicUI(new CosmicSimulation(), createCosmicStore());
+    assert.equal(ui.settings.shake, true);
 });

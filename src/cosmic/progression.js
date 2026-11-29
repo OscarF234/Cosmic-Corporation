@@ -6,7 +6,7 @@ export const PROGRESSION = Object.freeze({
     cosmicGap: 150,
     baseValue: .75,
     valuePerLevel: .035,
-    productGrowth: 1.45,
+    productGrowth: 1.7,
     valueCostFloor: 3,
     valueUpgradeCostScale: .5,
     valueCostPressure: 1.5,
@@ -24,7 +24,8 @@ export const PROGRESSION = Object.freeze({
     fleetCostGrowth: 1.65,
     engineCost: 35,
     engineCostGrowth: 1.28,
-    departmentValues: Object.freeze({ fruit: 1, bakery: 1.6, clothing: 2.4, meat: 2, footwear: 2.8, snack: 2.2, beverage: 2.5, frost: 3, toy: 3.5 }),
+    departmentValues: Object.freeze({ fruit: 1, bakery: 3.2, clothing: 6, meat: 4, footwear: 6.5, snack: 8, beverage: 7, frost: 10, toy: 14 }),
+    worldValues: Object.freeze({ venus: 1, mars: 4, europa: 12, aurora: 32, cinder: 64, elysium: 128 }),
     departmentCosts: Object.freeze([80, 140, 400, 900]),
     departmentOpeningCosts: Object.freeze({
         venus: Object.freeze({ bakery: 50, clothing: 10000 }),

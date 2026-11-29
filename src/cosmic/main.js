@@ -13,6 +13,8 @@ import { showOfflineEarnings } from "./offlineEarnings.js";
 import "./style.css";
 
 import "./offlineEarnings.css";
+import "./purchaseAlerts.css";
+import "./researchList.css";
 
 export default function startCosmicCorporation() {
     const simulation = new CosmicSimulation(), store = createCosmicStore();
