@@ -1,6 +1,6 @@
 import { planets, planetById, departmentById, research, galaxyThemes } from "./data.js";
 
-import { productArt, productArtLabel } from "./productArt.js";
+import { productArt, productArtLabel, isProductArtPending } from "./productArt.js";
 
 import { createArtPreview } from "./artPreview.js";
 
@@ -206,8 +206,8 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
             const preview = el("div", "locked-departments");
             for (const type of config.departments) {
                 const d = departmentById[type], row = el("div"), img = el("img");
-                if (d.catalog[0].artStatus !== 'pending') img.src = productArt(d.catalog[0]);
-                if (d.catalog[0].artStatus === 'pending') img.style.visibility = 'hidden';
+                if (!isProductArtPending(d.catalog[0])) img.src = productArt(d.catalog[0]);
+                if (isProductArtPending(d.catalog[0])) img.style.visibility = 'hidden';
                 img.alt = d.catalog[0].name;
                 row.append(img, el("span", "", d.name));
                 preview.append(row);
@@ -307,13 +307,13 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
                 const product = simulation.product(id, type), p = simulation.progress(id, type);
                 if (lastProduct !== product.id) {
                     lastProduct = product.id;
-                    if (product.artStatus !== 'pending') productImage.src = productArt(product);
-                    productImage.style.visibility = product.artStatus === 'pending' ? 'hidden' : 'visible';
+                    if (!isProductArtPending(product)) productImage.src = productArt(product);
+                    productImage.style.visibility = isProductArtPending(product) ? 'hidden' : 'visible';
                     productImage.alt = product.name;
                     productName.textContent = product.name;
                     description.textContent = product.description;
-                    artTag.textContent = product.artStatus === 'pending' ? 'ILLUSTRATION PENDING' : productArtLabel(product);
-                    artTag.dataset.pending=String(product.artStatus==='pending');
+                    artTag.textContent = isProductArtPending(product) ? 'ILLUSTRATION PENDING' : productArtLabel(product);
+                    artTag.dataset.pending=String(isProductArtPending(product));
                 }
                 value.textContent = `${unitMoney(product.price)} / unit`;
                 value.title=`Sell value includes ${profitFactor(product.discoveryProfitMultiplier)} extra discovery profit, separate from regular product value and ${profitFactor(product.milestoneMultiplier)} level milestones.`;
@@ -324,7 +324,7 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
                 preview.hidden=!p.next;rail.dataset.complete=String(!p.next);
                 if(p.next?.id!==lastNextProduct) {
                     lastNextProduct=p.next?.id;
-                    const pending=!p.next||p.next.artStatus==='pending';
+                    const pending=!p.next||isProductArtPending(p.next);
                     silhouette.hidden=pending;previewNote.hidden=!pending;
                     if(!pending)silhouette.src=productArt(p.next);
                     silhouette.alt='Next product silhouette';
@@ -458,8 +458,8 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         const owned = new Set(simulation.discoveries), current = ui.selectedPlanet ? simulation.product(ui.selectedPlanet, type) : null;
         for (const product of catalog) {
             const known = owned.has(`${type}:${product.id}`), card = el("article", `collection-item ${known ? "known" : "unknown"}`), img = el("img");
-            if (product.artStatus !== 'pending') img.src = productArt(product);
-            if (product.artStatus === 'pending') img.style.visibility = 'hidden';
+            if (!isProductArtPending(product)) img.src = productArt(product);
+            if (isProductArtPending(product)) img.style.visibility = 'hidden';
             img.alt = known ? product.name : "Undiscovered product silhouette";
             card.append(img, el("strong", "", known ? product.name : "???"), el("small", "", `Lv ${product.unlockLevel}`));
             if (product.id === current?.id) card.classList.add("current");
@@ -730,8 +730,8 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         notice.hidden = false;
         notice.style.setProperty("--accent", planetById[event.planetId].accent);
         const image = el("img");
-        if(event.product.artStatus!=='pending')image.src = productArt(event.product);
-        image.style.visibility=event.product.artStatus==='pending'?'hidden':'visible';
+        if(!isProductArtPending(event.product))image.src = productArt(event.product);
+        image.style.visibility=isProductArtPending(event.product)?'hidden':'visible';
         image.alt = event.product.name;
         const copy = el("div");
         const reward=event.discoveryReward;

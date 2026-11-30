@@ -21,6 +21,9 @@ const approved = new Set(illustratedProducts);
 // Retained illustrations are explicitly marked in the collection and panel.
 export const hasNewArt = product => approved.has(product.id);
 
+// New catalog entries retain their pending flag until a reviewed PNG is registered.
+export const isProductArtPending = product => product.artStatus === 'pending' && !hasNewArt(product);
+
 export const productArt = product => semiFlat.has(product.id)
     ? `./assets/products-v2/${product.id}.png`
     : hasNewArt(product) ? `./assets/products-v1/${product.id}.png` : cartoonProductIcon(product);

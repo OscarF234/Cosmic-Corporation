@@ -20,7 +20,7 @@ export const fruits = [
     { name: 'Strawberry', description: 'Tiny seeds. Very big ambitions.', shape: 'strawberry', color: '#ef7184' },
     { name: 'Blueberry', description: 'Small enough to underestimate. Tasty enough to regret it.', shape: 'berry', color: '#7897d6' },
     { name: 'Watermelon', description: 'A refreshing addition to the balance sheet.', shape: 'melon', color: '#ef7b88' },
-    { name: 'Pineapple', description: 'Dressed for business. Slightly prickly in meetings.', shape: 'pineapple', color: '#edc76b' },
+    { name: 'Pineapple', description: 'Amazing on pizza.', shape: 'pineapple', color: '#edc76b' },
     { name: 'Mango', description: 'A tropical vacation with a price tag.', shape: 'mango', color: '#f5b65c' },
     { name: 'Cherry', description: 'Good things arrive in pairs.', shape: 'cherry', color: '#d8667e' },
     { name: 'Peach', description: 'Soft, sweet, and surprisingly good for business.', shape: 'peach', color: '#f4a28d' },
