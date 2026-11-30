@@ -19,7 +19,7 @@ test('completed Product Level and Packaging & Shipping upgrades clear their affo
 });
 test('a nearby milestone can make an older industry lead, until the newer industry catches up',()=>{
     const s=new CosmicSimulation(),value=(planet,id,level)=>s.product(planet,id,level).price;
-    assert.ok(value('aurora','bakery',340)>value('venus','fruit',499));
-    assert.ok(value('venus','fruit',500)>value('aurora','bakery',340));
-    assert.ok(value('aurora','bakery',375)>value('venus','fruit',500));
+    assert.ok(value('aurora','bakery',120)>value('venus','fruit',499));
+    assert.ok(value('venus','fruit',500)>value('aurora','bakery',120));
+    assert.ok(value('aurora','bakery',150)>value('venus','fruit',500));
 });

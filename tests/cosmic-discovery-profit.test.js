@@ -27,21 +27,22 @@ test('discovery profit is a separate factor in addition to regular product growt
     near(after.price,regular.price*2);near(after.price/before.price,ECONOMY.discoveryValue.firstFactor*ECONOMY.discoveryProfit.factor);
     assert.equal(before.baseUnitValue,after.baseUnitValue);
 });
-test('individual product data can override the extra factor and stacks each once',()=>{
+test('individual product rewards add their bonuses once instead of compounding entire multipliers',()=>{
     const catalog=progressionCatalog([
         {id:'one',name:'One'},{id:'two',name:'Two',profitMultiplier:2.5},{id:'three',name:'Three',profitMultiplier:3}
     ]);
-    assert.deepEqual(catalog.map(p=>p.profitMultiplier),[1,2.5,3]);
-    assert.deepEqual(catalog.map(p=>p.discoveryProfitMultiplier),[1,2.5,7.5]);
-    assert.ok(catalog[2].multiplier!==7.5);
+    assert.deepEqual(catalog.map(p=>p.profitBonus),[0,1.5,2]);
+    assert.deepEqual(catalog.map(p=>p.profitMultiplier),[1,2.5,1.8]);
+    assert.deepEqual(catalog.map(p=>p.discoveryProfitMultiplier),[1,2.5,4.5]);
+    assert.ok(catalog[2].multiplier!==4.5);
     for(const factor of [0,-1,NaN,Infinity])assert.throws(()=>progressionCatalog([{id:'one'},{id:'two',profitMultiplier:factor}]));
-    near(progressionCatalog([{id:'one'},{id:'two',profitMultiplier:1e30},{id:'three',profitMultiplier:1e30}])[2].discoveryProfitMultiplier,1e60);
-    assert.throws(()=>progressionCatalog([{id:'one'},{id:'two',profitMultiplier:1e200},{id:'three',profitMultiplier:1e200}]));
+    near(progressionCatalog([{id:'one'},{id:'two',profitMultiplier:1e200},{id:'three',profitMultiplier:1e200}])[2].discoveryProfitMultiplier,2e200);
+    assert.throws(()=>progressionCatalog([{id:'one'},{id:'two',profitMultiplier:Number.MAX_VALUE},{id:'three',profitMultiplier:Number.MAX_VALUE}]));
 });
 test('bulk upgrades cross several discoveries without double paying their multipliers',()=>{
     const s=new CosmicSimulation();s.money=1e30;s.buyUpgrade('venus','fruit','level',100);
     const event=s.drainEvents().find(e=>e.kind==='product');
-    const expected=[1,2,3,4,5].reduce((value,index)=>value*discoveryProfitFactor(index),1);
+    const expected=[1,2,3,4,5].reduce((value,index)=>value+discoveryProfitFactor(index)-1,1);
     assert.equal(event.newProducts.length,5);near(event.discoveryReward.profitGain,expected);
     near(s.product('venus','fruit').discoveryProfitMultiplier,expected);
     const savedPrice=s.product('venus','fruit').price;
@@ -50,25 +51,29 @@ test('bulk upgrades cross several discoveries without double paying their multip
 });
 test('level milestones and extra discovery profit are independent rewards',()=>{
     const s=new CosmicSimulation(),p=s.product('venus','fruit',50),raw=unitValueAtLevel(50,departmentById.fruit.catalog);
-    const expected=discoveryProfitFactor(1)*discoveryProfitFactor(2)*discoveryProfitFactor(3);
+    const expected=1+[1,2,3].reduce((value,index)=>value+discoveryProfitFactor(index)-1,0);
     assert.equal(p.milestoneMultiplier,2);near(p.discoveryProfitMultiplier,expected);
     near(p.price,raw.price*2*expected);
     const reward=s.discoveryReward('venus','fruit',50,49);
-    near(reward.profitGain,discoveryProfitFactor(3));assert.equal(reward.milestoneGain,2);
+    near(reward.profitGain,7/4);assert.equal(reward.milestoneGain,2);
 });
 
-test('all departments gain increasingly powerful extra discovery rewards, separately from ordinary value',()=>{
+test('all departments accumulate increasing round discovery bonuses without factorial inflation',()=>{
     for(const {catalog} of Object.values(departmentById)) {
         assert.equal(catalog[0].profitMultiplier,1);let stack=1;
         for(let index=1;index<catalog.length;index++) {
-            assert.ok(catalog[index].profitMultiplier>catalog[index-1].profitMultiplier);
-            assert.ok(Number.isInteger(catalog[index].profitMultiplier));
-            stack*=catalog[index].profitMultiplier;
+            assert.ok(catalog[index].profitBonus>catalog[index-1].profitBonus);
+            assert.ok(Number.isInteger(catalog[index].profitBonus));
+            near(catalog[index].profitMultiplier,catalog[index].discoveryProfitMultiplier/catalog[index-1].discoveryProfitMultiplier);
+            stack+=catalog[index].profitBonus;
             near(catalog[index].discoveryProfitMultiplier,stack);
         }
-        assert.equal(catalog[9].profitMultiplier,10);
-        assert.equal(catalog[19].profitMultiplier,20);
-        assert.equal(catalog[49].profitMultiplier,50);
+        assert.equal(catalog[9].profitBonus,9);
+        assert.equal(catalog[19].profitBonus,19);
+        assert.equal(catalog[49].profitBonus,49);
+        assert.equal(catalog[9].discoveryProfitMultiplier,46);
+        assert.equal(catalog[19].discoveryProfitMultiplier,191);
+        assert.equal(catalog[49].discoveryProfitMultiplier,1226);
     }
     assert.ok(discoveryProfitFactor(60)>discoveryProfitFactor(49),'The formula has no arbitrary multiplier cap');
 });
