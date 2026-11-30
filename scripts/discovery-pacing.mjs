@@ -17,6 +17,7 @@ export function discoveryProbe({profile='balanced',seconds=86400,campaign=false,
     const s=new CosmicSimulation(),products=[],milestones=[],expansions=[],packaging=[],technologies=[],purchases=[],snapshots=[],boostUses=[],levelBursts=[];
     let decisions=0,nextSnapshot=0,nextVisit=120,visitEnds=120,blocked=0,levelPurchases=0,discoveryPurchases=0;
     const investments=new Map();
+    const cheapestResearch=()=>research.map(r=>s.researchOffer(r.id)).filter(r=>r.available).sort((a,b)=>a.cost-b.cost)[0];
     const opening=planets[0],catalog=departmentById[opening.department].catalog;
     const targets={shipping:PACKAGING.investmentLevels.map(level=>catalog.findLastIndex(product=>product.unlockLevel<=level)),
         balanced:[4,7,10,14,19,25,31,37,43,49]};
@@ -63,7 +64,7 @@ export function discoveryProbe({profile='balanced',seconds=86400,campaign=false,
             for(const type of ['market','overdrive','freight','rush'])if(!s.boosts.active.some(b=>b.type===type)&&s.activateBoost(type,strongest.id))boostUses.push({second:s.elapsed,type,planet:strongest.id});
         }
         if(campaign&&frontier&&s.buyPlanet(frontier.id)){collect();return true;}
-        const tech=research.find(r=>s.researchOffer(r.id).available);
+        const tech=cheapestResearch();
         if(researchEnabled&&tech&&s.researchVisible()&&s.researchOffer(tech.id).cost<=s.money*.15&&s.buyResearch(tech.id)) {
             technologies.push({second:s.elapsed,id:tech.id});collect();return true;
         }
@@ -123,7 +124,7 @@ export function discoveryProbe({profile='balanced',seconds=86400,campaign=false,
             // earned receipt that can afford any relevant offer. No theoretical
             // production is credited, and observations still stop at snapshots.
             const prices=[s.quote(opening.id,opening.department,'level').cost,s.packagingOffer(opening.id).cost];
-            const tech=research.find(r=>s.researchOffer(r.id).available);
+            const tech=cheapestResearch();
             if(researchEnabled&&tech&&s.researchVisible())prices.push(s.researchOffer(tech.id).cost/.15);
             const threshold=Math.min(...prices.filter(cost=>cost>s.money));
             const until=Math.min(seconds,nextSnapshot),plan=s.productionPlan();

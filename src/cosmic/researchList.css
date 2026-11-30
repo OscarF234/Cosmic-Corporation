@@ -1,42 +1,63 @@
-.research-list {
+/* Research-only styles; the planetary management dock is unchanged. */
+.research-tree { min-width: 0; margin-top: 20px; padding: 0 18px; isolation: isolate; }
+.research-jumps { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.research-jumps button { font-size: 12px; padding: 8px 12px; min-height: 36px; }
+.research-tree-note { font-size: 13px; line-height: 1.65; color: #b5ced8; }
+.research-branches {
     display: grid;
-    gap: 12px;
-    padding: 0;
-    margin: 18px 0 0;
-    list-style: none;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+    margin-bottom: 14px;
 }
-
-.research-list .research-row {
+.research-branches h3 {
+    margin: 0;
+    color: #93d9c8;
+    font-size: 13px;
+    letter-spacing: .7px;
+    text-transform: uppercase;
+}
+.research-tree-grid {
     display: grid;
-    grid-template-columns: 36px minmax(0, 1fr) 210px;
-    align-items: center;
-    gap: 16px;
-    min-height: 110px;
-    padding: 18px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 38px 32px;
+    position: relative;
+    z-index: 1;
+    align-items: stretch;
 }
-
-.research-step {
-    display: grid;
-    place-items: center;
-    width: 32px;
-    height: 32px;
-    border: 1px solid #57728a;
-    color: #9bbed0;
-    font-size: 14px;
-    font-weight: 700;
+.research-tree .research-tree-node {
+    min-width: 0;
+    min-height: 180px;
+    padding: 14px;
+    border-radius: 9px;
+    box-shadow: 0 5px 16px #020c1538;
+    scroll-margin-top: 12px;
 }
+.research-tree-node .research-state {
+    color: #9bb5c4;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .8px;
+    margin-bottom: 7px;
+}
+.research-tree-node.available .research-state { color: #a0efd2; }
+.research-tree-node.researched .research-state { color: #8ecbb7; }
+.research-tree-node h4 { min-height: 0; margin: 0; font-size: 16px; line-height: 1.3; }
+.research-tree-node p { font-size: 12px; line-height: 1.5; margin: 9px 0 12px; }
+.research-tree-node .research-requirement { font-size: 11px; min-height: 0; line-height: 1.4; }
+.research-tree-node .research-discount { color: #91c9ba; font-size: 10px; min-height: 14px; margin: 5px 0 8px; }
+.research-tree-node .research-buy { font-size: 12px; min-height: 38px; padding: 9px 5px; white-space: nowrap; }
+.research-tree-node .research-buy:focus-visible { outline: 2px solid #c2ffe3; outline-offset: 3px; }
+.research-tree-node .research-buy:disabled { cursor: default; }
+.research-tree .research-links { width: 100%; height: 100%; z-index: 0; }
+.research-edge { fill: none; stroke: #42657a; stroke-width: 2; stroke-linejoin: round; }
+.research-edge.ready { stroke: #88ccb7; }
+.research-edge.complete { stroke: #5d9a89; }
 
-.research-list .researched .research-step { color: #a3f3d3; border-color: #70bca5; }
-.research-copy { min-width: 0; }
-.research-list .research-row h4 { min-height: 0; margin: 0; font-size: 16px; }
-.research-list .research-row p { margin: 8px 0 0; font-size: 12px; }
-.research-actions { display: grid; gap: 8px; min-width: 0; }
-.research-list .research-requirement { min-height: 0; font-size: 11px; }
-.research-list .research-buy { min-height: 42px; padding: 10px; font-size: 12px; }
-
-@media (max-width: 700px) {
-    .research-list .research-row { grid-template-columns: 28px minmax(0, 1fr); gap: 12px; padding: 14px; }
-    .research-step { width: 28px; height: 28px; }
-    .research-actions { grid-column: 2; }
-    .research-list .research-row h4 { font-size: 14px; }
+/* Keep a readable three-branch graph on desktop. Small windows can pan the
+   research canvas within its existing modal without overflowing the game. */
+@media (max-width: 800px) {
+    .research-tree { min-width: 680px; }
+    .research-tree-grid, .research-branches { column-gap: 24px; }
+    .research-tree .research-tree-node { padding: 11px; }
+    .research-tree-node h4 { font-size: 14px; }
 }

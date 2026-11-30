@@ -23,6 +23,7 @@ import {purchaseAlerts, markAffordable} from "./purchaseAlerts.js";
 import {BackgroundMusic} from "./backgroundMusic.js";
 import {PACKAGING,packagingMax} from './packaging.js';
 import {BOOSTS} from './boosts.js';
+import {createResearchTree} from './researchTree.js';
 
 const el = (tag, cls = "", text = "") => {
     const e = document.createElement(tag);
@@ -96,7 +97,7 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         destroy: destroy
     };
     let lastGoal = null;
-    let holds = [], productionFrame = () => {}, refreshPanel = () => {}, refreshModal = () => {}, noticeTimer, revealTimer, modalFocus, revealAnimation;
+    let holds = [], productionFrame = () => {}, refreshPanel = () => {}, refreshModal = () => {}, disposeModal = () => {}, noticeTimer, revealTimer, modalFocus, revealAnimation;
     let lastLevelFeedback=-Infinity;
     const unlockAudio = () => { sounds.unlock(); music.unlock(); };
     document.addEventListener("pointerdown", unlockAudio, {
@@ -368,6 +369,7 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
     }
     function showModal(title) {
         stopHolds();
+        disposeModal();disposeModal=()=>{};
         if (modal.hidden) modalFocus = document.activeElement;
         get("modal-title").textContent = title;
         body.replaceChildren();
@@ -378,6 +380,7 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         refreshModal = () => {};
     }
     function closeModal() {
+        disposeModal();disposeModal=()=>{};
         modal.hidden = true;
         body.replaceChildren();
         get("space-container").inert = false;
@@ -408,43 +411,8 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
     document.addEventListener("keydown", key);
     function openResearch() {
         showModal("Research");
-        const researchNote = el("p", "panel-note");
-        body.append(researchNote);
-        const list = el('ol', 'research-list');
-        body.append(list);
-        const cards = new Map;
-        for (const [index, tech] of research.entries()) {
-                const card = el("li", "research-node research-row"), title = el("h4");
-                card.dataset.research = tech.id;
-                const copy = el('div', 'research-copy'), actions = el('div', 'research-actions');
-                title.append(el("span", "research-symbol", symbol(tech.icon)), el('span', '', tech.name));
-                const requirement = el("small", "research-requirement"), buy = button("", (() => {
-                    if (simulation.buyResearch(tech.id)) {
-                        feel.upgrade(card,'research');
-                        changed();
-                    }
-                }), "research-buy");
-                copy.append(title, el("p", "", tech.description));
-                actions.append(requirement, buy);
-                card.append(el('span', 'research-step', String(index + 1)), copy, actions);
-                list.append(card);
-                cards.set(tech.id, {
-                    card: card,
-                    buy: buy,
-                    requirement: requirement
-                });
-        }
-        refreshModal = () => {
-            researchNote.textContent = `Buy research in order. Every earlier upgrade must be completed before the next. ${simulation.researchPoints} quest research points available; points automatically discount purchases. Research and unspent points stay permanent across galaxy prestige.`;
-            for (const tech of research) {
-                const offer = simulation.researchOffer(tech.id), v = cards.get(tech.id);
-                v.card.className = `research-node research-row ${offer.done ? "researched" : offer.available ? "available" : "locked"}`;
-                v.requirement.textContent = offer.requirement;
-                v.buy.textContent = offer.done ? "✓ RESEARCHED" : `Research / ${formatMoney(offer.cost)}`;
-                v.buy.disabled = !offer.canBuy;
-                markAffordable(v.buy, offer.canBuy);
-            }
-        };
+        const tree=createResearchTree(body,simulation,{onPurchase:changed,feedback:card=>feel.upgrade(card,'research')});
+        refreshModal=tree.refresh;disposeModal=tree.destroy;
         refreshModal();
     }
     function openCollection(type) {
@@ -789,7 +757,7 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         ui.attention = purchaseAlerts(simulation);
         feel.number(get('income'),[simulation.deliveredRate()],([rate])=>moneyRate(rate));
         get('income').title='Actual corporate revenue delivered to Earth, averaged over the last 60 seconds.';
-        const nextResearch = research.filter((r => simulation.researchOffer(r.id).available)).sort(((a, b) => a.cost - b.cost))[0];
+        const nextResearch = research.map(r=>simulation.researchOffer(r.id)).filter(offer=>offer.available).sort((a,b)=>a.cost-b.cost)[0];
         const researchButton = get("research-open");
         researchButton.hidden = false;
         markAffordable(researchButton, ui.attention.research);
@@ -830,6 +798,7 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
     get("data-open").addEventListener("click", openData);
     function destroy() {
         stopHolds();
+        disposeModal();
         clearTimeout(noticeTimer);
         clearTimeout(revealTimer);
         feel.destroy();

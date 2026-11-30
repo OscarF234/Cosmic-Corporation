@@ -1,0 +1,70 @@
+{
+  "layouts": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "count": 28,
+      "edges": 27,
+      "horizontalOverflow": false,
+      "overlap": false,
+      "enabled": [
+        "production",
+        "capacity",
+        "charter"
+      ],
+      "minButtonHeight": 38,
+      "minCardWidth": 305.328125,
+      "crossings": []
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "count": 28,
+      "edges": 27,
+      "horizontalOverflow": false,
+      "overlap": false,
+      "enabled": [
+        "production",
+        "capacity",
+        "charter"
+      ],
+      "minButtonHeight": 38,
+      "minCardWidth": 305.328125,
+      "crossings": []
+    },
+    {
+      "width": 900,
+      "height": 700,
+      "count": 28,
+      "edges": 27,
+      "horizontalOverflow": false,
+      "overlap": false,
+      "enabled": [
+        "production",
+        "capacity",
+        "charter"
+      ],
+      "minButtonHeight": 38,
+      "minCardWidth": 229.328125,
+      "crossings": []
+    }
+  ],
+  "after": {
+    "money": 99999800,
+    "researched": [
+      "production"
+    ],
+    "materials": true,
+    "capacity": true,
+    "links": 1
+  },
+  "screenshots": [
+    "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-research-tree-n4Q6D5\\research-1920x1080.png",
+    "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-research-tree-n4Q6D5\\research-1280x800.png",
+    "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-research-tree-n4Q6D5\\research-900x700.png",
+    "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-research-tree-n4Q6D5\\research-after-purchase.png",
+    "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-research-tree-n4Q6D5\\research-space-jump.png",
+    "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-research-tree-n4Q6D5\\research-bottom.png"
+  ],
+  "errors": []
+}

@@ -340,12 +340,13 @@ export class CosmicSimulation {
     researchOffer(id) {
         const r = researchById[id];
         if (!r) return {canBuy:false};
-        const done = this.researched.includes(id), missing = research.slice(0,research.findIndex(t=>t.id===id)).find(t=>!this.researched.includes(t.id));
+        const done = this.researched.includes(id), missing = r.requires.filter(parent=>!this.researched.includes(parent));
         const owned = Object.values(this.planets).filter(p=>p.owned).length;
-        const requirement = done?'':missing?`Complete earlier research: ${missing.name}`:this.galaxy<(r.galaxy??0)?'Requires the next galaxy':owned<(r.planets??0)?`Establish ${r.planets} worlds`:'';
-        const points = Math.min(this.researchPoints,Math.floor(r.cost*ECONOMY.quests.researchDiscountCap/ECONOMY.quests.researchPointValue));
-        const cost = r.cost - points*ECONOMY.quests.researchPointValue;
-        return {...r, cost, baseCost:r.cost, points, done, requirement, available:!done&&!requirement, canBuy:!done&&!requirement&&this.money>=cost};
+        const requirement = done?'':missing.length?`Requires ${missing.map(parent=>researchById[parent].name).join(' + ')}`:this.galaxy<(r.galaxy??0)?'Requires galaxy prestige':owned<(r.planets??0)?`Establish ${r.planets} worlds`:'';
+        const points = Math.min(this.researchPoints,Math.floor(ECONOMY.quests.researchDiscountCap/ECONOMY.quests.researchDiscountPerPoint));
+        const discount=points*ECONOMY.quests.researchDiscountPerPoint;
+        const cost = Math.ceil(r.cost*(1-discount));
+        return {...r, cost, baseCost:r.cost, points, discount, missing, done, requirement, available:!done&&!requirement, canBuy:!done&&!requirement&&this.money>=cost};
     }
     buyResearch(id) {
         const offer = this.researchOffer(id);
@@ -476,9 +477,16 @@ export class CosmicSimulation {
         }
         this.events=[];this.productionUnits.clear();this.costCache.clear();
     }
+    researchTarget(id) {
+        const needed=new Set();
+        const visit=key=>{if(needed.has(key)||this.researched.includes(key))return;needed.add(key);researchById[key].requires.forEach(visit);};
+        visit(id);
+        return research.filter(tech=>needed.has(tech.id)&&tech.requires.every(parent=>this.researched.includes(parent)))
+            .sort((a,b)=>a.cost-b.cost)[0]??researchById[id];
+    }
     frontierGoal(id) {
         if(!this.canAccess(id)) {
-            const tech=research.slice(0,research.findIndex(r=>r.id==='curvature')+1).find(r=>!this.researched.includes(r.id))??researchById.curvature;
+            const tech=this.researchTarget('curvature');
             return {planetId:planets[0].id,kind:'research',research:tech.id,text:`Prepare interstellar freight: ${tech.name}`};
         }
         const offer=this.planetOffer(id),need=offer.needs[0];
@@ -499,7 +507,7 @@ export class CosmicSimulation {
             return this.frontierGoal(world.id);
         }
         if(!this.researched.includes('commerce')) {
-            const tech=research.find(r=>!this.researched.includes(r.id));
+            const tech=this.researchTarget('commerce');
             if(tech&&(tech.galaxy??0)<=this.galaxy)return {planetId:first.id,kind:'research',research:tech.id,text:`Research ${tech.name}`};
         }
         if(this.prestigeOffer().ready)return {planetId:first.id,kind:'prestige',text:`Optional prestige: earn ${this.prestigeOffer().reward} permanent charters`};

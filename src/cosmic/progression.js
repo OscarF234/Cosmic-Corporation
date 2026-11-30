@@ -1,4 +1,5 @@
 import { ECONOMY,discoveryProfitFactor } from "./economyConfig.js";
+import {researchCosts} from './researchBalance.js';
 // Catalog helpers and historical compatibility. Active simulation tuning lives
 // in ECONOMY; older cost/engine fields below are retained for archived tooling.
 export const PROGRESSION = Object.freeze({
@@ -35,7 +36,7 @@ export const PROGRESSION = Object.freeze({
         europa: Object.freeze({ frost: 3600, toy: 12000 })
     }),
     worldCosts: Object.freeze({ venus: 0, mars: 12000, europa: 100000, aurora: 2.5e7, cinder: 2.5e8, elysium: 2.5e9 }),
-    researchCosts: ECONOMY.researchCosts,
+    researchCosts,
     prestigeMinEarned: 1e11,
     prestigeRewardUnit: 1e10,
     maxChartersPerPrestige: 25

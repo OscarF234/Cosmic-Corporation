@@ -108,8 +108,8 @@ test('only three upgrade types can be purchased and previews match results',()=>
     s.buyUpgrade('venus','fruit','efficiency','max');assert.equal(s.planets.venus.departments.fruit.speed,RULES.maxSpeed);
     assert.equal(s.buyUpgrade('venus','fruit','efficiency'),false);
 });
-test('research remains ordered, is applied once, and preserves cargo and levels',()=>{
-    const s=rich();ownWorld(s,'aurora');ownWorld(s,'cinder');assert.equal(s.buyResearch('curvature'),false);s.advance(4);
+test('research follows its branches, is applied once, and preserves cargo and levels',()=>{
+    const s=rich();for(const p of planets.slice(0,9))ownWorld(s,p.id);assert.equal(s.buyResearch('curvature'),false);s.advance(4);
     const planet=structuredClone(s.planets.venus),cargo=structuredClone(s.cargo);completeResearch(s);
     assert.deepEqual(s.planets.venus,planet);assert.deepEqual(s.cargo,cargo);assert.equal(s.buyResearch('production'),false);assert.equal(s.canAccess('mars'),true);
 });
