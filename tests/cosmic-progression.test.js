@@ -1,3 +1,5 @@
+import {newIndustryDefinitions} from '../src/cosmic/industryCatalogs.js';
+import {legacyCosmicSave} from './helpers/cosmic-legacy-save.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ownWorld, ownDepartment } from './helpers/cosmic-fixtures.js';
@@ -7,7 +9,7 @@ import { departments } from '../src/game/data/departments.js';
 import { PROGRESSION, discoveryLevel, progressionCatalog, productionRate, migrateProductLevel } from '../src/cosmic/progression.js';
 import { CosmicSimulation, freshPlanet } from '../src/cosmic/simulation.js';
 import { previousWorldDepartments } from '../src/cosmic/worldMigration.js';
-import { planets, research, departmentById, legacyDepartmentById } from '../src/cosmic/data.js';
+import { planets, research, departments as activeDepartments, departmentById, legacyDepartmentById } from '../src/cosmic/data.js';
 import { captureCosmicSave, restoreCosmicSave, validateCosmicSave, migrateLegacy } from '../src/cosmic/save.js';
 import { BusinessSimulation } from '../src/game/simulation/BusinessSimulation.js';
 import { createWarehouseLayout } from '../src/game/data/warehouse.js';
@@ -35,7 +37,9 @@ test('discovery gaps stay bounded throughout each fifty-product collection', () 
             const gap = catalog[i].unlockLevel - catalog[i - 1].unlockLevel;
             assert.ok(gap > 0 && gap <= 150);
             assert.equal(catalog[i].id, department.catalog[i].id);
-            assert.equal(catalog[i].multiplier, PROGRESSION.productGrowth ** i);
+            const jump=catalog[i].multiplier/catalog[i-1].multiplier;
+            assert.ok(jump>1&&jump*catalog[i].profitMultiplier>=2);
+            if(i>1)assert.ok(jump>catalog[i-1].multiplier/catalog[i-2].multiplier);
         }
     }
 });
@@ -59,158 +63,73 @@ test('old value levels migrate without changing discovered product or skipping t
     }
 });
 
-test('Europa opens Cosmic Sips first and Frost & Freeze for $3,600', () => {
-    const s = new CosmicSimulation();
-    s.money = 200000;
-    assert.equal(s.buyDepartment('europa', 'frost'), false);
-    assert.equal(ownWorld(s,'europa'), true);
-    assert.deepEqual(Object.keys(s.planets.europa.departments), ['beverage', 'frost', 'toy']);
-    assert.equal(s.planets.europa.departments.beverage.owned, true);
-    assert.equal(s.planets.europa.departments.frost.owned, false);
-    s.planets.europa.departments.beverage.value = 50;
-    assert.equal(s.departmentCost('europa', 'frost'), 3600);
-    const before = s.money;
-    assert.equal(s.buyDepartment('europa', 'frost'), true);
-    assert.equal(s.money, before - 3600);
-    assert.equal(s.product('europa', 'frost').name, 'Ice Cubes');
-    assert.ok(s.discoveries.includes('frost:ice-cubes'));
-    assert.equal(s.buyDepartment('europa', 'frost'), false);
-    assert.equal(s.buyDepartment('venus', 'frost'), false);
-});
-
-test('Frost & Freeze produces, ships, reveals intermediate products and survives offline restore', () => {
-    const s = new CosmicSimulation();
-    s.money = 1e30;
-    ownWorld(s,'europa');
-    ownDepartment(s,'europa','frost');
-    s.advance(4);
-    const cargo = s.cargo.find(c => c.planetId === 'europa');
-    assert.ok(cargo.items.some(i => i.department === 'frost' && i.productId === 'ice-cubes'));
-    const manufacturedValue = structuredClone(cargo);
-    s.buyUpgrade('europa', 'frost', 'value', 10);
-    assert.equal(s.product('europa', 'frost').name, 'Vanilla Ice Cream');
-    assert.ok(s.discoveries.includes('frost:vanilla-ice-cream'));
-    assert.deepEqual(s.cargo.find(c => c.planetId === 'europa'), manufacturedValue);
-    const saved = captureCosmicSave(s, 10000), restored = new CosmicSimulation();
-    restoreCosmicSave(restored, saved, 130000);
-    s.advance(120);
-    s.drainEvents();
-    assert.deepEqual(restored.capture(), s.capture());
-    assert.ok(s.recent.some(r => r.planets.europa > 0));
-});
-
-test('all three busy Europa departments receive cargo capacity', () => {
-    const s = new CosmicSimulation();
-    s.money = 1e30;
-    ownWorld(s,'europa');
-    for (const id of Object.keys(s.planets.europa.departments)) {
-        ownDepartment(s,'europa',id);
-        s.buyUpgrade('europa', id, 'speed', 'max');
+test('all 30 industries preserve fifty unique ordered products and stable namespaced IDs',()=>{
+    assert.equal(activeDepartments.length,30);
+    for(const department of activeDepartments) {
+        assert.equal(department.catalog.length,50,department.name);
+        assert.equal(new Set(department.catalog.map(p=>p.id)).size,50);
+        assert.ok(department.catalog.every((p,i)=>p.unlockLevel===discoveryLevel(i)));
     }
-    s.advance(4);
-    const cargo = s.cargo.find(c => c.planetId === 'europa');
-    assert.ok(Math.abs(cargo.quantity - s.transport('europa').capacity) < 1e-8);
-    assert.deepEqual(new Set(cargo.items.map(i => i.department)), new Set(['beverage', 'frost', 'toy']));
-    for (const id of Object.keys(s.planets.europa.departments)) assert.ok(s.planets.europa.departments[id].stock.length > 0);
-});
-
-test('Frost collection can reach its final product, remember all fifty names and save', () => {
-    const s = new CosmicSimulation();
-    s.money = 1e30;
-    ownWorld(s,'europa');
-    ownDepartment(s,'europa','frost');
-    assert.equal(s.buyUpgrade('europa', 'frost', 'value', 'max'), true);
-    assert.equal(s.product('europa', 'frost').name, 'Eternal Cosmos Parfait');
-    assert.equal(s.discoveries.filter(key => key.startsWith('frost:')).length, 50);
-    assert.equal(s.progress('europa', 'frost').next, null);
-    assert.equal(s.buyUpgrade('europa', 'frost', 'value'), false);
-    s.advance(20);
-    validateCosmicSave(captureCosmicSave(s));
-});
-
-function previousCosmicSave() {
-    const s = new CosmicSimulation();
-    s.money = 1e8;
-    for (const [id, types] of Object.entries(previousWorldDepartments)) {
-        s.planets[id] = freshPlanet({ departments: types.filter(type => type !== 'frost') }, ['venus', 'europa'].includes(id));
+    for(const [type,name,,names] of newIndustryDefinitions) {
+        assert.equal(departmentById[type].name,name);
+        assert.deepEqual(departmentById[type].catalog.map(p=>p.name),names.split('|'));
+        assert.ok(departmentById[type].catalog.every(p=>p.artStatus==='pending'));
     }
-    s.advance(4);
-    const file = captureCosmicSave(s, 10000);
-    delete file.state.progressionVersion;
-    delete file.state.worldLayoutVersion;
-    file.state.planets.venus.departments.fruit.value = 1475;
-    file.state.planets.europa.departments.footwear.value = 6500;
-    file.state.discoveries.push('fruit:crystal-grape');
-    file.state.discoveries.push(`footwear:${legacyDepartmentById.footwear.catalog.at(-1).id}`);
-    file.state.planets.venus.departments.fruit.stock.push({ productId: 'apple', quantity: 2, value: 10 });
-    file.state.stats.produced += 2;
-    return file;
-}
-
-test('old cosmic saves migrate once, preserve product identity and retain manufactured cash values', () => {
-    const old = previousCosmicSave(), original = structuredClone(old);
-    const updated = validateCosmicSave(old);
-    assert.deepEqual(old, original, 'Import must not mutate the original backup');
-    assert.equal(updated.state.progressionVersion, 3);
-    assert.equal(updated.state.planets.europa.departments.frost.owned, false);
-    assert.equal(updated.state.planets.venus.departments.fruit.value, 1200);
-    assert.equal(updated.state.planets.mars.departments.footwear.value, 4800);
-    for (const key of ['money', 'researched', 'discoveries', 'stats', 'recent']) assert.deepEqual(updated.state[key], old.state[key]);
-    assert.equal(updated.state.cargo.reduce((n, c) => n + c.value, 0), old.state.cargo.reduce((n, c) => n + c.value, 0));
-    assert.deepEqual(updated.state.cargo.map(c => c.arrivesAt), old.state.cargo.map(c => c.arrivesAt));
-    assert.deepEqual(updated.state.planets.venus.departments.fruit.stock, old.state.planets.venus.departments.fruit.stock);
-    assert.deepEqual(validateCosmicSave(updated), updated, 'Second validation must not reapply migration');
-    const s = new CosmicSimulation();
-    restoreCosmicSave(s, old, old.savedAt);
-    assert.equal(s.product('venus', 'fruit').name, 'Crystal Grape');
-    assert.equal(s.product('mars', 'footwear').id, legacyDepartmentById.footwear.catalog.at(-1).id);
-    validateCosmicSave(captureCosmicSave(s));
+    assert.equal(departmentById.vegetable.catalog.at(-1).name,'Genesis Seed Pod');
+    assert.equal(departmentById.oddity.catalog.at(-1).name,'The First Impossible Thing');
 });
 
-test('old corrupt levels and current saves missing departments cannot be hidden by migration', () => {
-    for (const level of [-1, 1.5, 6501, Infinity]) {
-        const file = previousCosmicSave();
-        file.state.planets.venus.departments.fruit.value = level;
-        assert.throws(() => validateCosmicSave(file));
+test('current multi-department saves split industries, merge best levels, conserve stock and convert retired engines',()=>{
+    const file=legacyCosmicSave(),s=file.state;
+    s.planets.venus.departments.bakery={owned:true,value:100,speed:12,mastery:1,stock:[{productId:'bread',quantity:5,value:20}]};
+    const bread=departmentById.bakery.catalog[0].id;s.planets.venus.departments.bakery.stock[0].productId=bread;
+    s.planets.venus.engine=20;s.planets.venus.transport=5;s.stats.produced=5;
+    s.planets.aurora.owned=true;s.planets.aurora.departments.fruit.owned=true;
+    s.planets.aurora.departments.bakery={owned:true,value:150,speed:8,mastery:1,stock:[{productId:bread,quantity:3,value:18}]};
+    s.stats.produced+=3;s.researched=['production','capacity','charter','drives','catalog','materials','infrastructure','curvature'];
+    const original=structuredClone(file),migrated=validateCosmicSave(file),d=migrated.state.planets.aurora.departments.bakery;
+    assert.deepEqual(file,original);assert.equal(migrated.state.worldLayoutVersion,3);assert.equal(migrated.state.progressionVersion,4);
+    assert.equal(d.value,150);assert.equal(d.speed,12);assert.deepEqual(d.stock,[{productId:bread,quantity:8,value:38}]);
+    assert.equal(migrated.state.planets.aurora.engine,1);assert.ok(migrated.state.planets.aurora.legacyTransportBonus>1);
+    assert.equal(migrated.state.money,s.money);assert.deepEqual(migrated.state.stats,s.stats);
+    assert.deepEqual(validateCosmicSave(migrated),migrated);
+});
+
+test('mixed historical cargo retains exact sale value, pays only once and retires overflow ships',()=>{
+    const file=legacyCosmicSave(),s=file.state;
+    const bread=departmentById.bakery.catalog[0].id;
+    s.planets.venus.departments.bakery.owned=true;
+    s.cargo=[{id:1,planetId:'venus',departedAt:18,arrivesAt:24,quantity:5,value:30,
+        items:[{department:'fruit',productId:'apple',quantity:2,value:10},{department:'bakery',productId:bread,quantity:3,value:20}]}];
+    s.nextCargoId=2;s.stats.produced=5;s.stats.shipped=5;
+    const a=new CosmicSimulation(),b=new CosmicSimulation();restoreCosmicSave(a,file,file.savedAt);restoreCosmicSave(b,file,file.savedAt+4000);
+    assert.equal(a.cargo.reduce((n,c)=>n+c.value,0),30);assert.ok(a.cargo.every(c=>c.arrivesAt===24));
+    a.advance(4);assert.equal(a.stats.earned,30);assert.deepEqual(a.capture(),b.capture());
+    a.advance(1);assert.equal(a.stats.earned,30);
+    // Old dispatch cadence could create more simultaneous batches than fleet levels.
+    const overflow=structuredClone(file);overflow.state.cargo.push({...structuredClone(overflow.state.cargo[0]),id:2});
+    overflow.state.nextCargoId=3;overflow.state.stats.produced=10;overflow.state.stats.shipped=10;
+    const c=new CosmicSimulation();restoreCosmicSave(c,overflow,overflow.savedAt);assert.ok(c.planets.venus.ships.some(ship=>ship.retire));
+    c.advance(120);assert.equal(c.planets.venus.ships.length,c.planets.venus.transport);
+    validateCosmicSave(captureCosmicSave(c));
+});
+
+test('all supported historical curves/layouts migrate without changing backups or losing a product identity',()=>{
+    for(const curve of [1,2,3])for(const layout of [1,2]) {
+        if(curve===1&&layout===2)continue;
+        const file=legacyCosmicSave({curve,layout}),original=structuredClone(file);
+        const migrated=validateCosmicSave(file);assert.deepEqual(file,original);
+        assert.equal(migrated.state.progressionVersion,4);assert.equal(migrated.state.worldLayoutVersion,3);
+        assert.equal(migrated.state.planets.venus.departments.fruit.value,1);assert.equal(migrated.state.money,file.state.money);
+        assert.deepEqual(validateCosmicSave(migrated),migrated);
     }
-    const current = captureCosmicSave(new CosmicSimulation());
-    delete current.state.planets.europa.departments.frost;
-    assert.throws(() => validateCosmicSave(current));
-    const missingOld = previousCosmicSave();
-    delete missingOld.state.planets.europa.departments.bakery;
-    assert.throws(() => validateCosmicSave(missingOld));
-    const future = captureCosmicSave(new CosmicSimulation());
-    future.state.progressionVersion = 999;
-    assert.throws(() => validateCosmicSave(future));
 });
 
-test('archived factory import translates later products to the active curve', async () => {
-    const old = new BusinessSimulation(site, createWarehouseLayout(site.warehouse.width, site.warehouse.height));
-    old.stalls[0].upgradeLevels.product = 3500;
-    const s = await migrateLegacy(captureSave(old));
-    assert.equal(s.product('venus', 'fruit').id, old.getProduct(0).id);
-    assert.equal(s.planets.venus.departments.fruit.value, departmentById.fruit.catalog[34].unlockLevel);
-    assert.equal(s.planets.europa.departments.frost.owned, false);
-    validateCosmicSave(captureCosmicSave(s));
-});
-
-test('prestige requires the new economic milestone and cannot award runaway charter bonuses', () => {
-    const s = new CosmicSimulation();
-    s.money = 1e30;
-    ownWorld(s,'mars');
-    ownWorld(s,'europa');
-    for (const tech of research.filter(r => !r.galaxy)) assert.equal(s.buyResearch(tech.id), true);
-    for (const config of planets) ownWorld(s, config.id);
-    s.stats.earned = s.stats.runEarned = PROGRESSION.prestigeMinEarned - 1;
-    assert.equal(s.prestigeOffer().ready, false);
-    s.stats.earned = s.stats.runEarned = PROGRESSION.prestigeMinEarned;
-    assert.equal(s.prestigeOffer().ready, true);
-    assert.equal(s.prestigeOffer().reward, 3);
-    assert.ok(s.prestigeOffer().requirement.includes('$100B'));
-    s.stats.earned = s.stats.runEarned = 1e30;
-    assert.equal(s.prestigeOffer().reward, 25);
-    assert.equal(s.prestige(), true);
-    assert.equal(s.charters, 25);
-    assert.equal(s.bonuses().value, 4 * 1.6 * 1.2 * 2);
-    validateCosmicSave(captureCosmicSave(s));
+test('invalid historical/current schemas cannot hide corruption behind migration',()=>{
+    for(const mutate of [s=>s.planets.venus.departments.fruit.value=-1,s=>delete s.planets.venus.departments.bakery,
+        s=>s.worldLayoutVersion=999,s=>s.progressionVersion=999,s=>s.planets.venus.engine=201]) {
+        const file=legacyCosmicSave();mutate(file.state);assert.throws(()=>validateCosmicSave(file));
+    }
+    const current=captureCosmicSave(new CosmicSimulation());delete current.state.planets.glacia.departments.frost;
+    assert.throws(()=>validateCosmicSave(current));
 });

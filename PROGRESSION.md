@@ -1,253 +1,125 @@
-# Progression: campaign and department comebacks
+# Cosmic Corporation gameplay progression
 
-The current balance is progression version 3. Products remain the main reward,
-but a world now needs a developed local economy before opening the next one.
-The opening should offer frequent purchases and discoveries while keeping each
-world a distinct chapter. This is an initial balance for player tuning.
+> Historical design notes. Current purchase formulas, Hearthwyn's level-300 requirement, logistics investment spacing and measured discovery timelines are documented in [DISCOVERY_PACING_REPORT.md](DISCOVERY_PACING_REPORT.md).
 
-The easier pacing pass keeps existing product levels and expedition requirements.
-It lowers upgrade, breakthrough, shipping and expansion costs instead of adding
-income inflation. Existing saves receive the cheaper prices immediately.
+This is candidate tuning for playtesting, not a claim that the balance is final.
+Artwork, audio, effects, animation code, stylesheets and layout structure are outside this overhaul.
 
-## What the player sees
+## Data and industry worlds
 
-The main panel shows delivered income, waiting goods, the selected product and
-its next discovery. Potential income and in-transit quantities sit inside a
-closed **Production & shipping details** disclosure. Upgrade rows show their
-direct improvement, without another potential-income estimate on every row.
+Earth remains headquarters. Thirty production planets each own exactly one department and fifty products: 1,500 lifetime collectibles. The original nine catalogs keep their names, order and IDs. The twenty-one supplied catalogs are in `src/cosmic/industryCatalogs.js`, with exact names/order and department-namespaced IDs to avoid collisions such as ?Titan Hauler?. Their illustrations are explicitly pending; the controls do not synthesize substitute art. Existing completed artwork is unchanged.
 
-A single campaign goal leads through Orange, Golden Crust, Croissant, its first
-breakthrough, and the Mars expedition. Clicking it selects the relevant world
-and department. Later departments appear after the previous one opens. Cargo
-controls appear at product level 25; engine controls appear at fleet level 3.
-Research opens from the HUD. The discovery map starts with Venus and a Mars
-preview. Establishing Mars reveals Europa; establishing Europa reveals Aurora,
-Cinder and Elysium together on separate outer orbits. Previously owned outer
-worlds remain visible when loading older saves.
+`industryWorlds` in `src/cosmic/data.js` defines stable save IDs, fictional display names, industries and optional cost/value/system/milestone overrides. There are ten systems of three planets. `homePlanetByDepartment` provides the unique industry lookup. The old Solar System IDs remain internal save keys, not naming requirements.
 
-The camera fits only revealed orbital bands, so zooming out cannot expose an
-empty full-size map at the start. Each planet purchase also increases the
-zoom-in limit. Revealing a wider frontier refits the view; later purchases
-within the revealed frontier preserve the current camera position. Reset and
-prestige restore the opening bounds. Revealed worlds can be inspected before
-Curvature research, while their purchase buttons retain research and expedition
-requirements. The rules live in `src/cosmic/mapProgression.js`.
+Expansion costs start at $1,200 and multiply by 7; world value multipliers grow by 3.2. Expansion therefore requires reinvesting across the corporation, rather than simply opening the next inexpensive producer. The previous world's required Product Level starts at 50 and grows by 25 per new system, reaching 275 at the final frontier. Starting with the third planet, expansion also requires a product discovery on an earlier world. The recent return rotates two worlds back, and every third frontier from the sixth planet adds a founding-industry return. Targets are catalog thresholds, not arbitrary click counts; no frontier requires a complete collection (the fiftieth product is level 4,800). First-system planets need no interstellar research; Curvature opens the remaining systems without a reset. Players can continue developing every owned planet independently.
 
-## Smaller earnings and a longer product ladder
+## Three core upgrades
 
-The first Apple is worth $0.75 rather than $5. The initial production rate is
-still 0.7 units/sec. Manufacturing and departures do not credit cash; the first
-arrival delivers 2.8 Apples for $2.10 after ten seconds.
+All live parameters are in `src/cosmic/economyConfig.js`. `progression.js` retains old curves/cost constants only for historical tooling and save migration, and delegates active catalog parameters to ECONOMY.
 
-Department multipliers give new openings a stronger payoff: fruit 1, bakery 3.2,
-clothing 6, meat 4, footwear 6.5, snack 8, beverage 7, frost 10 and toy 14.
-World factors are Venus 1, Mars 4, Europa 12, Aurora 32, Cinder 64 and Elysium 128.
-These factors also scale local investment costs, keeping progression staged.
+- **Product Level** (`value` internally, public alias `level`): the primary upgrade. Exactly summed ?1/?10/?100 bundles are atomic; MAX buys the exact affordable count. The cap is 10,000, allowing investment after collection completion. Product levels improve unit value and modestly improve baseline production.
+- **Efficiency** (`speed`, alias `efficiency`): optional linear production improvement, +5.5% of base rate per level. Cost begins at $60 ? world value and grows by 1.65. Cap 50. Its diminishing return per dollar prevents mandatory continuous alternation with Level.
+- **Fleet Size** (`transport`, alias `fleet`): one initial ship; each purchase adds an independent ship. Costs start at $300 ? world value and triple for each subsequent ship. Cap 24. The existing fleet control always buys one ship per click, independently of product bulk selection; holding it does not repeatedly buy ships. Engine purchases are retired.
 
-Discovery levels begin 1, 10, 25, 50, 75, 100, 150, 200, 250 and 300. Later gaps
-are 75, then 100, then 150 levels. All fifty products remain in their original
-order, with the final discovery at level 4,800. Product multipliers grow by
-1.7 per discovery. Ordinary levels add $0.035 to base
-value before product and department multipliers.
+The existing dock, collection, settings, research list and map layouts are retained. Only mechanic labels/bindings and factual descriptions change. All four bulk amounts are available from the beginning. Fleet readouts count ships, rather than describing a fictitious single growing ship.
 
-Value upgrades use half the previous base cost, with a $3 minimum instead of $4.
-The additional effort per discovered product is 4% instead of 7%.
-Value-upgrade cost pressure grows from 1 to nearly 2.5 during a product's level
-range, then resets at the next discovery. Buying more of the same upgrade
-therefore becomes less efficient; a new product restores its appeal. This is
-relative economic falloff, with no time decay or punishment for going offline.
+### Value and cost formulas
 
-## Breakthroughs bring departments back
+For Product Level L, product index i is the last configured discovery threshold reached. Unit value before world/research/charter/milestone factors is:
 
-Each department has an automatic product milestone track. Discovering its named
-product grants the bonus through the normal value upgrade. Its first tier
-multiplies the value of new goods by four; later tiers multiply it by two.
-Existing stock and cargo keep their manufacture values. Subsequent milestones
-come every five products. Previously paid bonuses remain honored.
+`(.75 + max(0, L - 1 - i) ? .035) ? cumulativeDiscoveryMultiplier(i)`.
 
-Stronger discovery growth lets older collections temporarily take the lead.
-At equal throughput, Golden Crust's Croissant beats Fresh Picks' Watermelon;
-Fresh Picks' Pineapple then beats Croissant; bakery's next product takes the lead
-back. A later Fresh Picks discovery can likewise overtake an earlier Mars product
-before Primal Cuts advances again. Tests check both sequences using actual unit
-values, including automatic bonuses, rather than permanently boosting only the
-newest department. Goods never lose value simply because time passes.
+Each discovery multiplies the previous tier by `3.1 + .28 ? (i - 1)` for i ? 1, with a configurable ceiling of 18. All fifty current products have strictly increasing jumps, from ?3.1 to ?16.54. These bonuses are permanent; earning leadership is temporary because another planet can overtake it with its own discoveries.
 
-Golden Crust begins at Croissant, level 75, with **Artisan ovens**. Fresh Picks
-gets **Orchard renewal** at Pineapple, level 150. The stagger lets bakery lead,
-then fruit catch up, rather than permanently replacing the older department.
-Bakery returns again with **Pastry workshop** and **Celebration kitchen**.
-Other tracks include Prime selection, Crunch lab, Precision soles, Tailoring
-studio, Blending studio, Sundae workshop and Imagination workshop.
+Baseline production is `.8 ? (1 + .22 ? log2(1 + (L - 1)/25))`. Multiply by `1 + .055 ? (Efficiency - 1)` and permanent production research. Efficiency is useful, but levels alone support continued development.
 
-Product progress previews the next discovery's multiplier. New planet reveals
-show their world multiplier, and new departments announce their department
-multiplier. There is no separate purchase needed to collect milestone bonuses.
+A level's cost is the ceiling of the configured floor ($3) or:
 
-## Home departments and opening costs
+`base unit value ? world factor ? .38 ? (2.5 + sqrt(L) ? .08) ? (1 + .6 ? discoveryFraction?) ? revenueMilestoneMultiplier^.9 ? researchCostBonus`.
 
-Earth remains headquarters. There are 450 distinct products across nine catalogs.
+Actual quotes and the strategy tools call this same implementation. The milestone cost exponent prevents the earlier runaway cheap-upgrade loop while letting reached milestones improve purchasing power. Manufactured stock and cargo retain their original values after any upgrade.
 
-| World | Department order | Opening costs after the first department |
-|---|---|---|
-| Venus | Fresh Picks, Golden Crust, Aesthetic Attires | $50, $10,000 |
-| Mars | Primal Cuts, Sole Society, Crunch Central | $4,000, $1,600 |
-| Europa | Cosmic Sips, Frost & Freeze, Toy Galaxy | $3,600, $12,000 |
+## Automatic milestones and discoveries
 
-Opening a department also requires relevant products in an earlier department.
-For example, Orange introduces Golden Crust; fashion requires developed fruit
-and bakery; frozen goods follow Cosmic Sips; toys follow frozen goods and drinks.
+Product thresholds begin at 1, 10, 25, 50, 75, 100, 150, 200, 250 and 300. Later discovery gaps are 75, 100 and 150. Configurable milestone revenue factors multiply cumulatively:
 
-## Expeditions require preparation
+| Base level | Additional factor | Cumulative factor |
+|---|---:|---:|
+| 50 | ?2 | ?2 |
+| 100 | ?2.5 | ?5 |
+| 200 | ?2 | ?10 |
+| 500 | ?2.5 | ?25 |
+| 1,000 | ?4 | ?100 |
+| 2,000 | ?3 | ?300 |
+| 3,500 | ?3 | ?900 |
+| 5,000 | ?3 | ?2,700 |
+| 7,500 | ?3 | ?8,100 |
 
-These are product and fleet requirements, never real-time wait gates. Cash alone
-cannot skip them. Already owned planets remain owned when importing older saves.
+Worlds cycle through level offsets 0, 10 and 20, so a nearby milestone can return an older industry to the lead. These bonuses are permanent within the run, automatic and multiplicative, with no additional purchase or decay timer.
 
-| Destination | Preparation | Establishment cost |
-|---|---|---|
-| Mars | Fresh Picks 100, Golden Crust 75, Venus fleet 5 | $12,000 |
-| Europa | Primal Cuts 300, Crunch Central 150, Golden Crust 675 and three breakthroughs, Aesthetic Attires 75, Mars fleet 10 | $100,000 |
-| Aurora | Cosmic Sips 150, Frost & Freeze 150, Toy Galaxy 250, Europa fleet 15, Curvature research | $25M |
-| Cinder | Aurora fruit 300, bakery 300, snacks 150, fleet 18 | $250M |
-| Elysium | Cinder meat 675, beverages 300, snacks 300, fleet 22 | $2.5B |
+`discoveries` is lifetime knowledge. `runDiscoveries` records the current run separately. Bulk purchases remember intermediate products. Discovery events include `firstTime` and all crossed product IDs; rediscoveries do not increment lifetime knowledge. Existing reveal filtering continues to suppress repeated lifetime reveals.
 
-Later worlds have chapters too, preventing a cash spike from opening the entire
-second system at once. Once every world is open, goals cycle toward departments
-with fewer purchased breakthroughs so older collections get revisited.
+## Ships and real revenue
 
-## Production and ships
+Each owned planet has an explicit ship array. Each ship has a stable globally unique ID, home planet ID, phase, timestamps, readiness time, and its own item/quantity/value inventory.
 
-Production upgrades retain 14% growth through level 21 and 4.5% growth after
-that. Their costs start at $20 and grow by 1.55 per level instead of $40 and
-1.7. Fleet costs start at $40 and grow by 1.65 instead of $60 and 1.8. Engine
-costs start at $35 and grow by 1.28 instead of $70 and 1.32. World factors still
-apply. These changes make production and transport investments useful sooner.
+`loading ? outbound ? returning ? loading`
 
-Production and fleet levels extend to 100. Separate engine upgrades
-extend to 200, reducing travel time continuously and adding 1.5% of initial
-fleet capacity per engine level through improved turnaround. There is no old
-two-second journey floor. Engine upgrades remain useful even after travel takes
-less than a second because fleet throughput still improves.
+The initial departure is at four seconds. Ships load available FIFO goods up to their capacity. Only reaching Earth credits revenue and delivered statistics; cargo is then cleared and the return leg begins. Returning ships cannot collect stock or depart again. After reaching their home they spend one loading second before the next departure. A newly purchased ship can load while another is returning. Empty ships never mint shipments or earnings.
 
-The economy settles in deterministic one-second aggregate ticks; subsecond ETAs
-are displayed as estimates. Tests explicitly verify increased actual receipts
-from engine level 150 to 151, rather than checking only a decreasing label.
+Each route uses the configured orbital distance (`220 + worldIndex ? 185` by default, matching the existing orbital bands) and distance/second, with research speed bonuses. Each leg is rounded up to integral simulation seconds. Capacity is `16 ? (1 + productIndex ? .045) ? researchCapacity ? legacyCapacityCredit`. Fleet size changes ship count, not ship speed. Steady transport throughput is `shipCount ? capacity / (outboundSeconds + returnSeconds + loadingSeconds)`; potential income is the lesser of production and that throughput, multiplied by current unit value.
 
-## Saves and reset
+Ships are attached to home IDs and simulation time, so the existing moving-orbit presentation cannot cause lost cargo or award money. The animation code is unchanged; its existing cargo view reads outbound ships. Return travel is authoritative simulation state, without introducing a new animation in this gameplay-only task.
 
-Version 1 and 2 saves translate to the same product and their fraction toward
-the next one. Cash, discovered IDs, research, owned worlds, production/fleet
-levels, and the exact values of waiting stock and in-flight goods are retained.
-New engine levels start at 1 and breakthrough tiers at 0. The previous world
-layout migration still merges duplicate departments, conserves all goods, and
-splits mixed cargo without double payments. Historical schemas are validated
-before migration and the result is validated again.
+The one-second deterministic clock, fractional carry and eight-hour offline cap remain. Offline replay executes the same ship state transitions as live play, never a production-rate ? elapsed-time shortcut. Cached production plans and quote costs avoid recalculating unchanged formulas. Empty loading ships skip unnecessary inventory scans. A local 30-world/720-ship eight-hour replay took about 3.6 seconds; this is a machine-specific measurement, not a performance guarantee.
 
-A fresh run demonstrates the new opening balance. An older save may already
-have the required products, worlds or much more cash. This update does not take
-those away. Data / Settings offers an explicit reset with confirmation and a
-backup option; no reset is automatic.
+## Objectives and rewards
 
-Save validation allows small relative rounding differences between lifetime
-manufacturing, shipping and receipt totals. Those counters accumulate in
-different batch sizes; a fixed absolute tolerance incorrectly rejected valid
-long-running games and paused autosave on reload. Actual accounting mismatches
-remain invalid. Writes validate before replacing stored progress, retain a
-previous valid save in a separate backup key, and recover that copy if the
-primary is missing or damaged. Reset updates both copies. Storage failures
-report their reason without crashing startup or deleting the existing save.
+The existing single-goal interface still guides discoveries, research, fleet milestones and expansion. Once ready, prestige is an optional objective. Requirements and reward definitions live in `quests.js` and `campaign.js`.
 
-Returning after at least five seconds shows a simple **Welcome back** screen
-with time away and actual delivered offline earnings. Absences beyond eight
-hours show both the full absence and the eight-hour earnings limit. Earnings
-are credited and saved before the screen opens; Continue only dismisses it.
-The presentation lives in `src/cosmic/offlineEarnings.js` and its small scoped
-stylesheet, separate from the main UI so it can be polished independently.
+Automatic one-time lifetime quests cover a second product, a major milestone, a two-ship fleet and establishing each planet, plus production research, Curvature and the first prestige. Rotating return quests add three research points for recent-industry discoveries and a one-percent permanent income reward for founding-industry returns. Expansion gates remain effective on every prestige run, while the lifetime rewards cannot be claimed twice. There are no claim buttons, daily chores or repeated click requirements.
 
-## Measured pacing
+Research points automatically discount the next research purchase, up to 25% of its base price, using $25 per point; unspent points persist. Fleet and selected research/prestige quests grant small permanent income bonuses. Completed quest IDs persist, so reloads and prestige cannot farm rewards. Discounts and permanent-income effects are validated in saves. Quotes include a fleet quest's income benefit when forecasting that purchase.
 
-Run `node scripts/progression-check.mjs 60`. The campaign probe starts with $25,
-follows the displayed goal and selects investments within that department by
-estimated payback, buying affordable breakthroughs and research. It makes one
-decision per five seconds and never grants money or levels. It buys affordable
-levels toward a discovery instead of banking the entire discovery's cost first.
-Purchase timestamps also reveal gaps between actions. Its resulting save is
-validated. These are automated measurements, not human playtest guarantees.
+## Optional prestige
 
-| Milestone | Campaign probe |
-|---|---|
-| Banana | 0:15 |
-| Orange | 1:10 |
-| Open Golden Crust | 1:30 |
-| Croissant | 4:30 |
-| Artisan ovens (automatic) | 4:30 |
-| Mars | 6:00 |
-| Europa | 15:35 |
-| Toy Galaxy | 18:25 |
-| Aurora | 21:45 |
-| Cinder | 30:15 |
-| Elysium | 37:15 |
+Requires Interstellar Commerce, nine owned worlds and $10 billion actually delivered this run. It does not require all thirty worlds or completed collections. Continuing into further systems remains an alternative.
 
-It has 28 distinct discoveries at ten minutes, 69 at twenty, 73 at thirty and
-126 at sixty, with no completed catalog. Its longest interval between purchase
-decisions is 20 seconds; most decisions are five seconds apart. A regression
-test checks a fresh twenty-minute run for frequent purchases, early discoveries
-and distinct Mars/Europa chapters. The separate Fresh Picks-only probe tests
-sustained investment without relying on opening other departments. Human
-choices, bulk purchasing and offline play will change these timings.
+Reward is `floor(sqrt(runEarned/$1 billion))`, bounded to 1?100 charters per reset. Each charter adds 25% to the permanent charter income factor. It stacks multiplicatively with the separate permanent quest-income factor. Subsequent runs retain research, lifetime discoveries, quest claims, points, permanent income bonuses and lifetime statistics. Only cash, planet/fleet ownership, department levels, goods/cargo, rolling income, run discoveries and run earnings reset. The first industry restarts at $25/level 1 with one ship. Presentation preferences are unaffected.
 
-## Purchase indicators
+## Save compatibility
 
-Settings and Research use larger stacked buttons. An affordable upgrade shows
-a red exclamation badge at its top right; the Research button also marks
-available research. Department selectors mark either an affordable opening or
-an affordable product/production upgrade in that department. Planet markers
-aggregate these purchases and visible shipping upgrades, or mark a planet ready
-to establish. Hidden planets, unmet requirements and completed upgrades do not
-produce alerts. Indicators are computed together in `purchaseAlerts.js` and
-refresh as cash or prerequisites change. Their scoped styles live in
-`purchaseAlerts.css`. Desktop and phone browser checks verify the stacked button
-sizes, real badges, and absence of horizontal overflow.
+The storage key and wrapper version remain unchanged. New state uses progressionVersion 4 / worldLayoutVersion 3. The historical validator first checks old curve versions 1?3 and layouts 1?2 against frozen historical world definitions, then migrates a cloned save. Import never mutates the supplied backup.
 
-Camera feedback now also shakes for new products, with stronger movement for
-departments and planets. Ordinary upgrades still shake once per ten purchased
-levels, including bulk purchases. Settings > Enable effects turns screen shake
-on along with motion effects, and Test camera shake previews it immediately.
-Explicit Reduced motion and the Screen shake off switch remain respected.
-Shake displacement is corrected against the live camera zoom during map refits.
-`scripts/cosmic-camera-shake-check.mjs` samples actual rendered camera positions
-after preview, product discovery and upgrade purchases, checking visible motion
-and a stable camera target after the effect settles.
+Every owned historical industry moves to its unique home. Duplicate instances merge their best product/efficiency levels and combine every stock lot at its manufactured quantity/value. Levels above the new Efficiency cap clamp to 50. Previously paid product bonuses become a retained multiplier when necessary. Retired engines become a fixed capacity credit; fleets above 24 become a capped fleet plus capacity credit. These conversions preserve investment benefits, not the old unbalanced income curve.
 
-## Ordered research
+Mixed in-flight shipments split by industry without paying or repricing goods. Their remaining arrival times are retained. Extra historical simultaneous batches become temporary ships which retire after delivery and return, rather than creating permanent free ships. Rolling receipts merge onto the corresponding new industry home. Migration is idempotent. Current saves store ships once (no second serialized cargo ledger), and validate IDs, phases, inventory totals, empty return holds and bounded progression.
 
-Research is a single scrollable list of long numbered cards. Purchases follow
-this order: Precision Assembly, Expanded Cargo Bays, Corporate Charter, Ion
-Drives, Catalog Intelligence, Advanced Materials, Orbital Infrastructure,
-Curvature Propulsion, Interstellar Commerce, then Exotic Matter. A new purchase
-requires every earlier entry, plus its existing world/galaxy requirements.
-This is enforced by the simulation as well as disabled buttons and badges.
-Interstellar preparation goals follow the first incomplete research step.
+Validated-before-write saves, previous-good backups, storage error handling, import/export and reset safety remain. Reset explicitly clears all run and lifetime gameplay state while retaining sound/effect preferences and archived IdleEmpire storage.
 
-Existing branch-era saves keep their researched entries and bonuses; later
-purchases must fill any earlier gaps. Historical prerequisite metadata remains
-available to validate those saves without granting free research or rejecting
-previously valid progress. The list presentation is in `researchList.css`.
+## Balance tools and evidence
 
-## Where to tweak
+Run:
 
-- `src/cosmic/progression.js`: prices, value/cost pressure, department weights,
-  opening costs, growth rates, world/research prices and prestige rewards.
-- `src/cosmic/campaign.js`: expedition prerequisites, department introductions,
-  breakthrough names and staggered product milestones.
-- `src/cosmic/data.js`: placement, world identity and research definitions.
+```sh
+node scripts/economy-strategies.mjs 120
+node scripts/economy-strategies.mjs 120 --decisions=30
+node scripts/economy-strategies.mjs 480 --decisions=30 --no-prestige --json
+node scripts/progression-check.mjs 60
+```
 
-First tune discovery time and investment choices; avoid adding pure waiting
-walls. If another department becomes permanently irrelevant, adjust its
-breakthrough timing before simply making all of its base values larger.
+The six policies prioritize newest planets, older nearby milestones, levels, Efficiency, fleet savings, or balanced payback. All periodically develop the same expansion objective, use actual quotes/purchases/round trips, and validate the resulting save. They record purchase/discovery cadence, planet unlock timestamps, ship purchases, milestones, per-world income contributions, transportation bottlenecks and prestige times. Decision frequency is explicit; a policy is not allowed free upgrades, instant cargo delivery or extra starting money.
 
-Art, styling, space motion, delivery effects and other agents' QA scripts are
-outside this progression pass. Existing browser fixtures that assume cash alone
-can buy a world need preparation seeded or ownership fixtures; hardcoded product
-levels should be read from the active catalog. The rendering code can optionally
-use `planetOffer()` for preparation labels as well as the existing price teaser.
+`docs/cosmic-economy-report.json` and `BALANCE_REPORT.md` contain measured candidate results and caveats. Compare policies and perform human playtesting before selecting final values. The earlier candidate exposed runaway milestone pricing and negligible late-frontier value; the current candidate includes milestone cost pressure, world values tied to unlock-cost growth and gradual frontier level requirements. Fastest expansion is not proof of the most satisfying play style.
+
+## Verification
+
+Unit/integration coverage includes exact catalog cardinality/order, single-industry ownership, actual three-mechanic purchases, bulk/MAX boundaries, milestone stacking, multiple independent ships, return-state blocking, conservation of quantity/value, old-stock price retention, research order, one-time quests, prestige/reset boundaries, historical migrations, duplicate IDs/corrupt totals, backup recovery, offline/live equivalence, map access and existing control bindings. A dedicated browser probe checks all thirty worlds, three controls, ship phases, pending art, and save round trips without touching a player save.
+
+## Return-to-industry tuning pass
+
+The third planet requires Watermelon on Verdara (Product Level 100), in addition to developing Golden Crust. Before the sixth planet, return to Verdara for Peach at level 300 as well as upgrading the recent meat industry. Later returns cycle through other founding worlds. The existing current-goal control names the required product and navigates back to that planet; no layout or artwork changes are involved.
+
+For example, with one ship per planet, Verdara at level 100 has about 68 times Hearthwyn's potential income at level 50. Hearthwyn at level 110 then earns about 2.46 times Verdara at 100. Upgrading Verdara to 200 returns the lead at about 36 times Hearthwyn 110, until Hearthwyn's level 210 upgrades overtake it again. Manufacturing values of already-stocked or in-flight goods never change.
+
+The next five planet prices are $1,200, $8,400, $58,800, $411,600 and $2,881,200. Existing ownership, levels, discoveries, ships and quest rewards remain saved; this is a balance change, with no schema reset or countdown buffs. `docs/cosmic-returns-report.json` records the new one-hour comparisons. The preceding `cosmic-economy-report.json` is a historical baseline.

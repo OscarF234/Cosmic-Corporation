@@ -1,4 +1,5 @@
-import { formatMoney } from '../game/ui/formatNumber.js';
+import { economyMoney as formatMoney } from './economyFormat.js';
+import {BOOSTS} from './boosts.js';
 
 export function formatIdleTime(seconds) {
     let remaining = Math.max(0, Math.floor(seconds));
@@ -51,6 +52,9 @@ export function showOfflineEarnings(report, document = globalThis.document) {
         element('p', 'panel-note', 'Your factories kept producing and shipping. These earnings have already been added to your funds.')
     );
     if (report.capped) content.append(element('p', 'panel-note', `Offline earnings cover the first ${formatIdleTime(report.seconds)} away (the offline limit).`));
+    if(report.delivered!==undefined)content.append(element('p','panel-note',`${report.delivered.toLocaleString('en-US',{maximumFractionDigits:1})} units delivered. Production and ship round trips used the same formulas as live play.`));
+    if(report.expiredBoosts?.length)content.append(element('p','panel-note',`Boosts finished while away: ${[...new Set(report.expiredBoosts)].map(type=>BOOSTS[type].name).join(', ')}.`));
+    if(report.clockAdjusted)content.append(element('p','panel-note','The device clock moved backwards. Progress was preserved; no extra offline time was credited.'));
     if (report.saved === false) content.append(element('p', 'panel-note', 'Browser saving failed. Export a backup from Settings before closing the game.'));
     const actions = element('div', 'data-actions'), next = element('button', 'buy-button', 'Continue');
     next.type = 'button';

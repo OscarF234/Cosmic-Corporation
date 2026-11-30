@@ -6,10 +6,9 @@ function availableOptions(simulation) {
         if(!planet.owned)continue;
         if(simulation.logisticsVisible(planetId)) {
             options.add(`${planetId}:cargo`);
-            if(planet.transport>=3||planet.engine>1)options.add(`${planetId}:engine`);
         }
         for(const [department,state] of Object.entries(planet.departments)) {
-            if(state.owned&&state.value>=25)options.add(`${planetId}:${department}:bulk`);
+            if(state.owned)options.add(`${planetId}:${department}:bulk`);
         }
     }
     return options;

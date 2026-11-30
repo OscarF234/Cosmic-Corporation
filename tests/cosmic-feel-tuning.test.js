@@ -1,3 +1,4 @@
+import {ownWorld} from './helpers/cosmic-fixtures.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {FEEL, UnlockTracker, UpgradeShakeMeter, particleLimit, feelPreferences, shakeCamera,motionReduced,strongerUnlock} from '../src/cosmic/feelTuning.js';
@@ -9,7 +10,7 @@ test('unlocks celebrate only new products, departments and planets, including af
     assert.equal(tracker.accept({kind:'product',department:'fruit',product:{id:'apple'}}),false);
     assert.equal(tracker.accept({kind:'planet',planetId:'venus'}),false);
     assert.equal(tracker.accept({kind:'department',planetId:'venus',department:'fruit'}),false);
-    const department={kind:'department',planetId:'venus',department:'bakery'};
+    const department={kind:'department',planetId:'aurora',department:'bakery'};
     assert.equal(tracker.accept(department),true);assert.equal(tracker.accept(department),false);
     const fruit={kind:'product',department:'fruit',product:{id:'banana'}};
     assert.equal(tracker.accept(fruit),true);assert.equal(tracker.accept(fruit),false);
@@ -17,7 +18,7 @@ test('unlocks celebrate only new products, departments and planets, including af
     assert.equal(tracker.accept(planet),true);assert.equal(tracker.accept(planet),false);
     assert.equal(tracker.accept({kind:'upgrade'}),true);
     assert.deepEqual(captureCosmicSave(s,1000),before,'Transient tracking never changes saves');
-    s.remember('fruit','banana');s.planets.mars.owned=true;s.planets.venus.departments.bakery.owned=true;
+    s.remember('fruit','banana');ownWorld(s,'mars');ownWorld(s,'aurora');
     const loaded=new CosmicSimulation();restoreCosmicSave(loaded,captureCosmicSave(s,1000));
     const restored=new UnlockTracker(loaded);
     assert.equal(restored.accept(fruit),false);assert.equal(restored.accept(planet),false);assert.equal(restored.accept(department),false);

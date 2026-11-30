@@ -1289,3 +1289,11 @@ strong {
     border-color: #709f9a;
     color: #bfdfd5;
 }
+
+/* Frame the product artwork, details and discovery progress as one dock unit. */
+.cosmic-app .planet-panel .dock-product {
+    border: 1px solid #416477;
+    background: #102638;
+    box-shadow: inset 0 1px 0 #b7ffe512;
+    padding: 10px 12px;
+}

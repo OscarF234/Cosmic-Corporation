@@ -1,11 +1,15 @@
 # Cosmic Corporation - semi-flat product art standard v2
 
-The user approved extending the six-item reference set to all 350 products in
-the original seven departments. This document keeps the reference style and
-pipeline; `product-art-progress-v2.json` records actual completion. At the latest
-checkpoint, 196 illustrations are integrated; the remaining 154 retain their
-existing artwork. Generation is currently blocked by the built-in tool's usage
-limit. See `product-art-resume-v2.json` for the reported reset time and next batch.
+The user approved extending the six-item reference set to every current
+department: 450 product entries across nine departments. Rainbow Slushie is
+shared by beverages and frozen goods, so this requires 449 unique illustrations.
+This document keeps the reference style and pipeline;
+`product-art-progress-v2.json` records actual completion. All 450 entries in the
+nine-department scope are complete, using 449 unique transparent PNGs. The final
+45 illustrations were generated, visually reviewed and integrated on November
+30, 2026. The resume checkpoint has no pending products in this scope.
+The user selected finishing these nine departments before the 21 newly added
+departments; those additional industries are outside this art pass.
 The built-in `image_gen` tool generates each transparent illustration separately.
 The new Apple is the shared visual style reference for subsequent calls.
 The user's two reference attachments were not visible in the current turn, so

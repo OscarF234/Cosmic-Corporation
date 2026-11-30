@@ -24,7 +24,7 @@ test('old earned/paid milestones are honored without spending money or replaying
         s.planets.venus.departments.fruit.mastery=alreadyPaid;
         const save=captureCosmicSave(s,10000),copy=new CosmicSimulation();restoreCosmicSave(copy,save,save.savedAt);
         assert.equal(copy.money,s.money);assert.equal(copy.planets.venus.departments.fruit.mastery,alreadyPaid);
-        assert.equal(copy.productMastery('venus','fruit'),1);
+        assert.equal(copy.productMastery('venus','fruit'),2);
         assert.equal(copy.product('venus','fruit').price,s.product('venus','fruit').price);
         assert.deepEqual(copy.drainEvents(),[]);assert.equal(copy.buyBreakthrough('venus','fruit'),false);
     }

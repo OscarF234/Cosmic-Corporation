@@ -2,12 +2,14 @@ import { departments as factoryDepartments } from "../game/data/departments.js";
 import { frostDepartment } from "../game/data/frost.js";
 import { toyDepartment } from "../game/data/toys.js";
 import { PROGRESSION, progressionCatalog, previousProgressionCatalog } from "./progression.js";
+import { newIndustries } from "./industryCatalogs.js";
+import { ECONOMY } from "./economyConfig.js";
 
 // Keep archived catalogs unchanged; only the active game uses the shorter curve.
 export const legacyDepartmentById = Object.fromEntries(factoryDepartments.map(d => [d.type, d]));
 export const previousDepartmentById = Object.fromEntries([...factoryDepartments, frostDepartment, toyDepartment].map(d => [d.type, { ...d, catalog: previousProgressionCatalog(d.catalog) }]));
-export const departments = [...factoryDepartments, frostDepartment, toyDepartment].map(d => ({
-    ...d, saleMultiplier: PROGRESSION.departmentValues[d.type], catalog: progressionCatalog(d.catalog)
+export const departments = [...factoryDepartments, frostDepartment, toyDepartment, ...newIndustries].map(d => ({
+    ...d, saleMultiplier: 1, catalog: progressionCatalog(d.catalog)
 }));
 
 export const departmentById = Object.fromEntries(departments.map((d => [ d.type, d ])));
@@ -15,9 +17,9 @@ export const departmentById = Object.fromEntries(departments.map((d => [ d.type,
 export const RULES = {
     startingCash: 25,
     tick: 1,
-    offlineSeconds: 8 * 3600,
-    maxSpeed: 100,
-    maxTransport: 100,
+    offlineSeconds: ECONOMY.offline.maximumSeconds,
+    maxSpeed: ECONOMY.maxEfficiency,
+    maxTransport: ECONOMY.maxFleet,
     maxEngine: 200
 };
 
@@ -42,7 +44,7 @@ export const systems = [ {
     research: "curvature"
 } ];
 
-export const planets = [ {
+export const legacyPlanets = [ {
     id: "venus",
     name: "Venus",
     title: "Cloud gardens & couture",
@@ -140,7 +142,42 @@ export const planets = [ {
     description: "Craftsmanship at the edge of the known corporate universe."
 } ];
 
-export const planetById = Object.fromEntries(planets.map((p => [ p.id, p ])));
+// IDs remain stable save keys; display names and industry identity are configurable.
+export const industryWorlds = [
+    { id: 'venus', name: 'Verdara', department: 'fruit', template: 0 },
+    { id: 'aurora', name: 'Hearthwyn', department: 'bakery', template: 3 },
+    { id: 'cinder', name: 'Silkora', department: 'clothing', template: 4 },
+    { id: 'mars', name: 'Emberfall', department: 'meat', template: 1 },
+    { id: 'solara', name: 'Stridion', department: 'footwear', template: 3 },
+    { id: 'elysium', name: 'Crispora', department: 'snack', template: 5 },
+    { id: 'europa', name: 'Siporia', department: 'beverage', template: 2 },
+    { id: 'glacia', name: 'Glacielle', department: 'frost', template: 2 },
+    { id: 'ludara', name: 'Ludara', department: 'toy', template: 3 },
+    ...newIndustries.map((department,index) => ({ id: department.type, name: department.planet, department: department.type, template: index % 6 }))
+];
+
+for (const [id,name] of [
+    ['lyrion','Lyrion Vale'],['viridian','Viridian Reach'],['hearth','Hearthlight'],
+    ['nexus','Nexus Expanse'],['auric','Auric Crown'],['wayfarer','Wayfarer Fields'],
+    ['arcana','Arcana Drift'],['infinity','Infinity Verge']
+]) systems.push({id,name,subtitle:'DEEP SPACE / EARTH UPLINK',research:'curvature'});
+
+export const planets = industryWorlds.map((world, index) => ({
+    ...legacyPlanets[world.template], ...world,
+    order: index, system: world.system ?? systems[Math.floor(index / ECONOMY.expansion.worldsPerSystem)].id,
+    title: departmentById[world.department].name,
+    description: `${world.name} specializes in ${departmentById[world.department].name}.`,
+    departments: [world.department],
+    cost: world.cost ?? ECONOMY.earlyGame.unlockCosts[world.id] ?? (index === 0 ? 0 : index===1?ECONOMY.expansion.firstPlanetCost:Math.round(ECONOMY.expansion.baseCost * ECONOMY.expansion.costGrowth ** (index - 1)
+        * ECONOMY.expansion.systemCostGrowth ** Math.floor(index/ECONOMY.expansion.worldsPerSystem))),
+    factor: world.factor ?? ECONOMY.expansion.valueGrowth ** index,
+    milestoneOffset: world.milestoneOffset ?? ECONOMY.milestoneOffsets[index % ECONOMY.milestoneOffsets.length],
+    // The orbit's distance from Earth determines both legs of the freight route.
+    routeDistance: 220 + index * 185
+}));
+
+export const planetById = Object.fromEntries(planets.map(p => [p.id, p]));
+export const homePlanetByDepartment = Object.fromEntries(planets.map(p => [p.department, p]));
 
 const researchOrder = ['production', 'capacity', 'charter', 'drives', 'catalog', 'materials', 'infrastructure', 'curvature', 'commerce', 'exotic'];
 
@@ -232,7 +269,7 @@ export const research = [ {
     effects: {
         speed: 1.5
     },
-    description: "Open Asterion Reach and three new worlds. Keep your entire corporation."
+    description: "Open the interstellar systems and their specialized industries. Keep your entire corporation."
 }, {
     id: "commerce",
     name: "Interstellar Commerce",

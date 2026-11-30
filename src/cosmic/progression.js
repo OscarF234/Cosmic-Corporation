@@ -1,12 +1,14 @@
-// Active-game tuning only. Historical curves stay available for save migration.
+import { ECONOMY } from "./economyConfig.js";
+// Catalog helpers and historical compatibility. Active simulation tuning lives
+// in ECONOMY; older cost/engine fields below are retained for archived tooling.
 export const PROGRESSION = Object.freeze({
-    openingLevels: Object.freeze([1, 10, 25, 50, 75, 100, 150, 200, 250, 300]),
-    middleGap: 75,
-    advancedGap: 100,
-    cosmicGap: 150,
-    baseValue: .75,
-    valuePerLevel: .035,
-    productGrowth: 1.7,
+    openingLevels: ECONOMY.discoveries.openingLevels,
+    middleGap: ECONOMY.discoveries.middleGap,
+    advancedGap: ECONOMY.discoveries.advancedGap,
+    cosmicGap: ECONOMY.discoveries.cosmicGap,
+    baseValue: ECONOMY.level.baseValue,
+    valuePerLevel: ECONOMY.level.valuePerLevel,
+    productGrowth: ECONOMY.level.productGrowth,
     valueCostFloor: 3,
     valueUpgradeCostScale: .5,
     valueCostPressure: 1.5,
@@ -33,11 +35,7 @@ export const PROGRESSION = Object.freeze({
         europa: Object.freeze({ frost: 3600, toy: 12000 })
     }),
     worldCosts: Object.freeze({ venus: 0, mars: 12000, europa: 100000, aurora: 2.5e7, cinder: 2.5e8, elysium: 2.5e9 }),
-    researchCosts: Object.freeze({
-        production: 150, capacity: 250, drives: 1500, charter: 500,
-        materials: 2e4, catalog: 1e4, infrastructure: 5e5,
-        curvature: 1e7, commerce: 2e10, exotic: 5e5
-    }),
+    researchCosts: ECONOMY.researchCosts,
     prestigeMinEarned: 1e11,
     prestigeRewardUnit: 1e10,
     maxChartersPerPrestige: 25
@@ -52,7 +50,29 @@ export function discoveryLevel(index) {
 }
 
 export function progressionCatalog(catalog) {
-    return catalog.map((product, index) => ({ ...product, unlockLevel: discoveryLevel(index), multiplier: PROGRESSION.productGrowth ** index }));
+    let profitStack=1;
+    return catalog.map((product, index) => {
+        const profitMultiplier=index===0?1:product.profitMultiplier??ECONOMY.discoveryProfit.factor;
+        if(!Number.isFinite(profitMultiplier)||profitMultiplier<1)throw new Error('Discovery profit multipliers must be finite and at least one.');
+        profitStack*=profitMultiplier;
+        if(!Number.isFinite(profitStack))throw new Error('Discovery profit data exceeds numeric representation.');
+        return {...product,unlockLevel:discoveryLevel(index),multiplier:discoveryValueMultiplier(index),
+            discoveryFactor:discoveryValueFactor(index),profitMultiplier,discoveryProfitMultiplier:profitStack};
+    });
+}
+
+// Each discovery multiplies the value of that industry's new output. Later
+// discoveries have larger jumps; no countdown or decay changes manufactured goods.
+export function discoveryValueFactor(index) {
+    if (index <= 0) return 1;
+    const tuning=ECONOMY.discoveryValue;
+    return tuning.firstFactor+(index-1)*tuning.factorStep;
+}
+
+export function discoveryValueMultiplier(index) {
+    let multiplier=1;
+    for(let tier=1;tier<=index;tier++)multiplier*=discoveryValueFactor(tier);
+    return multiplier;
 }
 
 export function previousDiscoveryLevel(index) {
@@ -66,9 +86,10 @@ export function previousDiscoveryLevel(index) {
 export const previousProgressionCatalog = catalog => catalog.map((p, i) => ({ ...p, unlockLevel: previousDiscoveryLevel(i) }));
 
 export function unitValueAtLevel(level, catalog) {
-    const safe = Math.max(1, Math.min(catalog.at(-1).unlockLevel, Math.floor(level)));
+    const safe = Math.max(1, Math.min(ECONOMY.maxProductLevel, Math.floor(level)));
     const index = catalog.findLastIndex(p => p.unlockLevel <= safe);
-    return { ...catalog[index], price: (PROGRESSION.baseValue + Math.max(0, safe - 1 - index) * PROGRESSION.valuePerLevel) * catalog[index].multiplier };
+    const baseUnitValue=PROGRESSION.baseValue+Math.max(0,safe-1-index)*PROGRESSION.valuePerLevel;
+    return {...catalog[index],baseUnitValue,price:baseUnitValue*catalog[index].multiplier};
 }
 
 export function valueCostPressure(level, catalog) {

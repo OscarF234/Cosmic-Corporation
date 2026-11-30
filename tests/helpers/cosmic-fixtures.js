@@ -7,6 +7,7 @@ export function ownWorld(simulation, id) {
     if (!simulation.planets[id].owned) {
         simulation.planets[id] = freshPlanet(planetById[id], true);
         simulation.planets[id].nextDispatch = simulation.elapsed + 4;
+        simulation.ensureShips(id);
         const first = planetById[id].departments[0];
         simulation.remember(first, simulation.product(id, first).id);
     }

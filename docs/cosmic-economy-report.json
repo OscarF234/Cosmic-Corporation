@@ -1,0 +1,1966 @@
+{
+  "date": "2026-11-29",
+  "candidate": "progression-4 / layout-3",
+  "notes": [
+    "Actual game formulas and deterministic shipping; no free starting money or speedups.",
+    "Policies periodically develop expansion prerequisites; remaining decisions use strategy preferences.",
+    "Automatic prestige is enabled in two-hour comparisons, so ending world counts are not peak reach.",
+    "These measurements diagnose candidate tuning; they do not replace human playtesting."
+  ],
+  "comparisons": [
+    {
+      "strategy": "newest",
+      "minutes": 120,
+      "decisionSeconds": 10,
+      "purchases": 720,
+      "peakWorlds": 10,
+      "lifetimeProducts": 70,
+      "firstExpansionSeconds": 170,
+      "firstInterstellarSeconds": 740,
+      "firstFleetSeconds": 520,
+      "firstPrestigeSeconds": 1690,
+      "prestiges": [
+        {
+          "second": 1690,
+          "reward": 8
+        },
+        {
+          "second": 2470,
+          "reward": 3
+        },
+        {
+          "second": 3090,
+          "reward": 3
+        },
+        {
+          "second": 3690,
+          "reward": 3
+        },
+        {
+          "second": 4280,
+          "reward": 3
+        },
+        {
+          "second": 4850,
+          "reward": 3
+        },
+        {
+          "second": 5410,
+          "reward": 3
+        },
+        {
+          "second": 5970,
+          "reward": 3
+        },
+        {
+          "second": 6530,
+          "reward": 3
+        },
+        {
+          "second": 7070,
+          "reward": 3
+        }
+      ],
+      "cadence": {
+        "longestPurchaseGap": 20,
+        "purchaseGapP90": 10,
+        "discoveryGapP90": 50
+      },
+      "lastSnapshot": {
+        "minute": 120,
+        "worlds": 2,
+        "discoveries": 70,
+        "income": 3168.210334993037,
+        "olderIncomeShare": 0.5530652841704241,
+        "bottleneckedWorlds": 0,
+        "quests": 44,
+        "galaxy": 10
+      },
+      "expansion": [
+        {
+          "second": 170,
+          "planet": "aurora"
+        },
+        {
+          "second": 260,
+          "planet": "cinder"
+        },
+        {
+          "second": 740,
+          "planet": "mars"
+        },
+        {
+          "second": 760,
+          "planet": "solara"
+        },
+        {
+          "second": 790,
+          "planet": "elysium"
+        },
+        {
+          "second": 960,
+          "planet": "europa"
+        },
+        {
+          "second": 980,
+          "planet": "glacia"
+        },
+        {
+          "second": 1010,
+          "planet": "ludara"
+        },
+        {
+          "second": 1200,
+          "planet": "vegetable"
+        },
+        {
+          "second": 1260,
+          "planet": "plant"
+        },
+        {
+          "second": 1470,
+          "planet": "cosmetic"
+        },
+        {
+          "second": 1770,
+          "planet": "aurora"
+        },
+        {
+          "second": 1850,
+          "planet": "cinder"
+        },
+        {
+          "second": 1950,
+          "planet": "mars"
+        },
+        {
+          "second": 1970,
+          "planet": "solara"
+        },
+        {
+          "second": 2100,
+          "planet": "elysium"
+        },
+        {
+          "second": 2250,
+          "planet": "europa"
+        },
+        {
+          "second": 2270,
+          "planet": "glacia"
+        },
+        {
+          "second": 2300,
+          "planet": "ludara"
+        },
+        {
+          "second": 2550,
+          "planet": "aurora"
+        },
+        {
+          "second": 2630,
+          "planet": "cinder"
+        },
+        {
+          "second": 2730,
+          "planet": "mars"
+        },
+        {
+          "second": 2750,
+          "planet": "solara"
+        },
+        {
+          "second": 2780,
+          "planet": "elysium"
+        },
+        {
+          "second": 2900,
+          "planet": "europa"
+        },
+        {
+          "second": 2920,
+          "planet": "glacia"
+        },
+        {
+          "second": 2950,
+          "planet": "ludara"
+        },
+        {
+          "second": 3180,
+          "planet": "aurora"
+        },
+        {
+          "second": 3260,
+          "planet": "cinder"
+        },
+        {
+          "second": 3360,
+          "planet": "mars"
+        },
+        {
+          "second": 3380,
+          "planet": "solara"
+        },
+        {
+          "second": 3410,
+          "planet": "elysium"
+        },
+        {
+          "second": 3530,
+          "planet": "europa"
+        },
+        {
+          "second": 3550,
+          "planet": "glacia"
+        },
+        {
+          "second": 3580,
+          "planet": "ludara"
+        },
+        {
+          "second": 3780,
+          "planet": "aurora"
+        },
+        {
+          "second": 3860,
+          "planet": "cinder"
+        },
+        {
+          "second": 3960,
+          "planet": "mars"
+        },
+        {
+          "second": 3980,
+          "planet": "solara"
+        },
+        {
+          "second": 4010,
+          "planet": "elysium"
+        },
+        {
+          "second": 4130,
+          "planet": "europa"
+        },
+        {
+          "second": 4150,
+          "planet": "glacia"
+        },
+        {
+          "second": 4180,
+          "planet": "ludara"
+        },
+        {
+          "second": 4350,
+          "planet": "aurora"
+        },
+        {
+          "second": 4430,
+          "planet": "cinder"
+        },
+        {
+          "second": 4530,
+          "planet": "mars"
+        },
+        {
+          "second": 4550,
+          "planet": "solara"
+        },
+        {
+          "second": 4580,
+          "planet": "elysium"
+        },
+        {
+          "second": 4700,
+          "planet": "europa"
+        },
+        {
+          "second": 4720,
+          "planet": "glacia"
+        },
+        {
+          "second": 4750,
+          "planet": "ludara"
+        },
+        {
+          "second": 4920,
+          "planet": "aurora"
+        },
+        {
+          "second": 5000,
+          "planet": "cinder"
+        },
+        {
+          "second": 5100,
+          "planet": "mars"
+        },
+        {
+          "second": 5120,
+          "planet": "solara"
+        },
+        {
+          "second": 5150,
+          "planet": "elysium"
+        },
+        {
+          "second": 5270,
+          "planet": "europa"
+        },
+        {
+          "second": 5290,
+          "planet": "glacia"
+        },
+        {
+          "second": 5320,
+          "planet": "ludara"
+        },
+        {
+          "second": 5490,
+          "planet": "aurora"
+        },
+        {
+          "second": 5570,
+          "planet": "cinder"
+        },
+        {
+          "second": 5670,
+          "planet": "mars"
+        },
+        {
+          "second": 5690,
+          "planet": "solara"
+        },
+        {
+          "second": 5720,
+          "planet": "elysium"
+        },
+        {
+          "second": 5840,
+          "planet": "europa"
+        },
+        {
+          "second": 5860,
+          "planet": "glacia"
+        },
+        {
+          "second": 5890,
+          "planet": "ludara"
+        },
+        {
+          "second": 6060,
+          "planet": "aurora"
+        },
+        {
+          "second": 6140,
+          "planet": "cinder"
+        },
+        {
+          "second": 6240,
+          "planet": "mars"
+        },
+        {
+          "second": 6260,
+          "planet": "solara"
+        },
+        {
+          "second": 6290,
+          "planet": "elysium"
+        },
+        {
+          "second": 6410,
+          "planet": "europa"
+        },
+        {
+          "second": 6430,
+          "planet": "glacia"
+        },
+        {
+          "second": 6460,
+          "planet": "ludara"
+        },
+        {
+          "second": 6600,
+          "planet": "aurora"
+        },
+        {
+          "second": 6680,
+          "planet": "cinder"
+        },
+        {
+          "second": 6780,
+          "planet": "mars"
+        },
+        {
+          "second": 6800,
+          "planet": "solara"
+        },
+        {
+          "second": 6830,
+          "planet": "elysium"
+        },
+        {
+          "second": 6950,
+          "planet": "europa"
+        },
+        {
+          "second": 6970,
+          "planet": "glacia"
+        },
+        {
+          "second": 7000,
+          "planet": "ludara"
+        },
+        {
+          "second": 7140,
+          "planet": "aurora"
+        }
+      ],
+      "warnings": [
+        "More than five purchase decisions/minute: check for upgrade spam."
+      ]
+    },
+    {
+      "strategy": "milestones",
+      "minutes": 120,
+      "decisionSeconds": 10,
+      "purchases": 721,
+      "peakWorlds": 11,
+      "lifetimeProducts": 81,
+      "firstExpansionSeconds": 180,
+      "firstInterstellarSeconds": 950,
+      "firstFleetSeconds": 4170,
+      "firstPrestigeSeconds": 2740,
+      "prestiges": [
+        {
+          "second": 2740,
+          "reward": 8
+        },
+        {
+          "second": 4480,
+          "reward": 3
+        },
+        {
+          "second": 6130,
+          "reward": 3
+        }
+      ],
+      "cadence": {
+        "longestPurchaseGap": 10,
+        "purchaseGapP90": 10,
+        "discoveryGapP90": 60
+      },
+      "lastSnapshot": {
+        "minute": 120,
+        "worlds": 6,
+        "discoveries": 81,
+        "income": 3146975.2887291065,
+        "olderIncomeShare": 0.7226646725045376,
+        "bottleneckedWorlds": 1,
+        "quests": 41,
+        "galaxy": 3
+      },
+      "expansion": [
+        {
+          "second": 180,
+          "planet": "aurora"
+        },
+        {
+          "second": 370,
+          "planet": "cinder"
+        },
+        {
+          "second": 950,
+          "planet": "mars"
+        },
+        {
+          "second": 1050,
+          "planet": "solara"
+        },
+        {
+          "second": 1250,
+          "planet": "elysium"
+        },
+        {
+          "second": 1470,
+          "planet": "europa"
+        },
+        {
+          "second": 1680,
+          "planet": "glacia"
+        },
+        {
+          "second": 1810,
+          "planet": "ludara"
+        },
+        {
+          "second": 2070,
+          "planet": "vegetable"
+        },
+        {
+          "second": 2280,
+          "planet": "plant"
+        },
+        {
+          "second": 2490,
+          "planet": "cosmetic"
+        },
+        {
+          "second": 2820,
+          "planet": "aurora"
+        },
+        {
+          "second": 2970,
+          "planet": "cinder"
+        },
+        {
+          "second": 3240,
+          "planet": "mars"
+        },
+        {
+          "second": 3360,
+          "planet": "solara"
+        },
+        {
+          "second": 3530,
+          "planet": "elysium"
+        },
+        {
+          "second": 3840,
+          "planet": "europa"
+        },
+        {
+          "second": 4080,
+          "planet": "glacia"
+        },
+        {
+          "second": 4270,
+          "planet": "ludara"
+        },
+        {
+          "second": 4560,
+          "planet": "aurora"
+        },
+        {
+          "second": 4710,
+          "planet": "cinder"
+        },
+        {
+          "second": 4950,
+          "planet": "mars"
+        },
+        {
+          "second": 5070,
+          "planet": "solara"
+        },
+        {
+          "second": 5270,
+          "planet": "elysium"
+        },
+        {
+          "second": 5580,
+          "planet": "europa"
+        },
+        {
+          "second": 5790,
+          "planet": "glacia"
+        },
+        {
+          "second": 5980,
+          "planet": "ludara"
+        },
+        {
+          "second": 6210,
+          "planet": "aurora"
+        },
+        {
+          "second": 6360,
+          "planet": "cinder"
+        },
+        {
+          "second": 6600,
+          "planet": "mars"
+        },
+        {
+          "second": 6720,
+          "planet": "solara"
+        },
+        {
+          "second": 6920,
+          "planet": "elysium"
+        }
+      ],
+      "warnings": [
+        "More than five purchase decisions/minute: check for upgrade spam."
+      ]
+    },
+    {
+      "strategy": "levels",
+      "minutes": 120,
+      "decisionSeconds": 10,
+      "purchases": 719,
+      "peakWorlds": 12,
+      "lifetimeProducts": 86,
+      "firstExpansionSeconds": 170,
+      "firstInterstellarSeconds": 960,
+      "firstFleetSeconds": 920,
+      "firstPrestigeSeconds": 2000,
+      "prestiges": [
+        {
+          "second": 2000,
+          "reward": 8
+        },
+        {
+          "second": 3770,
+          "reward": 3
+        },
+        {
+          "second": 5170,
+          "reward": 3
+        },
+        {
+          "second": 6530,
+          "reward": 3
+        }
+      ],
+      "cadence": {
+        "longestPurchaseGap": 20,
+        "purchaseGapP90": 10,
+        "discoveryGapP90": 60
+      },
+      "lastSnapshot": {
+        "minute": 120,
+        "worlds": 6,
+        "discoveries": 86,
+        "income": 2543513.8645697082,
+        "olderIncomeShare": 0.9227527886173613,
+        "bottleneckedWorlds": 1,
+        "quests": 43,
+        "galaxy": 4
+      },
+      "expansion": [
+        {
+          "second": 170,
+          "planet": "aurora"
+        },
+        {
+          "second": 360,
+          "planet": "cinder"
+        },
+        {
+          "second": 960,
+          "planet": "mars"
+        },
+        {
+          "second": 980,
+          "planet": "solara"
+        },
+        {
+          "second": 1010,
+          "planet": "elysium"
+        },
+        {
+          "second": 1130,
+          "planet": "europa"
+        },
+        {
+          "second": 1150,
+          "planet": "glacia"
+        },
+        {
+          "second": 1370,
+          "planet": "ludara"
+        },
+        {
+          "second": 1620,
+          "planet": "vegetable"
+        },
+        {
+          "second": 1670,
+          "planet": "plant"
+        },
+        {
+          "second": 1740,
+          "planet": "cosmetic"
+        },
+        {
+          "second": 2070,
+          "planet": "aurora"
+        },
+        {
+          "second": 2220,
+          "planet": "cinder"
+        },
+        {
+          "second": 2470,
+          "planet": "mars"
+        },
+        {
+          "second": 2580,
+          "planet": "solara"
+        },
+        {
+          "second": 2790,
+          "planet": "elysium"
+        },
+        {
+          "second": 3090,
+          "planet": "europa"
+        },
+        {
+          "second": 3360,
+          "planet": "glacia"
+        },
+        {
+          "second": 3590,
+          "planet": "ludara"
+        },
+        {
+          "second": 3840,
+          "planet": "aurora"
+        },
+        {
+          "second": 3990,
+          "planet": "cinder"
+        },
+        {
+          "second": 4230,
+          "planet": "mars"
+        },
+        {
+          "second": 4250,
+          "planet": "solara"
+        },
+        {
+          "second": 4280,
+          "planet": "elysium"
+        },
+        {
+          "second": 4560,
+          "planet": "europa"
+        },
+        {
+          "second": 4860,
+          "planet": "glacia"
+        },
+        {
+          "second": 5030,
+          "planet": "ludara"
+        },
+        {
+          "second": 5250,
+          "planet": "aurora"
+        },
+        {
+          "second": 5400,
+          "planet": "cinder"
+        },
+        {
+          "second": 5610,
+          "planet": "mars"
+        },
+        {
+          "second": 5630,
+          "planet": "solara"
+        },
+        {
+          "second": 5660,
+          "planet": "elysium"
+        },
+        {
+          "second": 5940,
+          "planet": "europa"
+        },
+        {
+          "second": 6240,
+          "planet": "glacia"
+        },
+        {
+          "second": 6410,
+          "planet": "ludara"
+        },
+        {
+          "second": 6600,
+          "planet": "aurora"
+        },
+        {
+          "second": 6750,
+          "planet": "cinder"
+        },
+        {
+          "second": 6990,
+          "planet": "mars"
+        },
+        {
+          "second": 7010,
+          "planet": "solara"
+        },
+        {
+          "second": 7040,
+          "planet": "elysium"
+        }
+      ],
+      "warnings": [
+        "More than five purchase decisions/minute: check for upgrade spam."
+      ]
+    },
+    {
+      "strategy": "efficiency",
+      "minutes": 120,
+      "decisionSeconds": 10,
+      "purchases": 720,
+      "peakWorlds": 11,
+      "lifetimeProducts": 78,
+      "firstExpansionSeconds": 180,
+      "firstInterstellarSeconds": 1250,
+      "firstFleetSeconds": 1130,
+      "firstPrestigeSeconds": 3260,
+      "prestiges": [
+        {
+          "second": 3260,
+          "reward": 8
+        },
+        {
+          "second": 5170,
+          "reward": 3
+        },
+        {
+          "second": 7000,
+          "reward": 3
+        }
+      ],
+      "cadence": {
+        "longestPurchaseGap": 20,
+        "purchaseGapP90": 10,
+        "discoveryGapP90": 90
+      },
+      "lastSnapshot": {
+        "minute": 120,
+        "worlds": 2,
+        "discoveries": 78,
+        "income": 3159.0502639560477,
+        "olderIncomeShare": 0.8017288248522136,
+        "bottleneckedWorlds": 0,
+        "quests": 45,
+        "galaxy": 3
+      },
+      "expansion": [
+        {
+          "second": 180,
+          "planet": "aurora"
+        },
+        {
+          "second": 360,
+          "planet": "cinder"
+        },
+        {
+          "second": 1250,
+          "planet": "mars"
+        },
+        {
+          "second": 1270,
+          "planet": "solara"
+        },
+        {
+          "second": 1470,
+          "planet": "elysium"
+        },
+        {
+          "second": 1760,
+          "planet": "europa"
+        },
+        {
+          "second": 2040,
+          "planet": "glacia"
+        },
+        {
+          "second": 2290,
+          "planet": "ludara"
+        },
+        {
+          "second": 2580,
+          "planet": "vegetable"
+        },
+        {
+          "second": 2850,
+          "planet": "plant"
+        },
+        {
+          "second": 3090,
+          "planet": "cosmetic"
+        },
+        {
+          "second": 3330,
+          "planet": "aurora"
+        },
+        {
+          "second": 3480,
+          "planet": "cinder"
+        },
+        {
+          "second": 3750,
+          "planet": "mars"
+        },
+        {
+          "second": 3960,
+          "planet": "solara"
+        },
+        {
+          "second": 4200,
+          "planet": "elysium"
+        },
+        {
+          "second": 4500,
+          "planet": "europa"
+        },
+        {
+          "second": 4770,
+          "planet": "glacia"
+        },
+        {
+          "second": 5070,
+          "planet": "ludara"
+        },
+        {
+          "second": 5250,
+          "planet": "aurora"
+        },
+        {
+          "second": 5400,
+          "planet": "cinder"
+        },
+        {
+          "second": 5640,
+          "planet": "mars"
+        },
+        {
+          "second": 5850,
+          "planet": "solara"
+        },
+        {
+          "second": 6090,
+          "planet": "elysium"
+        },
+        {
+          "second": 6390,
+          "planet": "europa"
+        },
+        {
+          "second": 6660,
+          "planet": "glacia"
+        },
+        {
+          "second": 6960,
+          "planet": "ludara"
+        },
+        {
+          "second": 7080,
+          "planet": "aurora"
+        }
+      ],
+      "warnings": [
+        "More than five purchase decisions/minute: check for upgrade spam."
+      ]
+    },
+    {
+      "strategy": "fleet",
+      "minutes": 120,
+      "decisionSeconds": 10,
+      "purchases": 720,
+      "peakWorlds": 10,
+      "lifetimeProducts": 76,
+      "firstExpansionSeconds": 170,
+      "firstInterstellarSeconds": 1160,
+      "firstFleetSeconds": 460,
+      "firstPrestigeSeconds": 2830,
+      "prestiges": [
+        {
+          "second": 2830,
+          "reward": 8
+        },
+        {
+          "second": 4400,
+          "reward": 3
+        },
+        {
+          "second": 6040,
+          "reward": 3
+        }
+      ],
+      "cadence": {
+        "longestPurchaseGap": 20,
+        "purchaseGapP90": 10,
+        "discoveryGapP90": 80
+      },
+      "lastSnapshot": {
+        "minute": 120,
+        "worlds": 7,
+        "discoveries": 76,
+        "income": 5931772.557212557,
+        "olderIncomeShare": 0.9578932901069966,
+        "bottleneckedWorlds": 1,
+        "quests": 49,
+        "galaxy": 3
+      },
+      "expansion": [
+        {
+          "second": 170,
+          "planet": "aurora"
+        },
+        {
+          "second": 360,
+          "planet": "cinder"
+        },
+        {
+          "second": 1160,
+          "planet": "mars"
+        },
+        {
+          "second": 1190,
+          "planet": "solara"
+        },
+        {
+          "second": 1360,
+          "planet": "elysium"
+        },
+        {
+          "second": 1590,
+          "planet": "europa"
+        },
+        {
+          "second": 1610,
+          "planet": "glacia"
+        },
+        {
+          "second": 1900,
+          "planet": "ludara"
+        },
+        {
+          "second": 2220,
+          "planet": "vegetable"
+        },
+        {
+          "second": 2460,
+          "planet": "plant"
+        },
+        {
+          "second": 2670,
+          "planet": "cosmetic"
+        },
+        {
+          "second": 2910,
+          "planet": "aurora"
+        },
+        {
+          "second": 3060,
+          "planet": "cinder"
+        },
+        {
+          "second": 3320,
+          "planet": "mars"
+        },
+        {
+          "second": 3340,
+          "planet": "solara"
+        },
+        {
+          "second": 3520,
+          "planet": "elysium"
+        },
+        {
+          "second": 3810,
+          "planet": "europa"
+        },
+        {
+          "second": 4020,
+          "planet": "glacia"
+        },
+        {
+          "second": 4300,
+          "planet": "ludara"
+        },
+        {
+          "second": 4470,
+          "planet": "aurora"
+        },
+        {
+          "second": 4620,
+          "planet": "cinder"
+        },
+        {
+          "second": 4860,
+          "planet": "mars"
+        },
+        {
+          "second": 4880,
+          "planet": "solara"
+        },
+        {
+          "second": 5120,
+          "planet": "elysium"
+        },
+        {
+          "second": 5430,
+          "planet": "europa"
+        },
+        {
+          "second": 5730,
+          "planet": "glacia"
+        },
+        {
+          "second": 6030,
+          "planet": "ludara"
+        },
+        {
+          "second": 6120,
+          "planet": "aurora"
+        },
+        {
+          "second": 6270,
+          "planet": "cinder"
+        },
+        {
+          "second": 6510,
+          "planet": "mars"
+        },
+        {
+          "second": 6530,
+          "planet": "solara"
+        },
+        {
+          "second": 6770,
+          "planet": "elysium"
+        },
+        {
+          "second": 7080,
+          "planet": "europa"
+        }
+      ],
+      "warnings": [
+        "More than five purchase decisions/minute: check for upgrade spam."
+      ]
+    },
+    {
+      "strategy": "balanced",
+      "minutes": 120,
+      "decisionSeconds": 10,
+      "purchases": 720,
+      "peakWorlds": 9,
+      "lifetimeProducts": 79,
+      "firstExpansionSeconds": 170,
+      "firstInterstellarSeconds": 1140,
+      "firstFleetSeconds": 1000,
+      "firstPrestigeSeconds": 2990,
+      "prestiges": [
+        {
+          "second": 2990,
+          "reward": 8
+        },
+        {
+          "second": 4660,
+          "reward": 3
+        },
+        {
+          "second": 6250,
+          "reward": 3
+        }
+      ],
+      "cadence": {
+        "longestPurchaseGap": 20,
+        "purchaseGapP90": 10,
+        "discoveryGapP90": 70
+      },
+      "lastSnapshot": {
+        "minute": 120,
+        "worlds": 6,
+        "discoveries": 79,
+        "income": 1556969.601009883,
+        "olderIncomeShare": 0.7656623938222632,
+        "bottleneckedWorlds": 1,
+        "quests": 47,
+        "galaxy": 3
+      },
+      "expansion": [
+        {
+          "second": 170,
+          "planet": "aurora"
+        },
+        {
+          "second": 360,
+          "planet": "cinder"
+        },
+        {
+          "second": 1140,
+          "planet": "mars"
+        },
+        {
+          "second": 1290,
+          "planet": "solara"
+        },
+        {
+          "second": 1520,
+          "planet": "elysium"
+        },
+        {
+          "second": 1800,
+          "planet": "europa"
+        },
+        {
+          "second": 1980,
+          "planet": "glacia"
+        },
+        {
+          "second": 2150,
+          "planet": "ludara"
+        },
+        {
+          "second": 2430,
+          "planet": "vegetable"
+        },
+        {
+          "second": 2520,
+          "planet": "plant"
+        },
+        {
+          "second": 2790,
+          "planet": "cosmetic"
+        },
+        {
+          "second": 3060,
+          "planet": "aurora"
+        },
+        {
+          "second": 3210,
+          "planet": "cinder"
+        },
+        {
+          "second": 3450,
+          "planet": "mars"
+        },
+        {
+          "second": 3470,
+          "planet": "solara"
+        },
+        {
+          "second": 3710,
+          "planet": "elysium"
+        },
+        {
+          "second": 4020,
+          "planet": "europa"
+        },
+        {
+          "second": 4260,
+          "planet": "glacia"
+        },
+        {
+          "second": 4560,
+          "planet": "ludara"
+        },
+        {
+          "second": 4740,
+          "planet": "aurora"
+        },
+        {
+          "second": 4890,
+          "planet": "cinder"
+        },
+        {
+          "second": 5130,
+          "planet": "mars"
+        },
+        {
+          "second": 5150,
+          "planet": "solara"
+        },
+        {
+          "second": 5390,
+          "planet": "elysium"
+        },
+        {
+          "second": 5700,
+          "planet": "europa"
+        },
+        {
+          "second": 5910,
+          "planet": "glacia"
+        },
+        {
+          "second": 6210,
+          "planet": "ludara"
+        },
+        {
+          "second": 6330,
+          "planet": "aurora"
+        },
+        {
+          "second": 6480,
+          "planet": "cinder"
+        },
+        {
+          "second": 6720,
+          "planet": "mars"
+        },
+        {
+          "second": 6740,
+          "planet": "solara"
+        },
+        {
+          "second": 6980,
+          "planet": "elysium"
+        }
+      ],
+      "warnings": [
+        "More than five purchase decisions/minute: check for upgrade spam."
+      ]
+    },
+    {
+      "strategy": "newest",
+      "minutes": 120,
+      "decisionSeconds": 30,
+      "purchases": 241,
+      "peakWorlds": 11,
+      "lifetimeProducts": 64,
+      "firstExpansionSeconds": 360,
+      "firstInterstellarSeconds": 1560,
+      "firstFleetSeconds": 4050,
+      "firstPrestigeSeconds": 4230,
+      "prestiges": [
+        {
+          "second": 4230,
+          "reward": 8
+        },
+        {
+          "second": 6240,
+          "reward": 3
+        }
+      ],
+      "cadence": {
+        "longestPurchaseGap": 30,
+        "purchaseGapP90": 30,
+        "discoveryGapP90": 150
+      },
+      "lastSnapshot": {
+        "minute": 120,
+        "worlds": 6,
+        "discoveries": 64,
+        "income": 1444824.8917383472,
+        "olderIncomeShare": 0.9899055015379568,
+        "bottleneckedWorlds": 0,
+        "quests": 37,
+        "galaxy": 2
+      },
+      "expansion": [
+        {
+          "second": 360,
+          "planet": "aurora"
+        },
+        {
+          "second": 600,
+          "planet": "cinder"
+        },
+        {
+          "second": 1560,
+          "planet": "mars"
+        },
+        {
+          "second": 1890,
+          "planet": "solara"
+        },
+        {
+          "second": 2250,
+          "planet": "elysium"
+        },
+        {
+          "second": 2700,
+          "planet": "europa"
+        },
+        {
+          "second": 2760,
+          "planet": "glacia"
+        },
+        {
+          "second": 2850,
+          "planet": "ludara"
+        },
+        {
+          "second": 3420,
+          "planet": "vegetable"
+        },
+        {
+          "second": 3600,
+          "planet": "plant"
+        },
+        {
+          "second": 4500,
+          "planet": "aurora"
+        },
+        {
+          "second": 4740,
+          "planet": "cinder"
+        },
+        {
+          "second": 5040,
+          "planet": "mars"
+        },
+        {
+          "second": 5100,
+          "planet": "solara"
+        },
+        {
+          "second": 5490,
+          "planet": "elysium"
+        },
+        {
+          "second": 5940,
+          "planet": "europa"
+        },
+        {
+          "second": 6000,
+          "planet": "glacia"
+        },
+        {
+          "second": 6090,
+          "planet": "ludara"
+        },
+        {
+          "second": 6480,
+          "planet": "aurora"
+        },
+        {
+          "second": 6720,
+          "planet": "cinder"
+        },
+        {
+          "second": 7020,
+          "planet": "mars"
+        },
+        {
+          "second": 7080,
+          "planet": "solara"
+        },
+        {
+          "second": 7170,
+          "planet": "elysium"
+        }
+      ],
+      "warnings": [
+        "The newest planet contributes less than 2% of potential income; check its entry value."
+      ]
+    },
+    {
+      "strategy": "milestones",
+      "minutes": 120,
+      "decisionSeconds": 30,
+      "purchases": 241,
+      "peakWorlds": 11,
+      "lifetimeProducts": 71,
+      "firstExpansionSeconds": 270,
+      "firstInterstellarSeconds": 2310,
+      "firstFleetSeconds": null,
+      "firstPrestigeSeconds": 6930,
+      "prestiges": [
+        {
+          "second": 6930,
+          "reward": 8
+        }
+      ],
+      "cadence": {
+        "longestPurchaseGap": 30,
+        "purchaseGapP90": 30,
+        "discoveryGapP90": 210
+      },
+      "lastSnapshot": {
+        "minute": 120,
+        "worlds": 2,
+        "discoveries": 71,
+        "income": 496.2557964079139,
+        "olderIncomeShare": 0.8710047215481733,
+        "bottleneckedWorlds": 0,
+        "quests": 36,
+        "galaxy": 1
+      },
+      "expansion": [
+        {
+          "second": 270,
+          "planet": "aurora"
+        },
+        {
+          "second": 900,
+          "planet": "cinder"
+        },
+        {
+          "second": 2310,
+          "planet": "mars"
+        },
+        {
+          "second": 2700,
+          "planet": "solara"
+        },
+        {
+          "second": 3210,
+          "planet": "elysium"
+        },
+        {
+          "second": 3960,
+          "planet": "europa"
+        },
+        {
+          "second": 4590,
+          "planet": "glacia"
+        },
+        {
+          "second": 4980,
+          "planet": "ludara"
+        },
+        {
+          "second": 5760,
+          "planet": "vegetable"
+        },
+        {
+          "second": 6390,
+          "planet": "plant"
+        },
+        {
+          "second": 7110,
+          "planet": "aurora"
+        }
+      ],
+      "warnings": [
+        "The slowest discovery intervals exceed three minutes."
+      ]
+    },
+    {
+      "strategy": "levels",
+      "minutes": 120,
+      "decisionSeconds": 30,
+      "purchases": 241,
+      "peakWorlds": 10,
+      "lifetimeProducts": 79,
+      "firstExpansionSeconds": 360,
+      "firstInterstellarSeconds": 2400,
+      "firstFleetSeconds": null,
+      "firstPrestigeSeconds": 5310,
+      "prestiges": [
+        {
+          "second": 5310,
+          "reward": 8
+        }
+      ],
+      "cadence": {
+        "longestPurchaseGap": 30,
+        "purchaseGapP90": 30,
+        "discoveryGapP90": 180
+      },
+      "lastSnapshot": {
+        "minute": 120,
+        "worlds": 6,
+        "discoveries": 79,
+        "income": 1870995.9887480177,
+        "olderIncomeShare": 0.9316154000620451,
+        "bottleneckedWorlds": 1,
+        "quests": 38,
+        "galaxy": 1
+      },
+      "expansion": [
+        {
+          "second": 360,
+          "planet": "aurora"
+        },
+        {
+          "second": 810,
+          "planet": "cinder"
+        },
+        {
+          "second": 2400,
+          "planet": "mars"
+        },
+        {
+          "second": 2460,
+          "planet": "solara"
+        },
+        {
+          "second": 2550,
+          "planet": "elysium"
+        },
+        {
+          "second": 3060,
+          "planet": "europa"
+        },
+        {
+          "second": 3600,
+          "planet": "glacia"
+        },
+        {
+          "second": 4020,
+          "planet": "ludara"
+        },
+        {
+          "second": 4770,
+          "planet": "vegetable"
+        },
+        {
+          "second": 4920,
+          "planet": "plant"
+        },
+        {
+          "second": 5130,
+          "planet": "cosmetic"
+        },
+        {
+          "second": 5580,
+          "planet": "aurora"
+        },
+        {
+          "second": 6030,
+          "planet": "cinder"
+        },
+        {
+          "second": 6660,
+          "planet": "mars"
+        },
+        {
+          "second": 6720,
+          "planet": "solara"
+        },
+        {
+          "second": 6810,
+          "planet": "elysium"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "strategy": "efficiency",
+      "minutes": 120,
+      "decisionSeconds": 30,
+      "purchases": 241,
+      "peakWorlds": 9,
+      "lifetimeProducts": 53,
+      "firstExpansionSeconds": 360,
+      "firstInterstellarSeconds": 3000,
+      "firstFleetSeconds": null,
+      "firstPrestigeSeconds": null,
+      "prestiges": [],
+      "cadence": {
+        "longestPurchaseGap": 30,
+        "purchaseGapP90": 30,
+        "discoveryGapP90": 270
+      },
+      "lastSnapshot": {
+        "minute": 120,
+        "worlds": 9,
+        "discoveries": 53,
+        "income": 5227418.873747036,
+        "olderIncomeShare": 0.7456095920962953,
+        "bottleneckedWorlds": 0,
+        "quests": 29,
+        "galaxy": 0
+      },
+      "expansion": [
+        {
+          "second": 360,
+          "planet": "aurora"
+        },
+        {
+          "second": 810,
+          "planet": "cinder"
+        },
+        {
+          "second": 3000,
+          "planet": "mars"
+        },
+        {
+          "second": 3420,
+          "planet": "solara"
+        },
+        {
+          "second": 4140,
+          "planet": "elysium"
+        },
+        {
+          "second": 5040,
+          "planet": "europa"
+        },
+        {
+          "second": 5850,
+          "planet": "glacia"
+        },
+        {
+          "second": 6600,
+          "planet": "ludara"
+        }
+      ],
+      "warnings": [
+        "The slowest discovery intervals exceed three minutes."
+      ]
+    },
+    {
+      "strategy": "fleet",
+      "minutes": 120,
+      "decisionSeconds": 30,
+      "purchases": 241,
+      "peakWorlds": 10,
+      "lifetimeProducts": 62,
+      "firstExpansionSeconds": 360,
+      "firstInterstellarSeconds": 2760,
+      "firstFleetSeconds": 1470,
+      "firstPrestigeSeconds": null,
+      "prestiges": [],
+      "cadence": {
+        "longestPurchaseGap": 30,
+        "purchaseGapP90": 30,
+        "discoveryGapP90": 210
+      },
+      "lastSnapshot": {
+        "minute": 120,
+        "worlds": 10,
+        "discoveries": 62,
+        "income": 32594051.2547328,
+        "olderIncomeShare": 0.3865461474083845,
+        "bottleneckedWorlds": 0,
+        "quests": 41,
+        "galaxy": 0
+      },
+      "expansion": [
+        {
+          "second": 360,
+          "planet": "aurora"
+        },
+        {
+          "second": 810,
+          "planet": "cinder"
+        },
+        {
+          "second": 2760,
+          "planet": "mars"
+        },
+        {
+          "second": 3150,
+          "planet": "solara"
+        },
+        {
+          "second": 3870,
+          "planet": "elysium"
+        },
+        {
+          "second": 4620,
+          "planet": "europa"
+        },
+        {
+          "second": 5310,
+          "planet": "glacia"
+        },
+        {
+          "second": 5910,
+          "planet": "ludara"
+        },
+        {
+          "second": 6750,
+          "planet": "vegetable"
+        }
+      ],
+      "warnings": [
+        "The slowest discovery intervals exceed three minutes."
+      ]
+    },
+    {
+      "strategy": "balanced",
+      "minutes": 120,
+      "decisionSeconds": 30,
+      "purchases": 241,
+      "peakWorlds": 11,
+      "lifetimeProducts": 67,
+      "firstExpansionSeconds": 360,
+      "firstInterstellarSeconds": 2700,
+      "firstFleetSeconds": 2790,
+      "firstPrestigeSeconds": null,
+      "prestiges": [],
+      "cadence": {
+        "longestPurchaseGap": 30,
+        "purchaseGapP90": 30,
+        "discoveryGapP90": 240
+      },
+      "lastSnapshot": {
+        "minute": 120,
+        "worlds": 11,
+        "discoveries": 67,
+        "income": 54283744.14229975,
+        "olderIncomeShare": 0.9769644073202001,
+        "bottleneckedWorlds": 0,
+        "quests": 37,
+        "galaxy": 0
+      },
+      "expansion": [
+        {
+          "second": 360,
+          "planet": "aurora"
+        },
+        {
+          "second": 810,
+          "planet": "cinder"
+        },
+        {
+          "second": 2700,
+          "planet": "mars"
+        },
+        {
+          "second": 3060,
+          "planet": "solara"
+        },
+        {
+          "second": 3780,
+          "planet": "elysium"
+        },
+        {
+          "second": 4500,
+          "planet": "europa"
+        },
+        {
+          "second": 4560,
+          "planet": "glacia"
+        },
+        {
+          "second": 5370,
+          "planet": "ludara"
+        },
+        {
+          "second": 6210,
+          "planet": "vegetable"
+        },
+        {
+          "second": 6930,
+          "planet": "plant"
+        }
+      ],
+      "warnings": [
+        "The slowest discovery intervals exceed three minutes."
+      ]
+    }
+  ],
+  "longRun": {
+    "strategy": "balanced",
+    "minutes": 480,
+    "decisionSeconds": 30,
+    "peakWorlds": 26,
+    "cadence": {
+      "longestPurchaseGap": 30,
+      "purchaseGapP90": 30,
+      "discoveryGapP90": 270
+    },
+    "expansion": [
+      {
+        "second": 360,
+        "planet": "aurora"
+      },
+      {
+        "second": 810,
+        "planet": "cinder"
+      },
+      {
+        "second": 2700,
+        "planet": "mars"
+      },
+      {
+        "second": 3060,
+        "planet": "solara"
+      },
+      {
+        "second": 3780,
+        "planet": "elysium"
+      },
+      {
+        "second": 4500,
+        "planet": "europa"
+      },
+      {
+        "second": 4560,
+        "planet": "glacia"
+      },
+      {
+        "second": 5370,
+        "planet": "ludara"
+      },
+      {
+        "second": 6210,
+        "planet": "vegetable"
+      },
+      {
+        "second": 6930,
+        "planet": "plant"
+      },
+      {
+        "second": 7740,
+        "planet": "cosmetic"
+      },
+      {
+        "second": 9090,
+        "planet": "furniture"
+      },
+      {
+        "second": 9990,
+        "planet": "kitchen"
+      },
+      {
+        "second": 11250,
+        "planet": "media"
+      },
+      {
+        "second": 12690,
+        "planet": "gaming"
+      },
+      {
+        "second": 13650,
+        "planet": "electronic"
+      },
+      {
+        "second": 15180,
+        "planet": "mineral"
+      },
+      {
+        "second": 16710,
+        "planet": "jewelry"
+      },
+      {
+        "second": 18000,
+        "planet": "collectible"
+      },
+      {
+        "second": 19710,
+        "planet": "pet"
+      },
+      {
+        "second": 21420,
+        "planet": "outdoor"
+      },
+      {
+        "second": 23220,
+        "planet": "vehicle"
+      },
+      {
+        "second": 24930,
+        "planet": "robotic"
+      },
+      {
+        "second": 26580,
+        "planet": "alchemy"
+      },
+      {
+        "second": 27990,
+        "planet": "arcane"
+      }
+    ],
+    "warnings": [
+      "The slowest discovery intervals exceed three minutes.",
+      "The newest planet contributes less than 2% of potential income; check its entry value."
+    ],
+    "lastSnapshot": {
+      "minute": 480,
+      "worlds": 26,
+      "discoveries": 215,
+      "income": 25754306929267172,
+      "olderIncomeShare": 0.9942438685514389,
+      "bottleneckedWorlds": 1,
+      "quests": 105,
+      "galaxy": 0
+    }
+  }
+}

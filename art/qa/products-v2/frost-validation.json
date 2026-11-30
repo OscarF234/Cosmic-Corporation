@@ -1,0 +1,702 @@
+[
+  {
+    "id": "ice-cubes",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      53,
+      461,
+      458
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vanilla-ice-cream",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      117,
+      51,
+      394,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "strawberry-popsicle",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      137,
+      51,
+      374,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "frozen-peas",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      71,
+      51,
+      440,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "ice-cream-sandwich",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      84,
+      461,
+      428
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "frozen-french-fries",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      99,
+      51,
+      412,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "chocolate-sundae",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      106,
+      51,
+      405,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "frozen-pizza",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      56,
+      461,
+      455
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "rainbow-slushie",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      122,
+      51,
+      390,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "neapolitan-ice-cream",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      81,
+      51,
+      431,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "mochi-ice-cream",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      65,
+      461,
+      446
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "mango-sorbet",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      64,
+      51,
+      448,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "frozen-yogurt-parfait",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      111,
+      51,
+      400,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "chocolate-dipped-ice-cream-bar",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      133,
+      51,
+      379,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "frozen-dumplings",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      75,
+      461,
+      437
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "rolled-ice-cream",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      83,
+      51,
+      429,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "gelato-trio",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      79,
+      51,
+      433,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "frozen-cheesecake",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      56,
+      51,
+      456,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "baked-alaska",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      52,
+      461,
+      460
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "ice-cream-cake",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      92,
+      51,
+      420,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "crystal-snow-cone",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      120,
+      51,
+      391,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "dragon-fruit-sorbet",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      67,
+      51,
+      444,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "golden-gelato",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      103,
+      51,
+      408,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "midnight-berry-parfait",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      104,
+      51,
+      408,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "frostfire-popsicle",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      130,
+      51,
+      381,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "sapphire-ice-cream",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      118,
+      51,
+      394,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "arctic-blossom-mochi",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      82,
+      461,
+      430
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "enchanted-snowflake-cookie",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      64,
+      51,
+      448,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "glacial-honeycomb-sundae",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      103,
+      51,
+      409,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "frozen-dragon-egg",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      99,
+      51,
+      413,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "yetis-ice-cream",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      88,
+      51,
+      424,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "frost-phoenix-sorbet",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      97,
+      51,
+      414,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "aurora-snow-globe",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      90,
+      51,
+      422,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "glacier-dragon-popsicle",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      143,
+      51,
+      368,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "frozen-mooncake",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      59,
+      461,
+      453
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "leviathan-ice-pearl",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      61,
+      51,
+      451,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "eternal-winter-parfait",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      124,
+      51,
+      388,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cryogenic-crystal-sundae",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      80,
+      51,
+      431,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "celestial-frost-lotus",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      55,
+      461,
+      457
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "titans-frozen-feast",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      71,
+      461,
+      440
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "stardust-gelato",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      109,
+      51,
+      403,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "nebula-ice-cream",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      144,
+      51,
+      367,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "comet-core-popsicle",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      95,
+      51,
+      417,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "black-hole-sorbet",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      58,
+      51,
+      454,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "supernova-ice-cake",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      72,
+      51,
+      439,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "antimatter-snow-cone",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      119,
+      51,
+      392,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "quantum-frost-crystal",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      74,
+      51,
+      437,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "absolute-zero-sundae",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      108,
+      51,
+      403,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "frozen-singularity",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      111,
+      51,
+      400,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "eternal-cosmos-parfait",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      122,
+      51,
+      389,
+      461
+    ],
+    "mode": "RGBA"
+  }
+]

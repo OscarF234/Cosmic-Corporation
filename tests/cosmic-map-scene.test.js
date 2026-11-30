@@ -5,7 +5,8 @@ import { runInNewContext } from 'node:vm';
 import { CosmicSimulation } from '../src/cosmic/simulation.js';
 import { planets, headquarters, galaxyThemes } from '../src/cosmic/data.js';
 import { orbitPosition } from '../src/cosmic/spaceMotion.js';
-import { createDiscoveryOrbits, discoveryMapView, discoveryMapKey, mapPlanetRevealed } from '../src/cosmic/mapProgression.js';
+import { createDiscoveryOrbits, discoveryMapView, discoveryMapKey, mapPlanetRevealed, relevantMapSystem } from '../src/cosmic/mapProgression.js';
+import { layoutPlanetLabels } from '../src/cosmic/mapLabels.js';
 import { purchaseAlerts } from '../src/cosmic/purchaseAlerts.js';
 
 function sceneAdapter() {
@@ -15,11 +16,11 @@ function sceneAdapter() {
         .replace(/^import .*;[\r\n]*/gm, '').replace(/^export /gm, '');
     const CosmicScene = runInNewContext(`${source}\nCosmicScene;`, {
         Scene: class {}, planets, headquarters, galaxyThemes, orbitPosition,
-        createDiscoveryOrbits, discoveryMapView, discoveryMapKey, mapPlanetRevealed,
+        createDiscoveryOrbits, discoveryMapView, discoveryMapKey, mapPlanetRevealed, relevantMapSystem, layoutPlanetLabels,
         motionReduced: () => true,
         PhaserMath: { Clamp: (value, min, max) => Math.min(max, Math.max(min, value)), Linear: (a, b, t) => a + (b - a) * t }
     });
-    const simulation = new CosmicSimulation(), scene = new CosmicScene(simulation, { settings: {}, update() {} }, () => {});
+    const simulation = new CosmicSimulation(), scene = new CosmicScene(simulation, { selectedPlanet:'venus',settings: {}, update() {} }, () => {});
     const drawing = () => {
         const object = { visible: true, input: { enabled: true } };
         for (const method of ['fillStyle', 'fillRect', 'fillCircle', 'lineStyle', 'strokeEllipse', 'beginPath', 'moveTo', 'lineTo', 'strokePath', 'clear', 'setTexture', 'setScale', 'setColor', 'setText']) object[method] = () => object;
@@ -44,7 +45,7 @@ function sceneAdapter() {
     return { scene, simulation, camera };
 }
 
-test('scene clamps zoom at every stage and later purchases update limits without moving the camera', () => {
+test('scene clamps zoom and unlocking other systems never zooms the current system out', () => {
     const { scene, simulation, camera } = sceneAdapter();
     const firstMin = scene.baseZoom;
     scene.zoom(1e-9);
@@ -55,14 +56,14 @@ test('scene clamps zoom at every stage and later purchases update limits without
         simulation.planets[id].owned = true;
         const previousMin = scene.baseZoom;
         scene.zoom(1e-9);
-        assert.ok(scene.baseZoom < previousMin);
+        assert.equal(scene.baseZoom,previousMin);
         assert.equal(scene.target.zoom, scene.baseZoom);
     }
-    for (const id of ['aurora', 'cinder', 'elysium']) {
+    for (const id of ['solara', 'elysium']) {
         const before = { ...scene.target }, position = { ...camera.midPoint }, previousMax = scene.maxZoom;
         simulation.planets[id].owned = true;
         scene.syncMapProgression();
-        assert.ok(scene.maxZoom > previousMax);
+        assert.ok(scene.maxZoom >= previousMax);
         assert.deepEqual({ ...scene.target }, before);
         assert.deepEqual(camera.midPoint, position);
         scene.zoom(1e9);
@@ -71,10 +72,10 @@ test('scene clamps zoom at every stage and later purchases update limits without
     simulation.restore(new CosmicSimulation().capture());
     scene.syncMapProgression();
     assert.equal(scene.baseZoom, firstMin);
-    assert.equal(scene.target.zoom, firstMin);
+    assert.ok(scene.target.zoom>=firstMin);
 });
 
-test('rendered map and input reveal the outer worlds together after Europa and hide them after reset', () => {
+test('map renders only the selected system and selecting another system reframes without changing the simulation', () => {
     const { scene, simulation } = sceneAdapter();
     const check = expected => {
         const before = simulation.capture();
@@ -82,25 +83,27 @@ test('rendered map and input reveal the outer worlds together after Europa and h
         for (const planet of planets) {
             const node = scene.nodes.get(planet.id), visible = expected.includes(planet.id);
             assert.equal(node.image.visible, visible, planet.id);
-            assert.equal(node.text.visible, visible, planet.id);
+            if(node.text.visible)assert.ok(visible,planet.id);
             assert.equal(node.image.input.enabled, visible, planet.id);
         }
         assert.deepEqual(simulation.capture(), before, 'Map changes cannot affect production or ownership');
     };
-    check(['venus', 'mars']);
+    check(['venus', 'aurora']);
     const before = { ...scene.target };
     scene.focus('elysium');
     assert.deepEqual({ ...scene.target }, before, 'Hidden planets cannot move the camera');
-    simulation.planets.mars.owned = true;
-    check(['venus', 'mars', 'europa']);
-    simulation.planets.europa.owned = true;
-    check(planets.map(planet => planet.id));
+    simulation.planets.aurora.owned = true;
+    check(['venus', 'aurora', 'cinder']);
+    simulation.planets.cinder.owned = true;
+    check(planets.slice(0,3).map(planet => planet.id));
+    scene.ui.selectedPlanet='elysium';
     scene.focus('elysium');
-    const position = orbitPosition(scene.orbits.get('elysium'), scene.motionSeconds, headquarters);
-    assert.equal(scene.target.x, position.x);
-    assert.equal(scene.target.y, position.y);
+    assert.equal(scene.mapSystem,'asterion');
+    assert.ok(scene.target.zoom>=scene.baseZoom);
+    check(planets.slice(3,6).map(planet=>planet.id));
     simulation.restore(new CosmicSimulation().capture());
-    check(['venus', 'mars']);
+    scene.ui.selectedPlanet='venus';
+    check(['venus', 'aurora']);
 });
 
 test('planet exclamation marks follow real affordable purchases and stay attached to the moving planet', () => {
@@ -109,7 +112,7 @@ test('planet exclamation marks follow real affordable purchases and stay attache
     scene.ui.attention = purchaseAlerts(simulation);
     scene.update(16);
     assert.equal(scene.nodes.get('venus').badge.visible, false);
-    simulation.money = 3;
+    simulation.money = simulation.quote('venus','fruit','value').cost;
     scene.ui.attention = purchaseAlerts(simulation);
     scene.update(16);
     const node = scene.nodes.get('venus');

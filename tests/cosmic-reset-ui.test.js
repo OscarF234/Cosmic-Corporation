@@ -4,6 +4,9 @@ import { createCosmicUI } from '../src/cosmic/ui.js';
 import { CosmicSimulation } from '../src/cosmic/simulation.js';
 import { createCosmicStore, resetCosmicProgress } from '../src/cosmic/save.js';
 import { research } from '../src/cosmic/data.js';
+import {economyMoney} from '../src/cosmic/economyFormat.js';
+import {ECONOMY} from '../src/cosmic/economyConfig.js';
+import {returnPreparations} from '../src/cosmic/campaign.js';
 
 // Exercise real UI event handlers with a small DOM/Canvas adapter. This verifies
 // reset behavior, not browser layout or rendering.
@@ -78,6 +81,24 @@ function environment() {
     } };
 }
 
+test('saved boosts are accessible through Settings and target activation updates inventory without changing the dock',t=>{
+    const env=environment(),simulation=new CosmicSimulation();let ui;
+    t.after(()=>{ui?.destroy();env.restore();});
+    simulation.grantBoosts('ui-test',{overdrive:1});
+    ui=createCosmicUI(simulation,createCosmicStore(),{});
+    const dock=env.nodes().find(n=>n.className==='planet-panel');
+    env.click('Settings');env.click('Boost inventory');
+    assert.equal(env.document.getElementById('modal-title').textContent,'Saved boosts');
+    const buttons=env.nodes().filter(n=>n.tagName==='button'&&n.textContent==='Activate boost');
+    assert.equal(buttons.length,4);buttons[0].click();
+    assert.equal(simulation.boosts.inventory.market,0);assert.equal(simulation.boosts.active[0].type,'market');
+    const target=env.nodes().find(n=>n.tagName==='select'&&n.children.some(c=>c.value==='venus'));
+    assert.ok(target);target.value='venus';target.dispatchEvent(new Event('change'));buttons[1].click();
+    assert.equal(simulation.boosts.active.find(b=>b.type==='overdrive').planetId,'venus');
+    assert.equal(simulation.boosts.inventory.overdrive,0);assert.equal(buttons[1].disabled,true);
+    assert.equal(env.nodes().find(n=>n.className==='planet-panel'),dock);
+});
+
 test('reset button requires confirmation, cancellation preserves progress, and confirmation resets the screen and save', t => {
     const env = environment(), simulation = new CosmicSimulation(), store = createCosmicStore();
     let ui, resets = 0;
@@ -120,109 +141,36 @@ test('failed reset stays on the confirmation screen and reports an error without
     assert.match(env.document.getElementById('notice').textContent, /could not be reset: Storage full/);
 });
 
-test('fresh progression shows one goal and reveals extra controls as they become relevant', t => {
-    const env = environment(), simulation = new CosmicSimulation();
-    let ui;
-    t.after(() => { ui?.destroy(); env.restore(); });
-    ui = createCosmicUI(simulation, createCosmicStore());
-    const panel = () => env.document.getElementById('planet-panel');
-    assert.match(env.document.getElementById('goal-label').textContent, /discover Orange at Lv 25/);
-    assert.equal(env.document.getElementById('research-open').hidden, false);
-    assert.equal(panel().querySelector('[data-upgrade=breakthrough]'),null);
-    assert.equal(env.document.getElementById('system-switch'), undefined);
-    assert.equal(panel().dataset.view, 'planet');
-    assert.ok(panel().querySelector('.planet-overview'));
-    assert.ok(panel().querySelector('.dock-product'));
-    assert.ok(panel().querySelector('.dock-upgrades'));
-    assert.equal(panel().querySelector('.logistics-controls').hidden, true);
-    assert.equal(panel().querySelector('.production-details'),null);
-    assert.equal(panel().querySelector('.planet-summary').children.length,4);
-    assert.equal(panel().querySelector('.planet-title').querySelector('p'),null);
-    assert.equal(panel().querySelector('.product-value').textContent, '$0.75 / unit');
-    const tabs = panel().querySelector('.department-tabs').children;
-    assert.equal(tabs.find(b => b.textContent === 'Aesthetic Attires').hidden, true);
-    simulation.planets.venus.departments.fruit.value = 25;
-    ui.update();
-    assert.equal(panel().querySelector('.logistics-controls').hidden, false);
-    assert.equal(panel().querySelector('.engine-controls').hidden, true);
-    simulation.planets.venus.transport = 3;
-    ui.update();
-    assert.equal(panel().querySelector('.engine-controls').hidden, false);
-    simulation.planets.venus.departments.bakery.owned = true;
-    simulation.planets.venus.departments.bakery.value = 25;
-    ui.update();
-    assert.equal(env.document.getElementById('research-open').hidden, false);
-    env.document.getElementById('next-goal').click();
-    assert.equal(ui.selectedDepartment, 'bakery');
-    assert.equal(panel().querySelector('.product-copy').querySelector('h3').textContent, 'Dinner Roll');
+test('the horizontal dock exposes two upgrade choices, inventory values and no bulk selectors',t=>{
+    const env=environment(),simulation=new CosmicSimulation();let ui;t.after(()=>{ui?.destroy();env.restore();});
+    ui=createCosmicUI(simulation,createCosmicStore());const panel=env.document.getElementById('planet-panel');
+    assert.match(env.document.getElementById('goal-label').textContent,/discover Orange at Lv 25/);
+    assert.equal(panel.querySelector('.department-tabs'),null);
+    assert.deepEqual(env.nodes().filter(n=>n.dataset.upgrade).map(n=>n.dataset.upgrade),['value','packaging']);
+    assert.equal(panel.querySelector('.bulk-controls'),null);
+    assert.equal(panel.querySelector('.inventory-values').children.length,4);
+    assert.equal(panel.querySelector('.planet-summary').children.length,1);
+    assert.ok(panel.querySelector('.dock-product'));assert.ok(panel.querySelector('.dock-upgrades'));
+    assert.ok(env.nodes().some(n=>n.textContent==='Product Level'));assert.ok(env.nodes().some(n=>n.textContent==='Packaging & Shipping'));
 });
-
-test('planet controls show preparation instead of allowing a cash-only shortcut', t => {
-    const env = environment(), simulation = new CosmicSimulation();
-    let ui;
-    t.after(() => { ui?.destroy(); env.restore(); });
-    simulation.money = 1e30;
-    ui = createCosmicUI(simulation, createCosmicStore());
-    ui.selectPlanet('mars');
-    const unlock = env.document.getElementById('planet-panel').querySelector('.planet-unlock');
-    assert.equal(unlock.disabled, true);
-    assert.match(unlock.textContent, /Fresh Picks Lv 100/);
-    unlock.click();
-    assert.equal(simulation.planets.mars.owned, false);
+test('planet controls require the preceding industry milestone instead of cash alone',t=>{
+    const env=environment(),simulation=new CosmicSimulation();let ui;t.after(()=>{ui?.destroy();env.restore();});simulation.money=1e30;
+    ui=createCosmicUI(simulation,createCosmicStore());ui.selectPlanet('aurora');
+    const unlock=env.document.getElementById('planet-panel').querySelector('.planet-unlock');assert.equal(unlock.disabled,true);assert.ok(unlock.textContent.includes(`Fresh Picks Lv ${ECONOMY.expansion.firstPlanetLevel}`));
+    unlock.click();assert.equal(simulation.planets.aurora.owned,false);
 });
-
-test('Europa reveals outer planet previews while establishment still requires research', t => {
-    const env = environment(), simulation = new CosmicSimulation();
-    let ui;
-    t.after(() => { ui?.destroy(); env.restore(); });
-    ui = createCosmicUI(simulation, createCosmicStore());
-    ui.selectPlanet('europa');
-    assert.equal(ui.selectedPlanet, 'venus');
-    assert.match(env.document.getElementById('notice').textContent, /Establish Mars/);
-    simulation.planets.mars.owned = true;
-    ui.selectPlanet('europa');
-    assert.equal(ui.selectedPlanet, 'europa');
-    ui.selectPlanet('aurora');
-    assert.equal(ui.selectedPlanet, 'europa');
-    assert.match(env.document.getElementById('notice').textContent, /Establish Europa/);
-    simulation.planets.europa.owned = true;
-    simulation.money = 1e30;
-    for (const id of ['aurora', 'cinder', 'elysium']) {
-        ui.selectPlanet(id);
-        assert.equal(ui.selectedPlanet, id);
-        const unlock = env.document.getElementById('planet-panel').querySelector('.planet-unlock');
-        assert.equal(unlock.disabled, true);
-        assert.match(unlock.textContent, /CURVATURE PROPULSION/);
-        unlock.click();
-        assert.equal(simulation.planets[id].owned, false);
-    }
+test('new systems reveal gradually and previewing one does not bypass research',t=>{
+    const env=environment(),simulation=new CosmicSimulation();let ui;t.after(()=>{ui?.destroy();env.restore();});ui=createCosmicUI(simulation,createCosmicStore());
+    ui.selectPlanet('mars');assert.equal(ui.selectedPlanet,'venus');assert.match(env.document.getElementById('notice').textContent,/preceding planets/);
+    simulation.planets.cinder.owned=true;ui.selectPlanet('mars');assert.equal(ui.selectedPlanet,'mars');
+    const unlock=env.document.getElementById('planet-panel').querySelector('.planet-unlock');assert.equal(unlock.disabled,true);assert.match(unlock.textContent,/CURVATURE PROPULSION/);
 });
-
-test('upgrade, department and research buttons mark only affordable valid purchases', t => {
-    const env = environment(), simulation = new CosmicSimulation();
-    let ui;
-    t.after(() => { ui?.destroy(); env.restore(); });
-    ui = createCosmicUI(simulation, createCosmicStore());
-    const valueBuy = () => env.nodes().find(node => node.dataset.upgrade === 'value').querySelector('button');
-    const bakeryTab = () => env.nodes().find(node => node.tagName === 'button' && node.textContent === 'Golden Crust');
-    simulation.money = 0;
-    ui.update();
-    assert.equal(valueBuy().dataset.affordable, 'false');
-    assert.equal(bakeryTab().dataset.affordable, 'false');
-    simulation.money = 3;
-    ui.update();
-    assert.equal(valueBuy().dataset.affordable, 'true');
-    assert.equal(valueBuy().attributes['aria-description'], 'Available to buy');
-    simulation.planets.venus.departments.fruit.value = 25;
-    simulation.money = 50;
-    ui.update();
-    assert.equal(bakeryTab().dataset.affordable, 'true');
-    simulation.money = 150;
-    ui.update();
-    assert.equal(env.document.getElementById('research-open').dataset.affordable, 'true');
-    simulation.money = 0;
-    ui.update();
-    assert.equal(env.document.getElementById('research-open').dataset.affordable, 'false');
+test('upgrade and research controls show the same affordability as actual quotes',t=>{
+    const env=environment(),simulation=new CosmicSimulation();let ui;t.after(()=>{ui?.destroy();env.restore();});ui=createCosmicUI(simulation,createCosmicStore());
+    const buy=env.nodes().find(n=>n.dataset.upgrade==='value').querySelector('button');simulation.money=0;ui.update();assert.equal(buy.dataset.affordable,'false');
+    simulation.money=simulation.quote('venus','fruit','value').cost;ui.update();assert.equal(buy.dataset.affordable,'true');assert.equal(buy.attributes['aria-description'],'Available to buy');
+    simulation.money=150;ui.update();assert.equal(env.document.getElementById('research-open').dataset.affordable,'true');
+    simulation.money=0;ui.update();assert.equal(env.document.getElementById('research-open').dataset.affordable,'false');
 });
 
 test('research is one ordered list of cards and only the next purchase is enabled', t => {
@@ -277,4 +225,80 @@ test('an older explicit Normal preference defaults shake on even when the OS pre
     localStorage.setItem('cosmic-presentation', JSON.stringify({ intensity: 'normal', muted: true }));
     ui = createCosmicUI(new CosmicSimulation(), createCosmicStore());
     assert.equal(ui.settings.shake, true);
+});
+
+
+test('the Packaging & Shipping button buys exactly one milestone per click',t=>{
+    const env=environment(),simulation=new CosmicSimulation();let ui;t.after(()=>{ui?.destroy();env.restore();});simulation.money=1e20;
+    ui=createCosmicUI(simulation,createCosmicStore());
+    const button=env.nodes().find(n=>n.dataset.upgrade==='packaging').querySelector('button');
+    const before=simulation.money,cost=simulation.packagingOffer('venus').cost;
+    assert.match(button.textContent,/^UPGRADE/);button.click();
+    assert.equal(simulation.planets.venus.packaging,1);assert.equal(simulation.money,before-cost);
+    assert.equal(simulation.planets.venus.transport,2);assert.equal(simulation.planets.venus.ships.length,2);
+});
+
+test('the current quest takes players from the newest planet back to its required earlier product',t=>{
+    const env=environment(),simulation=new CosmicSimulation();let ui;t.after(()=>{ui?.destroy();env.restore();});
+    simulation.money=1e30;simulation.researched=['production'];
+    simulation.planets.venus.departments.fruit.value=ECONOMY.expansion.previousLevel;
+    assert.equal(simulation.buyPlanet('aurora'),true);
+    simulation.planets.aurora.departments.bakery.value=ECONOMY.expansion.previousLevel;
+    simulation.buyPackaging('aurora');
+    ui=createCosmicUI(simulation,createCosmicStore());ui.selectPlanet('aurora');
+    assert.match(env.document.getElementById('goal-label').textContent,/Return to Verdara:/);
+    env.document.getElementById('next-goal').click();
+    assert.equal(ui.selectedPlanet,'venus');assert.equal(ui.selectedDepartment,'fruit');
+    while(simulation.planets.venus.departments.fruit.value<returnPreparations.cinder[0].level)simulation.buyUpgrade('venus','fruit','level');ui.update();
+    assert.ok(simulation.questClaims.includes('return:cinder:venus'));
+    assert.equal(simulation.nextGoal().planetId,'cinder');
+});
+
+test('the management dock shows actual income and the next separate discovery reward',t=>{
+    const env=environment(),simulation=new CosmicSimulation();let ui;t.after(()=>{ui?.destroy();env.restore();});
+    simulation.recent=[{earned:12.75,planets:{venus:12.75}}];
+    ui=createCosmicUI(simulation,createCosmicStore());
+    const panel=env.document.getElementById('planet-panel');
+    assert.equal(panel.querySelector('.planet-earnings').querySelector('strong').textContent,'$12.75/s');
+    assert.equal(env.document.getElementById('income').textContent,'$12.75/s');
+    assert.equal(panel.querySelector('.product-value').textContent,'$0.75 / unit');
+    assert.equal(panel.querySelector('.product-level').textContent,'LEVEL 1 / 10');
+    assert.equal(panel.querySelector('.discovery-reward').textContent,'NEXT PRODUCT — ×1.5 EXTRA PROFIT');
+    assert.ok(panel.querySelector('.next-product-silhouette').src.includes('banana'));
+    for(const label of ['DELIVERED / SEC','POTENTIAL EXPORT','WAITING','IN TRANSIT'])assert.ok(!env.nodes().some(n=>n.textContent===label));
+    assert.ok(simulation.report('venus').projected>0);assert.equal(simulation.report('venus').waiting,0);
+});
+
+test('discovery feedback names the extra multiplier and labels comparable revenue as an estimate',t=>{
+    const env=environment(),simulation=new CosmicSimulation();let ui;t.after(()=>{ui?.destroy();env.restore();});
+    simulation.money=10000;simulation.planets.venus.departments.fruit.value=9;
+    ui=createCosmicUI(simulation,createCosmicStore());
+    simulation.buyUpgrade('venus','fruit','level');ui.processEvents(simulation.drainEvents());ui.update();
+    assert.equal(env.nodes().find(n=>n.className==='discovery-profit-gain').textContent,'×1.5 EXTRA DISCOVERY PROFIT');
+    assert.match(env.nodes().find(n=>n.className==='discovery-sale-change').textContent,/\$1\.03 → \$2\.39 per sale/);
+    assert.match(env.nodes().find(n=>n.className==='discovery-revenue-change').textContent,/^Same throughput estimate:/);
+    assert.equal(env.document.getElementById('income').textContent,'$0/s');
+    assert.equal(env.document.getElementById('planet-panel').querySelector('.product-level').textContent,'LEVEL 10 / 25');
+    assert.ok(env.document.getElementById('planet-panel').querySelector('.next-product-silhouette').src.includes('orange'));
+});
+
+test('waiting and in-transit values show inventory without crediting undelivered funds',t=>{
+    const env=environment(),simulation=new CosmicSimulation();let ui;t.after(()=>{ui?.destroy();env.restore();});
+    simulation.advance(6);const cash=simulation.money,report=simulation.report('venus');
+    assert.ok(report.waitingValue>0&&report.inTransitValue>0);assert.equal(simulation.stats.earned,0);
+    ui=createCosmicUI(simulation,createCosmicStore());const inventory=env.document.getElementById('planet-panel').querySelector('.inventory-values');
+    assert.equal(inventory.children[1].textContent,economyMoney(report.waitingValue));assert.equal(inventory.children[3].textContent,economyMoney(report.inTransitValue));
+    assert.equal(simulation.money,cash);assert.equal(env.document.getElementById('income').textContent,'$0/s');
+});
+
+test('switching planets cancels an active level hold and binds both cards to the new planet',t=>{
+    t.mock.timers.enable({apis:['setTimeout','Date']});
+    const env=environment(),s=new CosmicSimulation();let ui;t.after(()=>{ui?.destroy();env.restore();});s.money=1e20;
+    s.planets.aurora.owned=s.planets.aurora.departments.bakery.owned=true;s.ensureShips('aurora');
+    ui=createCosmicUI(s,createCosmicStore());const b=env.nodes().find(n=>n.dataset.upgrade==='value').querySelector('button');
+    b.dispatchEvent(Object.assign(new Event('pointerdown',{cancelable:true}),{button:0,pointerId:1,isPrimary:true}));
+    assert.equal(s.planets.venus.departments.fruit.value,2);ui.selectPlanet('aurora');t.mock.timers.tick(2000);
+    assert.equal(s.planets.venus.departments.fruit.value,2);assert.equal(s.planets.aurora.departments.bakery.value,1);
+    env.nodes().find(n=>n.dataset.upgrade==='packaging').querySelector('button').click();
+    assert.equal(s.planets.aurora.packaging,1);assert.equal(s.planets.venus.packaging,0);
 });

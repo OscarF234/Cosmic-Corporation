@@ -1,9 +1,11 @@
 import { CosmicSimulation } from "./simulation.js";
 
-import { planets, planetById, departmentById, previousDepartmentById, legacyDepartmentById, researchById, RULES } from "./data.js";
+import { planets, legacyPlanets, planetById, departmentById, previousDepartmentById, legacyDepartmentById, researchById, RULES } from "./data.js";
+import { validateIndustrySave, migrateIndustrySave } from "./industrySave.js";
 import { migrateProductLevel } from "./progression.js";
 import { breakthroughIndex, maxBreakthroughs } from "./campaign.js";
 import { previousWorldDepartments, migrateHomeWorlds } from "./worldMigration.js";
+import {ECONOMY} from './economyConfig.js';
 
 export const SAVE_KEY = "cosmic-corporation-save-v1";
 
@@ -24,6 +26,7 @@ const check = ok => {
 };
 
 export function validateCosmicSave(input) {
+    if (input?.state?.worldLayoutVersion === 3) return validateIndustrySave(input);
     check(input?.version === 1 && input?.game === "cosmic-corporation" && finite(input.savedAt, 1e13));
     const d = input.state;
     check(d?.version === 1 && finite(d.money) && integer(d.elapsed, 0, 1e12) && finite(d.fraction, 1) && d.fraction < 1);
@@ -35,9 +38,9 @@ export function validateCosmicSave(input) {
     const curveCatalogs = oldProgression ? legacyDepartmentById : retune ? previousDepartmentById : departmentById;
     const catalogs = oldLayout ? Object.fromEntries(Object.entries(curveCatalogs).filter(([id]) => id !== "toy")) : curveCatalogs;
     const worldConfigs = oldLayout ? Object.entries(previousWorldDepartments).map(([id, departments]) => ({
-        id, system: planetById[id]?.system ?? "sol",
+        id, system: legacyPlanets.find(planet => planet.id === id)?.system ?? "sol",
         departments: oldProgression ? departments.filter(type => type !== "frost") : departments
-    })) : planets;
+    })) : legacyPlanets;
     const worldsById = Object.fromEntries(worldConfigs.map(config => [config.id, config]));
     check(integer(d.galaxy, 0, 1e5) && integer(d.charters, 0, 1e9) && integer(d.nextCargoId, 1, 1e12));
     check(Array.isArray(d.researched) && new Set(d.researched).size === d.researched.length && d.researched.every((id => researchById[id])));
@@ -51,14 +54,14 @@ export function validateCosmicSave(input) {
     const validateItem = (item, department) => item && catalogs[department]?.catalog.some((p => p.id === item.productId)) && finite(item.quantity, oldLayout ? 1e18 : 1e20) && finite(item.value);
     for (const config of worldConfigs) {
         const p = d.planets[config.id];
-        check(p && typeof p.owned === "boolean" && integer(p.transport, 1, retune ? 50 : RULES.maxTransport) && finite(p.nextDispatch, 1e12));
+        check(p && typeof p.owned === "boolean" && integer(p.transport, 1, retune ? 50 : 100) && finite(p.nextDispatch, 1e12));
         if (!retune) check(integer(p.engine, 1, RULES.maxEngine));
         const expected = config.departments;
         check(p.departments && Object.keys(p.departments).length === expected.length);
         for (const id of expected) {
             const entry = p.departments[id];
             check(entry && typeof entry.owned === "boolean" && (!entry.owned || p.owned));
-            check(integer(entry.value, 1, catalogs[id].catalog.at(-1).unlockLevel) && integer(entry.speed, 1, retune ? 50 : RULES.maxSpeed));
+            check(integer(entry.value, 1, catalogs[id].catalog.at(-1).unlockLevel) && integer(entry.speed, 1, retune ? 50 : 100));
             if (!retune) {
                 check(integer(entry.mastery, 0, maxBreakthroughs(id)));
                 check(entry.mastery === 0 || entry.value >= catalogs[id].catalog[breakthroughIndex(id, entry.mastery - 1)].unlockLevel);
@@ -97,28 +100,39 @@ export function validateCosmicSave(input) {
         return validateCosmicSave(save);
     }
     if (retune) return validateCosmicSave(save);
-    return save;
+    return validateIndustrySave(migrateIndustrySave(save));
 }
 
 export const captureCosmicSave = (simulation, now = Date.now()) => ({
     game: "cosmic-corporation",
     version: 1,
-    savedAt: now,
+    savedAt: checkedTimestamp(Math.max(checkedTimestamp(now),simulation.clockAnchor??0)),
     state: simulation.capture()
 });
 
+function checkedTimestamp(now) {
+    if(!Number.isFinite(now)||now<0||now>ECONOMY.offline.maximumTimestamp)throw new Error('Invalid save clock.');
+    return now;
+}
+
 export function restoreCosmicSave(simulation, input, now = Date.now()) {
+    checkedTimestamp(now);
     const save = validateCosmicSave(input);
     simulation.restore(save.state);
+    simulation.clockAnchor=Math.max(now,save.savedAt);
     const awaySeconds = Math.max(0, (now - save.savedAt) / 1e3);
     const seconds = Math.min(RULES.offlineSeconds, awaySeconds);
-    const before = simulation.money;
-    simulation.advance(seconds);
+    const before = simulation.money,stats={...simulation.stats},active=simulation.boosts.active.map(b=>b.type);
+    simulation.advance(seconds,{emitEvents:false});
+    simulation.expireBoosts(Math.max(0,awaySeconds-seconds));
     simulation.drainEvents();
     return {
         seconds: seconds,
         awaySeconds: awaySeconds,
         earned: simulation.money - before,
+        produced:simulation.stats.produced-stats.produced,delivered:simulation.stats.delivered-stats.delivered,
+        expiredBoosts:active.filter(type=>!simulation.boosts.active.some(b=>b.type===type)),
+        clockAdjusted:save.savedAt-now>ECONOMY.offline.futureToleranceSeconds*1000,
         capped: now - save.savedAt > RULES.offlineSeconds * 1e3
     };
 }
@@ -148,7 +162,8 @@ export function createCosmicStore(storage) {
         },
         write(simulation, { resetBackup = false } = {}) {
             // Never replace a reloadable save with data the loader would reject.
-            const text = JSON.stringify(validateCosmicSave(captureCosmicSave(simulation)));
+            const saved = validateCosmicSave(captureCosmicSave(simulation));
+            const text = JSON.stringify(saved);
             const target = access();
             let previous;
             if (!resetBackup) {
@@ -160,6 +175,7 @@ export function createCosmicStore(storage) {
             // A backup/quota failure must not prevent the primary save attempt.
             if (previous) try { target.setItem(BACKUP_KEY, previous); } catch {}
             target.setItem(SAVE_KEY, text);
+            simulation.clockAnchor=Math.max(simulation.clockAnchor??0,saved.savedAt);
             if (!previous) try { target.setItem(BACKUP_KEY, text); } catch {}
             return true;
         },
@@ -175,6 +191,7 @@ export function resetCosmicProgress(simulation, store) {
     // Persist first so a storage failure leaves the current run intact.
     store.write(fresh, { resetBackup: true });
     simulation.restore(fresh.capture());
+    simulation.clockAnchor=fresh.clockAnchor;
 }
 
 // Explicit opt-in import. Keep the old storage key and a downloadable original.
@@ -201,5 +218,6 @@ export async function migrateLegacy(input) {
         for (const product of departmentById[entry.type].catalog) if (product.unlockLevel <= d.value) s.remember(entry.type, product.id);
         s.stats.produced += entry.stock;
     }
+    for (const world of planets) if (s.planets[world.id].owned) s.ensureShips(world.id);
     return s;
 }

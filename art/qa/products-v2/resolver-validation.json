@@ -1,0 +1,41 @@
+{
+  "entries": 450,
+  "departments": [
+    {
+      "department": "fruit",
+      "covered": 50
+    },
+    {
+      "department": "meat",
+      "covered": 50
+    },
+    {
+      "department": "bakery",
+      "covered": 50
+    },
+    {
+      "department": "beverage",
+      "covered": 50
+    },
+    {
+      "department": "snack",
+      "covered": 50
+    },
+    {
+      "department": "footwear",
+      "covered": 50
+    },
+    {
+      "department": "clothing",
+      "covered": 50
+    },
+    {
+      "department": "frost",
+      "covered": 50
+    },
+    {
+      "department": "toy",
+      "covered": 50
+    }
+  ]
+}

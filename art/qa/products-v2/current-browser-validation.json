@@ -1,0 +1,44 @@
+{
+  "loaded": 404,
+  "panels": [
+    {
+      "id": "frozen-singularity",
+      "src": "./assets/products-v2/frozen-singularity.png",
+      "width": 512,
+      "name": "Frozen Singularity",
+      "overflow": false,
+      "collection": {
+        "count": 50,
+        "broken": [],
+        "newArt": 49
+      }
+    },
+    {
+      "id": "rubber-duck",
+      "src": "./assets/products-v2/rubber-duck.png",
+      "width": 512,
+      "name": "Rubber Duck",
+      "overflow": false,
+      "collection": {
+        "count": 50,
+        "broken": [],
+        "newArt": 6
+      }
+    },
+    {
+      "id": "robot-toy",
+      "src": "./assets/products-v2/robot-toy.png",
+      "width": 512,
+      "name": "Robot Toy",
+      "overflow": false,
+      "collection": {
+        "count": 50,
+        "broken": [],
+        "newArt": 6
+      }
+    }
+  ],
+  "errors": [],
+  "origin": "http://localhost:8087",
+  "playerSaveUntouched": true
+}

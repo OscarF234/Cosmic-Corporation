@@ -1,0 +1,702 @@
+[
+  {
+    "id": "plain-t-shirt",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      54,
+      461,
+      458
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cotton-tank-top",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      111,
+      51,
+      400,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "polo-shirt",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      66,
+      51,
+      446,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "denim-jeans",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      117,
+      51,
+      394,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cargo-shorts",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      66,
+      51,
+      445,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "hoodie",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      78,
+      51,
+      433,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "sweatpants",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      122,
+      51,
+      390,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "flannel-shirt",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      65,
+      51,
+      446,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "knit-sweater",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      69,
+      461,
+      443
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "denim-jacket",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      58,
+      461,
+      454
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "leather-jacket",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      70,
+      461,
+      442
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "trench-coat",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      119,
+      51,
+      392,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "summer-dress",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      93,
+      51,
+      418,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "business-suit",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      117,
+      51,
+      394,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "evening-gown",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      98,
+      51,
+      414,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "silk-pajamas",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      54,
+      461,
+      457
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cashmere-sweater",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      74,
+      51,
+      438,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "velvet-blazer",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      83,
+      51,
+      429,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "designer-streetwear-set",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      85,
+      461,
+      426
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "luxury-tuxedo",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      128,
+      51,
+      384,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "sequin-dress",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      95,
+      51,
+      416,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "embroidered-kimono",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      72,
+      51,
+      439,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "royal-robe",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      91,
+      51,
+      421,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "diamond-studded-jacket",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      60,
+      461,
+      451
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "golden-silk-gown",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      118,
+      51,
+      394,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "carbon-fiber-jacket",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      62,
+      461,
+      450
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "temperature-regulating-suit",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      64,
+      461,
+      447
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "color-changing-hoodie",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      83,
+      51,
+      428,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "holographic-dress",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      88,
+      51,
+      423,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "self-cleaning-uniform",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      71,
+      461,
+      441
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "smart-fabric-jumpsuit",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      137,
+      51,
+      375,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "zero-gravity-flight-suit",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      110,
+      51,
+      401,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "lunar-explorer-suit",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      121,
+      51,
+      391,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "martian-desert-cloak",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      76,
+      51,
+      435,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plasma-weave-jacket",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      55,
+      51,
+      457,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "crystal-thread-gown",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      102,
+      51,
+      409,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "dragon-scale-armor",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      60,
+      51,
+      452,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "phoenix-feather-robe",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      104,
+      51,
+      408,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "mermaid-silk-dress",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      105,
+      51,
+      407,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "enchanted-wizard-robe",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      73,
+      51,
+      438,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "shadowweave-cloak",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      70,
+      51,
+      441,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "frost-queens-gown",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      82,
+      51,
+      429,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "thunderlords-mantle",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      52,
+      461,
+      460
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "starlight-kimono",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      62,
+      51,
+      450,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "nebula-silk-suit",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      52,
+      51,
+      460,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "voidwalker-cloak",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      85,
+      51,
+      427,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "timeweaver-robe",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      100,
+      51,
+      411,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "dimensional-royal-attire",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      109,
+      51,
+      402,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "galactic-emperors-regalia",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      91,
+      51,
+      421,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "celestial-sovereigns-garments",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      72,
+      51,
+      439,
+      461
+    ],
+    "mode": "RGBA"
+  }
+]

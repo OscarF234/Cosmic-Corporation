@@ -1,0 +1,702 @@
+[
+  {
+    "id": "bottled-water",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      149,
+      51,
+      362,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "apple-juice",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      128,
+      51,
+      384,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "orange-juice",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      106,
+      51,
+      406,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "lemonade",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      91,
+      51,
+      421,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "milk",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      83,
+      51,
+      429,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "chocolate-milk",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      103,
+      51,
+      409,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "iced-tea",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      118,
+      51,
+      394,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cola",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      122,
+      51,
+      390,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "root-beer",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      135,
+      51,
+      376,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "hot-chocolate",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      68,
+      461,
+      444
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "strawberry-smoothie",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      129,
+      51,
+      383,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "mango-smoothie",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      91,
+      51,
+      420,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "bubble-tea",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      119,
+      51,
+      393,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "milkshake",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      145,
+      51,
+      367,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "matcha-latte",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      68,
+      461,
+      444
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "coconut-water",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      80,
+      51,
+      432,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "sparkling-water",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      175,
+      51,
+      336,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "espresso",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      98,
+      461,
+      414
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "caramel-frappe",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      132,
+      51,
+      380,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "fresh-fruit-punch",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      70,
+      51,
+      442,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "premium-mineral-water",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      118,
+      51,
+      393,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "dragon-fruit-smoothie",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      86,
+      51,
+      425,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "rose-lemonade",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      118,
+      51,
+      393,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "lavender-tea",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      93,
+      461,
+      418
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "honeydew-milk-tea",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      115,
+      51,
+      397,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "golden-latte",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      62,
+      461,
+      449
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "rainbow-slushie",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      122,
+      51,
+      390,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "crystal-clear-soda",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      113,
+      51,
+      399,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "glittering-lemonade",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      92,
+      51,
+      420,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "tropical-nectar",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      121,
+      51,
+      391,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "blueberry-fizz",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      108,
+      51,
+      404,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "electric-lime-soda",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      130,
+      51,
+      382,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cotton-candy-shake",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      151,
+      51,
+      360,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "ruby-pomegranate-juice",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      102,
+      51,
+      409,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "midnight-mocha",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      69,
+      461,
+      443
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "starlight-soda",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      122,
+      51,
+      390,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "moonberry-smoothie",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      126,
+      51,
+      385,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "aurora-tea",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      64,
+      461,
+      447
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "liquid-sunshine",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      116,
+      51,
+      395,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "frostfire-slush",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      124,
+      51,
+      388,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cloud-nine-latte",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      63,
+      51,
+      448,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "meteor-milkshake",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      149,
+      51,
+      363,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "nebula-nectar",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      119,
+      51,
+      392,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "lunar-lemonade",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      103,
+      51,
+      409,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "comet-cola",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      173,
+      51,
+      339,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "prismatic-punch",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      80,
+      51,
+      431,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "solar-flare-soda",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      133,
+      51,
+      379,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "eclipse-espresso",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      83,
+      461,
+      429
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "celestial-smoothie",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      151,
+      51,
+      360,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "galactic-elixir",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      102,
+      51,
+      410,
+      461
+    ],
+    "mode": "RGBA"
+  }
+]

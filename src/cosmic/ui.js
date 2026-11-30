@@ -8,7 +8,8 @@ import { planetPortrait } from "./planetArt.js";
 
 import { GameSounds, defaultFeelSettings } from "../game/ui/gameFeel.js";
 
-import { formatMoney, formatNumber } from "../game/ui/formatNumber.js";
+import { formatNumber } from "../game/ui/formatNumber.js";
+import {economyMoney as formatMoney,economyRate,profitFactor} from './economyFormat.js';
 
 import { holdToRepeat } from "../game/ui/holdToRepeat.js";
 
@@ -20,6 +21,8 @@ import {goalProgress} from "./goalProgress.js";
 import {mapPlanetRevealed} from "./mapProgression.js";
 import {purchaseAlerts, markAffordable} from "./purchaseAlerts.js";
 import {BackgroundMusic} from "./backgroundMusic.js";
+import {PACKAGING,packagingMax} from './packaging.js';
+import {BOOSTS} from './boosts.js';
 
 const el = (tag, cls = "", text = "") => {
     const e = document.createElement(tag);
@@ -35,9 +38,10 @@ const button = (text, fn, cls = "") => {
     return b;
 };
 
-const moneyRate = value => `${value < 1e3 ? `$${value.toFixed(1)}` : formatMoney(value)}/s`;
+const moneyRate = economyRate;
 const tripTime = seconds => `${seconds.toFixed(seconds < 1 ? 2 : 1)}s`;
-const unitMoney = value => value < 100 ? `$${value.toFixed(2)}` : formatMoney(value);
+const unitMoney = formatMoney;
+const quantity = value => value<1000?value.toLocaleString('en-US',{maximumFractionDigits:2}):formatNumber(value);
 
 const cleanType = type => departmentById[type].name;
 
@@ -92,7 +96,8 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         destroy: destroy
     };
     let lastGoal = null;
-    let holds = [], productionFrame = () => {}, refreshPanel = () => {}, refreshModal = () => {}, bulk = 1, noticeTimer, revealTimer, modalFocus, revealAnimation;
+    let holds = [], productionFrame = () => {}, refreshPanel = () => {}, refreshModal = () => {}, noticeTimer, revealTimer, modalFocus, revealAnimation;
+    let lastLevelFeedback=-Infinity;
     const unlockAudio = () => { sounds.unlock(); music.unlock(); };
     document.addEventListener("pointerdown", unlockAudio, {
         capture: true
@@ -119,7 +124,7 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
     }
     function selectPlanet(id) {
         if (id && !mapPlanetRevealed(simulation, id)) {
-            notify(id === 'europa' ? "Establish Mars to discover Europa." : "Establish Europa to reveal the outer planets.");
+            notify("Develop the preceding planets to reveal this destination.");
             return;
         }
         ui.selectedPlanet = id;
@@ -141,25 +146,36 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         heading.append(level);
         const improvement = el("div", "upgrade-improvement"), buy = el("button", "buy-button");
         buy.type = "button";
-        card.append(heading, improvement, buy);
+        card.append(heading, improvement);
+        if(kind==='value')card.append(el('small','upgrade-hint','Click for one level · Hold to upgrade faster'));
+        card.append(buy);
         parent.append(card);
-        holds.push(holdToRepeat(buy, (() => simulation.buyUpgrade(ui.selectedPlanet, ui.selectedDepartment, kind, bulk)), {
-            delay: 180,
-            interval: 110,
-            minInterval: 45,
-            rampDuration: 500,
-            onPurchased: () => {
-                changed();
-            }
-        }));
+        if (kind === 'packaging') buy.addEventListener('click', () => {
+            if (simulation.buyPackaging(ui.selectedPlanet)) changed();
+        }); else {
+            holds.push(holdToRepeat(buy, (() => simulation.buyUpgrade(ui.selectedPlanet, ui.selectedDepartment, kind, 1)), {
+                ...PACKAGING.hold,
+                onPurchased: () => {
+                    changed();
+                }
+            }));
+        }
         return () => {
-            const offer = simulation.upgradeOffer(ui.selectedPlanet, ui.selectedDepartment, kind, bulk);
-            level.textContent = `LV ${offer.level}${offer.count ? ` → ${offer.nextLevel}` : ""}`;
-            const metric = value => kind === 'engine' ? value.seconds : kind === 'transport' ? value.capacity : value;
-            const format = value => kind === 'value' ? unitMoney(value) : kind === 'speed' ? (value*60).toFixed(1) : kind === 'engine' ? tripTime(value) : formatNumber(value);
-            const unit = kind === 'value' ? ' / unit' : kind === 'speed' ? ' units/min' : kind === 'engine' ? ' delivery time' : ' cargo';
-            feel.number(improvement,[metric(offer.before),metric(offer.after)],values=>`${format(values[0])} \u2192 ${format(values[1])}${unit}`);
-            buy.textContent = offer.max ? "MAXIMUM" : offer.count ? `+${offer.count}  /  ${formatMoney(offer.cost)}` : "More funds needed";
+            const offer = simulation.upgradeOffer(ui.selectedPlanet, ui.selectedDepartment, kind, 1);
+            level.textContent = kind==='packaging'?`MILESTONE ${offer.level} / ${packagingMax}${offer.max?'':` → ${offer.nextLevel}`}`
+                :`LEVEL ${offer.level}${offer.count ? ` → ${offer.nextLevel}` : ''}`;
+            if(kind==='packaging') {
+                improvement.replaceChildren();
+                const row=(label,before,after,format)=>{const line=el('div','shipping-benefit');line.append(el('small','',label),el('span','',offer.max?format(before):`${format(before)} → ${format(after)}`));improvement.append(line);};
+                row('Production / min',offer.before.rate*60,offer.after.rate*60,quantity);
+                row('Cargo ships',offer.before.ships,offer.after.ships,String);
+                row('Units / ship',offer.before.capacity,offer.after.capacity,quantity);
+                row('Travel / leg',offer.before.seconds,offer.after.seconds,tripTime);
+            } else {
+                feel.number(improvement,[offer.before,offer.after],values=>`${unitMoney(values[0])} → ${unitMoney(values[1])} / unit`);
+            }
+            buy.textContent = offer.max ? 'MAXED' : `${kind==='packaging'?'UPGRADE':'LEVEL UP'} · ${formatMoney(offer.cost)}`;
+            buy.title=kind==='value'?'Click for one level. Hold to purchase faster; stops when released or funds run out.':'Buy one Packaging & Shipping milestone.';
             buy.disabled = !offer.canBuy;
             markAffordable(buy, offer.canBuy);
         };
@@ -190,13 +206,14 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
             const preview = el("div", "locked-departments");
             for (const type of config.departments) {
                 const d = departmentById[type], row = el("div"), img = el("img");
-                img.src = productArt(d.catalog[0]);
+                if (d.catalog[0].artStatus !== 'pending') img.src = productArt(d.catalog[0]);
+                if (d.catalog[0].artStatus === 'pending') img.style.visibility = 'hidden';
                 img.alt = d.catalog[0].name;
                 row.append(img, el("span", "", d.name));
                 preview.append(row);
             }
             panel.append(preview);
-            panel.append(el("p", "panel-note", `World value \u00d7${config.factor}. Three departments. Automatic exports to Earth.`));
+            panel.append(el("p", "panel-note", `World value \u00d7${config.factor}. One specialized industry. Round-trip exports to Earth.`));
             const unlock = button("", (() => {
                 if (simulation.buyPlanet(id)) {
                     changed();
@@ -213,21 +230,13 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
             refreshPanel();
             return;
         }
-        const summary = el("div", "planet-summary"), actual = stat("DELIVERED / SEC", "$0"), projected = stat("POTENTIAL EXPORT", "$0"), waiting = stat("WAITING", "0"), transit = stat("IN TRANSIT", "0");
-        summary.append(actual, projected, waiting, transit);
-        overview.append(summary);
-        const tabs = el("div", "department-tabs");
-        const tabEntries = [];
-        overview.append(tabs);
-        for (const type of config.departments) {
-            const d = departmentById[type], tab = button(d.name, (() => {
-                ui.selectedDepartment = type;
-                renderPanel();
-            }), `${type === ui.selectedDepartment ? "selected " : ""}${planet.departments[type].owned ? "" : "locked"}`);
-            tab.setAttribute("aria-pressed", String(type === ui.selectedDepartment));
-            tabs.append(tab);
-            tabEntries.push([type, tab]);
-        }
+        const summary = el("div", "planet-summary planet-earnings"), actual = stat("PLANET EARNINGS", "$0/s");
+        const inventory=el('dl','inventory-values'),waiting=el('dd'),inTransit=el('dd');
+        inventory.append(el('dt','','Waiting to ship'),waiting,el('dt','','In transit'),inTransit);
+        inventory.title='Stored and travelling goods are not corporate funds. Revenue is earned only after delivery to Earth.';
+        actual.title='Actual revenue delivered to Earth, averaged over the last 60 seconds. Newly discovered products earn when their cargo arrives.';
+        summary.append(actual);
+        overview.append(summary,inventory);
         const type = ui.selectedDepartment, d = planet.departments[type];
         const controls = el("div", "department-controls");
         panel.append(controls);
@@ -256,12 +265,13 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
             controls.append(productSection, upgradeSection);
             const hero = el("article", "product-hero"), productImage = el("img"), details = el("div", "product-copy"), productName = el("h3"), value = el("strong", "product-value"), description = el("p"), artTag = el("small", "art-source");
             hero.append(productImage, details);
-            details.append(el("small", "eyebrow", cleanType(type)), productName, value, description);
-            productSection.append(hero, artTag);
+            details.append(productName, value, description);
+            productSection.append(hero);
+            details.append(artTag);
             const production=el('div','production-meter'),productionInfo=el('div','production-meter-info');
             const productionRate=el('span'),productionTrack=el('div','production-track'),productionFill=el('i');
             productionInfo.append(el('small','','Production'),productionRate);
-            productionTrack.append(productionFill);production.append(productionInfo,productionTrack);productSection.append(production);
+            productionTrack.append(productionFill);production.append(productionInfo,productionTrack);details.append(production);
             productionTrack.setAttribute('role','progressbar');productionTrack.setAttribute('aria-label','Next manufactured unit');
             productionTrack.setAttribute('aria-valuemin','0');productionTrack.setAttribute('aria-valuemax','100');
             const meter=new ProductionMeter();
@@ -276,71 +286,68 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
                     feel.burst(productionTrack,config.accent,4);
                 }
             };
-            const progress = el("div", "discovery-progress"), track = el("div", "progress-track"), fill = el("i"), level = el("span"), next = button("Collection ›", (() => openCollection(type)), "text-button");
+            const progress = el("div", "discovery-progress"), track = el("div", "progress-track"), fill = el("i"), level = el("strong",'product-level'), next = button("Collection ›", (() => openCollection(type)), "text-button");
+            const discoveryHeading=el('div','discovery-heading'),reward=el('strong','discovery-reward');
+            const rail=el('div','discovery-rail'),preview=el('div','next-product-preview'),silhouette=el('img','next-product-silhouette');
+            const progressPercent=el('span','discovery-percent');
+            const previewNote=el('span','next-product-pending','Art pending');
+            preview.append(silhouette,previewNote);rail.append(track,progressPercent,preview);
+            discoveryHeading.append(level,next);
             track.append(fill);
-            progress.append(level, track, next);
-            productSection.append(progress);
-            const batch = el("div", "bulk-controls");
-            const batchButtons = [];
-            if (d.value < 25 && ![1, 10].includes(bulk)) bulk = 1;
-            for (const amount of [ 1, 10, 100, "max" ]) {
-                const b = button(amount === "max" ? "MAX" : `×${amount}`, (() => {
-                    bulk = amount;
-                    renderPanel();
-                }), bulk === amount ? "selected" : "");
-                batch.append(b);
-                batchButtons.push([amount, b]);
-            }
-            upgradeSection.append(batch);
+            progress.append(discoveryHeading,reward,rail);
+            details.append(progress);
             const upgrades = el("div", "upgrade-pair");
             upgradeSection.append(upgrades);
-            const valueRefresh = attachUpgrade(upgrades, "value", "Product value"), speedRefresh = attachUpgrade(upgrades, "speed", "Production speed");
-            const logistics = el('div', 'logistics-controls');
-            upgrades.append(logistics);
-            const transportRefresh = attachUpgrade(logistics, "transport", "Cargo fleet");
-            const engines = el('div', 'engine-controls');
-            logistics.append(engines);
-            const engineRefresh = attachUpgrade(engines, 'engine', 'Engine speed');
+            const valueRefresh = attachUpgrade(upgrades, "value", "Product Level");
+            const shippingRefresh=attachUpgrade(upgrades,'packaging','Packaging & Shipping');
 
-            let lastProduct = "";
+            let lastProduct = "",lastNextProduct='';
             refreshPanel = () => {
                 updateSummary();
                 const product = simulation.product(id, type), p = simulation.progress(id, type);
                 if (lastProduct !== product.id) {
                     lastProduct = product.id;
-                    productImage.src = productArt(product);
+                    if (product.artStatus !== 'pending') productImage.src = productArt(product);
+                    productImage.style.visibility = product.artStatus === 'pending' ? 'hidden' : 'visible';
                     productImage.alt = product.name;
                     productName.textContent = product.name;
                     description.textContent = product.description;
-                    artTag.textContent = productArtLabel(product);
+                    artTag.textContent = product.artStatus === 'pending' ? 'ILLUSTRATION PENDING' : productArtLabel(product);
+                    artTag.dataset.pending=String(product.artStatus==='pending');
                 }
                 value.textContent = `${unitMoney(product.price)} / unit`;
-                level.textContent = p.next ? `Lv ${d.value} / ${p.next.unlockLevel} \u00b7 Next discovery \u00d7${(simulation.product(id,type,p.next.unlockLevel).price/product.price).toFixed(2)}` : `Lv ${d.value} \u00b7 Collection complete`;
+                value.title=`Sell value includes ${profitFactor(product.discoveryProfitMultiplier)} extra discovery profit, separate from regular product value and ${profitFactor(product.milestoneMultiplier)} level milestones.`;
+                level.textContent = p.next ? `LEVEL ${d.value} / ${p.next.unlockLevel}` : `LEVEL ${d.value} · COLLECTION COMPLETE`;
+                const nextReward=p.next?simulation.discoveryReward(id,type,p.next.unlockLevel):null;
+                reward.textContent=nextReward?`NEXT PRODUCT — ${profitFactor(nextReward.profitGain)} EXTRA PROFIT`:'ALL 50 PRODUCTS DISCOVERED';
+                reward.title=nextReward?`${p.next.name}: an additional ${profitFactor(nextReward.profitGain)} multiplier, stacked separately from regular value growth and level milestones.`:'';
+                preview.hidden=!p.next;rail.dataset.complete=String(!p.next);
+                if(p.next?.id!==lastNextProduct) {
+                    lastNextProduct=p.next?.id;
+                    const pending=!p.next||p.next.artStatus==='pending';
+                    silhouette.hidden=pending;previewNote.hidden=!pending;
+                    if(!pending)silhouette.src=productArt(p.next);
+                    silhouette.alt='Next product silhouette';
+                    preview.title=pending?'Next product illustration pending':`Next discovery at level ${p.next.unlockLevel}`;
+                }
                 fill.style.width = `${p.fraction * 100}%`;
+                progressPercent.textContent=`${Math.floor(p.fraction*100)}%`;
                 track.setAttribute("role", "progressbar");
                 track.setAttribute("aria-label", "Next product discovery");
                 track.setAttribute("aria-valuenow", String(Math.round(p.fraction * 100)));
                 track.setAttribute("aria-valuemin", "0");
                 track.setAttribute("aria-valuemax", "100");
+                track.setAttribute('aria-valuetext',p.next?`Level ${d.value} of ${p.next.unlockLevel}. ${Math.floor(p.fraction*100)}% toward the next product. ${profitFactor(nextReward.profitGain)} extra profit.`:'All products discovered');
                 valueRefresh();
-                speedRefresh();
-                transportRefresh();
-                engineRefresh();
-                logistics.hidden = !simulation.logisticsVisible(id);
-                engines.hidden = planet.transport < 3 && planet.engine === 1;
-                for (const [amount, b] of batchButtons) b.hidden = d.value < 25 && [100, 'max'].includes(amount);
+                shippingRefresh();
             };
         }
         function updateSummary() {
-            for (const [type, tab] of tabEntries) {
-                tab.hidden = !simulation.departmentVisible(id, type);
-                markAffordable(tab, ui.attention?.planets[id]?.departments[type] ?? false);
-            }
             const r = simulation.report(id);
-            actual.querySelector("strong").textContent = moneyRate(r.deliveredRate);
-            projected.querySelector("strong").textContent = moneyRate(r.projected);
-            waiting.querySelector("strong").textContent = formatNumber(r.waiting);
-            transit.querySelector("strong").textContent = formatNumber(r.inTransit);
+            waiting.textContent=formatMoney(r.waitingValue);
+            inTransit.textContent=formatMoney(r.inTransitValue);
+            actual.querySelector('strong').dataset.compact=String(moneyRate(r.deliveredRate).length>11);
+            feel.number(actual.querySelector('strong'),[r.deliveredRate],([rate])=>moneyRate(rate));
         }
         refreshPanel();
     }
@@ -355,7 +362,7 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         const prestige = button("Galaxy charter / Prestige ›", openPrestige, "buy-button");
         panel.append(prestige);
         refreshPanel = () => {
-            stats.replaceChildren(stat("DELIVERED INCOME", moneyRate(simulation.deliveredRate())), stat("WORLDS", `${Object.values(simulation.planets).filter((p => p.owned)).length}/6`), stat("PERMANENT CHARTERS", String(simulation.charters)), stat("ALL-TIME DELIVERED", formatMoney(simulation.stats.earned)));
+            stats.replaceChildren(stat("DELIVERED INCOME", moneyRate(simulation.deliveredRate())), stat("WORLDS", `${Object.values(simulation.planets).filter((p => p.owned)).length}/${planets.length}`), stat("PERMANENT CHARTERS", String(simulation.charters)), stat("ALL-TIME DELIVERED", formatMoney(simulation.stats.earned)));
         };
         refreshPanel();
     }
@@ -401,7 +408,8 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
     document.addEventListener("keydown", key);
     function openResearch() {
         showModal("Research");
-        body.append(el("p", "panel-note", "Buy research in order. Every earlier upgrade must be completed before the next. Research stays permanent across galaxy prestige."));
+        const researchNote = el("p", "panel-note");
+        body.append(researchNote);
         const list = el('ol', 'research-list');
         body.append(list);
         const cards = new Map;
@@ -427,11 +435,12 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
                 });
         }
         refreshModal = () => {
+            researchNote.textContent = `Buy research in order. Every earlier upgrade must be completed before the next. ${simulation.researchPoints} quest research points available; points automatically discount purchases. Research and unspent points stay permanent across galaxy prestige.`;
             for (const tech of research) {
                 const offer = simulation.researchOffer(tech.id), v = cards.get(tech.id);
                 v.card.className = `research-node research-row ${offer.done ? "researched" : offer.available ? "available" : "locked"}`;
                 v.requirement.textContent = offer.requirement;
-                v.buy.textContent = offer.done ? "✓ RESEARCHED" : `Research / ${formatMoney(tech.cost)}`;
+                v.buy.textContent = offer.done ? "✓ RESEARCHED" : `Research / ${formatMoney(offer.cost)}`;
                 v.buy.disabled = !offer.canBuy;
                 markAffordable(v.buy, offer.canBuy);
             }
@@ -449,7 +458,8 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         const owned = new Set(simulation.discoveries), current = ui.selectedPlanet ? simulation.product(ui.selectedPlanet, type) : null;
         for (const product of catalog) {
             const known = owned.has(`${type}:${product.id}`), card = el("article", `collection-item ${known ? "known" : "unknown"}`), img = el("img");
-            img.src = productArt(product);
+            if (product.artStatus !== 'pending') img.src = productArt(product);
+            if (product.artStatus === 'pending') img.style.visibility = 'hidden';
             img.alt = known ? product.name : "Undiscovered product silhouette";
             card.append(img, el("strong", "", known ? product.name : "???"), el("small", "", `Lv ${product.unlockLevel}`));
             if (product.id === current?.id) card.classList.add("current");
@@ -465,8 +475,8 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         const theme = galaxyThemes[(simulation.galaxy + 1) % galaxyThemes.length];
         body.append(el("h3", "", `Next environment: ${theme.name}`), el("p", "panel-note", "Optional galaxy prestige. CURVATURE PROPULSION itself never requires a reset."));
         const columns = el("div", "prestige-columns"), lost = el("section"), kept = el("section");
-        lost.append(el("h3", "", "RESETS"), el("p", "", "Planet ownership, department levels, transport levels, waiting goods, cargo in transit and current cash. Restart with $25 and Venus / Fresh Picks."));
-        kept.append(el("h3", "", "RETAINS"), el("p", "", "Every researched technology, all discovered product records, lifetime statistics, sound/effect preferences and permanent charters."));
+        lost.append(el("h3", "", "RESETS"), el("p", "", "Planet ownership, department levels, transport levels, waiting goods, cargo in transit and current cash. Restart with $25 and Verdara / Fresh Picks."));
+        kept.append(el("h3", "", "RETAINS"), el("p", "", "Every researched technology, lifetime product discoveries, completed quests, research points, permanent income bonuses, lifetime statistics, sound/effect preferences and permanent charters."));
         columns.append(lost, kept);
         body.append(columns);
         const reward = el("p", "prestige-reward"), requirement = el("p", "panel-note"), confirm = button("Confirm galaxy prestige", (() => {
@@ -561,6 +571,7 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
             savePrefs();
         }));
         const actions = el("div", "data-actions");
+        actions.append(button('Boost inventory',openBoosts));
         actions.append(button("Product art preview", openArtPreview, "art-preview-open"));
         actions.append(button("Export corporation", (() => download(captureCosmicSave(simulation), "cosmic-corporation.json"))));
         const file = el("input");
@@ -597,9 +608,41 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         }
         body.append(button("Galaxy charter / Prestige ›", openPrestige));
     }
+    function openBoosts() {
+        showModal('Saved boosts');
+        body.append(el('p','panel-note','Boosts are optional and earned through quests, major product milestones, expansion and prestige. Saved boosts do not expire.'));
+        body.append(el('p','panel-note','Temporary profit bonuses add, including manufacturing and delivery bonuses. Other families add bonuses to the same effect. Within one family, the strongest effect applies. Reusing a boost extends its duration. Active boosts expire offline and end on prestige.'));
+        const active=el('p','panel-note');body.append(active);
+        const list=el('section','settings-section');body.append(list);
+        const rows=[];
+        for(const definition of Object.values(BOOSTS)) {
+            const row=el('article','upgrade-unit'),title=el('h3','',definition.name),info=el('p','panel-note',`${definition.rarity} · ${Math.floor(definition.duration/60)} minutes · ${definition.description}`);
+            const count=el('p','panel-note'),target=el('select'),buy=button('',()=>{
+                if(simulation.activateBoost(definition.id,definition.scope==='planet'?target.value:null))changed();
+            },'buy-button');
+            if(definition.scope==='planet') {
+                target.setAttribute('aria-label',`${definition.name} target planet`);
+                for(const p of planets.filter(p=>simulation.planets[p.id].owned))target.add(new Option(p.name,p.id));
+                target.value=ui.selectedPlanet&&simulation.planets[ui.selectedPlanet].owned?ui.selectedPlanet:planets[0].id;
+                target.addEventListener('change',()=>refreshModal());
+            }
+            row.append(title,info,count);if(definition.scope==='planet')row.append(target);row.append(buy);list.append(row);
+            rows.push({definition,count,target,buy});
+        }
+        refreshModal=()=>{
+            const running=simulation.boosts.active.filter(b=>b.endsAt>simulation.elapsed);
+            active.textContent=running.length?`Active: ${running.map(b=>`${BOOSTS[b.type].name}${b.planetId?` on ${planetById[b.planetId].name}`:''} (${Math.ceil((b.endsAt-simulation.elapsed)/60)}m remaining)`).join(' · ')}`:'No boosts active. Normal production and shipping continue without them.';
+            for(const {definition,count,target,buy} of rows) {
+                const offer=simulation.boostOffer(definition.id,definition.scope==='planet'?target.value:null);
+                count.textContent=`Saved: ${offer.count}${offer.reason?` · ${offer.reason}`:''}`;
+                buy.textContent=offer.extending?'Extend duration':'Activate boost';buy.disabled=!offer.canBuy;
+            }
+        };
+        refreshModal();
+    }
     function showReset() {
         showModal("Reset all progress?");
-        body.append(el("p", "panel-note", "This clears your money, worlds, upgrades, research, discoveries and permanent charters. Start again with $25 and Fresh Picks level 1 on Venus. Sound and effects settings are kept."));
+        body.append(el("p", "panel-note", "This clears your money, worlds, upgrades, research, discoveries and permanent charters. Start again with $25 and Fresh Picks level 1 on Verdara. Sound and effects settings are kept."));
         const actions = el("div", "data-actions");
         actions.append(button("Cancel", openData));
         actions.append(button("Export backup", (() => download(captureCosmicSave(simulation), "cosmic-corporation-backup.json"))));
@@ -636,6 +679,13 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         }), "buy-button"));
     }
     function processEvents(events) {
+        const quest = events.filter(event => event.kind === 'quest').at(-1);
+        const boostReward=events.filter(event=>event.kind==='boostReward').at(-1);
+        const questNotice=quest?`${quest.title} completed. ${quest.reward.research ? `+${quest.reward.research} research points.` : `+${quest.reward.permanentIncome}% permanent income.`}`:'';
+        const boostNotice=boostReward?`Boost saved: ${Object.keys(boostReward.rewards).map(id=>BOOSTS[id].name).join(', ')}. Settings → Boost inventory.`:'';
+        if(questNotice||boostNotice)notify([questNotice,boostNotice].filter(Boolean).join(' '));
+        const activated=events.filter(event=>event.kind==='boost').at(-1);
+        if(activated)notify(`${BOOSTS[activated.type].name} activated${activated.planetId?` on ${planetById[activated.planetId].name}`:''}.`);
         ui.scene?.receive(events);
         const paid = events.filter((e => e.kind === "delivery")).reduce(((n, e) => n + e.value), 0);
         if (paid > 0) sounds.play("cash");
@@ -645,12 +695,20 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         const established=feedback.filter(e=>e.kind==='planet').at(-1);
         if(established)revealPlanet(established);
         else if(discoveries.length)reveal(discoveries.at(-1));
+        else {
+            const rediscovered=events.filter(event=>event.kind==='product'&&event.firstTime===false).at(-1);
+            if(rediscovered)notify(`Rediscovered ${rediscovered.product.name} · ${profitFactor(rediscovered.discoveryReward.profitGain)} extra discovery profit restored.`);
+        }
         const upgrades=new Map();
         for(const event of events)if((event.kind==='upgrade'||event.kind==='breakthrough')&&event.planetId===ui.selectedPlanet&&
             (['transport','engine'].includes(event.upgrade)||event.department===ui.selectedDepartment))upgrades.set(event.upgrade??event.kind,event);
         for(const kind of upgrades.keys()) {
             const card=panel.querySelector(`[data-upgrade="${kind}"]`);
-            if(card)feel.upgrade(card,kind);
+            const now=performance.now();
+            if(card&&(kind!=='value'||now-lastLevelFeedback>=100)) {
+                feel.upgrade(card,kind);
+                if(kind==='value')lastLevelFeedback=now;
+            }
         }
         if (events.some((e => e.kind === "upgrade"))) sounds.play("upgrade");
         if (feedback.some((e => e.kind === "planet" || e.kind === "department"))) {
@@ -672,10 +730,15 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         notice.hidden = false;
         notice.style.setProperty("--accent", planetById[event.planetId].accent);
         const image = el("img");
-        image.src = productArt(event.product);
+        if(event.product.artStatus!=='pending')image.src = productArt(event.product);
+        image.style.visibility=event.product.artStatus==='pending'?'hidden':'visible';
         image.alt = event.product.name;
         const copy = el("div");
-        copy.append(el("small", "eyebrow", `NEW PRODUCT UNLOCKED / ${cleanType(event.department)}`), el("strong", "", event.product.name), el("span", "", `${unitMoney(event.previous.price)} → ${unitMoney(event.product.price)} / unit · ${(event.rate * 60).toFixed(1)}/min`));
+        const reward=event.discoveryReward;
+        copy.append(el("small", "eyebrow", `NEW PRODUCT UNLOCKED / ${cleanType(event.department)}`), el("strong", "", event.product.name),
+            el('b','discovery-profit-gain',`${profitFactor(reward.profitGain)} EXTRA DISCOVERY PROFIT`),
+            el('span','discovery-sale-change',`${unitMoney(reward.before.price)} → ${unitMoney(reward.after.price)} per sale`),
+            el('small','discovery-revenue-change',`Same throughput estimate: ${moneyRate(reward.beforeRevenue)} → ${moneyRate(reward.afterRevenue)}`));
         notice.append(image, copy);
         revealAnimation?.cancel();
         clearTimeout(revealTimer);
@@ -700,7 +763,7 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         const selected=ui.selectedPlanet===event.planetId&&ui.selectedDepartment===event.department;
         feel.product(notice,selected?panel.querySelector('.product-hero'):null,
             selected?panel.querySelector('.discovery-progress'):null,
-            selected?panel.querySelector('.department-tabs .selected'):null,planetById[event.planetId].accent);
+            selected?panel.querySelector('.planet-title'):null,planetById[event.planetId].accent);
         revealTimer=setTimeout(()=>notice.hidden=true,FEEL.product.announcement);
         sounds.play("unlock");
     }
@@ -724,14 +787,16 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
     }
     function update() {
         ui.attention = purchaseAlerts(simulation);
-        get("income").textContent = moneyRate(simulation.deliveredRate());
+        feel.number(get('income'),[simulation.deliveredRate()],([rate])=>moneyRate(rate));
+        get('income').title='Actual corporate revenue delivered to Earth, averaged over the last 60 seconds.';
         const nextResearch = research.filter((r => simulation.researchOffer(r.id).available)).sort(((a, b) => a.cost - b.cost))[0];
         const researchButton = get("research-open");
         researchButton.hidden = false;
         markAffordable(researchButton, ui.attention.research);
         researchButton.style.setProperty("--funded", `${nextResearch ? Math.min(100, simulation.money / nextResearch.cost * 100) : 100}%`);
         researchButton.title = nextResearch ? `Next research: ${nextResearch.name} / ${formatMoney(nextResearch.cost)} / ${Math.min(100, Math.floor(simulation.money / nextResearch.cost * 100))}% funded` : "All currently available research completed";
-        feel.balance(get("cash"),simulation.money);
+        feel.balance(get("cash"),simulation.money,formatMoney);
+        get('cash').title=`Corporate funds: $${simulation.money.toLocaleString('en-US',{maximumFractionDigits:2})}`;
         const goal=goalProgress(simulation);
         get('goal-label').textContent=goal.text;
         get('goal-percent').textContent=`${Math.floor(goal.fraction*100)}%`;
@@ -748,6 +813,7 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
     }
     get("next-goal").addEventListener("click", (() => {
         const goal = simulation.nextGoal();
+        if (goal.kind === 'prestige') { openPrestige(); return; }
         if (goal.kind === 'research') { openResearch(); return; }
         selectPlanet(goal.planetId);
         if (goal.department) {

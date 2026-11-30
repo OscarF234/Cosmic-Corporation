@@ -16,24 +16,26 @@ test('long production runs reload despite accumulated rounding differences in sh
     simulation.researched = ['production', 'capacity', 'drives', 'charter', 'materials', 'catalog', 'infrastructure', 'curvature'];
     for (const planet of planets) {
         const state = simulation.planets[planet.id] = freshPlanet(planet, true);
-        state.transport = 100;
-        state.engine = 200;
+        state.transport = 24;
+        state.engine = 1;
         for (const department of Object.values(state.departments)) {
             department.owned = true;
             department.speed = 10;
         }
     }
     simulation.advance(8 * 3600);
-    assert.ok(simulation.stats.shipped - simulation.stats.produced > 1e-5, 'Reproduce the old validation failure with actual production');
+    assert.ok(Number.isFinite(simulation.stats.produced) && simulation.stats.produced > 1e5);
+    // Inject a roundoff-sized difference independent of the current transport curve.
+    simulation.stats.shipped = simulation.stats.produced + 1e-6;
     const store = createCosmicStore(storage());
     store.write(simulation);
     const saved = store.load(), reloaded = new CosmicSimulation();
     restoreCosmicSave(reloaded, saved, saved.savedAt);
     assert.deepEqual(reloaded.capture(), simulation.capture());
     for (const mutate of [
-        state => state.stats.shipped = state.stats.produced + 1,
-        state => state.stats.delivered = state.stats.shipped + 1,
-        state => state.stats.runEarned = state.stats.earned + 1
+        state => state.stats.shipped = state.stats.produced + Math.max(1,state.stats.produced*1e-6),
+        state => state.stats.delivered = state.stats.shipped + Math.max(1,state.stats.shipped*1e-6),
+        state => state.stats.runEarned = state.stats.earned + Math.max(1,state.stats.earned*1e-6)
     ]) {
         const invalid = structuredClone(saved);
         mutate(invalid.state);

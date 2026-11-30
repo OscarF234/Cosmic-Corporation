@@ -1,65 +1,60 @@
-# Product art v2 — generation checkpoint
+# Product art v2 - nine departments complete
 
-196 of the original 350 products have individually generated, reviewed and
-integrated PNGs. This is unfinished work, not a claim that every department is
-complete.
+All 450 product entries in the user-selected nine-department scope now use the
+new semi-flat collectible artwork. There are 449 unique PNGs: Rainbow Slushie
+intentionally shares artwork across Cosmic Sips and Frost & Freeze.
 
 | Department | New art |
 | --- | ---: |
 | Fresh Picks | 50 / 50 |
 | Primal Cuts | 50 / 50 |
 | Golden Crust | 50 / 50 |
-| Cosmic Sips | 45 / 50 |
-| Crunch Central | 0 / 50 |
-| Sole Society | 1 / 50 |
-| Aesthetic Attires | 0 / 50 |
+| Cosmic Sips | 50 / 50 |
+| Crunch Central | 50 / 50 |
+| Sole Society | 50 / 50 |
+| Aesthetic Attires | 50 / 50 |
+| Frost & Freeze | 50 / 50 |
+| Toy Galaxy | 50 / 50 |
 
-The built-in image generator returned HTTP 429 `usage_limit_reached` after
-Lunar Lemonade and Comet Cola. Its reported reset is **2026-11-29 03:19:08 UTC**
-(**November 28, 10:19:08 p.m. EST**), roughly twelve hours after the error rather
-than the one-hour refill originally anticipated.
+The 21 newly added departments are deferred, as explicitly selected by the user.
+This report does not claim completion of artwork for all 30 departments.
 
-## Saved deliverables
+## Deliverables
 
-- Runtime PNGs: `public/assets/products-v2/`, 512 × 512 RGBA.
-- Original generated PNGs: `art/source/products-v2/`.
-- Exact prompts and generation provenance: `art/product-art-v2.json`.
-- Approved batch manifests: `art/batches/products-v2/`.
-- Remaining IDs and coverage: `art/product-art-progress-v2.json`.
-- Shared style and subject guidance: `art/product-art-prompt-guidance-v2.json`.
-- Resume state: `art/product-art-resume-v2.json`.
+- Runtime: public/assets/products-v2/, 512-square RGBA with 410px visible framing.
+- Originals: art/source/products-v2/.
+- Exact approved prompts and provenance: art/product-art-v2.json.
+- Approved batches: art/batches/products-v2/, through 060.
+- Coverage: art/product-art-progress-v2.json.
+- Scope completion checkpoint: art/product-art-resume-v2.json.
+- Art specification: art/PRODUCT_ART_SPEC.md.
 
-Next subjects are Prismatic Punch, Solar Flare Soda, Eclipse Espresso, Celestial
-Smoothie, Galactic Elixir, then Potato Chips. Do not rerun completed items or
-substitute procedural images while the generation limit is active.
+The built-in image generator created each original PNG separately, using the
+approved Apple as a style reference. Export normalization only crops, resizes
+and centers the generated alpha; it does not draw replacement illustrations.
 
-## Checks performed at this checkpoint
+## Verification on November 30, 2026
 
-- `python art/qa/products-v2/validate_art.py`: 196 unique known IDs; all PNG/RGBA,
-  512-square, genuine transparent alpha, 410-pixel visible framing; no duplicate
-  file hashes. Results: `asset-validation.json`.
-- Visually reviewed `fruit-review.png`, `meat-review.png`, `bakery-review.png`,
-  `beverage-review.png` and `footwear-review.png`. Each pairs 128 px with 64 px.
-  The outline treatment, broad shading and framing are coherent. Meat cuts
-  intentionally share some forms; fantasy materials and cut shapes distinguish
-  the later products. No obvious generation artifacts found in these sheets.
-- `node art/qa/products-v2/check_registered_art.mjs`: all 196 PNGs load at native
-  512-square resolution in the browser. Captured and visually reviewed actual
-  panels for Celestial Macaron, Ground Beef and Comet Cola. No page overflow or
-  runtime exceptions. Results: `browser-validation.json`.
-- Existing `COSMIC_QA_ART=1` browser check passed: six reference panels, collection
-  lock silhouettes, 160/64 px gallery, navy/light/transparency backdrops, mobile
-  viewport without page overflow. Screenshots: `live/`.
-- `npm.cmd test`: **251 passed, 0 failed** at this checkpoint.
-- `node art/qa/products-v2/check_build.mjs`: production compilation passed with
-  `write:false`, leaving the other agent's shared `dist` directory untouched.
-  An initial inline Node invocation failed because its `--input-type=module`
-  flag reached the Terser worker; the file-based QA runner corrected that
-  invocation without changing the game's build configuration.
+- validate_art.py: 449 unique, known product IDs and image hashes; all PNGs are
+  RGBA, 512-square, genuinely transparent and framed consistently at 410px.
+- Resolver check: all 450 actual catalog entries across these nine departments
+  resolve to existing v2 PNGs. Report: resolver-validation.json.
+- review-product-art.py: all 50 frozen and all 50 toy entries validated. Inspected
+  their complete 64px contact sheets and 160px samples. All 45 newly generated
+  originals were also inspected before registration. Broad shading, navy
+  outlines, clear silhouettes and restrained highlights remain consistent.
+  This is a visual consistency judgment, not a claim of identical contour
+  thickness or shading across every generated illustration.
+- Production compilation passed using cosmic-space-build-check.mjs with
+  write:false, leaving the other agent's shared dist output untouched.
+- A fresh live browser screenshot run was unavailable: isolated headless Chrome
+  exited with GPU process access/startup errors. Current full-set evidence is
+  exported PNG review and resolver/build validation. The previous browser report
+  covers the earlier 404 unique PNG checkpoint only; it is not a full-set run.
+- Full economy tests were not rerun for this artwork-only continuation.
 
-The in-game comparison gallery still displays the six reference products. The
-normal collection and management panels use every registered v2 illustration.
-The older shared UI pilot wording remains; this art pass did not edit the
-other agent's UI or gameplay files. The art registration does not change product
-IDs, values, requirements, upgrades or player saves. Browser QA uses an isolated
-headless Chrome profile, not the player's browser save.
+Normal product panels and collections consume the generated registry without
+UI changes. The legacy six-item pilot wording remains in the shared UI; this
+artwork pass does not edit another agent's UI, economic formulas, product names,
+unlock requirements, progression, or player saves. Refresh the running game to
+load the completed registry, then inspect Frost & Freeze and Toy Galaxy.

@@ -1,0 +1,1125 @@
+{
+  "candidate": "return quests / escalating discoveries",
+  "date": "2026-11-29",
+  "durationMinutes": 60,
+  "notes": [
+    "Six policies use actual shipping, quotes and expansion gates.",
+    "A return completes at a product threshold; rewards are once per lifetime.",
+    "Ten-second and thirty-second decision policies are diagnostics, not prescribed clicking frequency.",
+    "Previous two-hour measurements in cosmic-economy-report.json are a superseded baseline."
+  ],
+  "comparisons": [
+    {
+      "strategy": "newest",
+      "decisionSeconds": 10,
+      "peakWorlds": 9,
+      "cadence": {
+        "longestPurchaseGap": 20,
+        "purchaseGapP90": 10,
+        "discoveryGapP90": 150
+      },
+      "expansion": [
+        {
+          "second": 170,
+          "planet": "aurora"
+        },
+        {
+          "second": 510,
+          "planet": "cinder"
+        },
+        {
+          "second": 930,
+          "planet": "mars"
+        },
+        {
+          "second": 1140,
+          "planet": "solara"
+        },
+        {
+          "second": 1890,
+          "planet": "elysium"
+        },
+        {
+          "second": 2130,
+          "planet": "europa"
+        },
+        {
+          "second": 2430,
+          "planet": "glacia"
+        },
+        {
+          "second": 3330,
+          "planet": "ludara"
+        },
+        {
+          "second": 3420,
+          "planet": "aurora"
+        },
+        {
+          "second": 3600,
+          "planet": "cinder"
+        }
+      ],
+      "returnQuests": [
+        {
+          "second": 410,
+          "id": "return:cinder:venus",
+          "title": "Return to Verdara: discover Watermelon (Lv 100)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 800,
+          "id": "return:mars:aurora",
+          "title": "Return to Hearthwyn: discover Pretzel (Lv 150)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 1130,
+          "id": "return:solara:cinder",
+          "title": "Return to Silkora: discover Sweatpants (Lv 150)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 1280,
+          "id": "return:elysium:mars",
+          "title": "Return to Emberfall: discover Lamb Chop (Lv 150)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 1880,
+          "id": "return:elysium:venus",
+          "title": "Return to Verdara: discover Peach (Lv 300)",
+          "reward": {
+            "permanentIncome": 1
+          }
+        },
+        {
+          "second": 1890,
+          "id": "return:europa:solara",
+          "title": "Return to Stridion: discover Hiking Boots (Lv 200)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 2420,
+          "id": "return:glacia:elysium",
+          "title": "Return to Crispora: discover Granola Bar (Lv 200)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 2430,
+          "id": "return:ludara:europa",
+          "title": "Return to Siporia: discover Cola (Lv 200)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 3320,
+          "id": "return:ludara:aurora",
+          "title": "Return to Hearthwyn: discover Chocolate Chip Cookie (Lv 450)",
+          "reward": {
+            "permanentIncome": 1
+          }
+        }
+      ],
+      "prestiges": [
+        {
+          "second": 3340,
+          "reward": 100
+        }
+      ],
+      "warnings": [
+        "More than five purchase decisions/minute: check for upgrade spam."
+      ],
+      "lifetimeProducts": 69
+    },
+    {
+      "strategy": "milestones",
+      "decisionSeconds": 10,
+      "peakWorlds": 8,
+      "cadence": {
+        "longestPurchaseGap": 20,
+        "purchaseGapP90": 10,
+        "discoveryGapP90": 120
+      },
+      "expansion": [
+        {
+          "second": 170,
+          "planet": "aurora"
+        },
+        {
+          "second": 450,
+          "planet": "cinder"
+        },
+        {
+          "second": 990,
+          "planet": "mars"
+        },
+        {
+          "second": 1280,
+          "planet": "solara"
+        },
+        {
+          "second": 1950,
+          "planet": "elysium"
+        },
+        {
+          "second": 2570,
+          "planet": "europa"
+        },
+        {
+          "second": 2970,
+          "planet": "glacia"
+        }
+      ],
+      "returnQuests": [
+        {
+          "second": 290,
+          "id": "return:cinder:venus",
+          "title": "Return to Verdara: discover Watermelon (Lv 100)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 740,
+          "id": "return:mars:aurora",
+          "title": "Return to Hearthwyn: discover Pretzel (Lv 150)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 1190,
+          "id": "return:solara:cinder",
+          "title": "Return to Silkora: discover Sweatpants (Lv 150)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 1410,
+          "id": "return:elysium:mars",
+          "title": "Return to Emberfall: discover Lamb Chop (Lv 150)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 1700,
+          "id": "return:elysium:venus",
+          "title": "Return to Verdara: discover Peach (Lv 300)",
+          "reward": {
+            "permanentIncome": 1
+          }
+        },
+        {
+          "second": 2270,
+          "id": "return:europa:solara",
+          "title": "Return to Stridion: discover Hiking Boots (Lv 200)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 2870,
+          "id": "return:glacia:elysium",
+          "title": "Return to Crispora: discover Granola Bar (Lv 200)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 3170,
+          "id": "return:ludara:europa",
+          "title": "Return to Siporia: discover Cola (Lv 200)",
+          "reward": {
+            "research": 3
+          }
+        }
+      ],
+      "prestiges": [],
+      "warnings": [
+        "More than five purchase decisions/minute: check for upgrade spam.",
+        "The newest planet contributes less than 2% of potential income; check its entry value."
+      ],
+      "lifetimeProducts": 60
+    },
+    {
+      "strategy": "levels",
+      "decisionSeconds": 10,
+      "peakWorlds": 9,
+      "cadence": {
+        "longestPurchaseGap": 20,
+        "purchaseGapP90": 10,
+        "discoveryGapP90": 70
+      },
+      "expansion": [
+        {
+          "second": 170,
+          "planet": "aurora"
+        },
+        {
+          "second": 450,
+          "planet": "cinder"
+        },
+        {
+          "second": 870,
+          "planet": "mars"
+        },
+        {
+          "second": 1050,
+          "planet": "solara"
+        },
+        {
+          "second": 1300,
+          "planet": "elysium"
+        },
+        {
+          "second": 1440,
+          "planet": "europa"
+        },
+        {
+          "second": 1680,
+          "planet": "glacia"
+        },
+        {
+          "second": 2160,
+          "planet": "ludara"
+        },
+        {
+          "second": 2250,
+          "planet": "aurora"
+        },
+        {
+          "second": 2490,
+          "planet": "cinder"
+        },
+        {
+          "second": 2910,
+          "planet": "mars"
+        },
+        {
+          "second": 3030,
+          "planet": "solara"
+        },
+        {
+          "second": 3260,
+          "planet": "elysium"
+        },
+        {
+          "second": 3420,
+          "planet": "europa"
+        }
+      ],
+      "returnQuests": [
+        {
+          "second": 290,
+          "id": "return:cinder:venus",
+          "title": "Return to Verdara: discover Watermelon (Lv 100)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 670,
+          "id": "return:mars:aurora",
+          "title": "Return to Hearthwyn: discover Pretzel (Lv 150)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 1040,
+          "id": "return:solara:cinder",
+          "title": "Return to Silkora: discover Sweatpants (Lv 150)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 1050,
+          "id": "return:elysium:mars",
+          "title": "Return to Emberfall: discover Lamb Chop (Lv 150)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 1290,
+          "id": "return:elysium:venus",
+          "title": "Return to Verdara: discover Peach (Lv 300)",
+          "reward": {
+            "permanentIncome": 1
+          }
+        },
+        {
+          "second": 1300,
+          "id": "return:europa:solara",
+          "title": "Return to Stridion: discover Hiking Boots (Lv 200)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 1670,
+          "id": "return:glacia:elysium",
+          "title": "Return to Crispora: discover Granola Bar (Lv 200)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 1680,
+          "id": "return:ludara:europa",
+          "title": "Return to Siporia: discover Cola (Lv 200)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 2150,
+          "id": "return:ludara:aurora",
+          "title": "Return to Hearthwyn: discover Chocolate Chip Cookie (Lv 450)",
+          "reward": {
+            "permanentIncome": 1
+          }
+        },
+        {
+          "second": 2160,
+          "id": "return:vegetable:glacia",
+          "title": "Return to Glacielle: discover Rainbow Slushie (Lv 250)",
+          "reward": {
+            "research": 3
+          }
+        }
+      ],
+      "prestiges": [
+        {
+          "second": 2170,
+          "reward": 100
+        }
+      ],
+      "warnings": [
+        "More than five purchase decisions/minute: check for upgrade spam."
+      ],
+      "lifetimeProducts": 77
+    },
+    {
+      "strategy": "efficiency",
+      "decisionSeconds": 10,
+      "peakWorlds": 8,
+      "cadence": {
+        "longestPurchaseGap": 20,
+        "purchaseGapP90": 10,
+        "discoveryGapP90": 150
+      },
+      "expansion": [
+        {
+          "second": 170,
+          "planet": "aurora"
+        },
+        {
+          "second": 510,
+          "planet": "cinder"
+        },
+        {
+          "second": 1050,
+          "planet": "mars"
+        },
+        {
+          "second": 1480,
+          "planet": "solara"
+        },
+        {
+          "second": 2250,
+          "planet": "elysium"
+        },
+        {
+          "second": 2880,
+          "planet": "europa"
+        },
+        {
+          "second": 3390,
+          "planet": "glacia"
+        }
+      ],
+      "returnQuests": [
+        {
+          "second": 350,
+          "id": "return:cinder:venus",
+          "title": "Return to Verdara: discover Watermelon (Lv 100)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 800,
+          "id": "return:mars:aurora",
+          "title": "Return to Hearthwyn: discover Pretzel (Lv 150)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 1250,
+          "id": "return:solara:cinder",
+          "title": "Return to Silkora: discover Sweatpants (Lv 150)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 1700,
+          "id": "return:elysium:mars",
+          "title": "Return to Emberfall: discover Lamb Chop (Lv 150)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 2000,
+          "id": "return:elysium:venus",
+          "title": "Return to Verdara: discover Peach (Lv 300)",
+          "reward": {
+            "permanentIncome": 1
+          }
+        },
+        {
+          "second": 2570,
+          "id": "return:europa:solara",
+          "title": "Return to Stridion: discover Hiking Boots (Lv 200)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 3140,
+          "id": "return:glacia:elysium",
+          "title": "Return to Crispora: discover Granola Bar (Lv 200)",
+          "reward": {
+            "research": 3
+          }
+        }
+      ],
+      "prestiges": [],
+      "warnings": [
+        "More than five purchase decisions/minute: check for upgrade spam.",
+        "The newest planet contributes less than 2% of potential income; check its entry value."
+      ],
+      "lifetimeProducts": 58
+    },
+    {
+      "strategy": "fleet",
+      "decisionSeconds": 10,
+      "peakWorlds": 8,
+      "cadence": {
+        "longestPurchaseGap": 20,
+        "purchaseGapP90": 10,
+        "discoveryGapP90": 150
+      },
+      "expansion": [
+        {
+          "second": 170,
+          "planet": "aurora"
+        },
+        {
+          "second": 450,
+          "planet": "cinder"
+        },
+        {
+          "second": 990,
+          "planet": "mars"
+        },
+        {
+          "second": 1350,
+          "planet": "solara"
+        },
+        {
+          "second": 2070,
+          "planet": "elysium"
+        },
+        {
+          "second": 2700,
+          "planet": "europa"
+        },
+        {
+          "second": 3000,
+          "planet": "glacia"
+        }
+      ],
+      "returnQuests": [
+        {
+          "second": 290,
+          "id": "return:cinder:venus",
+          "title": "Return to Verdara: discover Watermelon (Lv 100)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 740,
+          "id": "return:mars:aurora",
+          "title": "Return to Hearthwyn: discover Pretzel (Lv 150)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 1190,
+          "id": "return:solara:cinder",
+          "title": "Return to Silkora: discover Sweatpants (Lv 150)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 1550,
+          "id": "return:elysium:mars",
+          "title": "Return to Emberfall: discover Lamb Chop (Lv 150)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 1820,
+          "id": "return:elysium:venus",
+          "title": "Return to Verdara: discover Peach (Lv 300)",
+          "reward": {
+            "permanentIncome": 1
+          }
+        },
+        {
+          "second": 2390,
+          "id": "return:europa:solara",
+          "title": "Return to Stridion: discover Hiking Boots (Lv 200)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 2990,
+          "id": "return:glacia:elysium",
+          "title": "Return to Crispora: discover Granola Bar (Lv 200)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 3230,
+          "id": "return:ludara:europa",
+          "title": "Return to Siporia: discover Cola (Lv 200)",
+          "reward": {
+            "research": 3
+          }
+        }
+      ],
+      "prestiges": [],
+      "warnings": [
+        "More than five purchase decisions/minute: check for upgrade spam.",
+        "The newest planet contributes less than 2% of potential income; check its entry value."
+      ],
+      "lifetimeProducts": 63
+    },
+    {
+      "strategy": "balanced",
+      "decisionSeconds": 10,
+      "peakWorlds": 8,
+      "cadence": {
+        "longestPurchaseGap": 20,
+        "purchaseGapP90": 10,
+        "discoveryGapP90": 150
+      },
+      "expansion": [
+        {
+          "second": 170,
+          "planet": "aurora"
+        },
+        {
+          "second": 450,
+          "planet": "cinder"
+        },
+        {
+          "second": 1020,
+          "planet": "mars"
+        },
+        {
+          "second": 1380,
+          "planet": "solara"
+        },
+        {
+          "second": 2080,
+          "planet": "elysium"
+        },
+        {
+          "second": 2730,
+          "planet": "europa"
+        },
+        {
+          "second": 3030,
+          "planet": "glacia"
+        }
+      ],
+      "returnQuests": [
+        {
+          "second": 290,
+          "id": "return:cinder:venus",
+          "title": "Return to Verdara: discover Watermelon (Lv 100)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 770,
+          "id": "return:mars:aurora",
+          "title": "Return to Hearthwyn: discover Pretzel (Lv 150)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 1220,
+          "id": "return:solara:cinder",
+          "title": "Return to Silkora: discover Sweatpants (Lv 150)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 1580,
+          "id": "return:elysium:mars",
+          "title": "Return to Emberfall: discover Lamb Chop (Lv 150)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 1850,
+          "id": "return:elysium:venus",
+          "title": "Return to Verdara: discover Peach (Lv 300)",
+          "reward": {
+            "permanentIncome": 1
+          }
+        },
+        {
+          "second": 2420,
+          "id": "return:europa:solara",
+          "title": "Return to Stridion: discover Hiking Boots (Lv 200)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 3020,
+          "id": "return:glacia:elysium",
+          "title": "Return to Crispora: discover Granola Bar (Lv 200)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 3260,
+          "id": "return:ludara:europa",
+          "title": "Return to Siporia: discover Cola (Lv 200)",
+          "reward": {
+            "research": 3
+          }
+        }
+      ],
+      "prestiges": [],
+      "warnings": [
+        "More than five purchase decisions/minute: check for upgrade spam.",
+        "The newest planet contributes less than 2% of potential income; check its entry value."
+      ],
+      "lifetimeProducts": 63
+    },
+    {
+      "strategy": "newest",
+      "decisionSeconds": 30,
+      "peakWorlds": 5,
+      "cadence": {
+        "longestPurchaseGap": 30,
+        "purchaseGapP90": 30,
+        "discoveryGapP90": 450
+      },
+      "expansion": [
+        {
+          "second": 360,
+          "planet": "aurora"
+        },
+        {
+          "second": 1170,
+          "planet": "cinder"
+        },
+        {
+          "second": 2430,
+          "planet": "mars"
+        },
+        {
+          "second": 3060,
+          "planet": "solara"
+        }
+      ],
+      "returnQuests": [
+        {
+          "second": 780,
+          "id": "return:cinder:venus",
+          "title": "Return to Verdara: discover Watermelon (Lv 100)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 2040,
+          "id": "return:mars:aurora",
+          "title": "Return to Hearthwyn: discover Pretzel (Lv 150)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 3030,
+          "id": "return:solara:cinder",
+          "title": "Return to Silkora: discover Sweatpants (Lv 150)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 3480,
+          "id": "return:elysium:mars",
+          "title": "Return to Emberfall: discover Lamb Chop (Lv 150)",
+          "reward": {
+            "research": 3
+          }
+        }
+      ],
+      "prestiges": [],
+      "warnings": [
+        "The slowest discovery intervals exceed three minutes.",
+        "The newest planet contributes less than 2% of potential income; check its entry value."
+      ],
+      "lifetimeProducts": 28
+    },
+    {
+      "strategy": "milestones",
+      "decisionSeconds": 30,
+      "peakWorlds": 5,
+      "cadence": {
+        "longestPurchaseGap": 30,
+        "purchaseGapP90": 30,
+        "discoveryGapP90": 270
+      },
+      "expansion": [
+        {
+          "second": 360,
+          "planet": "aurora"
+        },
+        {
+          "second": 1080,
+          "planet": "cinder"
+        },
+        {
+          "second": 2700,
+          "planet": "mars"
+        },
+        {
+          "second": 3570,
+          "planet": "solara"
+        }
+      ],
+      "returnQuests": [
+        {
+          "second": 600,
+          "id": "return:cinder:venus",
+          "title": "Return to Verdara: discover Watermelon (Lv 100)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 1950,
+          "id": "return:mars:aurora",
+          "title": "Return to Hearthwyn: discover Pretzel (Lv 150)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 3300,
+          "id": "return:solara:cinder",
+          "title": "Return to Silkora: discover Sweatpants (Lv 150)",
+          "reward": {
+            "research": 3
+          }
+        }
+      ],
+      "prestiges": [],
+      "warnings": [
+        "The slowest discovery intervals exceed three minutes.",
+        "The newest planet contributes less than 2% of potential income; check its entry value."
+      ],
+      "lifetimeProducts": 29
+    },
+    {
+      "strategy": "levels",
+      "decisionSeconds": 30,
+      "peakWorlds": 6,
+      "cadence": {
+        "longestPurchaseGap": 30,
+        "purchaseGapP90": 30,
+        "discoveryGapP90": 240
+      },
+      "expansion": [
+        {
+          "second": 360,
+          "planet": "aurora"
+        },
+        {
+          "second": 1080,
+          "planet": "cinder"
+        },
+        {
+          "second": 2430,
+          "planet": "mars"
+        },
+        {
+          "second": 2880,
+          "planet": "solara"
+        },
+        {
+          "second": 3570,
+          "planet": "elysium"
+        }
+      ],
+      "returnQuests": [
+        {
+          "second": 600,
+          "id": "return:cinder:venus",
+          "title": "Return to Verdara: discover Watermelon (Lv 100)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 1890,
+          "id": "return:mars:aurora",
+          "title": "Return to Hearthwyn: discover Pretzel (Lv 150)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 2850,
+          "id": "return:solara:cinder",
+          "title": "Return to Silkora: discover Sweatpants (Lv 150)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 2880,
+          "id": "return:elysium:mars",
+          "title": "Return to Emberfall: discover Lamb Chop (Lv 150)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 3540,
+          "id": "return:elysium:venus",
+          "title": "Return to Verdara: discover Peach (Lv 300)",
+          "reward": {
+            "permanentIncome": 1
+          }
+        }
+      ],
+      "prestiges": [],
+      "warnings": [
+        "The slowest discovery intervals exceed three minutes.",
+        "The newest planet contributes less than 2% of potential income; check its entry value."
+      ],
+      "lifetimeProducts": 39
+    },
+    {
+      "strategy": "efficiency",
+      "decisionSeconds": 30,
+      "peakWorlds": 4,
+      "cadence": {
+        "longestPurchaseGap": 30,
+        "purchaseGapP90": 30,
+        "discoveryGapP90": 450
+      },
+      "expansion": [
+        {
+          "second": 360,
+          "planet": "aurora"
+        },
+        {
+          "second": 1260,
+          "planet": "cinder"
+        },
+        {
+          "second": 2880,
+          "planet": "mars"
+        }
+      ],
+      "returnQuests": [
+        {
+          "second": 780,
+          "id": "return:cinder:venus",
+          "title": "Return to Verdara: discover Watermelon (Lv 100)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 2130,
+          "id": "return:mars:aurora",
+          "title": "Return to Hearthwyn: discover Pretzel (Lv 150)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 3480,
+          "id": "return:solara:cinder",
+          "title": "Return to Silkora: discover Sweatpants (Lv 150)",
+          "reward": {
+            "research": 3
+          }
+        }
+      ],
+      "prestiges": [],
+      "warnings": [
+        "The slowest discovery intervals exceed three minutes.",
+        "The newest planet contributes less than 2% of potential income; check its entry value."
+      ],
+      "lifetimeProducts": 23
+    },
+    {
+      "strategy": "fleet",
+      "decisionSeconds": 30,
+      "peakWorlds": 4,
+      "cadence": {
+        "longestPurchaseGap": 30,
+        "purchaseGapP90": 30,
+        "discoveryGapP90": 450
+      },
+      "expansion": [
+        {
+          "second": 360,
+          "planet": "aurora"
+        },
+        {
+          "second": 1170,
+          "planet": "cinder"
+        },
+        {
+          "second": 2760,
+          "planet": "mars"
+        }
+      ],
+      "returnQuests": [
+        {
+          "second": 690,
+          "id": "return:cinder:venus",
+          "title": "Return to Verdara: discover Watermelon (Lv 100)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 2040,
+          "id": "return:mars:aurora",
+          "title": "Return to Hearthwyn: discover Pretzel (Lv 150)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 3480,
+          "id": "return:solara:cinder",
+          "title": "Return to Silkora: discover Sweatpants (Lv 150)",
+          "reward": {
+            "research": 3
+          }
+        }
+      ],
+      "prestiges": [],
+      "warnings": [
+        "The slowest discovery intervals exceed three minutes.",
+        "The newest planet contributes less than 2% of potential income; check its entry value."
+      ],
+      "lifetimeProducts": 24
+    },
+    {
+      "strategy": "balanced",
+      "decisionSeconds": 30,
+      "peakWorlds": 4,
+      "cadence": {
+        "longestPurchaseGap": 30,
+        "purchaseGapP90": 30,
+        "discoveryGapP90": 420
+      },
+      "expansion": [
+        {
+          "second": 360,
+          "planet": "aurora"
+        },
+        {
+          "second": 1170,
+          "planet": "cinder"
+        },
+        {
+          "second": 2760,
+          "planet": "mars"
+        }
+      ],
+      "returnQuests": [
+        {
+          "second": 690,
+          "id": "return:cinder:venus",
+          "title": "Return to Verdara: discover Watermelon (Lv 100)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 2040,
+          "id": "return:mars:aurora",
+          "title": "Return to Hearthwyn: discover Pretzel (Lv 150)",
+          "reward": {
+            "research": 3
+          }
+        },
+        {
+          "second": 3450,
+          "id": "return:solara:cinder",
+          "title": "Return to Silkora: discover Sweatpants (Lv 150)",
+          "reward": {
+            "research": 3
+          }
+        }
+      ],
+      "prestiges": [],
+      "warnings": [
+        "The slowest discovery intervals exceed three minutes.",
+        "The newest planet contributes less than 2% of potential income; check its entry value."
+      ],
+      "lifetimeProducts": 24
+    }
+  ]
+}

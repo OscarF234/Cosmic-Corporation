@@ -1,0 +1,702 @@
+[
+  {
+    "id": "flip-flops",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      132,
+      461,
+      380
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "house-slippers",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      128,
+      461,
+      383
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "canvas-sneakers",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      109,
+      461,
+      402
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "rubber-rain-boots",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      99,
+      51,
+      413,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "running-shoes",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      85,
+      461,
+      426
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "high-top-sneakers",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      79,
+      461,
+      432
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "leather-sandals",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      114,
+      461,
+      397
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "hiking-boots",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      72,
+      461,
+      440
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "basketball-shoes",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      84,
+      461,
+      428
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "dress-shoes",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      137,
+      461,
+      375
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "chelsea-boots",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      66,
+      461,
+      445
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cowboy-boots",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      89,
+      51,
+      422,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "snow-boots",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      67,
+      51,
+      444,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "roller-skates",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      74,
+      51,
+      438,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "ice-skates",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      51,
+      461,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "platform-sneakers",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      55,
+      461,
+      456
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "ballet-shoes",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      86,
+      461,
+      426
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cleats",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      110,
+      461,
+      401
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "steel-toe-boots",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      67,
+      461,
+      444
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "designer-sneakers",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      91,
+      461,
+      421
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "luxury-leather-loafers",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      128,
+      461,
+      383
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "diamond-studded-heels",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      77,
+      461,
+      435
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "golden-sandals",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      113,
+      461,
+      399
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "carbon-fiber-runners",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      98,
+      461,
+      413
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "smart-sneakers",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      87,
+      461,
+      424
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "self-lacing-shoes",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      84,
+      461,
+      428
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "rocket-powered-roller-skates",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      53,
+      51,
+      458,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "magnetic-grip-boots",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      72,
+      461,
+      440
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "temperature-controlled-boots",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      54,
+      51,
+      457,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "holographic-sneakers",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      87,
+      461,
+      424
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "anti-gravity-sandals",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      87,
+      461,
+      424
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "jet-boots",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      69,
+      461,
+      443
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "lunar-walking-boots",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      62,
+      51,
+      449,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "martian-dust-runners",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      104,
+      461,
+      407
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plasma-tread-sneakers",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      84,
+      461,
+      428
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "crystal-glass-slippers",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      108,
+      461,
+      404
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "dragonhide-boots",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      64,
+      51,
+      448,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "phoenix-feather-sandals",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      93,
+      461,
+      418
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "mermaid-scale-shoes",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      101,
+      461,
+      411
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "thunderstep-boots",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      60,
+      51,
+      451,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "shadow-walkers",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      65,
+      461,
+      446
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "frostbite-skates",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      62,
+      461,
+      449
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "starlight-slippers",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      105,
+      461,
+      406
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "meteorite-stompers",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      63,
+      461,
+      448
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "nebula-runners",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      85,
+      461,
+      426
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "quantum-leap-boots",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      51,
+      460,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "voidwalker-shoes",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      128,
+      461,
+      384
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "time-skip-sneakers",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      80,
+      461,
+      431
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "dimension-hopping-boots",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      92,
+      51,
+      419,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "celestial-striders",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      116,
+      51,
+      395,
+      461
+    ],
+    "mode": "RGBA"
+  }
+]

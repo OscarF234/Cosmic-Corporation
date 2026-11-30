@@ -57,14 +57,14 @@ test('a return screen shows the actual credited cash and time away until Continu
     assert.deepEqual(simulation.capture(), before);
 });
 
-test('the screen distinguishes actual absence from the eight-hour earnings cap', () => {
+test('the screen distinguishes actual absence from the full-day earnings cap', () => {
     const env = environment(), simulation = new CosmicSimulation();
-    const report = restoreCosmicSave(simulation, captureCosmicSave(new CosmicSimulation(), 100000), 100000 + 86400000);
-    assert.equal(report.awaySeconds, 86400);
-    assert.equal(report.seconds, 28800);
+    const report = restoreCosmicSave(simulation, captureCosmicSave(new CosmicSimulation(), 100000), 100000 + 2*86400000);
+    assert.equal(report.awaySeconds, 172800);
+    assert.equal(report.seconds, 86400);
     const screen = showOfflineEarnings(report, env.document);
-    assert.equal(env.document.getElementById('offline-time-away').textContent, '1d');
-    assert.match(env.text(), /first 8h away \(the offline limit\)/);
+    assert.equal(env.document.getElementById('offline-time-away').textContent, '2d');
+    assert.match(env.text(), /first 1d away \(the offline limit\)/);
     screen.destroy();
 });
 

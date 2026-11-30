@@ -1,0 +1,443 @@
+[
+  {
+    "profile": "active",
+    "hours": 1,
+    "policy": {
+      "prestige": false,
+      "prestigeLimit": "unlimited",
+      "decisionSeconds": 60,
+      "casualSeconds": 1800,
+      "holdLimit": 30
+    },
+    "decisions": 120,
+    "purchaseDecisions": 120,
+    "peakWorlds": 5,
+    "final": {
+      "worlds": 5,
+      "galaxy": 0,
+      "charters": 0,
+      "income": 2050277200.7879655,
+      "cash": 317786128865.32367,
+      "totalEarned": 463654853869.32574,
+      "runEarned": 463654853869.32574,
+      "availableFirstWorldLevels": 239,
+      "lifetimeProducts": 39
+    },
+    "boostUses": [],
+    "timeline": [
+      {
+        "second": 0,
+        "galaxy": 0,
+        "kind": "product",
+        "planet": "venus",
+        "name": "Banana",
+        "firstTime": true
+      },
+      {
+        "second": 90,
+        "galaxy": 0,
+        "kind": "product",
+        "planet": "venus",
+        "name": "Orange",
+        "firstTime": true
+      },
+      {
+        "second": 270,
+        "galaxy": 0,
+        "kind": "breakthrough",
+        "planet": "venus",
+        "name": "Product Level 50"
+      },
+      {
+        "second": 270,
+        "galaxy": 0,
+        "kind": "product",
+        "planet": "venus",
+        "name": "Strawberry",
+        "firstTime": true
+      },
+      {
+        "second": 345,
+        "galaxy": 0,
+        "kind": "planet",
+        "planet": "aurora",
+        "firstTime": true
+      },
+      {
+        "second": 360,
+        "galaxy": 0,
+        "kind": "product",
+        "planet": "aurora",
+        "name": "Baguette",
+        "firstTime": true
+      },
+      {
+        "second": 375,
+        "galaxy": 0,
+        "kind": "product",
+        "planet": "aurora",
+        "name": "Dinner Roll",
+        "firstTime": true
+      },
+      {
+        "second": 450,
+        "galaxy": 0,
+        "kind": "product",
+        "planet": "venus",
+        "name": "Blueberry",
+        "firstTime": true
+      },
+      {
+        "second": 570,
+        "galaxy": 0,
+        "kind": "breakthrough",
+        "planet": "venus",
+        "name": "Product Level 100"
+      },
+      {
+        "second": 570,
+        "galaxy": 0,
+        "kind": "product",
+        "planet": "venus",
+        "name": "Watermelon",
+        "firstTime": true
+      },
+      {
+        "second": 615,
+        "galaxy": 0,
+        "kind": "product",
+        "planet": "aurora",
+        "name": "Bagel",
+        "firstTime": true
+      },
+      {
+        "second": 660,
+        "galaxy": 0,
+        "kind": "breakthrough",
+        "planet": "aurora",
+        "name": "Product Level 60"
+      },
+      {
+        "second": 675,
+        "galaxy": 0,
+        "kind": "planet",
+        "planet": "cinder",
+        "firstTime": true
+      },
+      {
+        "second": 690,
+        "galaxy": 0,
+        "kind": "product",
+        "planet": "cinder",
+        "name": "Cotton Tank Top",
+        "firstTime": true
+      },
+      {
+        "second": 720,
+        "galaxy": 0,
+        "kind": "product",
+        "planet": "aurora",
+        "name": "Croissant",
+        "firstTime": true
+      },
+      {
+        "second": 780,
+        "galaxy": 0,
+        "kind": "product",
+        "planet": "aurora",
+        "name": "Breadstick",
+        "firstTime": true
+      },
+      {
+        "second": 810,
+        "galaxy": 0,
+        "kind": "breakthrough",
+        "planet": "aurora",
+        "name": "Product Level 110"
+      },
+      {
+        "second": 855,
+        "galaxy": 0,
+        "kind": "product",
+        "planet": "cinder",
+        "name": "Polo Shirt",
+        "firstTime": true
+      },
+      {
+        "second": 945,
+        "galaxy": 0,
+        "kind": "product",
+        "planet": "venus",
+        "name": "Pineapple",
+        "firstTime": true
+      },
+      {
+        "second": 1035,
+        "galaxy": 0,
+        "kind": "breakthrough",
+        "planet": "venus",
+        "name": "Product Level 200"
+      },
+      {
+        "second": 1035,
+        "galaxy": 0,
+        "kind": "product",
+        "planet": "venus",
+        "name": "Mango",
+        "firstTime": true
+      },
+      {
+        "second": 1065,
+        "galaxy": 0,
+        "kind": "product",
+        "planet": "aurora",
+        "name": "Pretzel",
+        "firstTime": true
+      },
+      {
+        "second": 1080,
+        "galaxy": 0,
+        "kind": "product",
+        "planet": "cinder",
+        "name": "Denim Jeans",
+        "firstTime": true
+      },
+      {
+        "second": 1110,
+        "galaxy": 0,
+        "kind": "breakthrough",
+        "planet": "cinder",
+        "name": "Product Level 70"
+      },
+      {
+        "second": 1110,
+        "galaxy": 0,
+        "kind": "product",
+        "planet": "cinder",
+        "name": "Cargo Shorts",
+        "firstTime": true
+      },
+      {
+        "second": 1155,
+        "galaxy": 0,
+        "kind": "product",
+        "planet": "cinder",
+        "name": "Hoodie",
+        "firstTime": true
+      },
+      {
+        "second": 1185,
+        "galaxy": 0,
+        "kind": "breakthrough",
+        "planet": "cinder",
+        "name": "Product Level 120"
+      },
+      {
+        "second": 1260,
+        "galaxy": 0,
+        "kind": "planet",
+        "planet": "mars",
+        "firstTime": true
+      },
+      {
+        "second": 1320,
+        "galaxy": 0,
+        "kind": "product",
+        "planet": "mars",
+        "name": "Pork Chop",
+        "firstTime": true
+      },
+      {
+        "second": 1440,
+        "galaxy": 0,
+        "kind": "product",
+        "planet": "cinder",
+        "name": "Sweatpants",
+        "firstTime": true
+      },
+      {
+        "second": 1500,
+        "galaxy": 0,
+        "kind": "product",
+        "planet": "mars",
+        "name": "Ground Beef",
+        "firstTime": true
+      },
+      {
+        "second": 1560,
+        "galaxy": 0,
+        "kind": "breakthrough",
+        "planet": "mars",
+        "name": "Product Level 50"
+      },
+      {
+        "second": 1560,
+        "galaxy": 0,
+        "kind": "product",
+        "planet": "mars",
+        "name": "Bacon",
+        "firstTime": true
+      },
+      {
+        "second": 1740,
+        "galaxy": 0,
+        "kind": "product",
+        "planet": "mars",
+        "name": "Turkey",
+        "firstTime": true
+      },
+      {
+        "second": 1800,
+        "galaxy": 0,
+        "kind": "breakthrough",
+        "planet": "mars",
+        "name": "Product Level 100"
+      },
+      {
+        "second": 1800,
+        "galaxy": 0,
+        "kind": "product",
+        "planet": "mars",
+        "name": "Beef Steak",
+        "firstTime": true
+      },
+      {
+        "second": 2040,
+        "galaxy": 0,
+        "kind": "planet",
+        "planet": "solara",
+        "firstTime": true
+      },
+      {
+        "second": 2160,
+        "galaxy": 0,
+        "kind": "product",
+        "planet": "solara",
+        "name": "House Slippers",
+        "firstTime": true
+      },
+      {
+        "second": 2220,
+        "galaxy": 0,
+        "kind": "product",
+        "planet": "solara",
+        "name": "Canvas Sneakers",
+        "firstTime": true
+      },
+      {
+        "second": 2400,
+        "galaxy": 0,
+        "kind": "product",
+        "planet": "mars",
+        "name": "Lamb Chop",
+        "firstTime": true
+      },
+      {
+        "second": 2520,
+        "galaxy": 0,
+        "kind": "product",
+        "planet": "aurora",
+        "name": "Sourdough Bread",
+        "firstTime": true
+      },
+      {
+        "second": 2520,
+        "galaxy": 0,
+        "kind": "breakthrough",
+        "planet": "aurora",
+        "name": "Product Level 210"
+      },
+      {
+        "second": 2640,
+        "galaxy": 0,
+        "kind": "product",
+        "planet": "venus",
+        "name": "Cherry",
+        "firstTime": true
+      },
+      {
+        "second": 2760,
+        "galaxy": 0,
+        "kind": "product",
+        "planet": "solara",
+        "name": "Rubber Rain Boots",
+        "firstTime": true
+      },
+      {
+        "second": 2880,
+        "galaxy": 0,
+        "kind": "breakthrough",
+        "planet": "solara",
+        "name": "Product Level 60"
+      },
+      {
+        "second": 3000,
+        "galaxy": 0,
+        "kind": "product",
+        "planet": "venus",
+        "name": "Peach",
+        "firstTime": true
+      },
+      {
+        "second": 3120,
+        "galaxy": 0,
+        "kind": "product",
+        "planet": "solara",
+        "name": "Running Shoes",
+        "firstTime": true
+      },
+      {
+        "second": 3300,
+        "galaxy": 0,
+        "kind": "product",
+        "planet": "solara",
+        "name": "High-Top Sneakers",
+        "firstTime": true
+      },
+      {
+        "second": 3360,
+        "galaxy": 0,
+        "kind": "breakthrough",
+        "planet": "solara",
+        "name": "Product Level 110"
+      },
+      {
+        "second": 3540,
+        "galaxy": 0,
+        "kind": "breakthrough",
+        "planet": "mars",
+        "name": "Product Level 200"
+      },
+      {
+        "second": 3540,
+        "galaxy": 0,
+        "kind": "product",
+        "planet": "mars",
+        "name": "Ham",
+        "firstTime": true
+      }
+    ],
+    "snapshots": [
+      {
+        "second": 0,
+        "worlds": 1,
+        "galaxy": 0,
+        "cash": 7,
+        "income": 0,
+        "levels": [
+          10
+        ],
+        "olderIncomeShare": 0,
+        "bottlenecks": 0
+      }
+    ],
+    "cadence": {
+      "purchaseGapMean": 29.747899159663866,
+      "purchaseGapP50": 15,
+      "purchaseGapP90": 60,
+      "discoveryGapP50": 180,
+      "discoveryGapP90": 1140
+    },
+    "warnings": []
+  }
+]

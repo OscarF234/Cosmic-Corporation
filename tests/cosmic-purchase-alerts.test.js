@@ -2,55 +2,24 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CosmicSimulation } from '../src/cosmic/simulation.js';
 import { purchaseAlerts } from '../src/cosmic/purchaseAlerts.js';
-import { ownDepartment } from './helpers/cosmic-fixtures.js';
+import {ECONOMY} from '../src/cosmic/economyConfig.js';
 
-test('purchase alerts follow cash, product prerequisites and map discovery', () => {
-    const simulation = new CosmicSimulation();
-    simulation.money = 0;
-    assert.equal(purchaseAlerts(simulation).planets.venus.any, false);
-    simulation.money = 3;
-    assert.equal(purchaseAlerts(simulation).planets.venus.departments.fruit, true);
-    simulation.money = 1e30;
-    let alerts = purchaseAlerts(simulation);
-    assert.equal(alerts.planets.venus.departments.bakery, false, 'Cash alone does not unlock bakery');
-    assert.equal(alerts.planets.mars.any, false, 'Cash alone does not qualify for Mars');
-    assert.equal(alerts.planets.europa.any, false, 'Hidden planets have no badge');
-    simulation.planets.venus.departments.fruit.value = 25;
-    assert.equal(purchaseAlerts(simulation).planets.venus.departments.bakery, true);
-    ownDepartment(simulation, 'venus', 'bakery');
-    simulation.planets.venus.departments.bakery.value = 75;
-    simulation.planets.venus.departments.fruit.value = 100;
-    simulation.planets.venus.transport = 5;
-    alerts = purchaseAlerts(simulation);
-    assert.equal(alerts.planets.mars.unlock, true);
-    assert.equal(alerts.planets.aurora.any, false);
+test('purchase alerts follow cash, expansion prerequisites, and discovered destinations',()=>{
+    const s=new CosmicSimulation();s.money=0;assert.equal(purchaseAlerts(s).planets.venus.any,false);
+    s.money=s.quote('venus','fruit','value').cost;assert.equal(purchaseAlerts(s).planets.venus.departments.fruit,true);
+    s.money=1e60;assert.equal(purchaseAlerts(s).planets.aurora.unlock,false);assert.equal(purchaseAlerts(s).planets.mars.any,false);
+    while(s.planets.venus.departments.fruit.value<ECONOMY.expansion.firstPlanetLevel)s.buyUpgrade('venus','fruit','level');
+    assert.equal(purchaseAlerts(s).planets.aurora.unlock,true);
+    assert.equal(purchaseAlerts(s).planets.venus.departments.bakery,undefined);
 });
-
-test('completed departments and logistics do not keep a planet badge permanently on', () => {
-    const simulation = new CosmicSimulation();
-    simulation.money = 1e60;
-    for (const id of ['fruit', 'bakery', 'clothing']) {
-        ownDepartment(simulation, 'venus', id);
-        simulation.buyUpgrade('venus', id, 'value', 'max');
-        simulation.buyUpgrade('venus', id, 'speed', 'max');
-    }
-    simulation.buyUpgrade('venus', null, 'transport', 'max');
-    simulation.buyUpgrade('venus', null, 'engine', 'max');
-    assert.equal(purchaseAlerts(simulation).planets.venus.any, false);
-    simulation.planets.venus.engine--;
-    assert.equal(purchaseAlerts(simulation).planets.venus.any, true);
+test('completed Product Level and Packaging & Shipping upgrades clear their affordability badge',()=>{
+    const s=new CosmicSimulation();s.money=1e80;s.buyUpgrade('venus','fruit','level','max');
+    while(s.buyPackaging('venus')) {}
+    assert.equal(purchaseAlerts(s).planets.venus.any,false);s.planets.venus.packaging--;assert.equal(purchaseAlerts(s).planets.venus.any,true);
 });
-
-test('older departments can take the lead with a discovery, then lose it to the next advanced product', () => {
-    const simulation = new CosmicSimulation();
-    // Compare equal throughput: actual manufactured unit values determine which
-    // collection is currently strongest, including automatic product bonuses.
-    const value = (id, level) => simulation.product('venus', id, level).price;
-    assert.ok(value('bakery', 75) > value('fruit', 100));
-    assert.ok(value('fruit', 150) > value('bakery', 75));
-    assert.ok(value('bakery', 100) > value('fruit', 150));
-    const meat = level => simulation.product('mars', 'meat', level).price;
-    assert.ok(meat(75) > value('bakery', 100));
-    assert.ok(value('fruit', 300) > meat(75));
-    assert.ok(meat(150) > value('fruit', 300));
+test('a nearby milestone can make an older industry lead, until the newer industry catches up',()=>{
+    const s=new CosmicSimulation(),value=(planet,id,level)=>s.product(planet,id,level).price;
+    assert.ok(value('aurora','bakery',1500)>value('venus','fruit',1999));
+    assert.ok(value('venus','fruit',2000)>value('aurora','bakery',1500));
+    assert.ok(value('aurora','bakery',1550)>value('venus','fruit',2000));
 });

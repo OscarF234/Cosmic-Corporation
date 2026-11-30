@@ -1,0 +1,702 @@
+[
+  {
+    "id": "apple",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      82,
+      51,
+      430,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "banana",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      71,
+      51,
+      441,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "orange",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      55,
+      51,
+      456,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "strawberry",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      93,
+      51,
+      418,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "blueberry",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      53,
+      51,
+      459,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "watermelon",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      71,
+      51,
+      441,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "pineapple",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      132,
+      51,
+      379,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "mango",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      76,
+      51,
+      435,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cherry",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      62,
+      51,
+      449,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "peach",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      70,
+      51,
+      442,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kiwi",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      69,
+      51,
+      442,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "grape",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      103,
+      51,
+      408,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "dragon-fruit",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      76,
+      51,
+      436,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "pomegranate",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      77,
+      51,
+      435,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "starfruit",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      73,
+      51,
+      439,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "passion-fruit",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      87,
+      51,
+      424,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "lychee",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      60,
+      51,
+      451,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "durian",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      86,
+      51,
+      426,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "golden-apple",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      82,
+      51,
+      430,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "ruby-cherry",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      68,
+      51,
+      444,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "crystal-grape",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      104,
+      51,
+      407,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "rainbow-melon",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      71,
+      51,
+      440,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "frostberry",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      85,
+      51,
+      427,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "honey-peach",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      82,
+      51,
+      429,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "moonberry",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      54,
+      51,
+      458,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "sunfruit",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      93,
+      51,
+      418,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "silver-pear",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      118,
+      51,
+      393,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "giant-strawberry",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      83,
+      51,
+      428,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "emerald-kiwi",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      57,
+      51,
+      454,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "royal-pineapple",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      133,
+      51,
+      379,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "electric-lemon",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      94,
+      51,
+      417,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "bubblegum-grape",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      98,
+      51,
+      414,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "glowing-raspberry",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      93,
+      51,
+      418,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cotton-candy-melon",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      76,
+      51,
+      435,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "jelly-orange",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      84,
+      51,
+      427,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cloudberry",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      69,
+      51,
+      443,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "mystery-mango",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      80,
+      51,
+      431,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "prism-apple",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      79,
+      51,
+      433,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "sparkling-peach",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      81,
+      51,
+      430,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "midnight-plum",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      107,
+      51,
+      404,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "floating-banana",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      59,
+      461,
+      453
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "starlight-strawberry",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      97,
+      51,
+      414,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "phoenix-peach",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      93,
+      51,
+      418,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "aurora-berry",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      69,
+      51,
+      443,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "crystal-dragon-fruit",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      94,
+      51,
+      417,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "lunar-lychee",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      88,
+      51,
+      423,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "meteor-melon",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      85,
+      51,
+      427,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "enchanted-fig",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      84,
+      51,
+      428,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "dreamfruit",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      79,
+      51,
+      433,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "celestial-cherry",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      65,
+      51,
+      446,
+      461
+    ],
+    "mode": "RGBA"
+  }
+]

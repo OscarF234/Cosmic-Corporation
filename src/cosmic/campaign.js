@@ -1,46 +1,38 @@
 // A short sequence of product-led goals. These are capability gates, not timers.
-export const planetPreparations = {
-    mars: [
-        { planet: 'venus', department: 'fruit', level: 100 },
-        { planet: 'venus', department: 'bakery', level: 75 },
-        { planet: 'venus', fleet: 5 }
-    ],
-    europa: [
-        { planet: 'mars', department: 'meat', level: 300 },
-        { planet: 'mars', department: 'snack', level: 150 },
-        { planet: 'venus', department: 'bakery', level: 675 },
-        { planet: 'venus', department: 'bakery', mastery: 3 },
-        { planet: 'venus', department: 'clothing', level: 75 },
-        { planet: 'mars', fleet: 10 }
-    ],
-    aurora: [
-        { planet: 'europa', department: 'beverage', level: 150 },
-        { planet: 'europa', department: 'frost', level: 150 },
-        { planet: 'europa', department: 'toy', level: 250 },
-        { planet: 'europa', fleet: 15 }
-    ],
-    cinder: [
-        { planet: 'aurora', department: 'fruit', level: 300 },
-        { planet: 'aurora', department: 'bakery', level: 300 },
-        { planet: 'aurora', department: 'snack', level: 150 },
-        { planet: 'aurora', fleet: 18 }
-    ],
-    elysium: [
-        { planet: 'cinder', department: 'meat', level: 675 },
-        { planet: 'cinder', department: 'beverage', level: 300 },
-        { planet: 'cinder', department: 'snack', level: 300 },
-        { planet: 'cinder', fleet: 22 }
-    ]
-};
+import { planets, departmentById } from './data.js';
+import { ECONOMY } from './economyConfig.js';
 
-export const departmentPreparations = {
-    'venus:bakery': [{ planet: 'venus', department: 'fruit', level: 25 }],
-    'venus:clothing': [{ planet: 'venus', department: 'bakery', level: 100 }, { planet: 'venus', department: 'fruit', level: 150 }],
-    'mars:footwear': [{ planet: 'mars', department: 'meat', level: 50 }],
-    'mars:snack': [{ planet: 'mars', department: 'meat', level: 75 }, { planet: 'mars', department: 'footwear', level: 25 }],
-    'europa:frost': [{ planet: 'europa', department: 'beverage', level: 50 }],
-    'europa:toy': [{ planet: 'europa', department: 'frost', level: 75 }, { planet: 'europa', department: 'beverage', level: 100 }]
-};
+// Rotating short returns plus a less frequent visit to the founding industries.
+// Targets are product thresholds, so each return ends in a meaningful discovery.
+export const returnPreparations = Object.fromEntries(planets.slice(2).map(world => {
+    const index=world.order,tuning=ECONOMY.returns;
+    const target=(planet,product,anchor=false)=>{
+        const catalog=departmentById[planet.department].catalog;
+        const entry=catalog[Math.min(catalog.length-2,product)];
+        return {planet:planet.id,department:planet.department,level:entry.unlockLevel,
+            product:entry.id,return:true,anchor,afterPlanet:planets[index-1].id,
+            questId:`return:${world.id}:${planet.id}`};
+    };
+    const recent=planets[index-tuning.recentLookback];
+    const requirements=[target(recent,tuning.recentProduct
+        +Math.floor(index/ECONOMY.expansion.worldsPerSystem)*tuning.productStepPerSystem)];
+    if(index>=tuning.firstAnchorFrontier&&(index-tuning.firstAnchorFrontier)%tuning.anchorEvery===0) {
+        const anchor=planets[Math.floor((index-tuning.firstAnchorFrontier)/tuning.anchorEvery)];
+        requirements.push(target(anchor,tuning.anchorProduct
+            +Math.floor(index/ECONOMY.expansion.worldsPerSystem)*tuning.anchorProductStep,true));
+    }
+    return [world.id,requirements];
+}));
+
+export const planetPreparations = Object.fromEntries(planets.slice(1).map((world, index) => {
+    const previous = planets[index];
+    const level=index===0?ECONOMY.expansion.firstPlanetLevel:ECONOMY.expansion.previousLevel
+        + Math.floor((index+1)/ECONOMY.expansion.worldsPerSystem)*ECONOMY.expansion.levelStepPerSystem;
+    return [world.id, [...(returnPreparations[world.id]??[]),
+        { planet: previous.id, department: previous.department, level }]];
+}));
+// A planet opens its only department. There are no department purchase gates.
+export const departmentPreparations = {};
 
 // Staggered first breakthroughs give different departments their time to shine.
 export const breakthroughTracks = {

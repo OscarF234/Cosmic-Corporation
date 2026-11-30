@@ -1,0 +1,702 @@
+[
+  {
+    "id": "potato-chips",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      81,
+      51,
+      431,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "salted-pretzels",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      75,
+      461,
+      436
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "butter-popcorn",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      103,
+      51,
+      408,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cheese-puffs",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      84,
+      51,
+      428,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "tortilla-chips",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      62,
+      51,
+      450,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "trail-mix",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      55,
+      51,
+      457,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "rice-crackers",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      59,
+      461,
+      452
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "granola-bar",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      78,
+      461,
+      433
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "nachos",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      70,
+      461,
+      441
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "caramel-popcorn",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      57,
+      461,
+      454
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "chocolate-bar",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      97,
+      51,
+      415,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "gummy-bears",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      60,
+      461,
+      451
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "marshmallows",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      59,
+      461,
+      453
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "peanut-brittle",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      62,
+      461,
+      449
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "sour-gummies",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      65,
+      461,
+      447
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "jelly-beans",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      62,
+      461,
+      450
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "chocolate-truffles",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      64,
+      461,
+      448
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "churros",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      92,
+      51,
+      419,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "candied-almonds",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      92,
+      461,
+      420
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "wasabi-peas",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      93,
+      461,
+      419
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "spicy-corn-chips",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      54,
+      51,
+      458,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "freeze-dried-strawberries",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      69,
+      461,
+      442
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "matcha-wafer-sticks",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      63,
+      51,
+      448,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "honeycomb-candy",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      78,
+      461,
+      434
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "chocolate-covered-pretzels",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      59,
+      461,
+      453
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "chili-mango-bites",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      51,
+      461,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "rainbow-popcorn",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      74,
+      461,
+      438
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "crystal-rock-candy",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      90,
+      51,
+      421,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "golden-caramel-clusters",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      78,
+      461,
+      434
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "firecracker-chips",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      63,
+      461,
+      449
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "dragonfruit-gummies",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      78,
+      461,
+      433
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "frosted-mochi-bites",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      55,
+      461,
+      456
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "volcanic-pepper-crisps",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      63,
+      461,
+      448
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "glittering-sugar-cubes",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      61,
+      461,
+      450
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "electric-sour-strips",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      69,
+      461,
+      442
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "moon-cheese-puffs",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      64,
+      461,
+      448
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "stardust-popcorn",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      86,
+      51,
+      425,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "meteor-crunch-bars",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      84,
+      461,
+      428
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "lunar-rice-crackers",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      71,
+      461,
+      440
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "comet-candy",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      57,
+      51,
+      454,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plasma-pepper-chips",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      68,
+      461,
+      443
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "nebula-nougat",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      125,
+      461,
+      387
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "aurora-jelly-cubes",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      69,
+      461,
+      443
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "gravity-defying-gummies",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      53,
+      51,
+      458,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "solar-flare-crackers",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      76,
+      461,
+      435
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "black-hole-bonbons",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      71,
+      461,
+      440
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "quantum-crunch",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      67,
+      461,
+      444
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "supernova-popcorn",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      60,
+      461,
+      452
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "antimatter-truffles",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      53,
+      461,
+      458
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "infinity-bites",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      70,
+      461,
+      441
+    ],
+    "mode": "RGBA"
+  }
+]

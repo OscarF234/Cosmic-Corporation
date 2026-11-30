@@ -1,0 +1,702 @@
+[
+  {
+    "id": "rubber-duck",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      63,
+      51,
+      449,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "teddy-bear",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      94,
+      51,
+      418,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "toy-car",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      86,
+      461,
+      425
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "building-blocks",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      96,
+      51,
+      415,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "yo-yo",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      53,
+      461,
+      458
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "rubiks-cube",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      77,
+      51,
+      434,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "toy-train",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      63,
+      461,
+      448
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "action-figure",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      79,
+      461,
+      433
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plush-bunny",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      110,
+      51,
+      402,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "remote-control-car",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      70,
+      461,
+      441
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "lego-castle",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      51,
+      461,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "model-airplane",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      87,
+      461,
+      424
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "robot-toy",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      82,
+      461,
+      430
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "dinosaur-figurine",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      100,
+      461,
+      411
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "rc-helicopter",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      90,
+      461,
+      421
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "marble-run",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      74,
+      51,
+      438,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "mechanical-dragon",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      52,
+      461,
+      459
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "miniature-race-track",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      88,
+      461,
+      424
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "transforming-robot",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      93,
+      461,
+      418
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "remote-control-tank",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      85,
+      461,
+      426
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "holographic-puzzle",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      63,
+      461,
+      449
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "magnetic-levitation-train",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      104,
+      461,
+      408
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "programmable-robot-dog",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      59,
+      461,
+      453
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "hoverboard-toy",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      136,
+      461,
+      376
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "laser-tag-blaster",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      63,
+      461,
+      448
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "hologram-projector",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      74,
+      51,
+      437,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "miniature-space-shuttle",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      77,
+      461,
+      434
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plasma-globe",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      105,
+      51,
+      407,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "anti-gravity-drone",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      126,
+      461,
+      386
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "self-building-lego-city",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      56,
+      51,
+      455,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "clockwork-griffin",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      53,
+      461,
+      458
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "enchanted-music-box",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      103,
+      51,
+      408,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "phoenix-plushie",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      88,
+      51,
+      424,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "floating-crystal-puzzle",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      78,
+      51,
+      434,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "mechanical-unicorn",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      55,
+      461,
+      456
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "dragon-egg-hatchery",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      84,
+      51,
+      427,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "living-chess-set",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      54,
+      51,
+      458,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "pocket-dimension-dollhouse",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      59,
+      51,
+      452,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "miniature-floating-island",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      76,
+      51,
+      436,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "celestial-dragon-automaton",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      69,
+      51,
+      442,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "stardust-kaleidoscope",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      95,
+      461,
+      416
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "nebula-snow-globe",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      97,
+      51,
+      415,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "comet-racing-drone",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      122,
+      461,
+      390
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "quantum-puzzle-cube",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      74,
+      51,
+      438,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "black-hole-marble-run",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      100,
+      51,
+      411,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "galaxy-in-a-bottle",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      94,
+      51,
+      418,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "time-traveling-toy-train",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      66,
+      461,
+      445
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "singularity-spinning-top",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      75,
+      51,
+      436,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "universe-creation-kit",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      88,
+      51,
+      424,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "omniverse-playset",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      65,
+      51,
+      446,
+      461
+    ],
+    "mode": "RGBA"
+  }
+]

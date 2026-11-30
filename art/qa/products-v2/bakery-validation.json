@@ -1,0 +1,702 @@
+[
+  {
+    "id": "white-bread",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      71,
+      461,
+      440
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "baguette",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      76,
+      461,
+      435
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "dinner-roll",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      98,
+      461,
+      413
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "bagel",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      67,
+      461,
+      444
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "croissant",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      98,
+      461,
+      414
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "breadstick",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      66,
+      461,
+      446
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "pretzel",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      77,
+      461,
+      434
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "sourdough-bread",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      77,
+      461,
+      435
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "garlic-bread",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      90,
+      461,
+      421
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cinnamon-roll",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      69,
+      461,
+      443
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "blueberry-muffin",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      54,
+      461,
+      458
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "chocolate-chip-cookie",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      64,
+      461,
+      447
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "donut",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      66,
+      461,
+      445
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "danish-pastry",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      87,
+      461,
+      424
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "banana-bread",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      85,
+      461,
+      426
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "apple-pie",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      98,
+      461,
+      414
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "chocolate-brownie",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      91,
+      461,
+      420
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cheesecake",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      63,
+      51,
+      448,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "strawberry-tart",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      74,
+      461,
+      438
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "eclair",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      109,
+      461,
+      403
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "macaron",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      52,
+      461,
+      460
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cream-puff",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      71,
+      51,
+      441,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "fruit-danish",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      81,
+      461,
+      430
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "black-forest-cake",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      84,
+      51,
+      427,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "red-velvet-cake",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      72,
+      51,
+      440,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "tiramisu",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      62,
+      51,
+      450,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "baklava",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      95,
+      461,
+      417
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "mille-feuille",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      69,
+      461,
+      443
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "souffle",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      57,
+      51,
+      454,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "croquembouche",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      87,
+      51,
+      424,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "rainbow-macaron",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      67,
+      461,
+      444
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "golden-croissant",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      102,
+      461,
+      410
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "honeycomb-cake",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      86,
+      51,
+      426,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "crystal-cookie",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      53,
+      461,
+      459
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "frosted-mooncake",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      54,
+      461,
+      457
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "starlight-eclair",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      108,
+      461,
+      404
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "molten-chocolate-tart",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      116,
+      461,
+      395
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cloud-bread",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      77,
+      461,
+      434
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "aurora-cupcake",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      105,
+      51,
+      406,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "meteor-muffin",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      60,
+      51,
+      451,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "prismatic-donut",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      67,
+      461,
+      444
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "nebula-cheesecake",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      65,
+      461,
+      447
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "solar-souffle",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      62,
+      51,
+      449,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "galaxy-swiss-roll",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      82,
+      461,
+      429
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "lunar-layer-cake",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      66,
+      51,
+      446,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "comet-croissant",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      76,
+      461,
+      435
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "starfall-strudel",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      92,
+      461,
+      419
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "celestial-macaron",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      53,
+      461,
+      458
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmic-crown-cake",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      87,
+      51,
+      425,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "eclipse-gateau",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      58,
+      461,
+      454
+    ],
+    "mode": "RGBA"
+  }
+]

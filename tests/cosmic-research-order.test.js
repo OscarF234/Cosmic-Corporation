@@ -42,10 +42,10 @@ test('existing branch-era research keeps its bonuses but new purchases must fill
 test('the interstellar goal and research alert follow the first incomplete step', () => {
     const simulation = new CosmicSimulation();
     simulation.money = 1e30;
-    assert.equal(simulation.frontierGoal('aurora').research, research[0].id);
+    assert.equal(simulation.frontierGoal('mars').research, research[0].id);
     assert.equal(purchaseAlerts(simulation).research, true);
     simulation.buyResearch(research[0].id);
-    assert.equal(simulation.frontierGoal('aurora').research, research[1].id);
+    assert.equal(simulation.frontierGoal('mars').research, research[1].id);
     assert.equal(simulation.researchOffer('materials').canBuy, false);
     assert.equal(simulation.researchOffer(research[1].id).canBuy, true);
 });

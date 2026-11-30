@@ -17,50 +17,33 @@ Open http://localhost:8080. On Windows use `npm.cmd` if PowerShell blocks npm.ps
 
 ## What is playable
 
-- Earth headquarters; Venus starts with Fresh Picks producing automatically.
-- Three home-system production worlds and three gated interstellar worlds.
-- Three departments per world, drawn from all seven existing departments.
-- All **350 existing named products**, descriptions and discovery thresholds.
-- Independent product-value and production-speed levels; a shared cargo upgrade
-  per planet. x1, x10, x100, Max and accelerating press-and-hold purchases.
-- Actual stock lots, automatic cargo batches, delayed delivery and real cash.
-- Ten branching technologies; **CURVATURE PROPULSION** opens Asterion Reach
-  without resetting the corporation.
-- Optional galaxy-prestige framework with a review screen, permanent charters,
-  retained research/discoveries and two alternating visual environments.
-- Pan/zoom, selection, product collection, unlock reveals, delivery feedback,
-  synthesized sound prototypes, mute/volume and Reduced/Normal/High effects.
-- New save format, file import/export, capped eight-hour offline progression.
+- Earth headquarters and thirty specialized production planets across ten systems.
+- One department per planet, with fifty products each: 1,500 lifetime collectibles.
+- Product Level with accelerating hold purchases, and ten deliberate Packaging & Shipping milestones.
+- Independent cargo ships with complete outbound/delivery/return/loading cycles.
+- Automatic level milestones, permanent quest rewards, ordered research and optional prestige.
+- Lifetime discoveries and research persist across prestige; the active run resets separately.
+- Existing art, presentation, sounds and UI layouts retained. New catalog illustrations are pending, without substitute art.
+- Historical save migration, validated backups, import/export, reset and consistent offline replay up to 24 hours.
+
+See [DISCOVERY_PACING_REPORT.md](DISCOVERY_PACING_REPORT.md) for the current economy, configuration, measured discovery/expansion times and remaining tuning questions. [PROGRESSION.md](PROGRESSION.md) retains historical architecture and migration notes.
 
 ## Quick playtest
 
-1. Start fresh. Funds are $25. Production and departure must not add money.
-   The first 2.8-unit apple cargo leaves at 4 s and pays $14 at 10 s.
-2. Select Venus. Buy Product value four times to reach level 5 and reveal Banana.
-   Compare unit value and potential exports with the slower rolling receipts.
-3. Buy Production speed and Cargo fleet. High production can accumulate stock;
-   transport increases shipment capacity and eventually shortens departures.
-4. Open Golden Crust for $140. Department production continues while another
-   planet is selected. Mars costs $800; Europa costs $12,000.
-5. Switch purchasing amounts; hold an affordable button; release or switch panels
-   and confirm purchases stop. Bulk quotes are all-or-nothing; Max is affordable.
-6. Open Research. Test prerequisites, purchased states and permanent bonuses.
-   Curvature requires three worlds, Orbital Infrastructure, Catalog Intelligence
-   and $250,000. It opens the second system without losing existing progress.
-7. Reload with cargo in flight. It should arrive once. Export, then import the
-   file via Data / Settings and confirm progress. Try an invalid file: it must
-   be rejected. Old IdleEmpire saves must remain untouched.
-8. Test a phone-sized viewport (390 x 844), panel scrolling, collection/research
-   scrolling, zoom controls and dragging. Try reduced effects and mute.
-9. Late-game prestige: requires Interstellar Commerce, all six worlds and $10M
-   delivered during the run. Review exactly what resets before confirming.
+1. Start with $25 on Verdara / Fresh Picks. Goods leave at four seconds; only delivery at Earth adds money. The first 3.2 apples pay $2.40 at ten seconds.
+2. Develop Product Level toward Banana (10), Orange (25), and the first milestone (50). Click for one level or hold to repeat; each level pays its exact quote.
+3. Establish Hearthwyn / Golden Crust with Verdara at level 300 and $15 million saved. Keep both planets producing and try a nearby milestone on an older world.
+4. Save for a Packaging & Shipping milestone. Confirm its additional ships operate independently and that returning ships cannot collect cargo.
+5. Research in order. Quest points discount purchases; Curvature opens interstellar industries without resetting the corporation.
+6. Export/reload/import in each ship phase. Earnings should never be paid twice. Try an invalid file; backups and the archived IdleEmpire key should survive.
+7. Compare continued expansion with optional prestige after nine worlds, Interstellar Commerce and the required delivered revenue. Check lifetime discoveries and quest rewards remain afterward.
 
 ## Architecture
 
 | File | Responsibility |
 |---|---|
 | `src/cosmic/data.js` | Worlds, department placement, tuning, research, themes |
-| `src/cosmic/simulation.js` | Deterministic aggregate production, inventory, cargo, upgrades, revenue, research, prestige |
+| `src/cosmic/simulation.js` | Deterministic production, ship lifecycles, upgrades, revenue, quests, research, prestige |
 | `src/cosmic/save.js` | Validation, storage, offline replay, explicit legacy import |
 | `src/cosmic/SpaceScene.js` | Phaser camera, planets, real-cargo animation, pooled effects |
 | `src/cosmic/planetArt.js` | Cohesive Canvas-native planets and cargo texture |
@@ -72,7 +55,7 @@ Open http://localhost:8080. On Windows use `npm.cmd` if PowerShell blocks npm.ps
 Simulation advances in deterministic one-second aggregate ticks and preserves
 fractional elapsed time. Renderer frames and ship sprites never credit money.
 Inventory/cargo retain their manufacture-time values across upgrades. Export
-estimates respect capacity and fair department allocation. Delivered income is
+estimates respect capacity, fleet size and full round trips. Delivered income is
 a trailing 60-second average (shorter while the corporation is new), not a fake
 per-second credit. Forecasts assume steady current products and available cargo
 capacity; old stock causes an understandable transition after upgrades.
@@ -102,7 +85,7 @@ art collection. No people, humanoids or pixel-art assets appear in the active vi
 
 ## Evaluation and remaining work
 
-- Automated regression suite: **239 tests passing**, including 23 new tests.
+- Current overhaul verification and balance results are in [PROGRESSION.md](PROGRESSION.md) and [BALANCE_REPORT.md](BALANCE_REPORT.md). Earlier presentation QA is listed below.
 - Production build passed. Vite retains the existing Phaser chunk-size warning.
   The built `dist/` game was also run through a separate preview server: actual
   canvas selection, delivery income, upgrades and research opened without
@@ -118,14 +101,10 @@ art collection. No people, humanoids or pixel-art assets appear in the active vi
   on 8080. **Use a test browser profile**: it replaces the new game's save there.
 - Sound cues are synthesized prototypes. Subjective audio quality, extended
   touch interaction and multi-hour balance still need player review.
-- Eight-hour offline replay with all six worlds, eighteen active departments
-  and maximum production/transport took about 1.3 seconds in a Node benchmark
-  on the development machine. Reused production plans preserve the exact same
-  results as individual ticks; timing will vary by device.
+- An eight-hour replay with all thirty worlds and 720 ships took about 3.6 seconds in a local Node benchmark. Live and offline transitions use the same clock and ship state machine; timing varies by device.
 - Planets deliberately use a simpler shared illustration system. They are not
   claimed to be final bespoke painted world assets.
-- Prestige is a functioning small framework, reusing six world definitions with
-  two themes; there are no dozens of galaxies or 30 completed departments.
+- Prestige retains research and lifetime knowledge while restarting the thirty-world progression; the 21 new catalogs have gameplay definitions but their illustrations remain pending.
 
 Next milestone: tune a complete first-hour progression run, improve planet
 surface identities and cargo feedback based on playtesting, then extend the

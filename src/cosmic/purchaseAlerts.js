@@ -15,14 +15,13 @@ export function purchaseAlerts(simulation) {
         }
         for (const [id, department] of Object.entries(state.departments)) {
             const available = simulation.departmentVisible(planet.id, id) && (department.owned
-                ? ['value', 'speed'].some(kind => simulation.quote(planet.id, id, kind, 1).canBuy)
+                ? ['value', 'packaging'].some(kind => simulation.quote(planet.id, id, kind, 1).canBuy)
                 : simulation.departmentOffer(planet.id, id).canBuy);
             entry.departments[id] = available;
             entry.any ||= available;
         }
         if (simulation.logisticsVisible(planet.id)) {
-            entry.any ||= simulation.quote(planet.id, null, 'transport', 1).canBuy;
-            if (state.transport >= 3 || state.engine > 1) entry.any ||= simulation.quote(planet.id, null, 'engine', 1).canBuy;
+            entry.any ||= simulation.quote(planet.id, null, 'packaging', 1).canBuy;
         }
     }
     return result;

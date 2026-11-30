@@ -1,4 +1,4 @@
-import { planets } from './data.js';
+import { legacyPlanets as planets } from './data.js';
 import { freshPlanet } from './simulation.js';
 
 // Historical layout is explicit: validating old saves must not depend on the

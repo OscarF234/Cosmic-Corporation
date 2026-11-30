@@ -15,6 +15,7 @@ import "./style.css";
 import "./offlineEarnings.css";
 import "./purchaseAlerts.css";
 import "./researchList.css";
+import "./uiClarity.css";
 
 export default function startCosmicCorporation() {
     const simulation = new CosmicSimulation(), store = createCosmicStore();
@@ -91,6 +92,8 @@ export default function startCosmicCorporation() {
         // dismisses the report; refreshing must never claim the same time twice.
         const summary = showOfflineEarnings({ ...offline, saved: save() });
         game.events.once("destroy", () => summary?.destroy());
+    } else if (!warning && offline?.clockAdjusted) {
+        ui.notify('The device clock moved backwards. Your progress is preserved; no extra offline time was credited.');
     } else if (!warning && !recovered) {
         try {
             if (store.legacy()) ui.notify("Your previous IdleEmpire save is preserved. Data / Settings offers an optional progress import.");

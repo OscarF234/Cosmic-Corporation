@@ -1,6 +1,6 @@
 import { Scene, Math as PhaserMath } from "phaser";
 
-import { planets, headquarters, galaxyThemes } from "./data.js";
+import { planets, headquarters, galaxyThemes, RULES } from "./data.js";
 
 import { createPlanetTextures } from "./planetArt.js";
 
@@ -8,7 +8,8 @@ import { preloadProductArt } from "./productArt.js";
 
 import { formatMoney } from "../game/ui/formatNumber.js";
 import { orbitPosition, cargoPoint } from './spaceMotion.js';
-import { createDiscoveryOrbits, discoveryMapView, discoveryMapKey, mapPlanetRevealed } from './mapProgression.js';
+import { createDiscoveryOrbits, discoveryMapView, discoveryMapKey, mapPlanetRevealed, relevantMapSystem } from './mapProgression.js';
+import { layoutPlanetLabels } from './mapLabels.js';
 import { SpaceEffects, TrailHistory } from './spaceEffects.js';
 import { DeliveryFeedback } from './deliveryFeedback.js';
 import { FEEL, motionReduced, UnlockTracker, UpgradeShakeMeter, shakeCamera, strongerUnlock } from './feelTuning.js';
@@ -161,16 +162,18 @@ export class CosmicScene extends Scene {
         const {width: width, height: height} = this.scale;
         this.cameras.main.setSize(width, height);
         const density = width / Math.max(1, this.game.canvas.getBoundingClientRect().width);
-        const view = discoveryMapView(this.simulation, this.orbits, width, height, density);
+        this.mapSystem??=relevantMapSystem(this.simulation,this.ui.selectedPlanet);
+        const view = discoveryMapView(this.simulation, this.orbits, width, height, density,{system:this.mapSystem,seconds:this.motionSeconds,selectedId:this.ui.selectedPlanet});
+        this.mapVisibleKey=view.visible.map(p=>p.id).join(',');
+        this.labelTopInset=view.topInset;
         this.smallMap = view.small;
         this.orbitalBounds = view.bounds;
         this.baseZoom = view.minZoom;
         this.maxZoom = view.maxZoom;
         this.mapKey = discoveryMapKey(this.simulation);
         this.target.zoom = view.fitZoom;
-        this.target.x = headquarters.x;
-        // Leave breathing room above the map for the floating HUD.
-        this.target.y = headquarters.y - 50 * density / this.target.zoom;
+        this.target.x = view.center.x;
+        this.target.y = view.center.y;
         this.cameras.main.setZoom(this.target.zoom);
         this.cameras.main.centerOn(this.target.x, this.target.y);
     }
@@ -183,9 +186,10 @@ export class CosmicScene extends Scene {
         if (key === this.mapKey) return;
         const { width, height } = this.scale;
         const density = width / Math.max(1, this.game.canvas.getBoundingClientRect().width);
-        const view = discoveryMapView(this.simulation, this.orbits, width, height, density);
-        if (!this.orbitalBounds || view.bounds.width !== this.orbitalBounds.width || view.bounds.height !== this.orbitalBounds.height) {
-            // Reveal newly discovered orbital bands, and tighten again on reset.
+        const selectedSystem=relevantMapSystem(this.simulation,this.ui.selectedPlanet);
+        const view = discoveryMapView(this.simulation, this.orbits, width, height, density,{system:selectedSystem,seconds:this.motionSeconds,selectedId:this.ui.selectedPlanet});
+        if (!this.orbitalBounds || selectedSystem!==this.mapSystem || view.visible.map(p=>p.id).join(',')!==this.mapVisibleKey) {
+            this.mapSystem=selectedSystem;
             this.fit();
         } else {
             // Later purchases increase zoom range without moving the player's view.
@@ -200,7 +204,8 @@ export class CosmicScene extends Scene {
         this.syncMapProgression();
         const node = this.nodes.get(id ?? "earth");
         if (node) {
-            if (id == null) this.fit();
+            const system=id?relevantMapSystem(this.simulation,id):planets[0].system;
+            if (system!==this.mapSystem||id==null) {this.mapSystem=system;this.fit();}
             else {
                 const position=orbitPosition(this.orbits.get(id),this.motionSeconds,headquarters);
                 if(!this.cameras.main.worldView.contains(position.x,position.y)) {
@@ -212,10 +217,11 @@ export class CosmicScene extends Scene {
         }
     }
     step() {
-        const now = Date.now(), seconds = Math.max(0, Math.min(8 * 3600, (now - this.lastClock) / 1e3));
-        this.lastClock = now;
+        const now = Date.now(), away=Math.max(0,(now-this.lastClock)/1e3),seconds=Math.min(RULES.offlineSeconds,away);
+        this.lastClock = Math.max(this.lastClock,now);
         const before = this.simulation.money;
-        this.simulation.advance(seconds);
+        this.simulation.advance(seconds,{emitEvents:!document.hidden&&seconds<4});
+        this.simulation.expireBoosts(away-seconds);
         const events = this.simulation.drainEvents();
         if (!document.hidden && seconds < 4) this.ui.processEvents(events); else if (!document.hidden && seconds > 4) this.ui.notify(`While away: ${formatMoney(this.simulation.money - before)} delivered.`, false);
     }
@@ -331,7 +337,7 @@ export class CosmicScene extends Scene {
             g.fillStyle(i % 9 ? 7902128 : 12708069, (i % 9 ? .28 : .65)*twinkle).fillCircle(x, y, i % 9 ? 1 : 1.7);
         }
         for (const config of planets) {
-            const node = this.nodes.get(config.id), visible = mapPlanetRevealed(this.simulation, config.id), owned = this.simulation.planets[config.id].owned;
+            const node = this.nodes.get(config.id), visible = config.system===this.mapSystem&&mapPlanetRevealed(this.simulation, config.id), owned = this.simulation.planets[config.id].owned;
             node.image.setVisible(visible);
             node.badge?.setVisible(visible && !!this.ui.attention?.planets[config.id]?.any);
             if (node.image.input) node.image.input.enabled = visible;
@@ -364,17 +370,7 @@ export class CosmicScene extends Scene {
                 g.fillStyle(9102011, pulse).fillCircle(position.x + config.radius * .75, position.y - config.radius * .6, 4);
             }
         }
-        for (const node of this.nodes.values()) {
-            const scale = Math.max(1, (this.smallMap ? 1.1 : 1.5) / c.zoom);
-            node.text.setScale(scale);
-            node.status.setScale(scale);
-            const above = node.config.id !== 'earth' && node.position.y < headquarters.y - 20;
-            const labelY = above
-                ? node.position.y - node.config.radius - (node.status.visible ? 70 : 40) * scale
-                : node.position.y + node.config.radius + 18 / c.zoom;
-            node.text.setPosition(node.position.x, labelY);
-            node.status.setPosition(node.position.x, node.text.y + 34 * scale);
-        }
+        this.placeLabels(c);
         this.nodes.get('earth').status.setVisible(false);
         this.feel.beginFrame(this.nodes,this.motionSeconds,c.zoom);
         const alive = new Set;
@@ -416,6 +412,28 @@ export class CosmicScene extends Scene {
                 node.status.setColor(owned ? "#8bd9c0" : "#a1aec6");
                 node.status.setText(owned ? `${rate(this.simulation.report(config.id).deliveredRate)}/s delivered` : this.simulation.canAccess(config.id) ? `ESTABLISH / ${formatMoney(config.cost)}` : "CURVATURE REQUIRED");
             }
+        }
+    }
+    placeLabels(camera) {
+        const density=this.scale.width/Math.max(1,this.game.canvas.getBoundingClientRect().width);
+        const width=this.scale.width/density,height=this.scale.height/density;
+        const items=[];
+        for(const [id,node] of this.nodes) {
+            node.text.setVisible(false);
+            if(!node.image.visible)continue;
+            const selected=id===this.ui.selectedPlanet,fontSize=selected||id==='earth'?15:14;
+            node.text.setScale(fontSize/19*density/camera.zoom);
+            items.push({id,priority:selected?100:id==='earth'?90:this.simulation.planets[id]?.owned?60:30,
+                x:(node.position.x-camera.midPoint.x)*camera.zoom/density+width/2,
+                y:(node.position.y-camera.midPoint.y)*camera.zoom/density+height/2,
+                radius:node.config.radius*1.4*camera.zoom/density,
+                width:(node.text.width??node.config.name.length*11)*fontSize/19,height:fontSize*1.25});
+        }
+        const labels=layoutPlanetLabels(items,{width,height,topInset:this.labelTopInset});
+        for(const [id,box] of labels) {
+            const text=this.nodes.get(id).text;
+            text.setPosition(camera.midPoint.x+(box.x+box.width/2-width/2)*density/camera.zoom,
+                camera.midPoint.y+(box.y-height/2)*density/camera.zoom).setVisible(true);
         }
     }
 }

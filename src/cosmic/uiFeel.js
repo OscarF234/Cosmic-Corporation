@@ -57,10 +57,10 @@ export class UIFeel {
         }
         this.activeNumbers.add(state);this.schedule();
     }
-    balance(node,value) {
+    balance(node,value,format=formatMoney) {
         const previous=this.numbers.get(node)?.motion.target[0];
-        this.number(node,[value],([v])=>formatMoney(v));
-        node.setAttribute('aria-label',`Available cash ${formatMoney(value)}`);
+        this.number(node,[value],([v])=>format(v));
+        node.setAttribute('aria-label',`Available cash ${format(value)}`);
         if(previous===undefined||previous===value)return;
         const earned=value>previous;
         this.animate(node,'balance',[

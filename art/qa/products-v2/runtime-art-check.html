@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="en"><head><base href="/"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Product art isolated QA</title></head>
+<body><div id="app"></div><script type="module">
+// QA-only entry: exposes the real game in an isolated browser profile/origin.
+import startCosmicCorporation from '/src/cosmic/main.js';
+window.__artQaGame = startCosmicCorporation();
+</script></body></html>
