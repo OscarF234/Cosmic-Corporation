@@ -1,4 +1,4 @@
-import { ECONOMY } from "./economyConfig.js";
+import { ECONOMY,discoveryProfitFactor } from "./economyConfig.js";
 // Catalog helpers and historical compatibility. Active simulation tuning lives
 // in ECONOMY; older cost/engine fields below are retained for archived tooling.
 export const PROGRESSION = Object.freeze({
@@ -52,7 +52,7 @@ export function discoveryLevel(index) {
 export function progressionCatalog(catalog) {
     let profitStack=1;
     return catalog.map((product, index) => {
-        const profitMultiplier=index===0?1:product.profitMultiplier??ECONOMY.discoveryProfit.factor;
+        const profitMultiplier=index===0?1:product.profitMultiplier??discoveryProfitFactor(index);
         if(!Number.isFinite(profitMultiplier)||profitMultiplier<1)throw new Error('Discovery profit multipliers must be finite and at least one.');
         profitStack*=profitMultiplier;
         if(!Number.isFinite(profitStack))throw new Error('Discovery profit data exceeds numeric representation.');

@@ -1,6 +1,6 @@
 {
-  "checked": 449,
-  "target": 450,
+  "checked": 619,
+  "target": 1500,
   "checks": [
     "unique known product IDs",
     "PNG / RGBA / 512 x 512",
@@ -17,6 +17,10 @@
     "footwear-review.png",
     "clothing-review.png",
     "frost-review.png",
-    "toy-review.png"
+    "toy-review.png",
+    "vegetable-review.png",
+    "plant-review.png",
+    "cosmetic-review.png",
+    "furniture-review.png"
   ]
 }

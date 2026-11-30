@@ -1,0 +1,702 @@
+[
+  {
+    "id": "plant-daisy",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      101,
+      51,
+      411,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-sunflower",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      107,
+      51,
+      405,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-tulip",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      87,
+      51,
+      424,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-rose",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      108,
+      51,
+      404,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-dandelion",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      73,
+      51,
+      438,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-lavender",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      110,
+      51,
+      402,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-potted-cactus",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      100,
+      51,
+      412,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-orchid",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      106,
+      51,
+      405,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-bonsai-tree",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      77,
+      51,
+      434,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-lily",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      81,
+      51,
+      431,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-cherry-blossom-branch",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      56,
+      51,
+      455,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-blue-hydrangea",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      100,
+      51,
+      411,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-venus-flytrap",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      96,
+      51,
+      416,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-monstera-plant",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      92,
+      51,
+      420,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-water-lily",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      57,
+      461,
+      455
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-bird-of-paradise",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      100,
+      51,
+      411,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-wisteria",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      105,
+      51,
+      407,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-blue-rose",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      91,
+      51,
+      420,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-rainbow-succulent",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      63,
+      51,
+      448,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-miniature-palm",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      97,
+      51,
+      414,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-night-blooming-jasmine",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      75,
+      51,
+      436,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-glass-terrarium",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      58,
+      51,
+      453,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-fire-lily",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      67,
+      51,
+      445,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-silver-fern",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      91,
+      51,
+      421,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-bioluminescent-moss",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      73,
+      51,
+      438,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-frost-orchid",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      63,
+      51,
+      449,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-golden-sunflower",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      94,
+      51,
+      417,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-crystal-cactus",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      122,
+      51,
+      390,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-whispering-willow-sapling",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      103,
+      51,
+      408,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-floating-lotus",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      74,
+      51,
+      438,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-moonpetal-rose",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      70,
+      51,
+      441,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-phoenix-blossom",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      81,
+      51,
+      431,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-dragonvine",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      87,
+      51,
+      424,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-spiritwood-bonsai",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      78,
+      51,
+      433,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-fairy-lantern-flower",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      93,
+      51,
+      418,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-thorncrown-rose",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      115,
+      51,
+      397,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-dreamcatcher-ivy",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      93,
+      51,
+      419,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-eternal-bloom-orchid",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      77,
+      51,
+      435,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-ancient-grove-sapling",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      72,
+      51,
+      439,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-celestial-wisteria",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      103,
+      51,
+      409,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-nebula-orchid",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      77,
+      51,
+      435,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-stardust-fern",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      95,
+      51,
+      416,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-cometflower",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      85,
+      51,
+      427,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-aurora-tree",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      84,
+      51,
+      427,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-pulsar-bloom",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      91,
+      51,
+      421,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-gravity-lily",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      70,
+      51,
+      442,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-black-hole-blossom",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      97,
+      51,
+      415,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-universe-bonsai",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      55,
+      51,
+      456,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-worldtree-sapling",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      97,
+      51,
+      415,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "plant-first-light-flower",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      89,
+      51,
+      423,
+      461
+    ],
+    "mode": "RGBA"
+  }
+]

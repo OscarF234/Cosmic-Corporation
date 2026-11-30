@@ -35,7 +35,13 @@ export function discoveryProbe({profile='balanced',seconds=86400,campaign=false,
         }
     };
     const buyLevels=world=>{
-        let count=0;while(count<14&&s.buyUpgrade(world.id,world.department,'level')){count++;levelPurchases++;collect();}
+        let count=0;
+        while(count<14) {
+            if((!campaign||finishCollection)&&world.id===opening.id
+                &&s.planets[world.id].departments[world.department].value>=catalog[stopAtProduct-1].unlockLevel)break;
+            if(!s.buyUpgrade(world.id,world.department,'level'))break;
+            count++;levelPurchases++;collect();
+        }
         if(count) {
             const last=levelBursts.at(-1);
             if(last&&s.elapsed-last.to<=1){last.to=s.elapsed;last.levels+=count;}

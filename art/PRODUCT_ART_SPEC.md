@@ -1,15 +1,12 @@
 # Cosmic Corporation - semi-flat product art standard v2
 
-The user approved extending the six-item reference set to every current
-department: 450 product entries across nine departments. Rainbow Slushie is
-shared by beverages and frozen goods, so this requires 449 unique illustrations.
-This document keeps the reference style and pipeline;
-`product-art-progress-v2.json` records actual completion. All 450 entries in the
-nine-department scope are complete, using 449 unique transparent PNGs. The final
-45 illustrations were generated, visually reviewed and integrated on November
-30, 2026. The resume checkpoint has no pending products in this scope.
-The user selected finishing these nine departments before the 21 newly added
-departments; those additional industries are outside this art pass.
+The user approved the original nine departments, then authorized the additional
+21 departments: 1,500 product entries across 30 departments. Rainbow Slushie is
+shared by beverages and frozen goods, so the full collection needs 1,499 unique
+illustrations. The original nine departments are complete. The expanded pass is
+in progress; `product-art-progress-v2.json` records actual coverage, while the
+resume checkpoint lists the exact remaining IDs. Do not interpret the expanded
+queue as completed artwork.
 The built-in `image_gen` tool generates each transparent illustration separately.
 The new Apple is the shared visual style reference for subsequent calls.
 The user's two reference attachments were not visible in the current turn, so
@@ -73,7 +70,8 @@ are baked into these PNGs. Existing unlock effects are unchanged.
    Generate one actual raster asset per built-in call, requesting transparency.
    Use `art/source/products-v2/apple.png` as the style reference, not a subject
    template. Future subjects must have their own thoughtful silhouettes.
-2. Inspect the original at full size. Regenerate artifacts, unintended branding,
+2. Inspect the original directly or on a large contact sheet with a small-size
+   comparison; inspect full size when details need closer review. Regenerate artifacts, unintended branding,
    excessive detail, mismatched lighting or fake transparency. Never repair a
    weak result by substituting a procedural drawing.
 3. Copy approved originals to `art/source/products-v2/<product-id>.png` and record
@@ -111,6 +109,10 @@ sample; it does not unlock or level up any product.
 Normal management/collection views automatically use v2 for all registered IDs.
 Locked collection entries retain their silhouettes and hidden names. Earlier
 PNGs and retained catalog illustrations remain labeled as awaiting a style pass.
+New department entries retain their catalog `artStatus: pending` until their PNG
+is registered. The approved `isProductArtPending` resolver makes reviewed images
+visible in the collection, previews, unlock reveals and management panels without
+changing product data, progression or saves.
 
 ## Validation
 

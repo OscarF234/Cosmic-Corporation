@@ -1,0 +1,702 @@
+[
+  {
+    "id": "cosmetic-lip-balm",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      106,
+      51,
+      406,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-hand-cream",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      116,
+      51,
+      396,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-nail-polish",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      126,
+      51,
+      386,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-face-wash",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      122,
+      51,
+      389,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-shampoo",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      133,
+      51,
+      379,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-conditioner",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      142,
+      51,
+      370,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-perfume-bottle",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      121,
+      51,
+      391,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-lipstick",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      110,
+      51,
+      401,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-mascara",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      100,
+      51,
+      411,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-blush-compact",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      101,
+      51,
+      411,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-eyeshadow-palette",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      83,
+      51,
+      428,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-bath-bomb",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      51,
+      461,
+      460
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-sheet-mask",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      89,
+      51,
+      422,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-hair-serum",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      178,
+      51,
+      334,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-foundation-bottle",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      132,
+      51,
+      379,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-body-butter",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      71,
+      461,
+      440
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-glitter-nail-set",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      102,
+      461,
+      410
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-rosewater-mist",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      144,
+      51,
+      367,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-jade-face-roller",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      103,
+      51,
+      409,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-luxury-perfume",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      87,
+      51,
+      425,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-pearl-highlighter",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      115,
+      51,
+      397,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-botanical-elixir",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      120,
+      51,
+      391,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-golden-face-mask",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      78,
+      51,
+      434,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-crystal-makeup-brush",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      106,
+      51,
+      405,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-color-changing-lipstick",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      159,
+      51,
+      353,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-aurora-eyeshadow",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      87,
+      51,
+      424,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-velvet-skin-cream",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      55,
+      461,
+      457
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-sapphire-perfume",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      100,
+      51,
+      412,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-radiant-hair-oil",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      127,
+      51,
+      385,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-moonlight-bath-salts",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      72,
+      51,
+      440,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-mermaid-pearl-powder",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      78,
+      51,
+      434,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-phoenix-glow-serum",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      122,
+      51,
+      390,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-fairy-dust-highlighter",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      86,
+      51,
+      425,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-dragon-scale-polish",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      113,
+      51,
+      398,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-enchanted-mirror-compact",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      102,
+      51,
+      410,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-elven-rose-perfume",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      120,
+      51,
+      391,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-unicorn-shimmer-cream",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      90,
+      51,
+      421,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-eternal-bloom-essence",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      116,
+      51,
+      395,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-sunfire-eye-palette",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      109,
+      51,
+      402,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-goddess-radiance-elixir",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      130,
+      51,
+      381,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-stardust-lip-gloss",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      114,
+      51,
+      397,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-nebula-perfume",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      113,
+      51,
+      398,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-comet-glow-mask",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      96,
+      51,
+      416,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-quantum-color-palette",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      79,
+      51,
+      433,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-aurora-skin-nectar",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      139,
+      51,
+      372,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-pulsar-hair-mist",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      176,
+      51,
+      336,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-moonbeam-foundation",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      142,
+      51,
+      370,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-cosmic-prism-compact",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      82,
+      461,
+      429
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-eternity-essence",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      158,
+      51,
+      353,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "cosmetic-celestial-reflection-serum",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      117,
+      51,
+      394,
+      461
+    ],
+    "mode": "RGBA"
+  }
+]

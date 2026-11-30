@@ -7,7 +7,7 @@ import { createPlanetTextures } from "./planetArt.js";
 import { preloadProductArt } from "./productArt.js";
 
 import { formatMoney } from "../game/ui/formatNumber.js";
-import { orbitPosition, cargoPoint } from './spaceMotion.js';
+import { orbitPosition, cargoPoint, cargoFlightPoint } from './spaceMotion.js';
 import { createDiscoveryOrbits, discoveryMapView, discoveryMapKey, mapPlanetRevealed, relevantMapSystem } from './mapProgression.js';
 import { layoutPlanetLabels } from './mapLabels.js';
 import { SpaceEffects, TrailHistory } from './spaceEffects.js';
@@ -374,8 +374,11 @@ export class CosmicScene extends Scene {
         this.nodes.get('earth').status.setVisible(false);
         this.feel.beginFrame(this.nodes,this.motionSeconds,c.zoom);
         const alive = new Set;
-        for (const batch of this.simulation.cargo) {
-            if (!this.nodes.get(batch.planetId)?.image.visible) continue;
+        for (const batch of Object.values(this.simulation.planets).flatMap(planet => planet.ships)) {
+            const node = this.nodes.get(batch.planetId);
+            if (!node?.image.visible) continue;
+            const p = cargoFlightPoint(node.position, headquarters, batch, now);
+            if (!p) continue;
             if (alive.size >= this.feel.shipLimit) break;
             alive.add(batch.id);
             let ship = this.ships.get(batch.id);
@@ -386,7 +389,9 @@ export class CosmicScene extends Scene {
                 ship.setVisible(true);
                 this.ships.set(batch.id, ship);
             }
-            const config = this.nodes.get(batch.planetId).position, t = (now - batch.departedAt) / (batch.arrivesAt - batch.departedAt), p = cargoPosition(config, t);
+            // Don't leave a trail crossing the ship when it turns around at HQ.
+            if (ship.flightState !== batch.state) ship.trail.clear();
+            ship.flightState = batch.state;
             ship.setPosition(p.x, p.y).setRotation(p.angle);
             const size=Math.max(43,22/c.zoom);
             ship.setDisplaySize(size,size*25/43);

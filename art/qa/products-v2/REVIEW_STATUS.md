@@ -1,4 +1,53 @@
-# Product art v2 - nine departments complete
+# Product art v2 - expanded collection checkpoint
+
+The user authorized all 21 additional departments after the original nine.
+Current coverage is **620 / 1,500 product entries**, using **619 unique PNGs**.
+This is **170 / 1,050** entries in the newly authorized expansion, not completion
+of all 30 departments.
+
+| New department | Imported art |
+| --- | ---: |
+| Garden Greens | 50 / 50 |
+| Bloom & Grow | 50 / 50 |
+| Beauty Lab | 50 / 50 |
+| Home Haven | 20 / 50 |
+| Other 17 added departments | 0 / 850 |
+
+Generation stopped on an actual built-in `usage_limit_reached` response. The
+reported reset is **December 1, 2026 at 10:41:57 AM EST / 15:41:57 UTC**. Resume
+at `furniture-grand-piano`. Batches 074 and 075 are partial: do not assume
+contiguous completion or repeat successful images. The exact 880 remaining IDs
+are saved in `art/product-art-resume-v2.json`; the 30 remaining furniture prompts
+are in `art/product-art-pending-prompts-v2.json`.
+
+## Expanded-pass verification, November 30, 2026
+
+- Every new original was visually inspected before registration, either directly
+  or on a labeled contact sheet with large and small views. The reviewed set
+  uses broad cel shading, readable silhouettes, navy contours and controlled
+  highlights. Contour weight is broadly consistent, not mathematically identical.
+- All 619 unique runtime files passed PNG, RGBA, 512-square, genuine alpha,
+  410px visible framing and unique-file-hash checks. See `asset-validation.json`.
+- Complete 64px sheets and 160px samples were reviewed for the four new
+  departments. Runtime art lives in `public/assets/products-v2/`, originals in
+  `art/source/products-v2/`, exact prompts/provenance in `art/product-art-v2.json`.
+- `check_expanded_art.mjs` passed: 620 registered product entries resolve to
+  existing PNGs; 170 new catalog entries are visible and 880 remain pending.
+  Report: `expanded-resolver-validation.json`.
+- The user approved a focused `isProductArtPending` visibility hook in
+  `src/cosmic/productArt.js` and `src/cosmic/ui.js`. New catalog entries keep
+  their data flags and become visible only after approved artwork registration.
+  Collection silhouettes, management previews and unlock reveals use the hook.
+- Production compilation passed via `cosmic-space-build-check.mjs` with
+  `write:false`, preserving the shared dist output.
+- Live browser inspection was unavailable: isolated headless Chrome previously
+  exited with GPU process access/startup errors. This checkpoint has exported
+  artwork review plus resolver/build checks, not a fresh gameplay screenshot.
+- No economy, unlock requirements, product names, progression or player saves
+  were edited by this art pass. Other agents' concurrent gameplay changes remain
+  untouched. Refresh the game to load the new registry.
+
+## Historical checkpoint: original nine departments complete
 
 All 450 product entries in the user-selected nine-department scope now use the
 new semi-flat collectible artwork. There are 449 unique PNGs: Rainbow Slushie
@@ -16,8 +65,9 @@ intentionally shares artwork across Cosmic Sips and Frost & Freeze.
 | Frost & Freeze | 50 / 50 |
 | Toy Galaxy | 50 / 50 |
 
-The 21 newly added departments are deferred, as explicitly selected by the user.
-This report does not claim completion of artwork for all 30 departments.
+At this earlier checkpoint, the user had selected finishing the original nine
+before beginning the additional industries. The expanded status above supersedes
+that earlier scope decision.
 
 ## Deliverables
 

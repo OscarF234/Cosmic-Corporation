@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { CosmicSimulation } from '../src/cosmic/simulation.js';
 import { departmentById, planets, research } from '../src/cosmic/data.js';
 import { progressionCatalog,unitValueAtLevel } from '../src/cosmic/progression.js';
-import { ECONOMY } from '../src/cosmic/economyConfig.js';
+import { ECONOMY,discoveryProfitFactor } from '../src/cosmic/economyConfig.js';
 import { captureCosmicSave,restoreCosmicSave,validateCosmicSave } from '../src/cosmic/save.js';
 import { ownWorld } from './helpers/cosmic-fixtures.js';
 import { economyMoney,economyRate } from '../src/cosmic/economyFormat.js';
@@ -21,10 +21,10 @@ test('Banana requires earned delivery money rather than a prepaid discovery',()=
 
 test('discovery profit is a separate factor in addition to regular product growth',()=>{
     const s=new CosmicSimulation(),before=s.product('venus','fruit',9),after=s.product('venus','fruit',10);
-    assert.equal(before.discoveryProfitMultiplier,1);assert.equal(after.discoveryProfitMultiplier,1.5);
+    assert.equal(before.discoveryProfitMultiplier,1);assert.equal(after.discoveryProfitMultiplier,2);
     const regular=unitValueAtLevel(10,departmentById.fruit.catalog);
     near(after.baseProductValue,regular.price);near(after.saleBeforeDiscoveryProfit,regular.price);
-    near(after.price,regular.price*1.5);near(after.price/before.price,ECONOMY.discoveryValue.firstFactor*ECONOMY.discoveryProfit.factor);
+    near(after.price,regular.price*2);near(after.price/before.price,ECONOMY.discoveryValue.firstFactor*ECONOMY.discoveryProfit.factor);
     assert.equal(before.baseUnitValue,after.baseUnitValue);
 });
 test('individual product data can override the extra factor and stacks each once',()=>{
@@ -41,18 +41,36 @@ test('individual product data can override the extra factor and stacks each once
 test('bulk upgrades cross several discoveries without double paying their multipliers',()=>{
     const s=new CosmicSimulation();s.money=1e30;s.buyUpgrade('venus','fruit','level',100);
     const event=s.drainEvents().find(e=>e.kind==='product');
-    assert.equal(event.newProducts.length,5);near(event.discoveryReward.profitGain,1.5**5);
-    near(s.product('venus','fruit').discoveryProfitMultiplier,1.5**5);
+    const expected=[1,2,3,4,5].reduce((value,index)=>value*discoveryProfitFactor(index),1);
+    assert.equal(event.newProducts.length,5);near(event.discoveryReward.profitGain,expected);
+    near(s.product('venus','fruit').discoveryProfitMultiplier,expected);
     const savedPrice=s.product('venus','fruit').price;
     s.evaluateQuests();s.evaluateQuests();assert.equal(s.product('venus','fruit').price,savedPrice);
-    s.buyUpgrade('venus','fruit','level');near(s.product('venus','fruit').discoveryProfitMultiplier,1.5**5);
+    s.buyUpgrade('venus','fruit','level');near(s.product('venus','fruit').discoveryProfitMultiplier,expected);
 });
 test('level milestones and extra discovery profit are independent rewards',()=>{
     const s=new CosmicSimulation(),p=s.product('venus','fruit',50),raw=unitValueAtLevel(50,departmentById.fruit.catalog);
-    assert.equal(p.milestoneMultiplier,2);near(p.discoveryProfitMultiplier,1.5**3);
-    near(p.price,raw.price*2*1.5**3);
+    const expected=discoveryProfitFactor(1)*discoveryProfitFactor(2)*discoveryProfitFactor(3);
+    assert.equal(p.milestoneMultiplier,2);near(p.discoveryProfitMultiplier,expected);
+    near(p.price,raw.price*2*expected);
     const reward=s.discoveryReward('venus','fruit',50,49);
-    assert.equal(reward.profitGain,1.5);assert.equal(reward.milestoneGain,2);
+    near(reward.profitGain,discoveryProfitFactor(3));assert.equal(reward.milestoneGain,2);
+});
+
+test('all departments gain increasingly powerful extra discovery rewards, separately from ordinary value',()=>{
+    for(const {catalog} of Object.values(departmentById)) {
+        assert.equal(catalog[0].profitMultiplier,1);let stack=1;
+        for(let index=1;index<catalog.length;index++) {
+            assert.ok(catalog[index].profitMultiplier>catalog[index-1].profitMultiplier);
+            assert.ok(Number.isInteger(catalog[index].profitMultiplier));
+            stack*=catalog[index].profitMultiplier;
+            near(catalog[index].discoveryProfitMultiplier,stack);
+        }
+        assert.equal(catalog[9].profitMultiplier,10);
+        assert.equal(catalog[19].profitMultiplier,20);
+        assert.equal(catalog[49].profitMultiplier,50);
+    }
+    assert.ok(discoveryProfitFactor(60)>discoveryProfitFactor(49),'The formula has no arbitrary multiplier cap');
 });
 test('unlock revenue comparison holds production and shipping constant and is not actual receipts',()=>{
     const s=new CosmicSimulation();s.money=10000;s.planets.venus.departments.fruit.value=9;
@@ -89,7 +107,7 @@ test('prestige rediscovery restores the progression bonus without new lifetime d
     assert.equal(s.prestige(),true);assert.equal(s.product('venus','fruit').discoveryProfitMultiplier,1);
     s.money=10000;s.buyUpgrade('venus','fruit','level',10);
     const event=s.drainEvents().find(e=>e.kind==='product');assert.equal(event.firstTime,false);
-    assert.equal(s.product('venus','fruit').discoveryProfitMultiplier,1.5);assert.deepEqual(s.discoveries,discoveries);
+    assert.equal(s.product('venus','fruit').discoveryProfitMultiplier,2);assert.deepEqual(s.discoveries,discoveries);
     validateCosmicSave(captureCosmicSave(s));
 });
 test('primary money formatting keeps cents and bounded readable cosmic numbers',()=>{

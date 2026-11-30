@@ -13,13 +13,13 @@ test('purchase alerts follow cash, expansion prerequisites, and discovered desti
     assert.equal(purchaseAlerts(s).planets.venus.departments.bakery,undefined);
 });
 test('completed Product Level and Packaging & Shipping upgrades clear their affordability badge',()=>{
-    const s=new CosmicSimulation();s.money=1e80;s.buyUpgrade('venus','fruit','level','max');
+    const s=new CosmicSimulation();s.money=1e200;s.buyUpgrade('venus','fruit','level','max');
     while(s.buyPackaging('venus')) {}
     assert.equal(purchaseAlerts(s).planets.venus.any,false);s.planets.venus.packaging--;assert.equal(purchaseAlerts(s).planets.venus.any,true);
 });
 test('a nearby milestone can make an older industry lead, until the newer industry catches up',()=>{
     const s=new CosmicSimulation(),value=(planet,id,level)=>s.product(planet,id,level).price;
-    assert.ok(value('aurora','bakery',1500)>value('venus','fruit',1999));
-    assert.ok(value('venus','fruit',2000)>value('aurora','bakery',1500));
-    assert.ok(value('aurora','bakery',1550)>value('venus','fruit',2000));
+    assert.ok(value('aurora','bakery',340)>value('venus','fruit',499));
+    assert.ok(value('venus','fruit',500)>value('aurora','bakery',340));
+    assert.ok(value('aurora','bakery',375)>value('venus','fruit',500));
 });

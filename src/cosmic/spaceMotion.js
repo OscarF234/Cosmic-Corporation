@@ -45,3 +45,13 @@ export function cargoPoint(source, destination, progress) {
         angle: Math.atan2(dy - Math.cos(Math.PI * at) * Math.PI * 35, dx)
     };
 }
+
+// Use the simulation's current leg, including the empty trip home.
+// Loading ships stay docked; visual movement never schedules a delivery.
+export function cargoFlightPoint(planet, headquarters, ship, seconds) {
+    if (ship.state !== 'outbound' && ship.state !== 'returning') return null;
+    const progress = (seconds - ship.departedAt) / Math.max(1, ship.arrivesAt - ship.departedAt);
+    return ship.state === 'returning'
+        ? cargoPoint(headquarters, planet, progress)
+        : cargoPoint(planet, headquarters, progress);
+}

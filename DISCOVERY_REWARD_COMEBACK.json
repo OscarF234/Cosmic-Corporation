@@ -1,0 +1,20 @@
+[
+  {
+    "label": "Verdara Product 29 / Hearthwyn Product 28",
+    "verdaraPerSecond": 2.8387094418977553e+42,
+    "hearthwynPerSecond": 1.4062546514748435e+43,
+    "ratio": 0.20186311482920893
+  },
+  {
+    "label": "Verdara discovers Product 30",
+    "verdaraPerSecond": 1.8329579289872354e+44,
+    "hearthwynPerSecond": 1.4343797445043398e+43,
+    "ratio": 12.778749393317925
+  },
+  {
+    "label": "Hearthwyn discovers Product 29",
+    "verdaraPerSecond": 1.8329579289872354e+44,
+    "hearthwynPerSecond": 9.224441665042869e+44,
+    "ratio": 0.19870665299271717
+  }
+]

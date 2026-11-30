@@ -21,7 +21,7 @@ test('each price segment compounds exponentially with continuous endpoints and n
     const anchors=DISCOVERY_PACING.levelCostAnchors;
     for(let i=1;i<anchors.length;i++) {
         const [start,a]=anchors[i-1],[end,b]=anchors[i],ratio=(b/a)**(1/(end-start));
-        assert.ok(b>a&&end>start&&ratio<1.1);
+        assert.ok(b>a&&end>start&&ratio<1.2);
         for(let level=start;level<end;level++)
             assert.ok(Math.abs(levelInvestmentCost(level+1)/levelInvestmentCost(level)-ratio)<1e-12);
         assert.equal(levelInvestmentCost(end),b);
@@ -29,7 +29,8 @@ test('each price segment compounds exponentially with continuous endpoints and n
     const last=anchors.at(-1)[0];
     assert.ok(Math.abs(levelInvestmentCost(last+1)/levelInvestmentCost(last)-DISCOVERY_PACING.postCollectionGrowth)<1e-12);
     const s=new CosmicSimulation();
-    assert.deepEqual([9,10,24,25].map(level=>s.upgradeCost('venus','fruit','level',level)),[3,4,4,4]);
+    const quotes=[9,10,24,25].map(level=>s.upgradeCost('venus','fruit','level',level));
+    assert.deepEqual(quotes,[3,4,7,7]);
 });
 
 test('bulk and MAX quotes pay the exact rounded prices across product and milestone boundaries',()=>{
@@ -54,7 +55,7 @@ test('save reload keeps exponential quotes, paid logistics, product records and 
     assert.deepEqual(b.capture(),a.capture());
     assert.deepEqual(b.quote('venus','fruit','level',10),a.quote('venus','fruit','level',10));
     let cost=0;for(let i=0;i<10;i++) {
-        b.money=1e80;const next=b.packagingOffer('venus');
+        b.money=1e200;const next=b.packagingOffer('venus');
         if(next.max)break;
         assert.ok(next.cost>cost);cost=next.cost;b.buyPackaging('venus');
     }

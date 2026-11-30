@@ -9,7 +9,7 @@ test('real delivered income supports a quick introduction and regular first-ten 
     assert.equal(result.products.length,9);assert.equal(result.boostUses.length,0);
     assert.ok(result.products[0].second>=8&&result.products[0].second<=23,'The first discovery follows an earned shipment');
     assert.ok(result.products[1].gap>=10&&result.products[1].gap<=45);
-    for(const p of result.products.filter(p=>p.number>=6))assert.ok(p.gap>=40&&p.gap<=75,`${p.number}: ${p.gap}s`);
+    for(const p of result.products.filter(p=>p.number>=6))assert.ok(p.gap>=30&&p.gap<=75,`${p.number}: ${p.gap}s`);
     assert.ok(result.products.at(-1).second>=300&&result.products.at(-1).second<=450);
     assert.ok(result.final.money>=0);assert.ok(result.final.delivered>0);
 });

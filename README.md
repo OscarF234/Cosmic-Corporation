@@ -26,7 +26,7 @@ Open http://localhost:8080. On Windows use `npm.cmd` if PowerShell blocks npm.ps
 - Existing art, presentation, sounds and UI layouts retained. New catalog illustrations are pending, without substitute art.
 - Historical save migration, validated backups, import/export, reset and consistent offline replay up to 24 hours.
 
-See [DISCOVERY_PACING_REPORT.md](DISCOVERY_PACING_REPORT.md) for the current economy, configuration, measured discovery/expansion times and remaining tuning questions. [PROGRESSION.md](PROGRESSION.md) retains historical architecture and migration notes.
+See [DISCOVERY_REWARD_REPORT.md](DISCOVERY_REWARD_REPORT.md) for current discovery rewards, older-planet income and measured progression. [DISCOVERY_PACING_REPORT.md](DISCOVERY_PACING_REPORT.md) retains the preceding continuous-price analysis, and [PROGRESSION.md](PROGRESSION.md) retains historical architecture and migration notes.
 
 ## Quick playtest
 

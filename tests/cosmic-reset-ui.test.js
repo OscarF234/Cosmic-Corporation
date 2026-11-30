@@ -240,7 +240,7 @@ test('the Packaging & Shipping button buys exactly one milestone per click',t=>{
 
 test('the current quest takes players from the newest planet back to its required earlier product',t=>{
     const env=environment(),simulation=new CosmicSimulation();let ui;t.after(()=>{ui?.destroy();env.restore();});
-    simulation.money=1e30;simulation.researched=['production'];
+    simulation.money=1e200;simulation.researched=['production'];
     simulation.planets.venus.departments.fruit.value=ECONOMY.expansion.previousLevel;
     assert.equal(simulation.buyPlanet('aurora'),true);
     simulation.planets.aurora.departments.bakery.value=ECONOMY.expansion.previousLevel;
@@ -249,7 +249,7 @@ test('the current quest takes players from the newest planet back to its require
     assert.match(env.document.getElementById('goal-label').textContent,/Return to Verdara:/);
     env.document.getElementById('next-goal').click();
     assert.equal(ui.selectedPlanet,'venus');assert.equal(ui.selectedDepartment,'fruit');
-    while(simulation.planets.venus.departments.fruit.value<returnPreparations.cinder[0].level)simulation.buyUpgrade('venus','fruit','level');ui.update();
+    while(simulation.planets.venus.departments.fruit.value<returnPreparations.cinder[0].level)assert.equal(simulation.buyUpgrade('venus','fruit','level'),true);ui.update();
     assert.ok(simulation.questClaims.includes('return:cinder:venus'));
     assert.equal(simulation.nextGoal().planetId,'cinder');
 });
@@ -263,7 +263,7 @@ test('the management dock shows actual income and the next separate discovery re
     assert.equal(env.document.getElementById('income').textContent,'$12.75/s');
     assert.equal(panel.querySelector('.product-value').textContent,'$0.75 / unit');
     assert.equal(panel.querySelector('.product-level').textContent,'LEVEL 1 / 10');
-    assert.equal(panel.querySelector('.discovery-reward').textContent,'NEXT PRODUCT — ×1.5 EXTRA PROFIT');
+    assert.equal(panel.querySelector('.discovery-reward').textContent,'NEXT PRODUCT — ×2 EXTRA PROFIT');
     assert.ok(panel.querySelector('.next-product-silhouette').src.includes('banana'));
     for(const label of ['DELIVERED / SEC','POTENTIAL EXPORT','WAITING','IN TRANSIT'])assert.ok(!env.nodes().some(n=>n.textContent===label));
     assert.ok(simulation.report('venus').projected>0);assert.equal(simulation.report('venus').waiting,0);
@@ -274,8 +274,8 @@ test('discovery feedback names the extra multiplier and labels comparable revenu
     simulation.money=10000;simulation.planets.venus.departments.fruit.value=9;
     ui=createCosmicUI(simulation,createCosmicStore());
     simulation.buyUpgrade('venus','fruit','level');ui.processEvents(simulation.drainEvents());ui.update();
-    assert.equal(env.nodes().find(n=>n.className==='discovery-profit-gain').textContent,'×1.5 EXTRA DISCOVERY PROFIT');
-    assert.match(env.nodes().find(n=>n.className==='discovery-sale-change').textContent,/\$1\.03 → \$2\.39 per sale/);
+    assert.equal(env.nodes().find(n=>n.className==='discovery-profit-gain').textContent,'×2 EXTRA DISCOVERY PROFIT');
+    assert.match(env.nodes().find(n=>n.className==='discovery-sale-change').textContent,/\$1\.03 → \$3\.19 per sale/);
     assert.match(env.nodes().find(n=>n.className==='discovery-revenue-change').textContent,/^Same throughput estimate:/);
     assert.equal(env.document.getElementById('income').textContent,'$0/s');
     assert.equal(env.document.getElementById('planet-panel').querySelector('.product-level').textContent,'LEVEL 10 / 25');

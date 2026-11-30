@@ -1,7 +1,7 @@
 // Candidate tuning, not a final balance claim. All gameplay knobs live here;
 // scripts/idle-economy.mjs exercises these same rules without rendering.
 export const ECONOMY = Object.freeze({
-    version: 8,
+    version: 10,
     maxProductLevel: 10000,
     maxEfficiency: 50,
     maxFleet: 24,
@@ -10,7 +10,7 @@ export const ECONOMY = Object.freeze({
         baseValue: .75, valuePerLevel: .035, productGrowth: 1.7 },
     discoveryValue: { firstFactor: 1.55, factorStep: .02 },
     // Extra revenue reward, independent of regular product value growth.
-    discoveryProfit: { factor: 1.5 },
+    discoveryProfit: { factor: 2, growthPerTier: 1 },
     discoveries: { openingLevels: [1,10,25,50,75,100,150,200,250,300], middleGap:75, advancedGap:100, cosmicGap:150 },
     efficiency: { baseRate: .8, gain: .055, cost: 60, costGrowth: 1.65 },
     production: { levelGain: .22, levelScale: 25 },
@@ -50,3 +50,8 @@ export const levelProduction = level => 1 + ECONOMY.production.levelGain * Math.
 
 export const industryInvestmentFactor=order=>ECONOMY.level.openingIndustryCostGrowth**Math.min(order,ECONOMY.level.openingIndustryCount)
     *ECONOMY.level.planetCostGrowth**Math.max(0,order-ECONOMY.level.openingIndustryCount);
+
+// Each new product adds its own increasingly powerful, multiplicative reward.
+// Index zero is the starting product, not a discovery reward. No hard cap.
+export const discoveryProfitFactor=index=>index<=0?1:ECONOMY.discoveryProfit.factor
+    +ECONOMY.discoveryProfit.growthPerTier*(index-1);

@@ -7,7 +7,7 @@ import {holdToRepeat} from '../src/game/ui/holdToRepeat.js';
 const near=(a,b)=>assert.ok(Math.abs(a-b)<Math.max(1e-8,Math.abs(b)*1e-12),`${a} != ${b}`);
 
 test('ten logistics purchases apply the quoted production, fleet, capacity and travel benefits exactly once',()=>{
-    const s=new CosmicSimulation();s.money=1e60;
+    const s=new CosmicSimulation();s.money=1e200;
     for(let level=0;level<packagingMax;level++) {
         const offer=s.packagingOffer('venus'),cash=s.money,price=s.product('venus','fruit').price,permanent=s.bonuses().value;
         assert.equal(offer.level,level);assert.equal(offer.nextLevel,level+1);

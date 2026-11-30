@@ -1,0 +1,702 @@
+[
+  {
+    "id": "vegetable-carrot",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      105,
+      51,
+      407,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-potato",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      63,
+      461,
+      449
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-tomato",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      58,
+      51,
+      454,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-cucumber",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      55,
+      51,
+      456,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-broccoli",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      53,
+      461,
+      458
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-lettuce",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      74,
+      461,
+      437
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-sweet-corn",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      99,
+      51,
+      412,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-bell-pepper",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      76,
+      51,
+      436,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-pumpkin",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      66,
+      461,
+      445
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-eggplant",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      88,
+      51,
+      424,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-red-cabbage",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      53,
+      461,
+      458
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-asparagus",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      112,
+      51,
+      399,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-artichoke",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      83,
+      51,
+      429,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-cauliflower",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      58,
+      51,
+      453,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-zucchini",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      67,
+      461,
+      445
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-sugar-snap-peas",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      53,
+      461,
+      459
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-purple-yam",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      90,
+      461,
+      421
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-romanesco",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      55,
+      461,
+      456
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-watermelon-radish",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      102,
+      51,
+      410,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-heirloom-tomato",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      101,
+      461,
+      411
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-rainbow-carrot",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      121,
+      51,
+      391,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-golden-beet",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      97,
+      51,
+      414,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-giant-pumpkin",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      54,
+      461,
+      458
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-crystal-cucumber",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      60,
+      51,
+      452,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-moonlit-mushroom",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      52,
+      461,
+      459
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-frost-lettuce",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      62,
+      461,
+      450
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-ember-pepper",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      77,
+      51,
+      435,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-spiral-squash",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      95,
+      51,
+      417,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-glowroot-radish",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      115,
+      51,
+      396,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-honeycomb-corn",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      86,
+      51,
+      425,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-mandrake-root",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      106,
+      51,
+      405,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-dragon-scale-kale",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      64,
+      51,
+      447,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-basilisk-broccoli",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      60,
+      51,
+      451,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-phoenix-pepper",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      94,
+      51,
+      417,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-fairy-ring-mushroom",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      72,
+      51,
+      440,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-titan-pumpkin",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      57,
+      461,
+      455
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-moonvine-gourd",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      100,
+      51,
+      411,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-starlight-asparagus",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      109,
+      51,
+      403,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-thornheart-artichoke",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      83,
+      51,
+      428,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-verdant-hydra-cabbage",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      78,
+      461,
+      434
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-nebula-tomato",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      53,
+      461,
+      458
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-comet-corn",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      60,
+      51,
+      452,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-lunar-lotus-root",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      53,
+      51,
+      459,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-quantum-carrot",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      129,
+      51,
+      383,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-aurora-cauliflower",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      66,
+      461,
+      446
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-gravity-bent-zucchini",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      64,
+      461,
+      447
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-pulsar-pepper",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      77,
+      51,
+      434,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-black-hole-truffle",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      54,
+      461,
+      458
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-worldroot-tuber",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      101,
+      51,
+      411,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "vegetable-genesis-seed-pod",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      91,
+      51,
+      421,
+      461
+    ],
+    "mode": "RGBA"
+  }
+]

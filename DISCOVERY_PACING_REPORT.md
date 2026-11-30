@@ -1,5 +1,7 @@
 # Continuous exponential upgrade costs
 
+> Current discovery rewards and measured older-planet comebacks are in [DISCOVERY_REWARD_REPORT.md](DISCOVERY_REWARD_REPORT.md). The flat reward and timing comparisons below describe the preceding balance; the continuous exponential pricing rule remains in use.
+
 Measured candidate, 30 November 2026. This supersedes the previous per-discovery price coefficients. Discovery requirements and income rewards are unchanged.
 
 ## What changed

@@ -1,0 +1,12 @@
+{
+  "fromProduct": 20,
+  "departureSecond": 3281,
+  "awaySeconds": 28800,
+  "earned": 8.734763981249125e+31,
+  "delivered": 156813.09651532787,
+  "availableLevels": 185,
+  "availableLevelCost": 8.603476939845058e+31,
+  "levelBefore": 1050,
+  "cash": 8.735112013329907e+31,
+  "duplicatePayout": 0
+}

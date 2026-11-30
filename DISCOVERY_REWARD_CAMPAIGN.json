@@ -1,0 +1,5798 @@
+[
+  {
+    "profile": "balanced",
+    "seconds": 43200,
+    "campaign": true,
+    "researchEnabled": true,
+    "boosts": false,
+    "configuration": {
+      "economy": {
+        "version": 9,
+        "maxProductLevel": 10000,
+        "maxEfficiency": 50,
+        "maxFleet": 24,
+        "level": {
+          "costFloor": 1,
+          "costScale": 1,
+          "planetCostGrowth": 1.12,
+          "openingIndustryCostGrowth": 1.75,
+          "openingIndustryCount": 8,
+          "baseValue": 0.75,
+          "valuePerLevel": 0.035,
+          "productGrowth": 1.7
+        },
+        "discoveryValue": {
+          "firstFactor": 1.55,
+          "factorStep": 0.02
+        },
+        "discoveryProfit": {
+          "factor": 1.5,
+          "growthPerTier": 0.02,
+          "growthExponent": 1.4
+        },
+        "discoveries": {
+          "openingLevels": [
+            1,
+            10,
+            25,
+            50,
+            75,
+            100,
+            150,
+            200,
+            250,
+            300
+          ],
+          "middleGap": 75,
+          "advancedGap": 100,
+          "cosmicGap": 150
+        },
+        "efficiency": {
+          "baseRate": 0.8,
+          "gain": 0.055,
+          "cost": 60,
+          "costGrowth": 1.65
+        },
+        "production": {
+          "levelGain": 0.22,
+          "levelScale": 25
+        },
+        "earlyGame": {
+          "planets": [
+            "venus",
+            "aurora"
+          ],
+          "packagingCostFactors": [
+            0.65,
+            0.8
+          ],
+          "unlockCosts": {}
+        },
+        "fleet": {
+          "startingShips": 1,
+          "cost": 300,
+          "costGrowth": 3,
+          "capacity": 16,
+          "capacityPerProduct": 0.045,
+          "departureDelay": 4,
+          "minimumLegSeconds": 1,
+          "distancePerSecond": 40,
+          "loadingSeconds": 1
+        },
+        "expansion": {
+          "baseCost": 10000000000000000,
+          "costGrowth": 1000,
+          "systemCostGrowth": 2,
+          "valueGrowth": 1000,
+          "firstPlanetCost": 15000000,
+          "firstPlanetLevel": 300,
+          "previousLevel": 1050,
+          "levelStepPerSystem": 75,
+          "worldsPerSystem": 3
+        },
+        "returns": {
+          "recentLookback": 2,
+          "recentProduct": 21,
+          "productStepPerSystem": 1,
+          "anchorEvery": 3,
+          "firstAnchorFrontier": 5,
+          "anchorProduct": 25,
+          "anchorProductStep": 2
+        },
+        "milestoneOffsets": [
+          0,
+          10,
+          20
+        ],
+        "milestones": [
+          {
+            "level": 50,
+            "revenue": 2
+          },
+          {
+            "level": 100,
+            "revenue": 2.5
+          },
+          {
+            "level": 200,
+            "revenue": 2
+          },
+          {
+            "level": 500,
+            "revenue": 2.5
+          },
+          {
+            "level": 1000,
+            "revenue": 4
+          },
+          {
+            "level": 2000,
+            "revenue": 3
+          },
+          {
+            "level": 3500,
+            "revenue": 3
+          },
+          {
+            "level": 5000,
+            "revenue": 3
+          },
+          {
+            "level": 7500,
+            "revenue": 3
+          }
+        ],
+        "prestige": {
+          "minimumWorlds": 9,
+          "minimumEarned": 1000000000000,
+          "rewardUnit": 1000000000000,
+          "rewardPower": 0.25,
+          "maxReward": 30,
+          "incomePerCharter": 0.12
+        },
+        "offline": {
+          "maximumSeconds": 86400,
+          "futureToleranceSeconds": 60,
+          "maximumTimestamp": 10000000000000
+        },
+        "numeric": {
+          "maximumStoredAmount": 1e+290
+        },
+        "quests": {
+          "researchPointValue": 25,
+          "researchDiscountCap": 0.25,
+          "permanentIncomePerReward": 0.01
+        },
+        "researchCosts": {
+          "production": 150,
+          "capacity": 250,
+          "drives": 1500,
+          "charter": 500,
+          "materials": 20000,
+          "catalog": 10000,
+          "infrastructure": 500000,
+          "curvature": 10000000,
+          "commerce": 20000000000,
+          "exotic": 500000
+        }
+      },
+      "pacing": {
+        "postCollectionGrowth": 1.001,
+        "levelCostAnchors": [
+          [
+            1,
+            2.5
+          ],
+          [
+            10,
+            3.05
+          ],
+          [
+            25,
+            3.62392
+          ],
+          [
+            50,
+            23.7417
+          ],
+          [
+            75,
+            198.81
+          ],
+          [
+            100,
+            1627.42
+          ],
+          [
+            150,
+            10877.7
+          ],
+          [
+            200,
+            91750.1
+          ],
+          [
+            250,
+            625959
+          ],
+          [
+            300,
+            4040950
+          ],
+          [
+            375,
+            28353300
+          ],
+          [
+            450,
+            211427000
+          ],
+          [
+            525,
+            2077390000
+          ],
+          [
+            600,
+            13109600000
+          ],
+          [
+            675,
+            58920500000
+          ],
+          [
+            750,
+            278974000000
+          ],
+          [
+            825,
+            1487760000000
+          ],
+          [
+            900,
+            7851910000000
+          ],
+          [
+            975,
+            61077800000000
+          ],
+          [
+            1050,
+            985668000000000
+          ],
+          [
+            1150,
+            10996800000000000
+          ],
+          [
+            1250,
+            76571000000000000
+          ],
+          [
+            1350,
+            667600000000000000
+          ],
+          [
+            1450,
+            4909270000000000000
+          ],
+          [
+            1550,
+            31054200000000000000
+          ],
+          [
+            1650,
+            190048000000000000000
+          ],
+          [
+            1750,
+            1.17782e+21
+          ],
+          [
+            1850,
+            9.63724e+21
+          ],
+          [
+            1950,
+            1.1218e+23
+          ],
+          [
+            2050,
+            1.9623e+24
+          ],
+          [
+            2150,
+            2.3159e+25
+          ],
+          [
+            2250,
+            1.79719e+26
+          ],
+          [
+            2350,
+            1.83429e+27
+          ],
+          [
+            2450,
+            1.95331e+28
+          ],
+          [
+            2550,
+            1.6142e+29
+          ],
+          [
+            2700,
+            1.47485e+30
+          ],
+          [
+            2850,
+            1.51222e+31
+          ],
+          [
+            3000,
+            1.6768e+32
+          ],
+          [
+            3150,
+            2.11423e+33
+          ],
+          [
+            3300,
+            2.46472e+34
+          ],
+          [
+            3450,
+            4.52949e+35
+          ],
+          [
+            3600,
+            1.0726e+37
+          ],
+          [
+            3750,
+            1.70844e+38
+          ],
+          [
+            3900,
+            2.22137e+39
+          ],
+          [
+            4050,
+            3.00925e+40
+          ],
+          [
+            4200,
+            4.24454e+41
+          ],
+          [
+            4350,
+            6.31613e+42
+          ],
+          [
+            4500,
+            9.28692e+43
+          ],
+          [
+            4650,
+            1.41134e+45
+          ],
+          [
+            4800,
+            3.09892e+46
+          ]
+        ]
+      },
+      "packaging": {
+        "efficiencyTargets": [
+          1,
+          4,
+          7,
+          11,
+          16,
+          22,
+          29,
+          36,
+          43,
+          50,
+          50
+        ],
+        "fleetTargets": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          10,
+          13,
+          17,
+          24
+        ],
+        "baseCost": 150,
+        "costGrowth": 4,
+        "investmentLevels": [
+          75,
+          300,
+          675,
+          1050,
+          1550,
+          2050,
+          2550,
+          3150,
+          3900,
+          4650
+        ],
+        "investmentUnits": [
+          80,
+          200,
+          500,
+          1000,
+          1800,
+          3000,
+          4500,
+          6500,
+          9000,
+          12000
+        ],
+        "capacityPerMilestone": 0.12,
+        "speedPerMilestone": 0.12,
+        "productionPerMilestone": 0.18,
+        "hold": {
+          "delay": 300,
+          "interval": 160,
+          "minInterval": 70,
+          "rampDuration": 1800
+        }
+      },
+      "boosts": {
+        "stacking": "strongest-per-family-and-effect; add-different-family-bonuses",
+        "starter": {
+          "market": 1
+        },
+        "questRewards": {
+          "discovery": {
+            "market": 1
+          },
+          "expansion": {
+            "freight": 1
+          },
+          "research:production": {
+            "market": 1
+          },
+          "research:curvature": {
+            "rush": 1
+          }
+        },
+        "milestoneReward": {
+          "overdrive": 1
+        },
+        "prestigeReward": {
+          "market": 1,
+          "rush": 1
+        }
+      }
+    },
+    "products": [
+      {
+        "second": 10,
+        "planet": "venus",
+        "number": 2,
+        "name": "Banana",
+        "gap": 10
+      },
+      {
+        "second": 49,
+        "planet": "venus",
+        "number": 3,
+        "name": "Orange",
+        "gap": 39
+      },
+      {
+        "second": 88,
+        "planet": "venus",
+        "number": 4,
+        "name": "Strawberry",
+        "gap": 39
+      },
+      {
+        "second": 128,
+        "planet": "venus",
+        "number": 5,
+        "name": "Blueberry",
+        "gap": 40
+      },
+      {
+        "second": 179,
+        "planet": "venus",
+        "number": 6,
+        "name": "Watermelon",
+        "gap": 51
+      },
+      {
+        "second": 230,
+        "planet": "venus",
+        "number": 7,
+        "name": "Pineapple",
+        "gap": 51
+      },
+      {
+        "second": 288,
+        "planet": "venus",
+        "number": 8,
+        "name": "Mango",
+        "gap": 58
+      },
+      {
+        "second": 329,
+        "planet": "venus",
+        "number": 9,
+        "name": "Cherry",
+        "gap": 41
+      },
+      {
+        "second": 396,
+        "planet": "venus",
+        "number": 10,
+        "name": "Peach",
+        "gap": 67
+      },
+      {
+        "second": 522,
+        "planet": "venus",
+        "number": 11,
+        "name": "Kiwi",
+        "gap": 126
+      },
+      {
+        "second": 641,
+        "planet": "venus",
+        "number": 12,
+        "name": "Grape",
+        "gap": 119
+      },
+      {
+        "second": 746,
+        "planet": "venus",
+        "number": 13,
+        "name": "Dragon Fruit",
+        "gap": 105
+      },
+      {
+        "second": 866,
+        "planet": "venus",
+        "number": 14,
+        "name": "Pomegranate",
+        "gap": 120
+      },
+      {
+        "second": 1150,
+        "planet": "venus",
+        "number": 15,
+        "name": "Starfruit",
+        "gap": 284
+      },
+      {
+        "second": 1403,
+        "planet": "venus",
+        "number": 16,
+        "name": "Passion Fruit",
+        "gap": 253
+      },
+      {
+        "second": 1734,
+        "planet": "venus",
+        "number": 17,
+        "name": "Lychee",
+        "gap": 331
+      },
+      {
+        "second": 1995,
+        "planet": "venus",
+        "number": 18,
+        "name": "Durian",
+        "gap": 261
+      },
+      {
+        "second": 2437,
+        "planet": "venus",
+        "number": 19,
+        "name": "Golden Apple",
+        "gap": 442
+      },
+      {
+        "second": 2931,
+        "planet": "venus",
+        "number": 20,
+        "name": "Ruby Cherry",
+        "gap": 494
+      },
+      {
+        "second": 3588,
+        "planet": "venus",
+        "number": 21,
+        "name": "Crystal Grape",
+        "gap": 657
+      },
+      {
+        "second": 4303,
+        "planet": "venus",
+        "number": 22,
+        "name": "Rainbow Melon",
+        "gap": 715
+      },
+      {
+        "second": 4974,
+        "planet": "venus",
+        "number": 23,
+        "name": "Frostberry",
+        "gap": 671
+      },
+      {
+        "second": 5634,
+        "planet": "venus",
+        "number": 24,
+        "name": "Honey Peach",
+        "gap": 660
+      },
+      {
+        "second": 6474,
+        "planet": "venus",
+        "number": 25,
+        "name": "Moonberry",
+        "gap": 840
+      },
+      {
+        "second": 6970,
+        "planet": "venus",
+        "number": 26,
+        "name": "Sunfruit",
+        "gap": 496
+      },
+      {
+        "second": 7542,
+        "planet": "venus",
+        "number": 27,
+        "name": "Silver Pear",
+        "gap": 572
+      },
+      {
+        "second": 7995,
+        "planet": "venus",
+        "number": 28,
+        "name": "Giant Strawberry",
+        "gap": 453
+      },
+      {
+        "second": 8706,
+        "planet": "venus",
+        "number": 29,
+        "name": "Emerald Kiwi",
+        "gap": 711
+      },
+      {
+        "second": 9538,
+        "planet": "venus",
+        "number": 30,
+        "name": "Royal Pineapple",
+        "gap": 832
+      },
+      {
+        "second": 10326,
+        "planet": "venus",
+        "number": 31,
+        "name": "Electric Lemon",
+        "gap": 788
+      },
+      {
+        "second": 11130,
+        "planet": "venus",
+        "number": 32,
+        "name": "Bubblegum Grape",
+        "gap": 804
+      },
+      {
+        "second": 11946,
+        "planet": "venus",
+        "number": 33,
+        "name": "Glowing Raspberry",
+        "gap": 816
+      },
+      {
+        "second": 12772,
+        "planet": "venus",
+        "number": 34,
+        "name": "Cotton Candy Melon",
+        "gap": 826
+      },
+      {
+        "second": 13813,
+        "planet": "venus",
+        "number": 35,
+        "name": "Jelly Orange",
+        "gap": 1041
+      },
+      {
+        "second": 14839,
+        "planet": "venus",
+        "number": 36,
+        "name": "Cloudberry",
+        "gap": 1026
+      },
+      {
+        "second": 15747,
+        "planet": "venus",
+        "number": 37,
+        "name": "Mystery Mango",
+        "gap": 908
+      },
+      {
+        "second": 16834,
+        "planet": "venus",
+        "number": 38,
+        "name": "Prism Apple",
+        "gap": 1087
+      },
+      {
+        "second": 18216,
+        "planet": "venus",
+        "number": 39,
+        "name": "Sparkling Peach",
+        "gap": 1382
+      },
+      {
+        "second": 19461,
+        "planet": "venus",
+        "number": 40,
+        "name": "Midnight Plum",
+        "gap": 1245
+      },
+      {
+        "second": 20901,
+        "planet": "venus",
+        "number": 41,
+        "name": "Floating Banana",
+        "gap": 1440
+      },
+      {
+        "second": 22476,
+        "planet": "venus",
+        "number": 42,
+        "name": "Starlight Strawberry",
+        "gap": 1575
+      },
+      {
+        "second": 23880,
+        "planet": "venus",
+        "number": 43,
+        "name": "Phoenix Peach",
+        "gap": 1404
+      },
+      {
+        "second": 25461,
+        "planet": "venus",
+        "number": 44,
+        "name": "Aurora Berry",
+        "gap": 1581
+      },
+      {
+        "second": 26865,
+        "planet": "venus",
+        "number": 45,
+        "name": "Crystal Dragon Fruit",
+        "gap": 1404
+      },
+      {
+        "second": 28351,
+        "planet": "venus",
+        "number": 46,
+        "name": "Lunar Lychee",
+        "gap": 1486
+      },
+      {
+        "second": 30027,
+        "planet": "venus",
+        "number": 47,
+        "name": "Meteor Melon",
+        "gap": 1676
+      },
+      {
+        "second": 31666,
+        "planet": "venus",
+        "number": 48,
+        "name": "Enchanted Fig",
+        "gap": 1639
+      },
+      {
+        "second": 33351,
+        "planet": "venus",
+        "number": 49,
+        "name": "Dreamfruit",
+        "gap": 1685
+      },
+      {
+        "second": 35563,
+        "planet": "venus",
+        "number": 50,
+        "name": "Celestial Cherry",
+        "gap": 2212
+      }
+    ],
+    "corporateProducts": [
+      {
+        "second": 10,
+        "planet": "venus",
+        "number": 2,
+        "name": "Banana"
+      },
+      {
+        "second": 49,
+        "planet": "venus",
+        "number": 3,
+        "name": "Orange"
+      },
+      {
+        "second": 88,
+        "planet": "venus",
+        "number": 4,
+        "name": "Strawberry"
+      },
+      {
+        "second": 128,
+        "planet": "venus",
+        "number": 5,
+        "name": "Blueberry"
+      },
+      {
+        "second": 179,
+        "planet": "venus",
+        "number": 6,
+        "name": "Watermelon"
+      },
+      {
+        "second": 230,
+        "planet": "venus",
+        "number": 7,
+        "name": "Pineapple"
+      },
+      {
+        "second": 288,
+        "planet": "venus",
+        "number": 8,
+        "name": "Mango"
+      },
+      {
+        "second": 329,
+        "planet": "venus",
+        "number": 9,
+        "name": "Cherry"
+      },
+      {
+        "second": 396,
+        "planet": "venus",
+        "number": 10,
+        "name": "Peach"
+      },
+      {
+        "second": 406,
+        "planet": "aurora",
+        "number": 2,
+        "name": "Baguette"
+      },
+      {
+        "second": 408,
+        "planet": "aurora",
+        "number": 3,
+        "name": "Dinner Roll"
+      },
+      {
+        "second": 411,
+        "planet": "aurora",
+        "number": 4,
+        "name": "Bagel"
+      },
+      {
+        "second": 415,
+        "planet": "aurora",
+        "number": 5,
+        "name": "Croissant"
+      },
+      {
+        "second": 428,
+        "planet": "aurora",
+        "number": 6,
+        "name": "Breadstick"
+      },
+      {
+        "second": 476,
+        "planet": "aurora",
+        "number": 7,
+        "name": "Pretzel"
+      },
+      {
+        "second": 522,
+        "planet": "venus",
+        "number": 11,
+        "name": "Kiwi"
+      },
+      {
+        "second": 551,
+        "planet": "aurora",
+        "number": 8,
+        "name": "Sourdough Bread"
+      },
+      {
+        "second": 641,
+        "planet": "venus",
+        "number": 12,
+        "name": "Grape"
+      },
+      {
+        "second": 642,
+        "planet": "aurora",
+        "number": 9,
+        "name": "Garlic Bread"
+      },
+      {
+        "second": 746,
+        "planet": "venus",
+        "number": 13,
+        "name": "Dragon Fruit"
+      },
+      {
+        "second": 814,
+        "planet": "aurora",
+        "number": 10,
+        "name": "Cinnamon Roll"
+      },
+      {
+        "second": 866,
+        "planet": "venus",
+        "number": 14,
+        "name": "Pomegranate"
+      },
+      {
+        "second": 1118,
+        "planet": "aurora",
+        "number": 11,
+        "name": "Blueberry Muffin"
+      },
+      {
+        "second": 1150,
+        "planet": "venus",
+        "number": 15,
+        "name": "Starfruit"
+      },
+      {
+        "second": 1403,
+        "planet": "venus",
+        "number": 16,
+        "name": "Passion Fruit"
+      },
+      {
+        "second": 1458,
+        "planet": "aurora",
+        "number": 12,
+        "name": "Chocolate Chip Cookie"
+      },
+      {
+        "second": 1734,
+        "planet": "venus",
+        "number": 17,
+        "name": "Lychee"
+      },
+      {
+        "second": 1867,
+        "planet": "aurora",
+        "number": 13,
+        "name": "Donut"
+      },
+      {
+        "second": 1995,
+        "planet": "venus",
+        "number": 18,
+        "name": "Durian"
+      },
+      {
+        "second": 2216,
+        "planet": "aurora",
+        "number": 14,
+        "name": "Danish Pastry"
+      },
+      {
+        "second": 2437,
+        "planet": "venus",
+        "number": 19,
+        "name": "Golden Apple"
+      },
+      {
+        "second": 2591,
+        "planet": "aurora",
+        "number": 15,
+        "name": "Banana Bread"
+      },
+      {
+        "second": 2847,
+        "planet": "aurora",
+        "number": 16,
+        "name": "Apple Pie"
+      },
+      {
+        "second": 2931,
+        "planet": "venus",
+        "number": 20,
+        "name": "Ruby Cherry"
+      },
+      {
+        "second": 3123,
+        "planet": "aurora",
+        "number": 17,
+        "name": "Chocolate Brownie"
+      },
+      {
+        "second": 3588,
+        "planet": "venus",
+        "number": 21,
+        "name": "Crystal Grape"
+      },
+      {
+        "second": 3652,
+        "planet": "aurora",
+        "number": 18,
+        "name": "Cheesecake"
+      },
+      {
+        "second": 4303,
+        "planet": "venus",
+        "number": 22,
+        "name": "Rainbow Melon"
+      },
+      {
+        "second": 4362,
+        "planet": "aurora",
+        "number": 19,
+        "name": "Strawberry Tart"
+      },
+      {
+        "second": 4974,
+        "planet": "venus",
+        "number": 23,
+        "name": "Frostberry"
+      },
+      {
+        "second": 5216,
+        "planet": "aurora",
+        "number": 20,
+        "name": "Éclair"
+      },
+      {
+        "second": 5634,
+        "planet": "venus",
+        "number": 24,
+        "name": "Honey Peach"
+      },
+      {
+        "second": 6070,
+        "planet": "cinder",
+        "number": 2,
+        "name": "Cotton Tank Top"
+      },
+      {
+        "second": 6071,
+        "planet": "cinder",
+        "number": 3,
+        "name": "Polo Shirt"
+      },
+      {
+        "second": 6073,
+        "planet": "cinder",
+        "number": 4,
+        "name": "Denim Jeans"
+      },
+      {
+        "second": 6076,
+        "planet": "cinder",
+        "number": 5,
+        "name": "Cargo Shorts"
+      },
+      {
+        "second": 6080,
+        "planet": "cinder",
+        "number": 6,
+        "name": "Hoodie"
+      },
+      {
+        "second": 6084,
+        "planet": "cinder",
+        "number": 7,
+        "name": "Sweatpants"
+      },
+      {
+        "second": 6090,
+        "planet": "cinder",
+        "number": 8,
+        "name": "Flannel Shirt"
+      },
+      {
+        "second": 6094,
+        "planet": "cinder",
+        "number": 9,
+        "name": "Knit Sweater"
+      },
+      {
+        "second": 6100,
+        "planet": "cinder",
+        "number": 10,
+        "name": "Denim Jacket"
+      },
+      {
+        "second": 6106,
+        "planet": "cinder",
+        "number": 11,
+        "name": "Leather Jacket"
+      },
+      {
+        "second": 6115,
+        "planet": "cinder",
+        "number": 12,
+        "name": "Trench Coat"
+      },
+      {
+        "second": 6121,
+        "planet": "cinder",
+        "number": 13,
+        "name": "Summer Dress"
+      },
+      {
+        "second": 6128,
+        "planet": "cinder",
+        "number": 14,
+        "name": "Business Suit"
+      },
+      {
+        "second": 6134,
+        "planet": "cinder",
+        "number": 15,
+        "name": "Evening Gown"
+      },
+      {
+        "second": 6143,
+        "planet": "cinder",
+        "number": 16,
+        "name": "Silk Pajamas"
+      },
+      {
+        "second": 6190,
+        "planet": "cinder",
+        "number": 17,
+        "name": "Cashmere Sweater"
+      },
+      {
+        "second": 6309,
+        "planet": "aurora",
+        "number": 21,
+        "name": "Macaron"
+      },
+      {
+        "second": 6420,
+        "planet": "cinder",
+        "number": 18,
+        "name": "Velvet Blazer"
+      },
+      {
+        "second": 6474,
+        "planet": "venus",
+        "number": 25,
+        "name": "Moonberry"
+      },
+      {
+        "second": 6881,
+        "planet": "aurora",
+        "number": 22,
+        "name": "Cream Puff"
+      },
+      {
+        "second": 6970,
+        "planet": "venus",
+        "number": 26,
+        "name": "Sunfruit"
+      },
+      {
+        "second": 6988,
+        "planet": "cinder",
+        "number": 19,
+        "name": "Designer Streetwear Set"
+      },
+      {
+        "second": 7542,
+        "planet": "venus",
+        "number": 27,
+        "name": "Silver Pear"
+      },
+      {
+        "second": 7546,
+        "planet": "aurora",
+        "number": 23,
+        "name": "Fruit Danish"
+      },
+      {
+        "second": 7621,
+        "planet": "cinder",
+        "number": 20,
+        "name": "Luxury Tuxedo"
+      },
+      {
+        "second": 7995,
+        "planet": "venus",
+        "number": 28,
+        "name": "Giant Strawberry"
+      },
+      {
+        "second": 8001,
+        "planet": "aurora",
+        "number": 24,
+        "name": "Black Forest Cake"
+      },
+      {
+        "second": 8137,
+        "planet": "mars",
+        "number": 2,
+        "name": "Pork Chop"
+      },
+      {
+        "second": 8138,
+        "planet": "mars",
+        "number": 3,
+        "name": "Ground Beef"
+      },
+      {
+        "second": 8140,
+        "planet": "mars",
+        "number": 4,
+        "name": "Bacon"
+      },
+      {
+        "second": 8143,
+        "planet": "mars",
+        "number": 5,
+        "name": "Turkey"
+      },
+      {
+        "second": 8148,
+        "planet": "mars",
+        "number": 6,
+        "name": "Beef Steak"
+      },
+      {
+        "second": 8152,
+        "planet": "mars",
+        "number": 7,
+        "name": "Lamb Chop"
+      },
+      {
+        "second": 8158,
+        "planet": "mars",
+        "number": 8,
+        "name": "Ham"
+      },
+      {
+        "second": 8164,
+        "planet": "mars",
+        "number": 9,
+        "name": "Beef Brisket"
+      },
+      {
+        "second": 8170,
+        "planet": "mars",
+        "number": 10,
+        "name": "Wagyu Beef"
+      },
+      {
+        "second": 8178,
+        "planet": "mars",
+        "number": 11,
+        "name": "Duck Breast"
+      },
+      {
+        "second": 8188,
+        "planet": "mars",
+        "number": 12,
+        "name": "Venison"
+      },
+      {
+        "second": 8197,
+        "planet": "mars",
+        "number": 13,
+        "name": "Bison Steak"
+      },
+      {
+        "second": 8205,
+        "planet": "mars",
+        "number": 14,
+        "name": "Wild Boar"
+      },
+      {
+        "second": 8216,
+        "planet": "mars",
+        "number": 15,
+        "name": "Rabbit"
+      },
+      {
+        "second": 8223,
+        "planet": "mars",
+        "number": 16,
+        "name": "Ostrich Steak"
+      },
+      {
+        "second": 8252,
+        "planet": "mars",
+        "number": 17,
+        "name": "Alligator Meat"
+      },
+      {
+        "second": 8316,
+        "planet": "cinder",
+        "number": 21,
+        "name": "Sequin Dress"
+      },
+      {
+        "second": 8487,
+        "planet": "mars",
+        "number": 18,
+        "name": "Kangaroo Steak"
+      },
+      {
+        "second": 8593,
+        "planet": "aurora",
+        "number": 25,
+        "name": "Red Velvet Cake"
+      },
+      {
+        "second": 8706,
+        "planet": "venus",
+        "number": 29,
+        "name": "Emerald Kiwi"
+      },
+      {
+        "second": 8971,
+        "planet": "cinder",
+        "number": 22,
+        "name": "Embroidered Kimono"
+      },
+      {
+        "second": 9111,
+        "planet": "aurora",
+        "number": 26,
+        "name": "Tiramisu"
+      },
+      {
+        "second": 9141,
+        "planet": "mars",
+        "number": 19,
+        "name": "Mystery Meat"
+      },
+      {
+        "second": 9538,
+        "planet": "venus",
+        "number": 30,
+        "name": "Royal Pineapple"
+      },
+      {
+        "second": 9583,
+        "planet": "aurora",
+        "number": 27,
+        "name": "Baklava"
+      },
+      {
+        "second": 9590,
+        "planet": "cinder",
+        "number": 23,
+        "name": "Royal Robe"
+      },
+      {
+        "second": 9696,
+        "planet": "mars",
+        "number": 20,
+        "name": "Golden Wagyu"
+      },
+      {
+        "second": 10255,
+        "planet": "cinder",
+        "number": 24,
+        "name": "Diamond-Studded Jacket"
+      },
+      {
+        "second": 10264,
+        "planet": "aurora",
+        "number": 28,
+        "name": "Mille-Feuille"
+      },
+      {
+        "second": 10326,
+        "planet": "venus",
+        "number": 31,
+        "name": "Electric Lemon"
+      },
+      {
+        "second": 10414,
+        "planet": "solara",
+        "number": 2,
+        "name": "House Slippers"
+      },
+      {
+        "second": 10416,
+        "planet": "solara",
+        "number": 3,
+        "name": "Canvas Sneakers"
+      },
+      {
+        "second": 10419,
+        "planet": "solara",
+        "number": 4,
+        "name": "Rubber Rain Boots"
+      },
+      {
+        "second": 10422,
+        "planet": "solara",
+        "number": 5,
+        "name": "Running Shoes"
+      },
+      {
+        "second": 10426,
+        "planet": "solara",
+        "number": 6,
+        "name": "High-Top Sneakers"
+      },
+      {
+        "second": 10431,
+        "planet": "solara",
+        "number": 7,
+        "name": "Leather Sandals"
+      },
+      {
+        "second": 10437,
+        "planet": "solara",
+        "number": 8,
+        "name": "Hiking Boots"
+      },
+      {
+        "second": 10443,
+        "planet": "solara",
+        "number": 9,
+        "name": "Basketball Shoes"
+      },
+      {
+        "second": 10450,
+        "planet": "solara",
+        "number": 10,
+        "name": "Dress Shoes"
+      },
+      {
+        "second": 10460,
+        "planet": "solara",
+        "number": 11,
+        "name": "Chelsea Boots"
+      },
+      {
+        "second": 10475,
+        "planet": "solara",
+        "number": 12,
+        "name": "Cowboy Boots"
+      },
+      {
+        "second": 10486,
+        "planet": "mars",
+        "number": 21,
+        "name": "Dodo Drumstick"
+      },
+      {
+        "second": 10487,
+        "planet": "solara",
+        "number": 13,
+        "name": "Snow Boots"
+      },
+      {
+        "second": 10502,
+        "planet": "solara",
+        "number": 14,
+        "name": "Roller Skates"
+      },
+      {
+        "second": 10522,
+        "planet": "solara",
+        "number": 15,
+        "name": "Ice Skates"
+      },
+      {
+        "second": 10532,
+        "planet": "solara",
+        "number": 16,
+        "name": "Platform Sneakers"
+      },
+      {
+        "second": 10573,
+        "planet": "solara",
+        "number": 17,
+        "name": "Ballet Shoes"
+      },
+      {
+        "second": 10815,
+        "planet": "solara",
+        "number": 18,
+        "name": "Cleats"
+      },
+      {
+        "second": 10941,
+        "planet": "cinder",
+        "number": 25,
+        "name": "Golden Silk Gown"
+      },
+      {
+        "second": 11130,
+        "planet": "venus",
+        "number": 32,
+        "name": "Bubblegum Grape"
+      },
+      {
+        "second": 11154,
+        "planet": "aurora",
+        "number": 29,
+        "name": "Soufflé"
+      },
+      {
+        "second": 11368,
+        "planet": "mars",
+        "number": 22,
+        "name": "Bigfoot Bites"
+      },
+      {
+        "second": 11518,
+        "planet": "cinder",
+        "number": 26,
+        "name": "Carbon Fiber Jacket"
+      },
+      {
+        "second": 11575,
+        "planet": "solara",
+        "number": 19,
+        "name": "Steel-Toe Boots"
+      },
+      {
+        "second": 11946,
+        "planet": "venus",
+        "number": 33,
+        "name": "Glowing Raspberry"
+      },
+      {
+        "second": 12099,
+        "planet": "aurora",
+        "number": 30,
+        "name": "Croquembouche"
+      },
+      {
+        "second": 12156,
+        "planet": "cinder",
+        "number": 27,
+        "name": "Temperature-Regulating Suit"
+      },
+      {
+        "second": 12163,
+        "planet": "mars",
+        "number": 23,
+        "name": "Mammoth Steak"
+      },
+      {
+        "second": 12330,
+        "planet": "solara",
+        "number": 20,
+        "name": "Designer Sneakers"
+      },
+      {
+        "second": 12772,
+        "planet": "venus",
+        "number": 34,
+        "name": "Cotton Candy Melon"
+      },
+      {
+        "second": 12957,
+        "planet": "cinder",
+        "number": 28,
+        "name": "Color-Changing Hoodie"
+      },
+      {
+        "second": 12993,
+        "planet": "mars",
+        "number": 24,
+        "name": "Sabertooth Steak"
+      },
+      {
+        "second": 13009,
+        "planet": "aurora",
+        "number": 31,
+        "name": "Rainbow Macaron"
+      },
+      {
+        "second": 13141,
+        "planet": "elysium",
+        "number": 2,
+        "name": "Salted Pretzels"
+      },
+      {
+        "second": 13143,
+        "planet": "elysium",
+        "number": 3,
+        "name": "Butter Popcorn"
+      },
+      {
+        "second": 13147,
+        "planet": "elysium",
+        "number": 4,
+        "name": "Cheese Puffs"
+      },
+      {
+        "second": 13149,
+        "planet": "elysium",
+        "number": 5,
+        "name": "Tortilla Chips"
+      },
+      {
+        "second": 13153,
+        "planet": "elysium",
+        "number": 6,
+        "name": "Trail Mix"
+      },
+      {
+        "second": 13158,
+        "planet": "elysium",
+        "number": 7,
+        "name": "Rice Crackers"
+      },
+      {
+        "second": 13165,
+        "planet": "elysium",
+        "number": 8,
+        "name": "Granola Bar"
+      },
+      {
+        "second": 13173,
+        "planet": "elysium",
+        "number": 9,
+        "name": "Nachos"
+      },
+      {
+        "second": 13182,
+        "planet": "elysium",
+        "number": 10,
+        "name": "Caramel Popcorn"
+      },
+      {
+        "second": 13194,
+        "planet": "elysium",
+        "number": 11,
+        "name": "Chocolate Bar"
+      },
+      {
+        "second": 13211,
+        "planet": "elysium",
+        "number": 12,
+        "name": "Gummy Bears"
+      },
+      {
+        "second": 13221,
+        "planet": "elysium",
+        "number": 13,
+        "name": "Marshmallows"
+      },
+      {
+        "second": 13233,
+        "planet": "elysium",
+        "number": 14,
+        "name": "Peanut Brittle"
+      },
+      {
+        "second": 13244,
+        "planet": "elysium",
+        "number": 15,
+        "name": "Sour Gummies"
+      },
+      {
+        "second": 13251,
+        "planet": "elysium",
+        "number": 16,
+        "name": "Jelly Beans"
+      },
+      {
+        "second": 13281,
+        "planet": "elysium",
+        "number": 17,
+        "name": "Chocolate Truffles"
+      },
+      {
+        "second": 13459,
+        "planet": "solara",
+        "number": 21,
+        "name": "Luxury Leather Loafers"
+      },
+      {
+        "second": 13731,
+        "planet": "elysium",
+        "number": 18,
+        "name": "Churros"
+      },
+      {
+        "second": 13813,
+        "planet": "venus",
+        "number": 35,
+        "name": "Jelly Orange"
+      },
+      {
+        "second": 13876,
+        "planet": "mars",
+        "number": 25,
+        "name": "Triceratops Ribs"
+      },
+      {
+        "second": 14002,
+        "planet": "aurora",
+        "number": 32,
+        "name": "Golden Croissant"
+      },
+      {
+        "second": 14053,
+        "planet": "cinder",
+        "number": 29,
+        "name": "Holographic Dress"
+      },
+      {
+        "second": 14384,
+        "planet": "solara",
+        "number": 22,
+        "name": "Diamond-Studded Heels"
+      },
+      {
+        "second": 14678,
+        "planet": "mars",
+        "number": 26,
+        "name": "Velociraptor Nuggets"
+      },
+      {
+        "second": 14695,
+        "planet": "elysium",
+        "number": 19,
+        "name": "Candied Almonds"
+      },
+      {
+        "second": 14839,
+        "planet": "venus",
+        "number": 36,
+        "name": "Cloudberry"
+      },
+      {
+        "second": 15027,
+        "planet": "aurora",
+        "number": 33,
+        "name": "Honeycomb Cake"
+      },
+      {
+        "second": 15255,
+        "planet": "cinder",
+        "number": 30,
+        "name": "Self-Cleaning Uniform"
+      },
+      {
+        "second": 15308,
+        "planet": "solara",
+        "number": 23,
+        "name": "Golden Sandals"
+      },
+      {
+        "second": 15400,
+        "planet": "mars",
+        "number": 27,
+        "name": "Pterodactyl Wings"
+      },
+      {
+        "second": 15747,
+        "planet": "venus",
+        "number": 37,
+        "name": "Mystery Mango"
+      },
+      {
+        "second": 15753,
+        "planet": "elysium",
+        "number": 20,
+        "name": "Wasabi Peas"
+      },
+      {
+        "second": 15936,
+        "planet": "aurora",
+        "number": 34,
+        "name": "Crystal Cookie"
+      },
+      {
+        "second": 16092,
+        "planet": "solara",
+        "number": 24,
+        "name": "Carbon Fiber Runners"
+      },
+      {
+        "second": 16164,
+        "planet": "mars",
+        "number": 28,
+        "name": "Brontosaurus Steak"
+      },
+      {
+        "second": 16257,
+        "planet": "cinder",
+        "number": 31,
+        "name": "Smart Fabric Jumpsuit"
+      },
+      {
+        "second": 16817,
+        "planet": "elysium",
+        "number": 21,
+        "name": "Spicy Corn Chips"
+      },
+      {
+        "second": 16834,
+        "planet": "venus",
+        "number": 38,
+        "name": "Prism Apple"
+      },
+      {
+        "second": 16954,
+        "planet": "aurora",
+        "number": 35,
+        "name": "Frosted Mooncake"
+      },
+      {
+        "second": 17067,
+        "planet": "solara",
+        "number": 25,
+        "name": "Smart Sneakers"
+      },
+      {
+        "second": 17184,
+        "planet": "europa",
+        "number": 2,
+        "name": "Apple Juice"
+      },
+      {
+        "second": 17185,
+        "planet": "europa",
+        "number": 3,
+        "name": "Orange Juice"
+      },
+      {
+        "second": 17189,
+        "planet": "europa",
+        "number": 4,
+        "name": "Lemonade"
+      },
+      {
+        "second": 17193,
+        "planet": "europa",
+        "number": 5,
+        "name": "Milk"
+      },
+      {
+        "second": 17197,
+        "planet": "europa",
+        "number": 6,
+        "name": "Chocolate Milk"
+      },
+      {
+        "second": 17204,
+        "planet": "europa",
+        "number": 7,
+        "name": "Iced Tea"
+      },
+      {
+        "second": 17212,
+        "planet": "cinder",
+        "number": 32,
+        "name": "Zero-Gravity Flight Suit"
+      },
+      {
+        "second": 17214,
+        "planet": "europa",
+        "number": 8,
+        "name": "Cola"
+      },
+      {
+        "second": 17225,
+        "planet": "europa",
+        "number": 9,
+        "name": "Root Beer"
+      },
+      {
+        "second": 17244,
+        "planet": "europa",
+        "number": 10,
+        "name": "Hot Chocolate"
+      },
+      {
+        "second": 17269,
+        "planet": "europa",
+        "number": 11,
+        "name": "Strawberry Smoothie"
+      },
+      {
+        "second": 17295,
+        "planet": "europa",
+        "number": 12,
+        "name": "Mango Smoothie"
+      },
+      {
+        "second": 17309,
+        "planet": "europa",
+        "number": 13,
+        "name": "Bubble Tea"
+      },
+      {
+        "second": 17335,
+        "planet": "mars",
+        "number": 29,
+        "name": "T-Rex Steak"
+      },
+      {
+        "second": 17339,
+        "planet": "europa",
+        "number": 14,
+        "name": "Milkshake"
+      },
+      {
+        "second": 17363,
+        "planet": "europa",
+        "number": 15,
+        "name": "Matcha Latte"
+      },
+      {
+        "second": 17381,
+        "planet": "europa",
+        "number": 16,
+        "name": "Coconut Water"
+      },
+      {
+        "second": 17395,
+        "planet": "europa",
+        "number": 17,
+        "name": "Sparkling Water"
+      },
+      {
+        "second": 17420,
+        "planet": "europa",
+        "number": 18,
+        "name": "Espresso"
+      },
+      {
+        "second": 17769,
+        "planet": "elysium",
+        "number": 22,
+        "name": "Freeze-Dried Strawberries"
+      },
+      {
+        "second": 18190,
+        "planet": "solara",
+        "number": 26,
+        "name": "Self-Lacing Shoes"
+      },
+      {
+        "second": 18216,
+        "planet": "venus",
+        "number": 39,
+        "name": "Sparkling Peach"
+      },
+      {
+        "second": 18229,
+        "planet": "europa",
+        "number": 19,
+        "name": "Caramel Frappé"
+      },
+      {
+        "second": 18267,
+        "planet": "aurora",
+        "number": 36,
+        "name": "Starlight Éclair"
+      },
+      {
+        "second": 18511,
+        "planet": "cinder",
+        "number": 33,
+        "name": "Lunar Explorer Suit"
+      },
+      {
+        "second": 18856,
+        "planet": "mars",
+        "number": 30,
+        "name": "T-Rex Ribs"
+      },
+      {
+        "second": 18860,
+        "planet": "elysium",
+        "number": 23,
+        "name": "Matcha Wafer Sticks"
+      },
+      {
+        "second": 18982,
+        "planet": "solara",
+        "number": 27,
+        "name": "Rocket-Powered Roller Skates"
+      },
+      {
+        "second": 19461,
+        "planet": "venus",
+        "number": 40,
+        "name": "Midnight Plum"
+      },
+      {
+        "second": 19480,
+        "planet": "aurora",
+        "number": 37,
+        "name": "Molten Chocolate Tart"
+      },
+      {
+        "second": 19573,
+        "planet": "europa",
+        "number": 20,
+        "name": "Fresh Fruit Punch"
+      },
+      {
+        "second": 19686,
+        "planet": "cinder",
+        "number": 34,
+        "name": "Martian Desert Cloak"
+      },
+      {
+        "second": 19865,
+        "planet": "elysium",
+        "number": 24,
+        "name": "Honeycomb Candy"
+      },
+      {
+        "second": 20034,
+        "planet": "solara",
+        "number": 28,
+        "name": "Magnetic Grip Boots"
+      },
+      {
+        "second": 20112,
+        "planet": "mars",
+        "number": 31,
+        "name": "Giant Scorpion"
+      },
+      {
+        "second": 20803,
+        "planet": "aurora",
+        "number": 38,
+        "name": "Cloud Bread"
+      },
+      {
+        "second": 20837,
+        "planet": "europa",
+        "number": 21,
+        "name": "Premium Mineral Water"
+      },
+      {
+        "second": 20901,
+        "planet": "venus",
+        "number": 41,
+        "name": "Floating Banana"
+      },
+      {
+        "second": 20961,
+        "planet": "cinder",
+        "number": 35,
+        "name": "Plasma-Weave Jacket"
+      },
+      {
+        "second": 21090,
+        "planet": "glacia",
+        "number": 2,
+        "name": "Vanilla Ice Cream"
+      },
+      {
+        "second": 21091,
+        "planet": "glacia",
+        "number": 3,
+        "name": "Strawberry Popsicle"
+      },
+      {
+        "second": 21094,
+        "planet": "glacia",
+        "number": 4,
+        "name": "Frozen Peas"
+      },
+      {
+        "second": 21099,
+        "planet": "glacia",
+        "number": 5,
+        "name": "Ice Cream Sandwich"
+      },
+      {
+        "second": 21105,
+        "planet": "glacia",
+        "number": 6,
+        "name": "Frozen French Fries"
+      },
+      {
+        "second": 21113,
+        "planet": "glacia",
+        "number": 7,
+        "name": "Chocolate Sundae"
+      },
+      {
+        "second": 21145,
+        "planet": "glacia",
+        "number": 8,
+        "name": "Frozen Pizza"
+      },
+      {
+        "second": 21158,
+        "planet": "glacia",
+        "number": 9,
+        "name": "Rainbow Slushie"
+      },
+      {
+        "second": 21171,
+        "planet": "glacia",
+        "number": 10,
+        "name": "Neapolitan Ice Cream"
+      },
+      {
+        "second": 21284,
+        "planet": "elysium",
+        "number": 25,
+        "name": "Chocolate-Covered Pretzels"
+      },
+      {
+        "second": 21289,
+        "planet": "mars",
+        "number": 32,
+        "name": "Wyvern Wings"
+      },
+      {
+        "second": 21296,
+        "planet": "glacia",
+        "number": 11,
+        "name": "Mochi Ice Cream"
+      },
+      {
+        "second": 21324,
+        "planet": "solara",
+        "number": 29,
+        "name": "Temperature-Controlled Boots"
+      },
+      {
+        "second": 21481,
+        "planet": "glacia",
+        "number": 12,
+        "name": "Mango Sorbet"
+      },
+      {
+        "second": 21496,
+        "planet": "glacia",
+        "number": 13,
+        "name": "Frozen Yogurt Parfait"
+      },
+      {
+        "second": 21566,
+        "planet": "europa",
+        "number": 22,
+        "name": "Dragon Fruit Smoothie"
+      },
+      {
+        "second": 21588,
+        "planet": "glacia",
+        "number": 14,
+        "name": "Chocolate-Dipped Ice Cream Bar"
+      },
+      {
+        "second": 21606,
+        "planet": "glacia",
+        "number": 15,
+        "name": "Frozen Dumplings"
+      },
+      {
+        "second": 21621,
+        "planet": "glacia",
+        "number": 16,
+        "name": "Rolled Ice Cream"
+      },
+      {
+        "second": 21632,
+        "planet": "glacia",
+        "number": 17,
+        "name": "Gelato Trio"
+      },
+      {
+        "second": 21645,
+        "planet": "glacia",
+        "number": 18,
+        "name": "Frozen Cheesecake"
+      },
+      {
+        "second": 21983,
+        "planet": "elysium",
+        "number": 26,
+        "name": "Chili Mango Bites"
+      },
+      {
+        "second": 21999,
+        "planet": "glacia",
+        "number": 19,
+        "name": "Baked Alaska"
+      },
+      {
+        "second": 22009,
+        "planet": "aurora",
+        "number": 39,
+        "name": "Aurora Cupcake"
+      },
+      {
+        "second": 22120,
+        "planet": "cinder",
+        "number": 36,
+        "name": "Crystal-Thread Gown"
+      },
+      {
+        "second": 22458,
+        "planet": "mars",
+        "number": 33,
+        "name": "Griffin Steak"
+      },
+      {
+        "second": 22476,
+        "planet": "venus",
+        "number": 42,
+        "name": "Starlight Strawberry"
+      },
+      {
+        "second": 22567,
+        "planet": "europa",
+        "number": 23,
+        "name": "Rose Lemonade"
+      },
+      {
+        "second": 22720,
+        "planet": "solara",
+        "number": 30,
+        "name": "Holographic Sneakers"
+      },
+      {
+        "second": 22841,
+        "planet": "elysium",
+        "number": 27,
+        "name": "Rainbow Popcorn"
+      },
+      {
+        "second": 23076,
+        "planet": "aurora",
+        "number": 40,
+        "name": "Meteor Muffin"
+      },
+      {
+        "second": 23176,
+        "planet": "cinder",
+        "number": 37,
+        "name": "Dragon Scale Armor"
+      },
+      {
+        "second": 23194,
+        "planet": "glacia",
+        "number": 20,
+        "name": "Ice Cream Cake"
+      },
+      {
+        "second": 23487,
+        "planet": "mars",
+        "number": 34,
+        "name": "Pegasus Steak"
+      },
+      {
+        "second": 23767,
+        "planet": "europa",
+        "number": 24,
+        "name": "Lavender Tea"
+      },
+      {
+        "second": 23880,
+        "planet": "venus",
+        "number": 43,
+        "name": "Phoenix Peach"
+      },
+      {
+        "second": 23965,
+        "planet": "elysium",
+        "number": 28,
+        "name": "Crystal Rock Candy"
+      },
+      {
+        "second": 24007,
+        "planet": "solara",
+        "number": 31,
+        "name": "Anti-Gravity Sandals"
+      },
+      {
+        "second": 24456,
+        "planet": "cinder",
+        "number": 38,
+        "name": "Phoenix Feather Robe"
+      },
+      {
+        "second": 24491,
+        "planet": "glacia",
+        "number": 21,
+        "name": "Crystal Snow Cone"
+      },
+      {
+        "second": 24639,
+        "planet": "aurora",
+        "number": 41,
+        "name": "Prismatic Donut"
+      },
+      {
+        "second": 24756,
+        "planet": "mars",
+        "number": 35,
+        "name": "Unicorn Steak"
+      },
+      {
+        "second": 24922,
+        "planet": "europa",
+        "number": 25,
+        "name": "Honeydew Milk Tea"
+      },
+      {
+        "second": 24986,
+        "planet": "ludara",
+        "number": 2,
+        "name": "Teddy Bear"
+      },
+      {
+        "second": 24987,
+        "planet": "ludara",
+        "number": 3,
+        "name": "Toy Car"
+      },
+      {
+        "second": 24991,
+        "planet": "ludara",
+        "number": 4,
+        "name": "Building Blocks"
+      },
+      {
+        "second": 24995,
+        "planet": "ludara",
+        "number": 5,
+        "name": "Yo-Yo"
+      },
+      {
+        "second": 25001,
+        "planet": "ludara",
+        "number": 6,
+        "name": "Rubik's Cube"
+      },
+      {
+        "second": 25007,
+        "planet": "ludara",
+        "number": 7,
+        "name": "Toy Train"
+      },
+      {
+        "second": 25016,
+        "planet": "ludara",
+        "number": 8,
+        "name": "Action Figure"
+      },
+      {
+        "second": 25023,
+        "planet": "ludara",
+        "number": 9,
+        "name": "Plush Bunny"
+      },
+      {
+        "second": 25033,
+        "planet": "ludara",
+        "number": 10,
+        "name": "Remote Control Car"
+      },
+      {
+        "second": 25044,
+        "planet": "ludara",
+        "number": 11,
+        "name": "LEGO Castle"
+      },
+      {
+        "second": 25060,
+        "planet": "ludara",
+        "number": 12,
+        "name": "Model Airplane"
+      },
+      {
+        "second": 25074,
+        "planet": "ludara",
+        "number": 13,
+        "name": "Robot Toy"
+      },
+      {
+        "second": 25087,
+        "planet": "ludara",
+        "number": 14,
+        "name": "Dinosaur Figurine"
+      },
+      {
+        "second": 25101,
+        "planet": "ludara",
+        "number": 15,
+        "name": "RC Helicopter"
+      },
+      {
+        "second": 25113,
+        "planet": "ludara",
+        "number": 16,
+        "name": "Marble Run"
+      },
+      {
+        "second": 25124,
+        "planet": "ludara",
+        "number": 17,
+        "name": "Mechanical Dragon"
+      },
+      {
+        "second": 25174,
+        "planet": "ludara",
+        "number": 18,
+        "name": "Miniature Race Track"
+      },
+      {
+        "second": 25240,
+        "planet": "solara",
+        "number": 32,
+        "name": "Jet Boots"
+      },
+      {
+        "second": 25362,
+        "planet": "elysium",
+        "number": 29,
+        "name": "Golden Caramel Clusters"
+      },
+      {
+        "second": 25461,
+        "planet": "venus",
+        "number": 44,
+        "name": "Aurora Berry"
+      },
+      {
+        "second": 25583,
+        "planet": "glacia",
+        "number": 22,
+        "name": "Dragon Fruit Sorbet"
+      },
+      {
+        "second": 25942,
+        "planet": "cinder",
+        "number": 39,
+        "name": "Mermaid Silk Dress"
+      },
+      {
+        "second": 26007,
+        "planet": "europa",
+        "number": 26,
+        "name": "Golden Latte"
+      },
+      {
+        "second": 26027,
+        "planet": "ludara",
+        "number": 19,
+        "name": "Transforming Robot"
+      },
+      {
+        "second": 26149,
+        "planet": "mars",
+        "number": 36,
+        "name": "Minotaur Steak"
+      },
+      {
+        "second": 26715,
+        "planet": "aurora",
+        "number": 42,
+        "name": "Nebula Cheesecake"
+      },
+      {
+        "second": 26730,
+        "planet": "solara",
+        "number": 33,
+        "name": "Lunar Walking Boots"
+      },
+      {
+        "second": 26865,
+        "planet": "venus",
+        "number": 45,
+        "name": "Crystal Dragon Fruit"
+      },
+      {
+        "second": 26897,
+        "planet": "glacia",
+        "number": 23,
+        "name": "Golden Gelato"
+      },
+      {
+        "second": 27153,
+        "planet": "elysium",
+        "number": 30,
+        "name": "Firecracker Chips"
+      },
+      {
+        "second": 27238,
+        "planet": "europa",
+        "number": 27,
+        "name": "Rainbow Slushie"
+      },
+      {
+        "second": 27336,
+        "planet": "cinder",
+        "number": 40,
+        "name": "Enchanted Wizard Robe"
+      },
+      {
+        "second": 27397,
+        "planet": "mars",
+        "number": 37,
+        "name": "Basilisk Fillet"
+      },
+      {
+        "second": 27443,
+        "planet": "ludara",
+        "number": 20,
+        "name": "Remote Control Tank"
+      },
+      {
+        "second": 27834,
+        "planet": "solara",
+        "number": 34,
+        "name": "Martian Dust Runners"
+      },
+      {
+        "second": 28236,
+        "planet": "aurora",
+        "number": 43,
+        "name": "Solar Soufflé"
+      },
+      {
+        "second": 28240,
+        "planet": "glacia",
+        "number": 24,
+        "name": "Midnight Berry Parfait"
+      },
+      {
+        "second": 28348,
+        "planet": "europa",
+        "number": 28,
+        "name": "Crystal Clear Soda"
+      },
+      {
+        "second": 28351,
+        "planet": "venus",
+        "number": 46,
+        "name": "Lunar Lychee"
+      },
+      {
+        "second": 28631,
+        "planet": "elysium",
+        "number": 31,
+        "name": "Dragonfruit Gummies"
+      },
+      {
+        "second": 28674,
+        "planet": "mars",
+        "number": 38,
+        "name": "Chimera Chops"
+      },
+      {
+        "second": 28927,
+        "planet": "cinder",
+        "number": 41,
+        "name": "Shadowweave Cloak"
+      },
+      {
+        "second": 28928,
+        "planet": "ludara",
+        "number": 21,
+        "name": "Holographic Puzzle"
+      },
+      {
+        "second": 28991,
+        "planet": "glacia",
+        "number": 25,
+        "name": "Frostfire Popsicle"
+      },
+      {
+        "second": 29107,
+        "planet": "solara",
+        "number": 35,
+        "name": "Plasma-Tread Sneakers"
+      },
+      {
+        "second": 29664,
+        "planet": "elysium",
+        "number": 32,
+        "name": "Frosted Mochi Bites"
+      },
+      {
+        "second": 29797,
+        "planet": "europa",
+        "number": 29,
+        "name": "Glittering Lemonade"
+      },
+      {
+        "second": 29841,
+        "planet": "aurora",
+        "number": 44,
+        "name": "Galaxy Swiss Roll"
+      },
+      {
+        "second": 30027,
+        "planet": "venus",
+        "number": 47,
+        "name": "Meteor Melon"
+      },
+      {
+        "second": 30047,
+        "planet": "ludara",
+        "number": 22,
+        "name": "Magnetic Levitation Train"
+      },
+      {
+        "second": 30190,
+        "planet": "vegetable",
+        "number": 2,
+        "name": "Potato"
+      },
+      {
+        "second": 30193,
+        "planet": "vegetable",
+        "number": 3,
+        "name": "Tomato"
+      },
+      {
+        "second": 30196,
+        "planet": "vegetable",
+        "number": 4,
+        "name": "Cucumber"
+      },
+      {
+        "second": 30202,
+        "planet": "vegetable",
+        "number": 5,
+        "name": "Broccoli"
+      },
+      {
+        "second": 30207,
+        "planet": "vegetable",
+        "number": 6,
+        "name": "Lettuce"
+      },
+      {
+        "second": 30291,
+        "planet": "vegetable",
+        "number": 7,
+        "name": "Sweet Corn"
+      },
+      {
+        "second": 30298,
+        "planet": "mars",
+        "number": 39,
+        "name": "Phoenix Wings"
+      },
+      {
+        "second": 30301,
+        "planet": "vegetable",
+        "number": 8,
+        "name": "Bell Pepper"
+      },
+      {
+        "second": 30312,
+        "planet": "vegetable",
+        "number": 9,
+        "name": "Pumpkin"
+      },
+      {
+        "second": 30414,
+        "planet": "vegetable",
+        "number": 10,
+        "name": "Eggplant"
+      },
+      {
+        "second": 30430,
+        "planet": "solara",
+        "number": 36,
+        "name": "Crystal Glass Slippers"
+      },
+      {
+        "second": 30553,
+        "planet": "vegetable",
+        "number": 11,
+        "name": "Red Cabbage"
+      },
+      {
+        "second": 30574,
+        "planet": "vegetable",
+        "number": 12,
+        "name": "Asparagus"
+      },
+      {
+        "second": 30587,
+        "planet": "vegetable",
+        "number": 13,
+        "name": "Artichoke"
+      },
+      {
+        "second": 30640,
+        "planet": "glacia",
+        "number": 26,
+        "name": "Sapphire Ice Cream"
+      },
+      {
+        "second": 30650,
+        "planet": "vegetable",
+        "number": 14,
+        "name": "Cauliflower"
+      },
+      {
+        "second": 30680,
+        "planet": "vegetable",
+        "number": 15,
+        "name": "Zucchini"
+      },
+      {
+        "second": 30692,
+        "planet": "vegetable",
+        "number": 16,
+        "name": "Sugar Snap Peas"
+      },
+      {
+        "second": 30704,
+        "planet": "vegetable",
+        "number": 17,
+        "name": "Purple Yam"
+      },
+      {
+        "second": 30718,
+        "planet": "vegetable",
+        "number": 18,
+        "name": "Romanesco"
+      },
+      {
+        "second": 30740,
+        "planet": "vegetable",
+        "number": 19,
+        "name": "Watermelon Radish"
+      },
+      {
+        "second": 31119,
+        "planet": "cinder",
+        "number": 42,
+        "name": "Frost Queen's Gown"
+      },
+      {
+        "second": 31125,
+        "planet": "elysium",
+        "number": 33,
+        "name": "Volcanic Pepper Crisps"
+      },
+      {
+        "second": 31345,
+        "planet": "aurora",
+        "number": 45,
+        "name": "Lunar Layer Cake"
+      },
+      {
+        "second": 31403,
+        "planet": "ludara",
+        "number": 23,
+        "name": "Programmable Robot Dog"
+      },
+      {
+        "second": 31474,
+        "planet": "europa",
+        "number": 30,
+        "name": "Tropical Nectar"
+      },
+      {
+        "second": 31630,
+        "planet": "glacia",
+        "number": 27,
+        "name": "Arctic Blossom Mochi"
+      },
+      {
+        "second": 31666,
+        "planet": "venus",
+        "number": 48,
+        "name": "Enchanted Fig"
+      },
+      {
+        "second": 31844,
+        "planet": "mars",
+        "number": 40,
+        "name": "Dragon Steak"
+      },
+      {
+        "second": 31976,
+        "planet": "solara",
+        "number": 37,
+        "name": "Dragonhide Boots"
+      },
+      {
+        "second": 32023,
+        "planet": "vegetable",
+        "number": 20,
+        "name": "Heirloom Tomato"
+      },
+      {
+        "second": 32453,
+        "planet": "elysium",
+        "number": 34,
+        "name": "Glittering Sugar Cubes"
+      },
+      {
+        "second": 32585,
+        "planet": "ludara",
+        "number": 24,
+        "name": "Hoverboard Toy"
+      },
+      {
+        "second": 32797,
+        "planet": "cinder",
+        "number": 43,
+        "name": "Thunderlord's Mantle"
+      },
+      {
+        "second": 32907,
+        "planet": "glacia",
+        "number": 28,
+        "name": "Enchanted Snowflake Cookie"
+      },
+      {
+        "second": 33019,
+        "planet": "aurora",
+        "number": 46,
+        "name": "Comet Croissant"
+      },
+      {
+        "second": 33134,
+        "planet": "europa",
+        "number": 31,
+        "name": "Blueberry Fizz"
+      },
+      {
+        "second": 33351,
+        "planet": "venus",
+        "number": 49,
+        "name": "Dreamfruit"
+      },
+      {
+        "second": 33495,
+        "planet": "ludara",
+        "number": 25,
+        "name": "Laser Tag Blaster"
+      },
+      {
+        "second": 33506,
+        "planet": "vegetable",
+        "number": 21,
+        "name": "Rainbow Carrot"
+      },
+      {
+        "second": 33652,
+        "planet": "mars",
+        "number": 41,
+        "name": "Hydra Ribs"
+      },
+      {
+        "second": 33669,
+        "planet": "solara",
+        "number": 38,
+        "name": "Phoenix Feather Sandals"
+      },
+      {
+        "second": 33782,
+        "planet": "elysium",
+        "number": 35,
+        "name": "Electric Sour Strips"
+      },
+      {
+        "second": 34276,
+        "planet": "europa",
+        "number": 32,
+        "name": "Electric Lime Soda"
+      },
+      {
+        "second": 34415,
+        "planet": "glacia",
+        "number": 29,
+        "name": "Glacial Honeycomb Sundae"
+      },
+      {
+        "second": 34488,
+        "planet": "cinder",
+        "number": 44,
+        "name": "Starlight Kimono"
+      },
+      {
+        "second": 34511,
+        "planet": "vegetable",
+        "number": 22,
+        "name": "Golden Beet"
+      },
+      {
+        "second": 34786,
+        "planet": "aurora",
+        "number": 47,
+        "name": "Starfall Strudel"
+      },
+      {
+        "second": 34856,
+        "planet": "plant",
+        "number": 2,
+        "name": "Sunflower"
+      },
+      {
+        "second": 34860,
+        "planet": "plant",
+        "number": 3,
+        "name": "Tulip"
+      },
+      {
+        "second": 34867,
+        "planet": "plant",
+        "number": 4,
+        "name": "Rose"
+      },
+      {
+        "second": 34874,
+        "planet": "plant",
+        "number": 5,
+        "name": "Dandelion"
+      },
+      {
+        "second": 34878,
+        "planet": "plant",
+        "number": 6,
+        "name": "Lavender"
+      },
+      {
+        "second": 34890,
+        "planet": "plant",
+        "number": 7,
+        "name": "Potted Cactus"
+      },
+      {
+        "second": 34904,
+        "planet": "plant",
+        "number": 8,
+        "name": "Orchid"
+      },
+      {
+        "second": 34918,
+        "planet": "plant",
+        "number": 9,
+        "name": "Bonsai Tree"
+      },
+      {
+        "second": 34930,
+        "planet": "plant",
+        "number": 10,
+        "name": "Lily"
+      },
+      {
+        "second": 35035,
+        "planet": "plant",
+        "number": 11,
+        "name": "Cherry Blossom Branch"
+      },
+      {
+        "second": 35088,
+        "planet": "plant",
+        "number": 12,
+        "name": "Blue Hydrangea"
+      },
+      {
+        "second": 35102,
+        "planet": "plant",
+        "number": 13,
+        "name": "Venus Flytrap"
+      },
+      {
+        "second": 35117,
+        "planet": "plant",
+        "number": 14,
+        "name": "Monstera Plant"
+      },
+      {
+        "second": 35131,
+        "planet": "plant",
+        "number": 15,
+        "name": "Water Lily"
+      },
+      {
+        "second": 35144,
+        "planet": "plant",
+        "number": 16,
+        "name": "Bird of Paradise"
+      },
+      {
+        "second": 35158,
+        "planet": "plant",
+        "number": 17,
+        "name": "Wisteria"
+      },
+      {
+        "second": 35169,
+        "planet": "plant",
+        "number": 18,
+        "name": "Blue Rose"
+      },
+      {
+        "second": 35194,
+        "planet": "plant",
+        "number": 19,
+        "name": "Rainbow Succulent"
+      },
+      {
+        "second": 35292,
+        "planet": "solara",
+        "number": 39,
+        "name": "Mermaid Scale Shoes"
+      },
+      {
+        "second": 35439,
+        "planet": "ludara",
+        "number": 26,
+        "name": "Hologram Projector"
+      },
+      {
+        "second": 35533,
+        "planet": "elysium",
+        "number": 36,
+        "name": "Moon Cheese Puffs"
+      },
+      {
+        "second": 35563,
+        "planet": "venus",
+        "number": 50,
+        "name": "Celestial Cherry"
+      },
+      {
+        "second": 35941,
+        "planet": "mars",
+        "number": 42,
+        "name": "Kraken Calamari"
+      },
+      {
+        "second": 35974,
+        "planet": "europa",
+        "number": 33,
+        "name": "Cotton Candy Shake"
+      },
+      {
+        "second": 35996,
+        "planet": "vegetable",
+        "number": 23,
+        "name": "Giant Pumpkin"
+      },
+      {
+        "second": 36174,
+        "planet": "cinder",
+        "number": 45,
+        "name": "Nebula Silk Suit"
+      },
+      {
+        "second": 36348,
+        "planet": "glacia",
+        "number": 30,
+        "name": "Frozen Dragon Egg"
+      },
+      {
+        "second": 36464,
+        "planet": "plant",
+        "number": 20,
+        "name": "Miniature Palm"
+      },
+      {
+        "second": 36589,
+        "planet": "aurora",
+        "number": 48,
+        "name": "Celestial Macaron"
+      },
+      {
+        "second": 36648,
+        "planet": "ludara",
+        "number": 27,
+        "name": "Miniature Space Shuttle"
+      },
+      {
+        "second": 36879,
+        "planet": "solara",
+        "number": 40,
+        "name": "Thunderstep Boots"
+      },
+      {
+        "second": 36938,
+        "planet": "elysium",
+        "number": 37,
+        "name": "Stardust Popcorn"
+      },
+      {
+        "second": 37469,
+        "planet": "vegetable",
+        "number": 24,
+        "name": "Crystal Cucumber"
+      },
+      {
+        "second": 37718,
+        "planet": "europa",
+        "number": 34,
+        "name": "Ruby Pomegranate Juice"
+      },
+      {
+        "second": 38346,
+        "planet": "mars",
+        "number": 43,
+        "name": "Cerberus Steak"
+      },
+      {
+        "second": 38475,
+        "planet": "ludara",
+        "number": 28,
+        "name": "Plasma Globe"
+      },
+      {
+        "second": 38803,
+        "planet": "glacia",
+        "number": 31,
+        "name": "Yeti's Ice Cream"
+      },
+      {
+        "second": 38907,
+        "planet": "cinder",
+        "number": 46,
+        "name": "Voidwalker Cloak"
+      },
+      {
+        "second": 38917,
+        "planet": "plant",
+        "number": 21,
+        "name": "Night-Blooming Jasmine"
+      },
+      {
+        "second": 39450,
+        "planet": "aurora",
+        "number": 49,
+        "name": "Cosmic Crown Cake"
+      },
+      {
+        "second": 39613,
+        "planet": "elysium",
+        "number": 38,
+        "name": "Meteor Crunch Bars"
+      },
+      {
+        "second": 39635,
+        "planet": "vegetable",
+        "number": 25,
+        "name": "Moonlit Mushroom"
+      },
+      {
+        "second": 39846,
+        "planet": "solara",
+        "number": 41,
+        "name": "Shadow Walkers"
+      },
+      {
+        "second": 40026,
+        "planet": "europa",
+        "number": 35,
+        "name": "Midnight Mocha"
+      },
+      {
+        "second": 40775,
+        "planet": "plant",
+        "number": 22,
+        "name": "Glass Terrarium"
+      },
+      {
+        "second": 40963,
+        "planet": "glacia",
+        "number": 32,
+        "name": "Frost Phoenix Sorbet"
+      },
+      {
+        "second": 41173,
+        "planet": "ludara",
+        "number": 29,
+        "name": "Anti-Gravity Drone"
+      },
+      {
+        "second": 41333,
+        "planet": "mars",
+        "number": 44,
+        "name": "Thunderbird Wings"
+      },
+      {
+        "second": 41497,
+        "planet": "cosmetic",
+        "number": 2,
+        "name": "Hand Cream"
+      },
+      {
+        "second": 41498,
+        "planet": "cosmetic",
+        "number": 3,
+        "name": "Nail Polish"
+      },
+      {
+        "second": 41501,
+        "planet": "cosmetic",
+        "number": 4,
+        "name": "Face Wash"
+      },
+      {
+        "second": 41504,
+        "planet": "cosmetic",
+        "number": 5,
+        "name": "Shampoo"
+      },
+      {
+        "second": 41508,
+        "planet": "cosmetic",
+        "number": 6,
+        "name": "Conditioner"
+      },
+      {
+        "second": 41513,
+        "planet": "cosmetic",
+        "number": 7,
+        "name": "Perfume Bottle"
+      },
+      {
+        "second": 41519,
+        "planet": "cosmetic",
+        "number": 8,
+        "name": "Lipstick"
+      },
+      {
+        "second": 41524,
+        "planet": "cosmetic",
+        "number": 9,
+        "name": "Mascara"
+      },
+      {
+        "second": 41530,
+        "planet": "cosmetic",
+        "number": 10,
+        "name": "Blush Compact"
+      },
+      {
+        "second": 41538,
+        "planet": "cosmetic",
+        "number": 11,
+        "name": "Eyeshadow Palette"
+      },
+      {
+        "second": 41548,
+        "planet": "cosmetic",
+        "number": 12,
+        "name": "Bath Bomb"
+      },
+      {
+        "second": 41555,
+        "planet": "cosmetic",
+        "number": 13,
+        "name": "Sheet Mask"
+      },
+      {
+        "second": 41563,
+        "planet": "cosmetic",
+        "number": 14,
+        "name": "Hair Serum"
+      },
+      {
+        "second": 41572,
+        "planet": "cosmetic",
+        "number": 15,
+        "name": "Foundation Bottle"
+      },
+      {
+        "second": 41580,
+        "planet": "cosmetic",
+        "number": 16,
+        "name": "Body Butter"
+      },
+      {
+        "second": 41587,
+        "planet": "cosmetic",
+        "number": 17,
+        "name": "Glitter Nail Set"
+      },
+      {
+        "second": 41596,
+        "planet": "cosmetic",
+        "number": 18,
+        "name": "Rosewater Mist"
+      },
+      {
+        "second": 41649,
+        "planet": "cosmetic",
+        "number": 19,
+        "name": "Jade Face Roller"
+      },
+      {
+        "second": 42130,
+        "planet": "cinder",
+        "number": 47,
+        "name": "Timeweaver Robe"
+      },
+      {
+        "second": 42362,
+        "planet": "vegetable",
+        "number": 26,
+        "name": "Frost Lettuce"
+      },
+      {
+        "second": 42786,
+        "planet": "elysium",
+        "number": 39,
+        "name": "Lunar Rice Crackers"
+      }
+    ],
+    "milestones": [
+      {
+        "second": 88,
+        "planet": "venus",
+        "name": "Product Level 50",
+        "multiplier": 2
+      },
+      {
+        "second": 179,
+        "planet": "venus",
+        "name": "Product Level 100",
+        "multiplier": 2.5
+      },
+      {
+        "second": 288,
+        "planet": "venus",
+        "name": "Product Level 200",
+        "multiplier": 2
+      },
+      {
+        "second": 412,
+        "planet": "aurora",
+        "name": "Product Level 60",
+        "multiplier": 2
+      },
+      {
+        "second": 441,
+        "planet": "aurora",
+        "name": "Product Level 110",
+        "multiplier": 2.5
+      },
+      {
+        "second": 566,
+        "planet": "aurora",
+        "name": "Product Level 210",
+        "multiplier": 2
+      },
+      {
+        "second": 716,
+        "planet": "venus",
+        "name": "Product Level 500",
+        "multiplier": 2.5
+      },
+      {
+        "second": 1783,
+        "planet": "aurora",
+        "name": "Product Level 510",
+        "multiplier": 2.5
+      },
+      {
+        "second": 2613,
+        "planet": "venus",
+        "name": "Product Level 1000",
+        "multiplier": 4
+      },
+      {
+        "second": 4791,
+        "planet": "aurora",
+        "name": "Product Level 1010",
+        "multiplier": 4
+      },
+      {
+        "second": 6075,
+        "planet": "cinder",
+        "name": "Product Level 70",
+        "multiplier": 2
+      },
+      {
+        "second": 6081,
+        "planet": "cinder",
+        "name": "Product Level 120",
+        "multiplier": 2.5
+      },
+      {
+        "second": 6092,
+        "planet": "cinder",
+        "name": "Product Level 220",
+        "multiplier": 2
+      },
+      {
+        "second": 6121,
+        "planet": "cinder",
+        "name": "Product Level 520",
+        "multiplier": 2.5
+      },
+      {
+        "second": 7531,
+        "planet": "cinder",
+        "name": "Product Level 1020",
+        "multiplier": 4
+      },
+      {
+        "second": 8140,
+        "planet": "mars",
+        "name": "Product Level 50",
+        "multiplier": 2
+      },
+      {
+        "second": 8148,
+        "planet": "mars",
+        "name": "Product Level 100",
+        "multiplier": 2.5
+      },
+      {
+        "second": 8158,
+        "planet": "mars",
+        "name": "Product Level 200",
+        "multiplier": 2
+      },
+      {
+        "second": 8194,
+        "planet": "mars",
+        "name": "Product Level 500",
+        "multiplier": 2.5
+      },
+      {
+        "second": 9156,
+        "planet": "venus",
+        "name": "Product Level 2000",
+        "multiplier": 3
+      },
+      {
+        "second": 9396,
+        "planet": "mars",
+        "name": "Product Level 1000",
+        "multiplier": 4
+      },
+      {
+        "second": 10420,
+        "planet": "solara",
+        "name": "Product Level 60",
+        "multiplier": 2
+      },
+      {
+        "second": 10426,
+        "planet": "solara",
+        "name": "Product Level 110",
+        "multiplier": 2.5
+      },
+      {
+        "second": 10437,
+        "planet": "solara",
+        "name": "Product Level 210",
+        "multiplier": 2
+      },
+      {
+        "second": 10485,
+        "planet": "solara",
+        "name": "Product Level 510",
+        "multiplier": 2.5
+      },
+      {
+        "second": 11778,
+        "planet": "aurora",
+        "name": "Product Level 2010",
+        "multiplier": 3
+      },
+      {
+        "second": 12119,
+        "planet": "solara",
+        "name": "Product Level 1010",
+        "multiplier": 4
+      },
+      {
+        "second": 13148,
+        "planet": "elysium",
+        "name": "Product Level 70",
+        "multiplier": 2
+      },
+      {
+        "second": 13155,
+        "planet": "elysium",
+        "name": "Product Level 120",
+        "multiplier": 2.5
+      },
+      {
+        "second": 13170,
+        "planet": "elysium",
+        "name": "Product Level 220",
+        "multiplier": 2
+      },
+      {
+        "second": 13221,
+        "planet": "elysium",
+        "name": "Product Level 520",
+        "multiplier": 2.5
+      },
+      {
+        "second": 15054,
+        "planet": "cinder",
+        "name": "Product Level 2020",
+        "multiplier": 3
+      },
+      {
+        "second": 15404,
+        "planet": "elysium",
+        "name": "Product Level 1020",
+        "multiplier": 4
+      },
+      {
+        "second": 17189,
+        "planet": "europa",
+        "name": "Product Level 50",
+        "multiplier": 2
+      },
+      {
+        "second": 17197,
+        "planet": "europa",
+        "name": "Product Level 100",
+        "multiplier": 2.5
+      },
+      {
+        "second": 17214,
+        "planet": "europa",
+        "name": "Product Level 200",
+        "multiplier": 2
+      },
+      {
+        "second": 17304,
+        "planet": "europa",
+        "name": "Product Level 500",
+        "multiplier": 2.5
+      },
+      {
+        "second": 18397,
+        "planet": "mars",
+        "name": "Product Level 2000",
+        "multiplier": 3
+      },
+      {
+        "second": 18574,
+        "planet": "europa",
+        "name": "Product Level 1000",
+        "multiplier": 4
+      },
+      {
+        "second": 21098,
+        "planet": "glacia",
+        "name": "Product Level 60",
+        "multiplier": 2
+      },
+      {
+        "second": 21105,
+        "planet": "glacia",
+        "name": "Product Level 110",
+        "multiplier": 2.5
+      },
+      {
+        "second": 21145,
+        "planet": "glacia",
+        "name": "Product Level 210",
+        "multiplier": 2
+      },
+      {
+        "second": 21300,
+        "planet": "venus",
+        "name": "Product Level 3500",
+        "multiplier": 3
+      },
+      {
+        "second": 21494,
+        "planet": "glacia",
+        "name": "Product Level 510",
+        "multiplier": 2.5
+      },
+      {
+        "second": 22408,
+        "planet": "solara",
+        "name": "Product Level 2010",
+        "multiplier": 3
+      },
+      {
+        "second": 22852,
+        "planet": "glacia",
+        "name": "Product Level 1010",
+        "multiplier": 4
+      },
+      {
+        "second": 24994,
+        "planet": "ludara",
+        "name": "Product Level 70",
+        "multiplier": 2
+      },
+      {
+        "second": 25003,
+        "planet": "ludara",
+        "name": "Product Level 120",
+        "multiplier": 2.5
+      },
+      {
+        "second": 25020,
+        "planet": "ludara",
+        "name": "Product Level 220",
+        "multiplier": 2
+      },
+      {
+        "second": 25074,
+        "planet": "ludara",
+        "name": "Product Level 520",
+        "multiplier": 2.5
+      },
+      {
+        "second": 25516,
+        "planet": "aurora",
+        "name": "Product Level 3510",
+        "multiplier": 3
+      },
+      {
+        "second": 26570,
+        "planet": "elysium",
+        "name": "Product Level 2020",
+        "multiplier": 3
+      },
+      {
+        "second": 27254,
+        "planet": "ludara",
+        "name": "Product Level 1020",
+        "multiplier": 4
+      },
+      {
+        "second": 30156,
+        "planet": "cinder",
+        "name": "Product Level 3520",
+        "multiplier": 3
+      },
+      {
+        "second": 30196,
+        "planet": "vegetable",
+        "name": "Product Level 50",
+        "multiplier": 2
+      },
+      {
+        "second": 30207,
+        "planet": "vegetable",
+        "name": "Product Level 100",
+        "multiplier": 2.5
+      },
+      {
+        "second": 30301,
+        "planet": "vegetable",
+        "name": "Product Level 200",
+        "multiplier": 2
+      },
+      {
+        "second": 30564,
+        "planet": "europa",
+        "name": "Product Level 2000",
+        "multiplier": 3
+      },
+      {
+        "second": 30583,
+        "planet": "vegetable",
+        "name": "Product Level 500",
+        "multiplier": 2.5
+      },
+      {
+        "second": 30783,
+        "planet": "vegetable",
+        "name": "Product Level 1000",
+        "multiplier": 4
+      },
+      {
+        "second": 34685,
+        "planet": "mars",
+        "name": "Product Level 3500",
+        "multiplier": 3
+      },
+      {
+        "second": 34871,
+        "planet": "plant",
+        "name": "Product Level 60",
+        "multiplier": 2
+      },
+      {
+        "second": 34878,
+        "planet": "plant",
+        "name": "Product Level 110",
+        "multiplier": 2.5
+      },
+      {
+        "second": 34904,
+        "planet": "plant",
+        "name": "Product Level 210",
+        "multiplier": 2
+      },
+      {
+        "second": 35100,
+        "planet": "plant",
+        "name": "Product Level 510",
+        "multiplier": 2.5
+      },
+      {
+        "second": 35780,
+        "planet": "plant",
+        "name": "Product Level 1010",
+        "multiplier": 4
+      },
+      {
+        "second": 35837,
+        "planet": "glacia",
+        "name": "Product Level 2010",
+        "multiplier": 3
+      },
+      {
+        "second": 41503,
+        "planet": "cosmetic",
+        "name": "Product Level 70",
+        "multiplier": 2
+      },
+      {
+        "second": 41510,
+        "planet": "cosmetic",
+        "name": "Product Level 120",
+        "multiplier": 2.5
+      },
+      {
+        "second": 41522,
+        "planet": "cosmetic",
+        "name": "Product Level 220",
+        "multiplier": 2
+      },
+      {
+        "second": 41555,
+        "planet": "cosmetic",
+        "name": "Product Level 520",
+        "multiplier": 2.5
+      },
+      {
+        "second": 41810,
+        "planet": "solara",
+        "name": "Product Level 3510",
+        "multiplier": 3
+      },
+      {
+        "second": 43199,
+        "planet": "cosmetic",
+        "name": "Product Level 1020",
+        "multiplier": 4
+      }
+    ],
+    "expansions": [
+      {
+        "second": 405,
+        "planet": "aurora"
+      },
+      {
+        "second": 6067,
+        "planet": "cinder"
+      },
+      {
+        "second": 8136,
+        "planet": "mars"
+      },
+      {
+        "second": 10413,
+        "planet": "solara"
+      },
+      {
+        "second": 13140,
+        "planet": "elysium"
+      },
+      {
+        "second": 17181,
+        "planet": "europa"
+      },
+      {
+        "second": 21087,
+        "planet": "glacia"
+      },
+      {
+        "second": 24984,
+        "planet": "ludara"
+      },
+      {
+        "second": 30147,
+        "planet": "vegetable"
+      },
+      {
+        "second": 34851,
+        "planet": "plant"
+      },
+      {
+        "second": 41496,
+        "planet": "cosmetic"
+      }
+    ],
+    "packaging": [
+      {
+        "second": 193,
+        "planet": "venus",
+        "level": 1,
+        "cost": 12055,
+        "deliveredBefore": 835.856683721672,
+        "projectedBefore": 3668.751876310136,
+        "projectedAfter": 5043.433204363544
+      },
+      {
+        "second": 423,
+        "planet": "aurora",
+        "level": 1,
+        "cost": 12053869,
+        "deliveredBefore": 623.5513670978042,
+        "projectedBefore": 744191.2080930247,
+        "projectedAfter": 1023039.6537654808
+      },
+      {
+        "second": 461,
+        "planet": "venus",
+        "level": 2,
+        "cost": 129367254,
+        "deliveredBefore": 4164497.9360657274,
+        "projectedBefore": 4507330.3980422625,
+        "projectedAfter": 5930646.122047606
+      },
+      {
+        "second": 1136,
+        "planet": "aurora",
+        "level": 2,
+        "cost": 129367252540,
+        "deliveredBefore": 7500190426.310398,
+        "projectedBefore": 17579393309.911304,
+        "projectedAfter": 23130578758.250942
+      },
+      {
+        "second": 1579,
+        "planet": "venus",
+        "level": 3,
+        "cost": 1470821487765,
+        "deliveredBefore": 112045009457.66559,
+        "projectedBefore": 111460115927.32329,
+        "projectedAfter": 147089394470.65497
+      },
+      {
+        "second": 2948,
+        "planet": "aurora",
+        "level": 3,
+        "cost": 1470821487762763,
+        "deliveredBefore": 107375289277581.22,
+        "projectedBefore": 109200463617225.73,
+        "projectedAfter": 144107422962360.66
+      },
+      {
+        "second": 3823,
+        "planet": "venus",
+        "level": 4,
+        "cost": 38074618674183570,
+        "deliveredBefore": 2492143122285902,
+        "projectedBefore": 2462732206336439.5,
+        "projectedAfter": 3238590865391739.5
+      },
+      {
+        "second": 6078,
+        "planet": "cinder",
+        "level": 1,
+        "cost": 18544412248,
+        "deliveredBefore": 324641.6459445617,
+        "projectedBefore": 1514637261.2080102,
+        "projectedAfter": 2082171842.9826517
+      },
+      {
+        "second": 6091,
+        "planet": "cinder",
+        "level": 2,
+        "cost": 161709065673287,
+        "deliveredBefore": 102836121.0199829,
+        "projectedBefore": 295426662571.676,
+        "projectedAfter": 388715899657.8508
+      },
+      {
+        "second": 6108,
+        "planet": "cinder",
+        "level": 3,
+        "cost": 1470821487762760700,
+        "deliveredBefore": 305197287472.00214,
+        "projectedBefore": 48197066063476.82,
+        "projectedAfter": 63603713342281.734
+      },
+      {
+        "second": 6430,
+        "planet": "aurora",
+        "level": 4,
+        "cost": 38074618674183560000,
+        "deliveredBefore": 4929447074490926000,
+        "projectedBefore": 4949061352332707000,
+        "projectedAfter": 6508212645568648000
+      },
+      {
+        "second": 7261,
+        "planet": "venus",
+        "level": 5,
+        "cost": 633380523456349100000,
+        "deliveredBefore": 77905496147821640000,
+        "projectedBefore": 78225334320853900000,
+        "projectedAfter": 102036837010747470000
+      },
+      {
+        "second": 8145,
+        "planet": "mars",
+        "level": 1,
+        "cost": 18544412247603,
+        "deliveredBefore": 0,
+        "projectedBefore": 1529201081027.318,
+        "projectedAfter": 2102192726088.254
+      },
+      {
+        "second": 8160,
+        "planet": "mars",
+        "level": 2,
+        "cost": 161709065673286600,
+        "deliveredBefore": 110606460521.41866,
+        "projectedBefore": 596480499668526.9,
+        "projectedAfter": 784835911690137
+      },
+      {
+        "second": 8179,
+        "planet": "cinder",
+        "level": 4,
+        "cost": 3.807461867418357e+22,
+        "deliveredBefore": 915438622546828300000,
+        "projectedBefore": 929585267774679400000,
+        "projectedAfter": 1.2224416236048254e+21
+      },
+      {
+        "second": 8180,
+        "planet": "mars",
+        "level": 3,
+        "cost": 1.4708214877627605e+21,
+        "deliveredBefore": 70953743348969.69,
+        "projectedBefore": 48656085740271840,
+        "projectedAfter": 64209462993160610
+      },
+      {
+        "second": 9169,
+        "planet": "aurora",
+        "level": 5,
+        "cost": 6.333805234563491e+23,
+        "deliveredBefore": 6.946416566471621e+22,
+        "projectedBefore": 7.567809135167032e+22,
+        "projectedAfter": 9.87142226949392e+22
+      },
+      {
+        "second": 10335,
+        "planet": "mars",
+        "level": 4,
+        "cost": 3.8074618674183553e+25,
+        "deliveredBefore": 8.87905392947843e+23,
+        "projectedBefore": 8.953874586338107e+23,
+        "projectedAfter": 1.1774701435490286e+24
+      },
+      {
+        "second": 10423,
+        "planet": "solara",
+        "level": 1,
+        "cost": 18544412247602696,
+        "deliveredBefore": 0,
+        "projectedBefore": 1558328720665934,
+        "projectedAfter": 2142234492299459.2
+      },
+      {
+        "second": 10438,
+        "planet": "solara",
+        "level": 2,
+        "cost": 161709065673286600000,
+        "deliveredBefore": 86209901706042.97,
+        "projectedBefore": 607734848718876400,
+        "projectedAfter": 799644136439007500
+      },
+      {
+        "second": 10461,
+        "planet": "solara",
+        "level": 3,
+        "cost": 1.470821487762761e+24,
+        "deliveredBefore": 194253896806566850,
+        "projectedBefore": 49574125093861876000,
+        "projectedAfter": 65420962294918360000
+      },
+      {
+        "second": 10462,
+        "planet": "venus",
+        "level": 6,
+        "cost": 7.3320709315974406e+25,
+        "deliveredBefore": 8.726425083352845e+24,
+        "projectedBefore": 8.787562055724532e+24,
+        "projectedAfter": 1.133873436385489e+25
+      },
+      {
+        "second": 11485,
+        "planet": "cinder",
+        "level": 5,
+        "cost": 6.333805234563492e+26,
+        "deliveredBefore": 1.1687491757965738e+25,
+        "projectedBefore": 1.1758476707841455e+25,
+        "projectedAfter": 1.5337713564911387e+25
+      },
+      {
+        "second": 12966,
+        "planet": "solara",
+        "level": 4,
+        "cost": 3.8074618674183554e+28,
+        "deliveredBefore": 9.489884563550087e+26,
+        "projectedBefore": 9.057059356831787e+26,
+        "projectedAfter": 1.1910393515330949e+27
+      },
+      {
+        "second": 13146,
+        "planet": "aurora",
+        "level": 6,
+        "cost": 7.332070931597441e+28,
+        "deliveredBefore": 8.733488299061993e+27,
+        "projectedBefore": 8.760022787456687e+27,
+        "projectedAfter": 1.1303199997726504e+28
+      },
+      {
+        "second": 13150,
+        "planet": "elysium",
+        "level": 1,
+        "cost": 18544412247602692000,
+        "deliveredBefore": 0,
+        "projectedBefore": 1572892540485241600,
+        "projectedAfter": 2162255375405061400
+      },
+      {
+        "second": 13167,
+        "planet": "elysium",
+        "level": 2,
+        "cost": 1.6170906567328657e+23,
+        "deliveredBefore": 79475726629158030,
+        "projectedBefore": 306681011622025600000,
+        "projectedAfter": 403524124406721350000
+      },
+      {
+        "second": 13195,
+        "planet": "elysium",
+        "level": 3,
+        "cost": 1.4708214877627608e+27,
+        "deliveredBefore": 235954797218666500000,
+        "projectedBefore": 5.003314477065689e+22,
+        "projectedAfter": 6.602671194579723e+22
+      },
+      {
+        "second": 14163,
+        "planet": "mars",
+        "level": 5,
+        "cost": 6.333805234563491e+29,
+        "deliveredBefore": 1.176505552688296e+28,
+        "projectedBefore": 1.1432417107004778e+28,
+        "projectedAfter": 1.4912402626515154e+28
+      },
+      {
+        "second": 15274,
+        "planet": "venus",
+        "level": 7,
+        "cost": 6.295348700025983e+30,
+        "deliveredBefore": 8.36287263561404e+29,
+        "projectedBefore": 8.389874790332402e+29,
+        "projectedAfter": 1.0497665676387859e+30
+      },
+      {
+        "second": 16011,
+        "planet": "elysium",
+        "level": 4,
+        "cost": 3.807461867418356e+31,
+        "deliveredBefore": 9.193155231023554e+29,
+        "projectedBefore": 8.866549935212959e+29,
+        "projectedAfter": 1.1659866043834718e+30
+      },
+      {
+        "second": 16191,
+        "planet": "cinder",
+        "level": 6,
+        "cost": 7.332070931597441e+31,
+        "deliveredBefore": 1.1275353364888545e+30,
+        "projectedBefore": 1.0946826622511244e+30,
+        "projectedAfter": 1.4124868582745488e+30
+      },
+      {
+        "second": 17188,
+        "planet": "solara",
+        "level": 5,
+        "cost": 6.3338052345634924e+32,
+        "deliveredBefore": 1.1923131940430514e+31,
+        "projectedBefore": 1.1195171298335073e+31,
+        "projectedAfter": 1.4602940070415092e+31
+      },
+      {
+        "second": 17194,
+        "planet": "europa",
+        "level": 1,
+        "cost": 1.8544412247602693e+22,
+        "deliveredBefore": 0,
+        "projectedBefore": 1.587456360304549e+21,
+        "projectedAfter": 2.1822762585106633e+21
+      },
+      {
+        "second": 17215,
+        "planet": "europa",
+        "level": 2,
+        "cost": 1.6170906567328656e+26,
+        "deliveredBefore": 97519467425932310000,
+        "projectedBefore": 6.18989197769226e+23,
+        "projectedAfter": 8.14452361187878e+23
+      },
+      {
+        "second": 17271,
+        "planet": "europa",
+        "level": 3,
+        "cost": 1.4708214877627608e+30,
+        "deliveredBefore": 2.2091179033064618e+24,
+        "projectedBefore": 5.04921644474519e+25,
+        "projectedAfter": 6.663246159667609e+25
+      },
+      {
+        "second": 18519,
+        "planet": "aurora",
+        "level": 7,
+        "cost": 6.295348700025982e+33,
+        "deliveredBefore": 8.299406258738293e+32,
+        "projectedBefore": 8.301754147635405e+32,
+        "projectedAfter": 1.0387406456871561e+33
+      },
+      {
+        "second": 19486,
+        "planet": "europa",
+        "level": 4,
+        "cost": 3.8074618674183553e+34,
+        "deliveredBefore": 1.7817585974384894e+32,
+        "projectedBefore": 1.725224650102233e+32,
+        "projectedAfter": 2.2687390769463373e+32
+      },
+      {
+        "second": 19821,
+        "planet": "mars",
+        "level": 6,
+        "cost": 7.332070931597441e+34,
+        "deliveredBefore": 1.1158866749762716e+33,
+        "projectedBefore": 1.0982669775183754e+33,
+        "projectedAfter": 1.4171117586091291e+33
+      },
+      {
+        "second": 19911,
+        "planet": "venus",
+        "level": 8,
+        "cost": 1.1595628107061795e+35,
+        "deliveredBefore": 1.5582730755309592e+34,
+        "projectedBefore": 1.5604405008681524e+34,
+        "projectedAfter": 1.9064732866215186e+34
+      },
+      {
+        "second": 20958,
+        "planet": "elysium",
+        "level": 5,
+        "cost": 6.33380523456349e+35,
+        "deliveredBefore": 2.0959325279829638e+33,
+        "projectedBefore": 1.7466104399858035e+33,
+        "projectedAfter": 2.278272203415697e+33
+      },
+      {
+        "second": 21100,
+        "planet": "glacia",
+        "level": 1,
+        "cost": 1.8544412247602692e+25,
+        "deliveredBefore": 0,
+        "projectedBefore": 1.616583999943165e+24,
+        "projectedAfter": 2.2223180247218685e+24
+      },
+      {
+        "second": 21147,
+        "planet": "glacia",
+        "level": 2,
+        "cost": 1.6170906567328654e+29,
+        "deliveredBefore": 1.8672742527430293e+25,
+        "projectedBefore": 6.302435468195757e+26,
+        "projectedAfter": 8.292605859367486e+26
+      },
+      {
+        "second": 21297,
+        "planet": "glacia",
+        "level": 3,
+        "cost": 1.470821487762761e+33,
+        "deliveredBefore": 1.1852909532320912e+28,
+        "projectedBefore": 5.141020380104195e+28,
+        "projectedAfter": 6.7843960898433856e+28
+      },
+      {
+        "second": 22198,
+        "planet": "cinder",
+        "level": 7,
+        "cost": 6.295348700025983e+36,
+        "deliveredBefore": 8.194934099835717e+35,
+        "projectedBefore": 8.337324862753738e+35,
+        "projectedAfter": 1.0431913613952448e+36
+      },
+      {
+        "second": 23080,
+        "planet": "glacia",
+        "level": 4,
+        "cost": 3.8074618674183558e+37,
+        "deliveredBefore": 1.7651923140750355e+35,
+        "projectedBefore": 1.739333509635554e+35,
+        "projectedAfter": 2.2872927887498964e+35
+      },
+      {
+        "second": 23281,
+        "planet": "solara",
+        "level": 6,
+        "cost": 7.332070931597441e+37,
+        "deliveredBefore": 1.0983425126903651e+36,
+        "projectedBefore": 1.1009176918664914e+36,
+        "projectedAfter": 1.4205320184806565e+36
+      },
+      {
+        "second": 23689,
+        "planet": "aurora",
+        "level": 8,
+        "cost": 1.1595628107061794e+38,
+        "deliveredBefore": 1.580597686916665e+37,
+        "projectedBefore": 1.581900000077403e+37,
+        "projectedAfter": 1.9326914999811117e+37
+      },
+      {
+        "second": 24586,
+        "planet": "europa",
+        "level": 5,
+        "cost": 6.333805234563491e+38,
+        "deliveredBefore": 1.8624681503867416e+36,
+        "projectedBefore": 1.7783669934400916e+36,
+        "projectedAfter": 2.319695334386892e+36
+      },
+      {
+        "second": 24996,
+        "planet": "ludara",
+        "level": 1,
+        "cost": 1.8544412247602694e+28,
+        "deliveredBefore": 0,
+        "projectedBefore": 1.6311478197624727e+27,
+        "projectedAfter": 2.2423389078274712e+27
+      },
+      {
+        "second": 25017,
+        "planet": "ludara",
+        "level": 2,
+        "cost": 1.6170906567328656e+32,
+        "deliveredBefore": 8.888258589114367e+25,
+        "projectedBefore": 3.1793536067237514e+29,
+        "projectedAfter": 4.183323491555919e+29
+      },
+      {
+        "second": 25045,
+        "planet": "ludara",
+        "level": 3,
+        "cost": 1.4708214877627607e+36,
+        "deliveredBefore": 1.9094212382027772e+29,
+        "projectedBefore": 5.186922347783696e+31,
+        "projectedAfter": 6.844971054931273e+31
+      },
+      {
+        "second": 25947,
+        "planet": "mars",
+        "level": 7,
+        "cost": 6.295348700025983e+39,
+        "deliveredBefore": 8.670840618740529e+37,
+        "projectedBefore": 8.670840618740529e+37,
+        "projectedAfter": 1.0849218638360135e+38
+      },
+      {
+        "second": 26868,
+        "planet": "ludara",
+        "level": 4,
+        "cost": 3.807461867418355e+40,
+        "deliveredBefore": 4.1103789889920393e+37,
+        "projectedBefore": 4.261668787576976e+37,
+        "projectedAfter": 5.604264065439515e+37
+      },
+      {
+        "second": 27366,
+        "planet": "elysium",
+        "level": 6,
+        "cost": 7.332070931597442e+40,
+        "deliveredBefore": 1.1536196555749215e+39,
+        "projectedBefore": 1.1011194682704463e+39,
+        "projectedAfter": 1.4207923738591826e+39
+      },
+      {
+        "second": 27414,
+        "planet": "cinder",
+        "level": 8,
+        "cost": 1.1595628107061795e+41,
+        "deliveredBefore": 1.5644113724322e+40,
+        "projectedBefore": 1.5644113724322023e+40,
+        "projectedAfter": 1.9113247119448515e+40
+      },
+      {
+        "second": 27546,
+        "planet": "venus",
+        "level": 9,
+        "cost": 1.3335686240794171e+41,
+        "deliveredBefore": 1.938815418408871e+40,
+        "projectedBefore": 1.9424498436018264e+40,
+        "projectedAfter": 2.328347121356659e+40
+      },
+      {
+        "second": 28354,
+        "planet": "glacia",
+        "level": 5,
+        "cost": 6.333805234563491e+41,
+        "deliveredBefore": 1.7250519402386888e+39,
+        "projectedBefore": 1.729556932603999e+39,
+        "projectedAfter": 2.2560276714071597e+39
+      },
+      {
+        "second": 30030,
+        "planet": "solara",
+        "level": 7,
+        "cost": 6.295348700025982e+42,
+        "deliveredBefore": 8.460764927912182e+40,
+        "projectedBefore": 8.4723876151674e+40,
+        "projectedAfter": 1.0600908224194444e+41
+      },
+      {
+        "second": 30204,
+        "planet": "vegetable",
+        "level": 1,
+        "cost": 1.8544412247602696e+31,
+        "deliveredBefore": 2.2563840000000003e+26,
+        "projectedBefore": 1.64571163958178e+30,
+        "projectedAfter": 2.262359790933073e+30
+      },
+      {
+        "second": 30303,
+        "planet": "vegetable",
+        "level": 2,
+        "cost": 1.6170906567328658e+35,
+        "deliveredBefore": 2.588906783812903e+31,
+        "projectedBefore": 6.4149789586992506e+32,
+        "projectedAfter": 8.44068810685619e+32
+      },
+      {
+        "second": 30555,
+        "planet": "vegetable",
+        "level": 3,
+        "cost": 1.470821487762761e+39,
+        "deliveredBefore": 1.45606862789287e+34,
+        "projectedBefore": 5.232824315463198e+34,
+        "projectedAfter": 6.90554602001916e+34
+      },
+      {
+        "second": 31143,
+        "planet": "vegetable",
+        "level": 4,
+        "cost": 3.807461867418355e+43,
+        "deliveredBefore": 1.6452426560227491e+41,
+        "projectedBefore": 1.7353171489288192e+41,
+        "projectedAfter": 2.2820111145737588e+41
+      },
+      {
+        "second": 31572,
+        "planet": "europa",
+        "level": 6,
+        "cost": 7.33207093159744e+43,
+        "deliveredBefore": 1.1492176814426609e+42,
+        "projectedBefore": 1.0944930299453911e+42,
+        "projectedAfter": 1.412242172623639e+42
+      },
+      {
+        "second": 31669,
+        "planet": "aurora",
+        "level": 9,
+        "cost": 1.3335686240794172e+44,
+        "deliveredBefore": 1.9242996118566804e+43,
+        "projectedBefore": 1.9249571024605726e+43,
+        "projectedAfter": 2.3073791804777573e+43
+      },
+      {
+        "second": 31671,
+        "planet": "mars",
+        "level": 8,
+        "cost": 1.1595628107061795e+44,
+        "deliveredBefore": 1.4137950959933722e+42,
+        "projectedBefore": 1.4146859945806106e+42,
+        "projectedAfter": 1.7283972417564247e+42
+      },
+      {
+        "second": 33024,
+        "planet": "ludara",
+        "level": 5,
+        "cost": 6.33380523456349e+44,
+        "deliveredBefore": 1.7301036297661114e+42,
+        "projectedBefore": 1.762512186595056e+42,
+        "projectedAfter": 2.299014382928786e+42
+      },
+      {
+        "second": 34494,
+        "planet": "elysium",
+        "level": 7,
+        "cost": 6.295348700025982e+45,
+        "deliveredBefore": 8.79173580640738e+43,
+        "projectedBefore": 8.514041943512476e+43,
+        "projectedAfter": 1.065302738256913e+44
+      },
+      {
+        "second": 34875,
+        "planet": "plant",
+        "level": 1,
+        "cost": 1.8544412247602697e+34,
+        "deliveredBefore": 0,
+        "projectedBefore": 1.587128413514348e+33,
+        "projectedAfter": 2.302401557144278e+33
+      },
+      {
+        "second": 34905,
+        "planet": "plant",
+        "level": 2,
+        "cost": 1.6170906567328655e+38,
+        "deliveredBefore": 1.1762348732548554e+32,
+        "projectedBefore": 6.527522449202746e+35,
+        "projectedAfter": 8.588770354344893e+35
+      },
+      {
+        "second": 35037,
+        "planet": "plant",
+        "level": 3,
+        "cost": 1.470821487762761e+42,
+        "deliveredBefore": 8.254704852866348e+36,
+        "projectedBefore": 5.3246282508222e+37,
+        "projectedAfter": 7.026695950194934e+37
+      },
+      {
+        "second": 35572,
+        "planet": "plant",
+        "level": 4,
+        "cost": 3.807461867418355e+46,
+        "deliveredBefore": 4.041628556614624e+43,
+        "projectedBefore": 4.3352574951394813e+43,
+        "projectedAfter": 5.701036144634616e+43
+      },
+      {
+        "second": 36009,
+        "planet": "glacia",
+        "level": 6,
+        "cost": 7.33207093159744e+46,
+        "deliveredBefore": 1.4852997162263186e+44,
+        "projectedBefore": 1.437802774925724e+44,
+        "projectedAfter": 1.855220324945069e+44
+      },
+      {
+        "second": 36292,
+        "planet": "venus",
+        "level": 10,
+        "cost": 1.0516149463951883e+47,
+        "deliveredBefore": 1.6368850128360514e+46,
+        "projectedBefore": 1.6368850128360534e+46,
+        "projectedAfter": 1.7493427618095226e+46
+      },
+      {
+        "second": 36294,
+        "planet": "solara",
+        "level": 8,
+        "cost": 1.1595628107061794e+47,
+        "deliveredBefore": 1.4521317639627264e+45,
+        "projectedBefore": 1.429029333126815e+45,
+        "projectedAfter": 1.7459212625467677e+45
+      },
+      {
+        "second": 36594,
+        "planet": "cinder",
+        "level": 9,
+        "cost": 1.333568624079417e+47,
+        "deliveredBefore": 1.9656278570269663e+46,
+        "projectedBefore": 1.9657816080521598e+46,
+        "projectedAfter": 2.356314096551948e+46
+      },
+      {
+        "second": 38038,
+        "planet": "vegetable",
+        "level": 5,
+        "cost": 6.333805234563491e+47,
+        "deliveredBefore": 1.8432194672275583e+45,
+        "projectedBefore": 1.7837607747363467e+45,
+        "projectedAfter": 2.326730962777309e+45
+      },
+      {
+        "second": 40360,
+        "planet": "europa",
+        "level": 7,
+        "cost": 6.295348700025982e+48,
+        "deliveredBefore": 9.352068815146158e+46,
+        "projectedBefore": 8.505355553023924e+46,
+        "projectedAfter": 1.0642158707462265e+47
+      },
+      {
+        "second": 41505,
+        "planet": "cosmetic",
+        "level": 1,
+        "cost": 1.8544412247602694e+37,
+        "deliveredBefore": 0,
+        "projectedBefore": 1.4196922248531952e+36,
+        "projectedAfter": 2.32242244024988e+36
+      },
+      {
+        "second": 41520,
+        "planet": "cosmetic",
+        "level": 2,
+        "cost": 1.6170906567328656e+41,
+        "deliveredBefore": 0,
+        "projectedBefore": 3.291897097227247e+38,
+        "projectedAfter": 4.331405739044623e+38
+      },
+      {
+        "second": 41539,
+        "planet": "cosmetic",
+        "level": 3,
+        "cost": 1.4708214877627604e+45,
+        "deliveredBefore": 8.732998029266299e+34,
+        "projectedBefore": 5.370530218501703e+40,
+        "projectedAfter": 7.087270915282821e+40
+      }
+    ],
+    "technologies": [
+      {
+        "second": 114,
+        "id": "production"
+      },
+      {
+        "second": 127,
+        "id": "capacity"
+      },
+      {
+        "second": 140,
+        "id": "charter"
+      },
+      {
+        "second": 192,
+        "id": "drives"
+      },
+      {
+        "second": 239,
+        "id": "catalog"
+      },
+      {
+        "second": 266,
+        "id": "materials"
+      },
+      {
+        "second": 338,
+        "id": "infrastructure"
+      },
+      {
+        "second": 6068,
+        "id": "curvature"
+      },
+      {
+        "second": 6069,
+        "id": "commerce"
+      }
+    ],
+    "snapshots": [
+      {
+        "second": 0,
+        "worlds": 1,
+        "cash": 1,
+        "deliveredRate": 0,
+        "olderIncomeShare": 0,
+        "bottlenecks": 0
+      },
+      {
+        "second": 302,
+        "worlds": 1,
+        "cash": 97190.37724049878,
+        "deliveredRate": 74729.62522932273,
+        "olderIncomeShare": 0,
+        "bottlenecks": 0
+      },
+      {
+        "second": 600,
+        "worlds": 2,
+        "cash": 46051644.45481473,
+        "deliveredRate": 193272341.12779027,
+        "olderIncomeShare": 0.13482584129361727,
+        "bottlenecks": 0
+      },
+      {
+        "second": 901,
+        "worlds": 2,
+        "cash": 2762988684.547907,
+        "deliveredRate": 7402940207.225513,
+        "olderIncomeShare": 0.43514849806694234,
+        "bottlenecks": 0
+      },
+      {
+        "second": 1200,
+        "worlds": 2,
+        "cash": 5255191465.023041,
+        "deliveredRate": 41456922406.47587,
+        "olderIncomeShare": 0.46131984657702757,
+        "bottlenecks": 0
+      },
+      {
+        "second": 1501,
+        "worlds": 2,
+        "cash": 402053859255.9121,
+        "deliveredRate": 183493223060.1347,
+        "olderIncomeShare": 0.5931635757449324,
+        "bottlenecks": 0
+      },
+      {
+        "second": 1800,
+        "worlds": 2,
+        "cash": 358932698379.6533,
+        "deliveredRate": 853122367597.6642,
+        "olderIncomeShare": 0.8226218513453755,
+        "bottlenecks": 0
+      },
+      {
+        "second": 2100,
+        "worlds": 2,
+        "cash": 3163168958287.876,
+        "deliveredRate": 4647141073893.132,
+        "olderIncomeShare": 0.750743763463881,
+        "bottlenecks": 0
+      },
+      {
+        "second": 2402,
+        "worlds": 2,
+        "cash": 29487573204654.43,
+        "deliveredRate": 8898896530425.455,
+        "olderIncomeShare": 0.4344569202660063,
+        "bottlenecks": 0
+      },
+      {
+        "second": 2700,
+        "worlds": 2,
+        "cash": 6065310618533,
+        "deliveredRate": 100784739351450.39,
+        "olderIncomeShare": 0.7731053110535351,
+        "bottlenecks": 0
+      },
+      {
+        "second": 3000,
+        "worlds": 2,
+        "cash": 432386303277619.75,
+        "deliveredRate": 560368208000483.94,
+        "olderIncomeShare": 0.7397207730449217,
+        "bottlenecks": 0
+      },
+      {
+        "second": 3300,
+        "worlds": 2,
+        "cash": 1289005342378093,
+        "deliveredRate": 1130552529749899.2,
+        "olderIncomeShare": 0.3887643937855771,
+        "bottlenecks": 0
+      },
+      {
+        "second": 3600,
+        "worlds": 2,
+        "cash": 7785199163949577,
+        "deliveredRate": 1465326663454852.5,
+        "olderIncomeShare": 0.5032574648582554,
+        "bottlenecks": 0
+      },
+      {
+        "second": 3900,
+        "worlds": 2,
+        "cash": 376913333541208,
+        "deliveredRate": 7145768112941152,
+        "olderIncomeShare": 0.4663476372991344,
+        "bottlenecks": 0
+      },
+      {
+        "second": 4200,
+        "worlds": 2,
+        "cash": 39217397380497510,
+        "deliveredRate": 7194148594942843,
+        "olderIncomeShare": 0.46426473510093624,
+        "bottlenecks": 0
+      },
+      {
+        "second": 4500,
+        "worlds": 2,
+        "cash": 76992618184328060,
+        "deliveredRate": 37605176301237610,
+        "olderIncomeShare": 0.5160491611854777,
+        "bottlenecks": 0
+      },
+      {
+        "second": 4800,
+        "worlds": 2,
+        "cash": 132924335462299920,
+        "deliveredRate": 40976600057853940,
+        "olderIncomeShare": 0.4911560409013084,
+        "bottlenecks": 0
+      },
+      {
+        "second": 5101,
+        "worlds": 2,
+        "cash": 11190438468115584,
+        "deliveredRate": 200969196301597570,
+        "olderIncomeShare": 0.597153249825484,
+        "bottlenecks": 0
+      },
+      {
+        "second": 5400,
+        "worlds": 2,
+        "cash": 1958107034205697000,
+        "deliveredRate": 550265295067334200,
+        "olderIncomeShare": 0.22882689737168077,
+        "bottlenecks": 0
+      },
+      {
+        "second": 5700,
+        "worlds": 2,
+        "cash": 370690728962523140,
+        "deliveredRate": 1199006536467707600,
+        "olderIncomeShare": 0.6446602035663958,
+        "bottlenecks": 0
+      },
+      {
+        "second": 6000,
+        "worlds": 2,
+        "cash": 3758216083247179000,
+        "deliveredRate": 1238770393554902500,
+        "olderIncomeShare": 0.6512182469387348,
+        "bottlenecks": 0
+      },
+      {
+        "second": 6300,
+        "worlds": 3,
+        "cash": 5832387712909224000,
+        "deliveredRate": 4049720261016503000,
+        "olderIncomeShare": 0.6301580366641819,
+        "bottlenecks": 0
+      },
+      {
+        "second": 6600,
+        "worlds": 3,
+        "cash": 31095374411863695000,
+        "deliveredRate": 25032273876300153000,
+        "olderIncomeShare": 0.7158953630382284,
+        "bottlenecks": 0
+      },
+      {
+        "second": 6900,
+        "worlds": 3,
+        "cash": 21892631110716715000,
+        "deliveredRate": 32436950630937084000,
+        "olderIncomeShare": 0.7708448335598801,
+        "bottlenecks": 0
+      },
+      {
+        "second": 7200,
+        "worlds": 3,
+        "cash": 98964243742918900000,
+        "deliveredRate": 157519160008550200000,
+        "olderIncomeShare": 0.7492204511771018,
+        "bottlenecks": 0
+      },
+      {
+        "second": 7500,
+        "worlds": 3,
+        "cash": 247759987175457100000,
+        "deliveredRate": 189532810477027950000,
+        "olderIncomeShare": 0.7782530322722542,
+        "bottlenecks": 0
+      },
+      {
+        "second": 7800,
+        "worlds": 3,
+        "cash": 698364385815505100000,
+        "deliveredRate": 1.8409185350890333e+21,
+        "olderIncomeShare": 0.5370668425040372,
+        "bottlenecks": 0
+      },
+      {
+        "second": 8100,
+        "worlds": 3,
+        "cash": 1.997738175628019e+21,
+        "deliveredRate": 7.866104730974697e+21,
+        "olderIncomeShare": 0.890428546624816,
+        "bottlenecks": 0
+      },
+      {
+        "second": 8400,
+        "worlds": 4,
+        "cash": 8.714940401826084e+21,
+        "deliveredRate": 1.5306799147805183e+22,
+        "olderIncomeShare": 0.9019456828679259,
+        "bottlenecks": 0
+      },
+      {
+        "second": 8700,
+        "worlds": 4,
+        "cash": 4.876266477536641e+22,
+        "deliveredRate": 3.0529687820045293e+22,
+        "olderIncomeShare": 0.7591455570075498,
+        "bottlenecks": 0
+      },
+      {
+        "second": 9000,
+        "worlds": 4,
+        "cash": 1.0768492794203395e+23,
+        "deliveredRate": 8.183094450833507e+22,
+        "olderIncomeShare": 0.9056799680146979,
+        "bottlenecks": 0
+      },
+      {
+        "second": 9300,
+        "worlds": 4,
+        "cash": 4.027331308958943e+23,
+        "deliveredRate": 3.109426968840661e+23,
+        "olderIncomeShare": 0.8747506650308821,
+        "bottlenecks": 0
+      },
+      {
+        "second": 9600,
+        "worlds": 4,
+        "cash": 1.1761021557207558e+24,
+        "deliveredRate": 1.481772256271908e+24,
+        "olderIncomeShare": 0.8916263181853784,
+        "bottlenecks": 0
+      },
+      {
+        "second": 9900,
+        "worlds": 4,
+        "cash": 4.313273983374121e+24,
+        "deliveredRate": 2.885356331413605e+24,
+        "olderIncomeShare": 0.7049165007883146,
+        "bottlenecks": 0
+      },
+      {
+        "second": 10200,
+        "worlds": 4,
+        "cash": 3.959077963930582e+24,
+        "deliveredRate": 2.958268774495686e+24,
+        "olderIncomeShare": 0.7045768884639874,
+        "bottlenecks": 0
+      },
+      {
+        "second": 10500,
+        "worlds": 5,
+        "cash": 5.916551176537733e+23,
+        "deliveredRate": 1.9558514332635926e+25,
+        "olderIncomeShare": 0.9999974890582464,
+        "bottlenecks": 0
+      },
+      {
+        "second": 10800,
+        "worlds": 5,
+        "cash": 2.2362666935447716e+25,
+        "deliveredRate": 2.752030312686633e+25,
+        "olderIncomeShare": 0.9473686546748455,
+        "bottlenecks": 0
+      },
+      {
+        "second": 11100,
+        "worlds": 5,
+        "cash": 5.443381236986279e+25,
+        "deliveredRate": 4.401914418414622e+25,
+        "olderIncomeShare": 0.8119184050307104,
+        "bottlenecks": 0
+      },
+      {
+        "second": 11400,
+        "worlds": 5,
+        "cash": 2.2975336230910488e+24,
+        "deliveredRate": 1.82779663997511e+26,
+        "olderIncomeShare": 0.9634967266022342,
+        "bottlenecks": 0
+      },
+      {
+        "second": 11700,
+        "worlds": 5,
+        "cash": 5.64521338964321e+26,
+        "deliveredRate": 3.2771617653234255e+26,
+        "olderIncomeShare": 0.8879584536422297,
+        "bottlenecks": 0
+      },
+      {
+        "second": 12000,
+        "worlds": 5,
+        "cash": 9.792026660016141e+26,
+        "deliveredRate": 1.0987256559284616e+27,
+        "olderIncomeShare": 0.9596888266696072,
+        "bottlenecks": 0
+      },
+      {
+        "second": 12300,
+        "worlds": 5,
+        "cash": 3.1424999193006476e+27,
+        "deliveredRate": 3.0658477095390023e+27,
+        "olderIncomeShare": 0.953141741307065,
+        "bottlenecks": 0
+      },
+      {
+        "second": 12600,
+        "worlds": 5,
+        "cash": 2.919494603631643e+27,
+        "deliveredRate": 3.9546524317694727e+27,
+        "olderIncomeShare": 0.7499032203682805,
+        "bottlenecks": 0
+      },
+      {
+        "second": 12900,
+        "worlds": 5,
+        "cash": 7.67907224695044e+26,
+        "deliveredRate": 1.1317347607246335e+28,
+        "olderIncomeShare": 0.915507350994765,
+        "bottlenecks": 0
+      },
+      {
+        "second": 13200,
+        "worlds": 6,
+        "cash": 4.9412713936634534e+27,
+        "deliveredRate": 2.7557899059575747e+28,
+        "olderIncomeShare": 0.9999999914378526,
+        "bottlenecks": 0
+      },
+      {
+        "second": 13500,
+        "worlds": 6,
+        "cash": 3.853301063125331e+27,
+        "deliveredRate": 3.3151036453559955e+28,
+        "olderIncomeShare": 0.9526735175463747,
+        "bottlenecks": 0
+      },
+      {
+        "second": 13800,
+        "worlds": 6,
+        "cash": 5.494405181424736e+28,
+        "deliveredRate": 4.17234556916878e+28,
+        "olderIncomeShare": 0.8282836328028669,
+        "bottlenecks": 0
+      },
+      {
+        "second": 14100,
+        "worlds": 6,
+        "cash": 4.2175779267352135e+27,
+        "deliveredRate": 2.379958704186507e+29,
+        "olderIncomeShare": 0.9665214770509516,
+        "bottlenecks": 0
+      },
+      {
+        "second": 14400,
+        "worlds": 6,
+        "cash": 6.277639769954885e+27,
+        "deliveredRate": 2.615496960112334e+29,
+        "olderIncomeShare": 0.9702696280142059,
+        "bottlenecks": 0
+      },
+      {
+        "second": 14700,
+        "worlds": 6,
+        "cash": 7.470941371966439e+28,
+        "deliveredRate": 3.171556037542395e+29,
+        "olderIncomeShare": 0.9730496988117314,
+        "bottlenecks": 0
+      },
+      {
+        "second": 15000,
+        "worlds": 6,
+        "cash": 4.159204272095702e+29,
+        "deliveredRate": 1.1538673582547737e+30,
+        "olderIncomeShare": 0.9635429433588846,
+        "bottlenecks": 0
+      },
+      {
+        "second": 15300,
+        "worlds": 6,
+        "cash": 2.754904910570502e+30,
+        "deliveredRate": 2.738959328026052e+30,
+        "olderIncomeShare": 0.9877381121619498,
+        "bottlenecks": 0
+      },
+      {
+        "second": 15600,
+        "worlds": 6,
+        "cash": 4.440826343746701e+29,
+        "deliveredRate": 4.240833627765154e+30,
+        "olderIncomeShare": 0.960126411284682,
+        "bottlenecks": 0
+      },
+      {
+        "second": 15900,
+        "worlds": 6,
+        "cash": 1.1898069315585691e+31,
+        "deliveredRate": 1.4701171545537916e+31,
+        "olderIncomeShare": 0.9380201327296126,
+        "bottlenecks": 0
+      },
+      {
+        "second": 16200,
+        "worlds": 6,
+        "cash": 3.1876186839647867e+31,
+        "deliveredRate": 2.629166036713359e+31,
+        "olderIncomeShare": 0.9568592981369296,
+        "bottlenecks": 0
+      },
+      {
+        "second": 16500,
+        "worlds": 6,
+        "cash": 1.5809172676640862e+31,
+        "deliveredRate": 3.908123064331272e+31,
+        "olderIncomeShare": 0.969878947776762,
+        "bottlenecks": 0
+      },
+      {
+        "second": 16800,
+        "worlds": 6,
+        "cash": 5.232788645571026e+31,
+        "deliveredRate": 3.960584807438028e+31,
+        "olderIncomeShare": 0.9681337061609219,
+        "bottlenecks": 0
+      },
+      {
+        "second": 17100,
+        "worlds": 6,
+        "cash": 2.3954222155114028e+32,
+        "deliveredRate": 2.2905139831159774e+32,
+        "olderIncomeShare": 0.9649394095924825,
+        "bottlenecks": 0
+      },
+      {
+        "second": 17400,
+        "worlds": 7,
+        "cash": 4.187227506412758e+31,
+        "deliveredRate": 3.678603347915372e+32,
+        "olderIncomeShare": 0.9998138649244481,
+        "bottlenecks": 0
+      },
+      {
+        "second": 17700,
+        "worlds": 7,
+        "cash": 3.4423518817599077e+31,
+        "deliveredRate": 3.8157632128847066e+32,
+        "olderIncomeShare": 0.9760950633508872,
+        "bottlenecks": 0
+      },
+      {
+        "second": 18000,
+        "worlds": 7,
+        "cash": 3.554711931226851e+32,
+        "deliveredRate": 4.1764997545310934e+32,
+        "olderIncomeShare": 0.9776440556508863,
+        "bottlenecks": 0
+      },
+      {
+        "second": 18300,
+        "worlds": 7,
+        "cash": 1.2176758357187883e+32,
+        "deliveredRate": 2.1029205936855473e+33,
+        "olderIncomeShare": 0.9811725279339888,
+        "bottlenecks": 0
+      },
+      {
+        "second": 18600,
+        "worlds": 7,
+        "cash": 5.2845784495912274e+32,
+        "deliveredRate": 3.6453939120198603e+33,
+        "olderIncomeShare": 0.9808797789023538,
+        "bottlenecks": 0
+      },
+      {
+        "second": 18900,
+        "worlds": 7,
+        "cash": 1.1768987632084906e+33,
+        "deliveredRate": 4.436481218694101e+33,
+        "olderIncomeShare": 0.9568778122672741,
+        "bottlenecks": 0
+      },
+      {
+        "second": 19200,
+        "worlds": 7,
+        "cash": 6.93081095798471e+33,
+        "deliveredRate": 5.683966764559071e+33,
+        "olderIncomeShare": 0.9656296228469623,
+        "bottlenecks": 0
+      },
+      {
+        "second": 19500,
+        "worlds": 7,
+        "cash": 1.1119831950892584e+34,
+        "deliveredRate": 1.702314361889197e+34,
+        "olderIncomeShare": 0.9901514988664536,
+        "bottlenecks": 0
+      },
+      {
+        "second": 19800,
+        "worlds": 7,
+        "cash": 1.4745269376375144e+34,
+        "deliveredRate": 3.7953333909842166e+34,
+        "olderIncomeShare": 0.9741666710467767,
+        "bottlenecks": 0
+      },
+      {
+        "second": 20100,
+        "worlds": 7,
+        "cash": 3.655992525260851e+33,
+        "deliveredRate": 4.8258239621809465e+34,
+        "olderIncomeShare": 0.9740887438400914,
+        "bottlenecks": 0
+      },
+      {
+        "second": 20400,
+        "worlds": 7,
+        "cash": 9.223659340089244e+34,
+        "deliveredRate": 5.914644763217195e+34,
+        "olderIncomeShare": 0.9778425756515958,
+        "bottlenecks": 0
+      },
+      {
+        "second": 20700,
+        "worlds": 7,
+        "cash": 1.57386086713841e+34,
+        "deliveredRate": 5.957895379144997e+34,
+        "olderIncomeShare": 0.9777364301656218,
+        "bottlenecks": 0
+      },
+      {
+        "second": 21000,
+        "worlds": 7,
+        "cash": 1.3212487298821215e+35,
+        "deliveredRate": 4.181115047124332e+35,
+        "olderIncomeShare": 0.983509345726058,
+        "bottlenecks": 0
+      },
+      {
+        "second": 21300,
+        "worlds": 8,
+        "cash": 1.622473517329869e+35,
+        "deliveredRate": 4.725111851150357e+35,
+        "olderIncomeShare": 0.9999999749150713,
+        "bottlenecks": 0
+      },
+      {
+        "second": 21600,
+        "worlds": 8,
+        "cash": 1.7093079231518826e+35,
+        "deliveredRate": 1.0877926662588791e+36,
+        "olderIncomeShare": 0.9999973220156514,
+        "bottlenecks": 0
+      },
+      {
+        "second": 21900,
+        "worlds": 8,
+        "cash": 1.0554510831137032e+36,
+        "deliveredRate": 1.1201353592171652e+36,
+        "olderIncomeShare": 0.9933703651519437,
+        "bottlenecks": 0
+      },
+      {
+        "second": 22200,
+        "worlds": 8,
+        "cash": 8.0686082945965385e+34,
+        "deliveredRate": 3.230772386099061e+36,
+        "olderIncomeShare": 0.9863060655843994,
+        "bottlenecks": 0
+      },
+      {
+        "second": 22500,
+        "worlds": 8,
+        "cash": 4.612390160333175e+36,
+        "deliveredRate": 6.859943874986401e+36,
+        "olderIncomeShare": 0.9930578273808081,
+        "bottlenecks": 0
+      },
+      {
+        "second": 22800,
+        "worlds": 8,
+        "cash": 3.114620666591497e+36,
+        "deliveredRate": 1.3379141619288122e+37,
+        "olderIncomeShare": 0.9970067178210122,
+        "bottlenecks": 0
+      },
+      {
+        "second": 23100,
+        "worlds": 8,
+        "cash": 1.6368652639347223e+36,
+        "deliveredRate": 1.9256111040453828e+37,
+        "olderIncomeShare": 0.9908897329629738,
+        "bottlenecks": 0
+      },
+      {
+        "second": 23400,
+        "worlds": 8,
+        "cash": 1.2611241667228905e+37,
+        "deliveredRate": 3.9928430227823465e+37,
+        "olderIncomeShare": 0.9714820667008229,
+        "bottlenecks": 0
+      },
+      {
+        "second": 23700,
+        "worlds": 8,
+        "cash": 4.525797734219608e+37,
+        "deliveredRate": 4.828767538391544e+37,
+        "olderIncomeShare": 0.9761179560567952,
+        "bottlenecks": 0
+      },
+      {
+        "second": 24000,
+        "worlds": 8,
+        "cash": 3.1411581521786647e+37,
+        "deliveredRate": 1.5329279642658485e+38,
+        "olderIncomeShare": 0.9920928077223164,
+        "bottlenecks": 0
+      },
+      {
+        "second": 24300,
+        "worlds": 8,
+        "cash": 1.7318021138660395e+38,
+        "deliveredRate": 1.6840829692080258e+38,
+        "olderIncomeShare": 0.9926044471027257,
+        "bottlenecks": 0
+      },
+      {
+        "second": 24600,
+        "worlds": 8,
+        "cash": 2.760176959038609e+38,
+        "deliveredRate": 2.829503300006471e+38,
+        "olderIncomeShare": 0.9764351779196744,
+        "bottlenecks": 0
+      },
+      {
+        "second": 24900,
+        "worlds": 8,
+        "cash": 1.1954986498012781e+38,
+        "deliveredRate": 5.668418871119754e+38,
+        "olderIncomeShare": 0.9878978127924888,
+        "bottlenecks": 0
+      },
+      {
+        "second": 25200,
+        "worlds": 9,
+        "cash": 1.9299236260128596e+38,
+        "deliveredRate": 5.945344884956621e+38,
+        "olderIncomeShare": 0.9966111137874007,
+        "bottlenecks": 0
+      },
+      {
+        "second": 25500,
+        "worlds": 9,
+        "cash": 3.786590127158062e+38,
+        "deliveredRate": 1.532221177126819e+39,
+        "olderIncomeShare": 0.9945275657697104,
+        "bottlenecks": 0
+      },
+      {
+        "second": 25800,
+        "worlds": 9,
+        "cash": 3.799990865577078e+38,
+        "deliveredRate": 2.553587069931006e+39,
+        "olderIncomeShare": 0.9969736808781836,
+        "bottlenecks": 0
+      },
+      {
+        "second": 26100,
+        "worlds": 9,
+        "cash": 3.757822437883347e+39,
+        "deliveredRate": 3.9196951907493827e+39,
+        "olderIncomeShare": 0.9908491412279576,
+        "bottlenecks": 0
+      },
+      {
+        "second": 26400,
+        "worlds": 9,
+        "cash": 4.081655719929315e+38,
+        "deliveredRate": 4.9330638974177046e+39,
+        "olderIncomeShare": 0.991175004752306,
+        "bottlenecks": 0
+      },
+      {
+        "second": 26700,
+        "worlds": 9,
+        "cash": 2.2254171105486945e+39,
+        "deliveredRate": 5.0489158998934005e+39,
+        "olderIncomeShare": 0.9919327971403904,
+        "bottlenecks": 0
+      },
+      {
+        "second": 27000,
+        "worlds": 9,
+        "cash": 1.378391810930287e+40,
+        "deliveredRate": 3.1725199290659253e+40,
+        "olderIncomeShare": 0.9982629393076908,
+        "bottlenecks": 0
+      },
+      {
+        "second": 27300,
+        "worlds": 9,
+        "cash": 9.28879830109895e+39,
+        "deliveredRate": 3.349288964419268e+40,
+        "olderIncomeShare": 0.9958451692557238,
+        "bottlenecks": 0
+      },
+      {
+        "second": 27600,
+        "worlds": 9,
+        "cash": 5.77617896770653e+40,
+        "deliveredRate": 6.618003038317845e+40,
+        "olderIncomeShare": 0.9821237191907903,
+        "bottlenecks": 0
+      },
+      {
+        "second": 27900,
+        "worlds": 9,
+        "cash": 5.985937352658042e+39,
+        "deliveredRate": 7.480052447008095e+40,
+        "olderIncomeShare": 0.9840318311629438,
+        "bottlenecks": 0
+      },
+      {
+        "second": 28200,
+        "worlds": 9,
+        "cash": 1.0303445201511245e+41,
+        "deliveredRate": 7.533063401469193e+40,
+        "olderIncomeShare": 0.9840378638345012,
+        "bottlenecks": 0
+      },
+      {
+        "second": 28500,
+        "worlds": 9,
+        "cash": 1.5785730373378165e+41,
+        "deliveredRate": 4.7917001713248816e+41,
+        "olderIncomeShare": 0.9974611917985192,
+        "bottlenecks": 0
+      },
+      {
+        "second": 28800,
+        "worlds": 9,
+        "cash": 5.932877884651361e+40,
+        "deliveredRate": 6.020267322803515e+41,
+        "olderIncomeShare": 0.9979107925044812,
+        "bottlenecks": 0
+      },
+      {
+        "second": 29100,
+        "worlds": 9,
+        "cash": 8.212461687923732e+39,
+        "deliveredRate": 8.353804147759866e+41,
+        "olderIncomeShare": 0.990897859117376,
+        "bottlenecks": 0
+      },
+      {
+        "second": 29400,
+        "worlds": 9,
+        "cash": 1.1066883418294197e+42,
+        "deliveredRate": 9.137291174225182e+41,
+        "olderIncomeShare": 0.9923301595079095,
+        "bottlenecks": 0
+      },
+      {
+        "second": 29700,
+        "worlds": 9,
+        "cash": 2.763819351517292e+41,
+        "deliveredRate": 9.604567928806972e+41,
+        "olderIncomeShare": 0.9925135571816995,
+        "bottlenecks": 0
+      },
+      {
+        "second": 30000,
+        "worlds": 9,
+        "cash": 2.1277633273424145e+42,
+        "deliveredRate": 2.3494577838489426e+42,
+        "olderIncomeShare": 0.9968721796653355,
+        "bottlenecks": 0
+      },
+      {
+        "second": 30300,
+        "worlds": 10,
+        "cash": 8.404014016623346e+42,
+        "deliveredRate": 7.247249206209943e+42,
+        "olderIncomeShare": 0.9999999999968662,
+        "bottlenecks": 0
+      },
+      {
+        "second": 30600,
+        "worlds": 10,
+        "cash": 2.988210868223574e+42,
+        "deliveredRate": 9.551118236069912e+42,
+        "olderIncomeShare": 0.9999999917396631,
+        "bottlenecks": 0
+      },
+      {
+        "second": 30900,
+        "worlds": 10,
+        "cash": 2.4117419601975782e+42,
+        "deliveredRate": 9.901612429371841e+42,
+        "olderIncomeShare": 0.9833054225266815,
+        "bottlenecks": 0
+      },
+      {
+        "second": 31200,
+        "worlds": 10,
+        "cash": 3.0632918339244876e+42,
+        "deliveredRate": 1.867603857906988e+43,
+        "olderIncomeShare": 0.9881330125266012,
+        "bottlenecks": 0
+      },
+      {
+        "second": 31500,
+        "worlds": 10,
+        "cash": 7.790244103655293e+42,
+        "deliveredRate": 3.6985384189724487e+43,
+        "olderIncomeShare": 0.9937060186155794,
+        "bottlenecks": 0
+      },
+      {
+        "second": 31800,
+        "worlds": 10,
+        "cash": 9.70875971905606e+42,
+        "deliveredRate": 1.0667958222986564e+44,
+        "olderIncomeShare": 0.9977349478527477,
+        "bottlenecks": 0
+      },
+      {
+        "second": 32100,
+        "worlds": 10,
+        "cash": 2.363241620242013e+43,
+        "deliveredRate": 1.3611849208520606e+44,
+        "olderIncomeShare": 0.9912817075507618,
+        "bottlenecks": 0
+      },
+      {
+        "second": 32400,
+        "worlds": 10,
+        "cash": 1.332247379307711e+44,
+        "deliveredRate": 1.3691831415262864e+44,
+        "olderIncomeShare": 0.9906396947462589,
+        "bottlenecks": 0
+      },
+      {
+        "second": 32700,
+        "worlds": 10,
+        "cash": 2.675646166589241e+43,
+        "deliveredRate": 1.4588142435590504e+44,
+        "olderIncomeShare": 0.9911679506112705,
+        "bottlenecks": 0
+      },
+      {
+        "second": 33000,
+        "worlds": 10,
+        "cash": 5.355939000651467e+42,
+        "deliveredRate": 2.52673715099626e+44,
+        "olderIncomeShare": 0.9947928814122856,
+        "bottlenecks": 0
+      },
+      {
+        "second": 33300,
+        "worlds": 10,
+        "cash": 2.220343990989944e+44,
+        "deliveredRate": 5.618854350329421e+44,
+        "olderIncomeShare": 0.9975914088336023,
+        "bottlenecks": 0
+      },
+      {
+        "second": 33600,
+        "worlds": 10,
+        "cash": 1.8796438169650948e+44,
+        "deliveredRate": 1.5556930615739044e+45,
+        "olderIncomeShare": 0.995306597068459,
+        "bottlenecks": 0
+      },
+      {
+        "second": 33900,
+        "worlds": 10,
+        "cash": 1.232778052439798e+44,
+        "deliveredRate": 1.9614320907346633e+45,
+        "olderIncomeShare": 0.9961073256317201,
+        "bottlenecks": 0
+      },
+      {
+        "second": 34200,
+        "worlds": 10,
+        "cash": 1.4216295039981264e+44,
+        "deliveredRate": 1.971134752122381e+45,
+        "olderIncomeShare": 0.9960354560560228,
+        "bottlenecks": 0
+      },
+      {
+        "second": 34500,
+        "worlds": 10,
+        "cash": 4.096164220080084e+44,
+        "deliveredRate": 2.2764062861360066e+45,
+        "olderIncomeShare": 0.9965493519962394,
+        "bottlenecks": 0
+      },
+      {
+        "second": 34800,
+        "worlds": 10,
+        "cash": 3.039000832896257e+44,
+        "deliveredRate": 4.735961096026171e+45,
+        "olderIncomeShare": 0.9918640725022384,
+        "bottlenecks": 0
+      },
+      {
+        "second": 35100,
+        "worlds": 11,
+        "cash": 8.859275227080188e+45,
+        "deliveredRate": 8.412888410168258e+45,
+        "olderIncomeShare": 0.9999999941970387,
+        "bottlenecks": 0
+      },
+      {
+        "second": 35400,
+        "worlds": 11,
+        "cash": 1.1689758353590198e+46,
+        "deliveredRate": 9.743314436439598e+45,
+        "olderIncomeShare": 0.9958613606430016,
+        "bottlenecks": 0
+      },
+      {
+        "second": 35700,
+        "worlds": 11,
+        "cash": 2.7572198027250113e+45,
+        "deliveredRate": 2.618079399069657e+46,
+        "olderIncomeShare": 0.9976046793075379,
+        "bottlenecks": 0
+      },
+      {
+        "second": 36000,
+        "worlds": 11,
+        "cash": 3.5322571582682165e+45,
+        "deliveredRate": 3.391015394363937e+46,
+        "olderIncomeShare": 0.9923785632084875,
+        "bottlenecks": 0
+      },
+      {
+        "second": 36300,
+        "worlds": 11,
+        "cash": 3.0421899400897593e+46,
+        "deliveredRate": 5.374831263159199e+46,
+        "olderIncomeShare": 0.9960140958772549,
+        "bottlenecks": 0
+      },
+      {
+        "second": 36600,
+        "worlds": 11,
+        "cash": 2.300957457680603e+46,
+        "deliveredRate": 6.625919080046266e+46,
+        "olderIncomeShare": 0.9838094289201524,
+        "bottlenecks": 0
+      },
+      {
+        "second": 36900,
+        "worlds": 11,
+        "cash": 1.0572324129908564e+46,
+        "deliveredRate": 1.312447295724945e+47,
+        "olderIncomeShare": 0.9898966966626398,
+        "bottlenecks": 0
+      },
+      {
+        "second": 37200,
+        "worlds": 11,
+        "cash": 3.8014738091580094e+46,
+        "deliveredRate": 1.559206417638945e+47,
+        "olderIncomeShare": 0.9922147727044123,
+        "bottlenecks": 0
+      },
+      {
+        "second": 37500,
+        "worlds": 11,
+        "cash": 1.586203943356527e+47,
+        "deliveredRate": 1.5684935852667705e+47,
+        "olderIncomeShare": 0.9921569910163914,
+        "bottlenecks": 0
+      },
+      {
+        "second": 37800,
+        "worlds": 11,
+        "cash": 2.13868447642277e+45,
+        "deliveredRate": 1.664117309928898e+47,
+        "olderIncomeShare": 0.9914562005491822,
+        "bottlenecks": 0
+      },
+      {
+        "second": 38100,
+        "worlds": 11,
+        "cash": 1.9868697575423475e+47,
+        "deliveredRate": 1.6867029264204103e+47,
+        "olderIncomeShare": 0.9924857284968741,
+        "bottlenecks": 0
+      },
+      {
+        "second": 38400,
+        "worlds": 11,
+        "cash": 3.746003695265077e+46,
+        "deliveredRate": 2.4963219081759854e+47,
+        "olderIncomeShare": 0.9952580260811108,
+        "bottlenecks": 0
+      },
+      {
+        "second": 38700,
+        "worlds": 11,
+        "cash": 5.336144999355542e+47,
+        "deliveredRate": 2.745682445101101e+47,
+        "olderIncomeShare": 0.9950144202632306,
+        "bottlenecks": 0
+      },
+      {
+        "second": 39000,
+        "worlds": 11,
+        "cash": 1.0964056798156737e+47,
+        "deliveredRate": 5.926045239943993e+47,
+        "olderIncomeShare": 0.9868365389175818,
+        "bottlenecks": 0
+      },
+      {
+        "second": 39300,
+        "worlds": 11,
+        "cash": 6.2119877140319935e+47,
+        "deliveredRate": 5.968159808130104e+47,
+        "olderIncomeShare": 0.9869294274288057,
+        "bottlenecks": 0
+      },
+      {
+        "second": 39600,
+        "worlds": 11,
+        "cash": 7.197990520477694e+47,
+        "deliveredRate": 1.5770499922930103e+48,
+        "olderIncomeShare": 0.9958390674282954,
+        "bottlenecks": 0
+      },
+      {
+        "second": 39900,
+        "worlds": 11,
+        "cash": 2.259840194749389e+48,
+        "deliveredRate": 1.8801453250104108e+48,
+        "olderIncomeShare": 0.9964577716981092,
+        "bottlenecks": 0
+      },
+      {
+        "second": 40200,
+        "worlds": 11,
+        "cash": 2.1491344441435722e+48,
+        "deliveredRate": 2.007375961765385e+48,
+        "olderIncomeShare": 0.9958733389825125,
+        "bottlenecks": 0
+      },
+      {
+        "second": 40500,
+        "worlds": 11,
+        "cash": 2.4455677970780617e+48,
+        "deliveredRate": 2.0348222392345464e+48,
+        "olderIncomeShare": 0.9963233657988939,
+        "bottlenecks": 0
+      },
+      {
+        "second": 40800,
+        "worlds": 11,
+        "cash": 4.492798860093123e+48,
+        "deliveredRate": 2.0409947279834624e+48,
+        "olderIncomeShare": 0.9951600002455918,
+        "bottlenecks": 0
+      },
+      {
+        "second": 41100,
+        "worlds": 11,
+        "cash": 1.003886047367781e+48,
+        "deliveredRate": 2.163051841700427e+48,
+        "olderIncomeShare": 0.9779584282731056,
+        "bottlenecks": 0
+      },
+      {
+        "second": 41400,
+        "worlds": 11,
+        "cash": 3.765240636620537e+48,
+        "deliveredRate": 3.5416017453098945e+48,
+        "olderIncomeShare": 0.9880762996045692,
+        "bottlenecks": 0
+      },
+      {
+        "second": 41700,
+        "worlds": 12,
+        "cash": 4.1260665770423237e+48,
+        "deliveredRate": 3.613666180366829e+48,
+        "olderIncomeShare": 0.9928408771615282,
+        "bottlenecks": 0
+      },
+      {
+        "second": 42000,
+        "worlds": 12,
+        "cash": 8.939082939309267e+48,
+        "deliveredRate": 4.133722292418339e+48,
+        "olderIncomeShare": 0.9882687108026712,
+        "bottlenecks": 0
+      },
+      {
+        "second": 42300,
+        "worlds": 12,
+        "cash": 5.062423293341634e+47,
+        "deliveredRate": 8.541774861954493e+48,
+        "olderIncomeShare": 0.9943097148354588,
+        "bottlenecks": 0
+      },
+      {
+        "second": 42600,
+        "worlds": 12,
+        "cash": 8.120204782751441e+47,
+        "deliveredRate": 8.639813004723238e+48,
+        "olderIncomeShare": 0.9948087397849563,
+        "bottlenecks": 0
+      },
+      {
+        "second": 42900,
+        "worlds": 12,
+        "cash": 2.1020415221019245e+49,
+        "deliveredRate": 9.931184097445225e+48,
+        "olderIncomeShare": 0.995028489530984,
+        "bottlenecks": 0
+      }
+    ],
+    "boostUses": [],
+    "levelPurchases": 35687,
+    "discoveryPurchases": 421,
+    "blockedDecisions": 14932,
+    "purchaseGapMedian": 1,
+    "purchaseGapMean": 1.6353346456692914,
+    "longestPurchaseGap": 13,
+    "waitingPeriods": [],
+    "largestLevelBurst": {
+      "from": 21298,
+      "to": 21684,
+      "levels": 892
+    },
+    "corporateCadence": {
+      "gapMedian": 42,
+      "gapsUnderTenSeconds": 106,
+      "busiestMinute": 13,
+      "productsPerHour": {
+        "0": 36,
+        "1": 28,
+        "2": 52,
+        "3": 39,
+        "4": 37,
+        "5": 36,
+        "6": 43,
+        "7": 24,
+        "8": 40,
+        "9": 42,
+        "10": 15,
+        "11": 29
+      }
+    },
+    "final": {
+      "money": 9.747205310978204e+48,
+      "delivered": 1.7256837737685494e+52,
+      "income": 9.943191420170184e+48,
+      "planets": 12,
+      "firstLevel": 4800,
+      "lifetimeDiscoveries": 433
+    }
+  }
+]

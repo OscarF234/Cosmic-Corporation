@@ -59,7 +59,7 @@ try {
         s.buyUpgrade('venus','fruit','level');const events=s.drainEvents(),product=events.find(e=>e.kind==='product');scene.ui.processEvents(events);scene.ui.update();
         return {event:product.discoveryReward,announcement:document.querySelector('#discovery').textContent,currentLevel:document.querySelector('.product-level').textContent,next:document.querySelector('.next-product-silhouette').src,
             mainActual:document.querySelector('.planet-earnings strong').textContent,actual:s.report('venus').deliveredRate};})()`);
-    assert.equal(reward.event.profitGain,1.5);assert.ok(reward.announcement.includes('×1.5 EXTRA DISCOVERY PROFIT'));
+    assert.equal(reward.event.profitGain,2);assert.ok(reward.announcement.includes('×2 EXTRA DISCOVERY PROFIT'));
     assert.ok(reward.announcement.includes('Same throughput estimate'));assert.ok(reward.currentLevel.includes('/ 25'));
     assert.equal(reward.actual,0);assert.equal(reward.mainActual,'$0/s');
     const announcement=await evaluate(`(()=>{const a=document.querySelector('#discovery').getBoundingClientRect(),p=document.querySelector('.planet-panel').getBoundingClientRect();return {bottom:a.bottom,dockTop:p.top};})()`);

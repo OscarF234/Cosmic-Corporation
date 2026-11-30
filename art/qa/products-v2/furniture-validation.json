@@ -1,0 +1,282 @@
+[
+  {
+    "id": "furniture-wooden-stool",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      58,
+      51,
+      454,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-dining-chair",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      111,
+      51,
+      400,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-coffee-table",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      121,
+      461,
+      390
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-bookshelf",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      90,
+      51,
+      422,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-desk-lamp",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      96,
+      51,
+      416,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-bedside-table",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      59,
+      51,
+      453,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-sofa",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      121,
+      461,
+      390
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-wardrobe",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      93,
+      51,
+      419,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-rocking-chair",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      61,
+      51,
+      450,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-dining-table",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      102,
+      461,
+      409
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-recliner",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      56,
+      51,
+      456,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-vanity-desk",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      100,
+      51,
+      411,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-bunk-bed",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      59,
+      51,
+      452,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-velvet-armchair",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      59,
+      51,
+      452,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-glass-coffee-table",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      127,
+      461,
+      385
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-oak-bed-frame",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      83,
+      461,
+      428
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-marble-console",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      121,
+      461,
+      390
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-hanging-chair",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      114,
+      51,
+      397,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-modular-sofa",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      142,
+      461,
+      369
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-indoor-fountain-table",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      55,
+      51,
+      456,
+      461
+    ],
+    "mode": "RGBA"
+  }
+]
