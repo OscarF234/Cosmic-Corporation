@@ -9,7 +9,7 @@ import { ownWorld } from './helpers/cosmic-fixtures.js';
 import {ECONOMY} from '../src/cosmic/economyConfig.js';
 
 test('a developed newest planet and unlimited cash cannot skip an older product return',()=>{
-    const s=new CosmicSimulation();s.money=1e200;s.planets.venus.departments.fruit.value=ECONOMY.expansion.previousLevel;
+    const s=new CosmicSimulation({materialUpgrades:false});s.money=1e200;s.planets.venus.departments.fruit.value=ECONOMY.expansion.previousLevel;
     assert.equal(s.buyPlanet('aurora'),true);s.planets.aurora.departments.bakery.value=ECONOMY.expansion.previousLevel;
     assert.equal(s.buyPlanet('cinder'),false);
     // The first research goal remains intact; frontier navigation resolves the return.
@@ -41,7 +41,7 @@ test('later expansion cycles through recent and founding industries without dema
 });
 
 test('old-world discoveries produce a strong lead, then newer discoveries can overtake them',()=>{
-    const s=new CosmicSimulation();ownWorld(s,'aurora');
+    const s=new CosmicSimulation({materialUpgrades:false});ownWorld(s,'aurora');
     const old=level=>s.product('venus','fruit',level).price;
     const newer=level=>s.product('aurora','bakery',level).price;
     assert.ok(old(499)<newer(120));assert.ok(old(500)>newer(120));
@@ -63,7 +63,7 @@ test('old-world discoveries produce a strong lead, then newer discoveries can ov
 });
 
 test('a late Verdara discovery overtakes Hearthwyn in actual deliveries until Hearthwyn discovers its next product',()=>{
-    const s=new CosmicSimulation();ownWorld(s,'aurora');
+    const s=new CosmicSimulation({materialUpgrades:false});ownWorld(s,'aurora');
     s.planets.venus.departments.fruit.value=2699;
     s.planets.aurora.departments.bakery.value=1950;
     for(const id of ['venus','aurora']){s.planets[id].transport=2;s.ensureShips(id);}
@@ -88,19 +88,19 @@ test('a late Verdara discovery overtakes Hearthwyn in actual deliveries until He
 });
 
 test('a return quest requires expansion, grants its reward once and survives reload',()=>{
-    const s=new CosmicSimulation();s.money=1e200;
+    const s=new CosmicSimulation({materialUpgrades:false});s.money=1e200;
     while(s.planets.venus.departments.fruit.value<returnPreparations.cinder[0].level)assert.equal(s.buyUpgrade('venus','fruit','level'),true);
     assert.equal(s.questClaims.includes('return:cinder:venus'),false);
     assert.equal(s.buyPlanet('aurora'),true);
     assert.equal(s.questClaims.includes('return:cinder:venus'),true);
-    const saved=captureCosmicSave(s,10000),copy=new CosmicSimulation();restoreCosmicSave(copy,saved,saved.savedAt);
+    const saved=captureCosmicSave(s,10000),copy=new CosmicSimulation({materialUpgrades:false});restoreCosmicSave(copy,saved,saved.savedAt);
     const points=copy.researchPoints,claims=[...copy.questClaims];copy.evaluateQuests();
     assert.equal(copy.researchPoints,points);assert.deepEqual(copy.questClaims,claims);
     validateCosmicSave(captureCosmicSave(copy));
 });
 
 test('anchor reward previews match real purchases and never revalue existing goods',()=>{
-    const s=new CosmicSimulation();s.money=1e200;ownWorld(s,'solara');
+    const s=new CosmicSimulation({materialUpgrades:false});s.money=1e200;ownWorld(s,'solara');
     s.planets.venus.departments.fruit.value=returnPreparations.elysium.find(r=>r.anchor).level-1;s.advance(4);
     const cargo=structuredClone(s.cargo),stock=structuredClone(s.planets.venus.departments.fruit.stock);
     const offer=s.upgradeOffer('venus','fruit','level');assert.equal(s.buyUpgrade('venus','fruit','level'),true);

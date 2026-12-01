@@ -17,7 +17,7 @@ Open http://localhost:8080. On Windows use `npm.cmd` if PowerShell blocks npm.ps
 
 ## What is playable
 
-- Earth headquarters and thirty specialized production planets across ten systems.
+- Earth headquarters and ten Universe 1 production planets: six normal worlds and four hidden worlds.
 - One department per planet, with fifty products each: 1,500 lifetime collectibles.
 - Product Level with accelerating hold purchases, and ten deliberate Packaging & Shipping milestones.
 - Independent cargo ships with complete outbound/delivery/return/loading cycles.
@@ -108,7 +108,45 @@ art collection. No people, humanoids or pixel-art assets appear in the active vi
   claimed to be final bespoke painted world assets.
 - Prestige retains research and lifetime knowledge while restarting the thirty-world progression; the 21 new catalogs have gameplay definitions but their illustrations remain pending.
 
-Next milestone: tune a complete first-hour progression run, improve planet
-surface identities and cargo feedback based on playtesting, then extend the
-approved product-art pipeline in small reviewed batches. Avoid adding another
-management subsystem before that core loop feels right.
+## Manufacturing and Earth market
+
+At Verdara Product Level 500, open **Manufacturing** below Research to browse
+recipes and queue crafting batches. Earth has one action: **Custom Orders**.
+Choose **Make items** on an order to open its recipe with the requested quantity.
+Each planet produces one product at a time. Click its product artwork to select
+a discovered product and configure stockpiling, autosell, or a stock target.
+For recipes using several products from the same planet, switch between them;
+the Supply Manager can automate this. **Follow newest discoveries** restores
+the default production choice.
+
+The recipe registry preserves 54 existing recipes and adds 12 Universe 1 chains with real catalog ingredients and reusable manufacturing
+chains. Orders award cash and Corporate Tokens. Tokens unlock hidden-planet charters and can hire permanent managers
+for repeats, a second workshop, ingredient supply and automatic order fulfillment.
+Managers can be paused. Jobs, inventory and deliveries continue offline under
+the existing 24-hour limit. Prestige retains tokens and managers while resetting
+physical goods, queues and orders; manufacturing reopens at level 500.
+
+See [MANUFACTURING_REPORT.md](MANUFACTURING_REPORT.md) for rules, migration,
+candidate balancing parameters and simulation results. Reproduce comparisons
+with `node scripts/manufacturing-balance.mjs`, offline performance with
+`node scripts/manufacturing-offline-benchmark.mjs`, and isolated browser checks
+with `node scripts/cosmic-manufacturing-check.mjs` (QA Chrome on 9229, dev server
+on 8091; this replaces saves **only in the dedicated test browser profile**).
+
+
+Universe 1 uses Verdara, Hearthwyn, Emberfall, Crispora, Siporia and Rootara as its
+six money-unlocked worlds. Manufacturing orders fund Xenara (30 tokens),
+Prismora (120), Vitarion (300) and Asterelle (600). Click the Corporate Token
+balance or **Hidden worlds** in Manufacturing to inspect requirements and
+completion. Each world has 50 products; hidden-world completion requires all
+50 current-run discoveries and the actual level cap, currently 10,000. Later
+charters also require a crafted Alien Welcome Box, Crystal Keepsake Set and
+Living Power Cell, respectively.
+
+Charters and completion achievements survive prestige. Retired world progress
+and unsupported factory activity remain in a validated frozen save snapshot;
+retired catalogs are preserved without running those worlds in Universe 1.
+See [UNIVERSE1_REPORT.md](UNIVERSE1_REPORT.md) for the complete roster, configurable
+requirements, simulation assumptions and measured token earning timelines.
+Reproduce with `node scripts/universe1-balance.mjs` and
+`node scripts/cosmic-universe1-check.mjs` (dedicated QA profile on 9229, server 8091).

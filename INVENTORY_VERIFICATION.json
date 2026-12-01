@@ -1,0 +1,49 @@
+{
+  "layouts": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "horizontalOverflow": false,
+      "inside": true,
+      "items": 16,
+      "masterChecked": false,
+      "mixed": false
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "horizontalOverflow": false,
+      "inside": true,
+      "items": 16,
+      "masterChecked": false,
+      "mixed": false
+    }
+  ],
+  "individualSales": 200,
+  "craftedSales": 50,
+  "storedCraftOutput": 8,
+  "masterAppliesBeyondFilters": true,
+  "settingsSaved": true,
+  "screenshots": [
+    "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-inventory-GoDtpv\\inventory-1920x1080.png",
+    "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-inventory-GoDtpv\\inventory-1280x800.png"
+  ],
+  "errors": [],
+  "verifiedAt": "2026-12-01T04:16:06.871259+00:00",
+  "tests": {
+    "command": "npm.cmd test",
+    "passed": 399,
+    "failed": 0,
+    "skipped": 0,
+    "craftingCases": 23,
+    "log": "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-inventory-final-full.log"
+  },
+  "filtersSurviveCrafting": true,
+  "legacyAutosellDefaultsPreserved": true,
+  "futureItemPreferenceSaved": true,
+  "build": {
+    "command": "npm.cmd run build-nolog",
+    "exitCode": 0,
+    "warning": "Existing Vite chunk-size advisory"
+  }
+}

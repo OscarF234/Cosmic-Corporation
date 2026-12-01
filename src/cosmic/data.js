@@ -4,8 +4,6 @@ import { toyDepartment } from "../game/data/toys.js";
 import { PROGRESSION, progressionCatalog, previousProgressionCatalog } from "./progression.js";
 import { newIndustries } from "./industryCatalogs.js";
 import { ECONOMY } from "./economyConfig.js";
-import {RESEARCH_LAYOUT} from './researchBalance.js';
-import {researchExtensions} from './researchExtensions.js';
 
 // Keep archived catalogs unchanged; only the active game uses the shorter curve.
 export const legacyDepartmentById = Object.fromEntries(factoryDepartments.map(d => [d.type, d]));
@@ -181,6 +179,8 @@ export const planets = industryWorlds.map((world, index) => ({
 export const planetById = Object.fromEntries(planets.map(p => [p.id, p]));
 export const homePlanetByDepartment = Object.fromEntries(planets.map(p => [p.department, p]));
 
+const researchOrder = ['production', 'capacity', 'charter', 'drives', 'catalog', 'materials', 'infrastructure', 'curvature', 'commerce', 'exotic'];
+
 export const research = [ {
     id: "production",
     name: "Precision Assembly",
@@ -293,11 +293,11 @@ export const research = [ {
         production: 2
     },
     description: "A new-galaxy breakthrough: double production."
-} ].concat(researchExtensions).map(tech=>({...tech,cost:PROGRESSION.researchCosts[tech.id],...RESEARCH_LAYOUT[tech.id],
-    planets:ECONOMY.researchWorldRequirements[tech.id]??tech.planets}));
+} ];
 
-// Stable ordering for saves/tooling; only explicit prerequisite edges gate buys.
-research.sort((a,b)=>a.row-b.row||a.column-b.column);
+// Keep historical `requires` for validating existing branch-era saves. New
+// purchases additionally require every preceding entry in this ordered list.
+research.sort((a, b) => researchOrder.indexOf(a.id) - researchOrder.indexOf(b.id));
 export const researchById = Object.fromEntries(research.map((r => [ r.id, r ])));
 
 export const galaxyThemes = [ {

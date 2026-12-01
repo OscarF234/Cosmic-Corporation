@@ -101,3 +101,5 @@ export default function startCosmicCorporation() {
     }
     return game;
 }
+
+import './crafting.css';

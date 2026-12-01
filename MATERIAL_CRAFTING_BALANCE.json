@@ -1,0 +1,269 @@
+{
+  "assumptions": "Fresh Build 5 cash curve; one planet, no research, expansion or activated boosts. Real one-second production, round-trip ships, correct cash and material purchases. Active players buy up to 16 levels each second; idle has 30-second visits every 10 minutes after first 10 minutes. Allocation decisions at most once per minute (idle: once per visit) plus band transitions.",
+  "results": [
+    {
+      "profile": "money-only",
+      "marks": {
+        "500": 2615,
+        "600": 3759,
+        "700": 4969,
+        "800": 6223,
+        "900": 7609,
+        "1000": 9000
+      },
+      "elapsed": 9001,
+      "level": 1000,
+      "waiting": {
+        "money": 8204,
+        "materials": 0,
+        "both": 0,
+        "idle": 0
+      },
+      "packaging": [
+        {
+          "second": 205,
+          "level": 1,
+          "productLevel": 102
+        },
+        {
+          "second": 1988,
+          "level": 2,
+          "productLevel": 450
+        },
+        {
+          "second": 7642,
+          "level": 3,
+          "productLevel": 902
+        }
+      ],
+      "purchases": 999,
+      "averagePurchaseSeconds": 9.01001001001001,
+      "configurationChanges": 0,
+      "averageConfigurationSeconds": null,
+      "maxPurchaseGapSeconds": 28,
+      "averageDivertedIncomePercent": 0,
+      "stuck": false,
+      "finalMoney": 18851147302.403233
+    },
+    {
+      "profile": "money-only-idle",
+      "marks": {
+        "500": 3027,
+        "600": 4800,
+        "700": 6600,
+        "800": 7801,
+        "900": 9000,
+        "1000": 10800
+      },
+      "elapsed": 10801,
+      "level": 1000,
+      "waiting": {
+        "money": 927,
+        "materials": 0,
+        "both": 0,
+        "idle": 9690
+      },
+      "packaging": [
+        {
+          "second": 205,
+          "level": 1,
+          "productLevel": 102
+        },
+        {
+          "second": 1201,
+          "level": 2,
+          "productLevel": 306
+        },
+        {
+          "second": 6600,
+          "level": 3,
+          "productLevel": 697
+        }
+      ],
+      "purchases": 999,
+      "averagePurchaseSeconds": 10.811811811811811,
+      "configurationChanges": 0,
+      "averageConfigurationSeconds": null,
+      "maxPurchaseGapSeconds": 591,
+      "averageDivertedIncomePercent": 0,
+      "stuck": false,
+      "finalMoney": 4212220331957.0654
+    },
+    {
+      "profile": "prepared",
+      "marks": {
+        "500": 2615,
+        "600": 3891,
+        "700": 5205,
+        "800": 6613,
+        "900": 8248,
+        "1000": 10968
+      },
+      "elapsed": 10969,
+      "level": 1000,
+      "waiting": {
+        "money": 6089,
+        "materials": 4141,
+        "both": 71,
+        "idle": 0
+      },
+      "packaging": [
+        {
+          "second": 205,
+          "level": 1,
+          "productLevel": 102
+        },
+        {
+          "second": 1988,
+          "level": 2,
+          "productLevel": 450
+        },
+        {
+          "second": 6393,
+          "level": 3,
+          "productLevel": 784
+        }
+      ],
+      "purchases": 999,
+      "averagePurchaseSeconds": 10.97997997997998,
+      "configurationChanges": 94,
+      "averageConfigurationSeconds": 89.54838709677419,
+      "maxPurchaseGapSeconds": 530,
+      "averageDivertedIncomePercent": 10.071518450392006,
+      "stuck": false,
+      "finalMoney": 10058617234867.635
+    },
+    {
+      "profile": "reactive",
+      "marks": {
+        "500": 2615,
+        "600": 3902,
+        "700": 5216,
+        "800": 6665,
+        "900": 8110,
+        "1000": 11410
+      },
+      "elapsed": 11411,
+      "level": 1000,
+      "waiting": {
+        "money": 5259,
+        "materials": 5432,
+        "both": 108,
+        "idle": 0
+      },
+      "packaging": [
+        {
+          "second": 205,
+          "level": 1,
+          "productLevel": 102
+        },
+        {
+          "second": 1988,
+          "level": 2,
+          "productLevel": 450
+        },
+        {
+          "second": 6041,
+          "level": 3,
+          "productLevel": 750
+        }
+      ],
+      "purchases": 999,
+      "averagePurchaseSeconds": 11.422422422422422,
+      "configurationChanges": 126,
+      "averageConfigurationSeconds": 70.16,
+      "maxPurchaseGapSeconds": 325,
+      "averageDivertedIncomePercent": 10.747973045918727,
+      "stuck": false,
+      "finalMoney": 12246834002894.035
+    },
+    {
+      "profile": "crafting-heavy",
+      "marks": {
+        "500": 2615,
+        "600": 4001,
+        "700": 5425,
+        "800": 7009,
+        "900": 8770,
+        "1000": 11250
+      },
+      "elapsed": 11251,
+      "level": 1000,
+      "waiting": {
+        "money": 8263,
+        "materials": 2047,
+        "both": 199,
+        "idle": 0
+      },
+      "packaging": [
+        {
+          "second": 205,
+          "level": 1,
+          "productLevel": 102
+        },
+        {
+          "second": 1988,
+          "level": 2,
+          "productLevel": 450
+        },
+        {
+          "second": 8296,
+          "level": 3,
+          "productLevel": 870
+        }
+      ],
+      "purchases": 999,
+      "averagePurchaseSeconds": 11.262262262262261,
+      "configurationChanges": 90,
+      "averageConfigurationSeconds": 96.59550561797752,
+      "maxPurchaseGapSeconds": 433,
+      "averageDivertedIncomePercent": 19.687031387468114,
+      "stuck": false,
+      "finalMoney": 6773112394836.983
+    },
+    {
+      "profile": "mostly-idle",
+      "marks": {
+        "500": 3027,
+        "600": 4801,
+        "700": 6601,
+        "800": 9000,
+        "900": 11400,
+        "1000": 14400
+      },
+      "elapsed": 14401,
+      "level": 1000,
+      "waiting": {
+        "money": 719,
+        "materials": 375,
+        "both": 19,
+        "idle": 13110
+      },
+      "packaging": [
+        {
+          "second": 205,
+          "level": 1,
+          "productLevel": 102
+        },
+        {
+          "second": 1201,
+          "level": 2,
+          "productLevel": 306
+        },
+        {
+          "second": 6600,
+          "level": 3,
+          "productLevel": 678
+        }
+      ],
+      "purchases": 999,
+      "averagePurchaseSeconds": 14.415415415415415,
+      "configurationChanges": 17,
+      "averageConfigurationSeconds": 673.3125,
+      "maxPurchaseGapSeconds": 600,
+      "averageDivertedIncomePercent": 15.789220259142796,
+      "stuck": false,
+      "finalMoney": 11459692310245.49
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+import {planetById} from './data.js';
+import {CRAFTING as C} from './craftingConfig.js';
+import {RAW_MATERIALS,MATERIALS,CRAFTING_RECIPE_BY_ID as RECIPES,rawId} from './craftingRecipes.js';
+import {inventoryAmount as held,addMaterial,canConsumeMaterials,consumeMaterials} from './craftingInventory.js';
+import {deliveryRevenue} from './boosts.js';
+export const createCraftingState=()=>({version:1,unlocked:false,autosellDefault:null,allocations:{},profiles:{},policies:{},inventory:{},queue:[],targets:{},nextJob:1,crafted:0});
+export class Crafting {
+    constructor(simulation){this.sim=simulation;}
+    get state(){return this.sim.crafting;}
+    unlock(announce=true){if(this.state.unlocked||this.sim.planets[C.planet].departments[C.department].value<C.unlockLevel)return false;this.state.unlocked=true;if(announce)this.sim.emit({kind:'craftingUnlocked'});return true;}
+    known(id){const r=Object.hasOwn(RAW_MATERIALS,id)?RAW_MATERIALS[id]:null;return !!r&&this.sim.planets[r.planetId]?.owned&&(this.sim.planets[r.planetId].departments[r.department].value>=r.unlockLevel||this.sim.discoveries.includes(`${r.department}:${r.productId}`));}
+    accessible(id,seen=new Set()){
+        if(!this.state.unlocked||seen.has(id)||!Object.hasOwn(MATERIALS,id))return false;if(RAW_MATERIALS[id])return this.known(id);
+        const r=RECIPES[id];return this.sim.planets[C.planet].departments[C.department].value>=r.level&&r.ingredients.every(i=>this.accessible(i.id,new Set(seen).add(id)));
+    }
+    product(id,levelOverride){const r=RAW_MATERIALS[id],level=levelOverride??this.sim.planets[r.planetId].departments[r.department].value;
+        const current=this.sim.product(r.planetId,r.department,level);if(current.id===r.productId)return current;
+        const tier=this.sim.product(r.planetId,r.department,current.unlockLevel),past=this.sim.product(r.planetId,r.department,Math.min(level,r.unlockLevel));
+        const price=Math.min(current.price,past.price*(current.price/tier.price));return {...past,...r,id:r.productId,price,unboostedPrice:price/this.sim.boostBonuses(r.planetId).profit};
+    }
+    setAllocations(world,entries){
+        if(!this.state.unlocked||!this.sim.planets[world]?.owned||!entries||Array.isArray(entries)||Object.keys(entries).length>50)return false;
+        if(!Object.entries(entries).every(([id,p])=>this.known(id)&&RAW_MATERIALS[id].planetId===world&&Number.isFinite(p)&&p>=0&&p<=100)||Object.values(entries).reduce((a,b)=>a+b,0)>100)return false;
+        this.state.allocations[world]=Object.fromEntries(Object.entries(entries).filter(([,p])=>p>0));return true;
+    }
+    reset(world){if(!this.sim.planets[world]?.owned)return false;delete this.state.allocations[world];return true;}
+    saveProfile(world){if(!this.sim.planets[world]?.owned)return false;this.state.profiles[world]={...this.state.allocations[world]};return true;}
+    restoreProfile(world){return this.setAllocations(world,this.state.profiles[world]??{});}
+    allocation(world,level){const d=planetById[world].department,latest=rawId(d,this.sim.product(world,d,level).id),entries={...this.state.allocations[world]};entries[latest]=(entries[latest]??0)+Math.max(0,100-Object.values(entries).reduce((a,b)=>a+b,0));return entries;}
+    selectProduct(world,id){return this.setAllocations(world,{[id]:100});}
+    primaryProduct(world,level){const [id,share]=Object.entries(this.allocation(world,level)).sort((a,b)=>b[1]-a[1])[0];return {id,share,product:this.product(id,level)};}
+    outputs(world,base){if(!this.state.allocations[world])return [base];return Object.entries(this.allocation(world)).filter(([,p])=>p>0).map(([id,p])=>({...base,product:this.product(id),quantity:base.quantity*p/100}));}
+    saleValue(world,level){if(!this.state.allocations[world]&&!Object.keys(this.state.policies).length&&this.state.autosellDefault!==false)return this.sim.deliveryUnitValue(world,this.sim.product(world,planetById[world].department,level));return Object.entries(this.allocation(world,level)).reduce((n,[id,p])=>{const policy=this.policy(id);return n+(policy.mode==='sell'||policy.mode==='excess'&&held(this.state.inventory,id)>=policy.target?this.sim.deliveryUnitValue(world,this.product(id,level))*p/100:0);},0);}
+    policy(id){return this.state.policies[id]??{mode:(this.state.autosellDefault??!!RAW_MATERIALS[id])?'sell':'store',target:0};}
+    availableMaterials(){return Object.values(MATERIALS).filter(r=>this.accessible(r.id));}
+    autosellSummary(){const items=this.availableMaterials(),selling=items.filter(r=>this.policy(r.id).mode!=='store').length,all=items.length>0&&selling===items.length&&this.state.autosellDefault===true,none=selling===0&&this.state.autosellDefault===false;return {total:items.length,selling,all,mixed:items.length>0&&!all&&!none};}
+    toggleAutosell(id,enabled){return typeof enabled==='boolean'&&this.setPolicy(id,enabled?'sell':'store',this.policy(id).target);}
+    toggleAllAutosell(enabled){
+        if(!this.state.unlocked||typeof enabled!=='boolean')return false;
+        this.state.autosellDefault=enabled;
+        for(const policy of Object.values(this.state.policies))policy.mode=enabled?'sell':'store';
+        return true;
+    }
+    settleAutosell(){for(const id of Object.keys(this.state.inventory)){const policy=this.policy(id);if(policy.mode==='store')continue;const quantity=held(this.state.inventory,id)-(policy.mode==='excess'?policy.target:0);if(quantity>0)this.sell(id,quantity);}}
+    setPolicy(id,mode,target=0){if(!this.accessible(id)||!['sell','store','excess'].includes(mode)||!Number.isFinite(target)||target<0||target>C.maximumInventory)return false;this.state.policies[id]={mode,target};return true;}
+    receive(ship,world){let cash=0;for(const item of ship.items){const id=rawId(item.department,item.productId),value=deliveryRevenue(item.value,item.unboostedValue??item.value,this.sim.boostBonuses(world).delivery),p=this.policy(id);
+        const keep=!this.state.unlocked||p.mode==='sell'?0:p.mode==='store'?item.quantity:Math.min(item.quantity,Math.max(0,p.target-held(this.state.inventory,id))),book=value*(keep/item.quantity);
+        cash+=keep>0&&addMaterial(this.state.inventory,id,keep,book)?value-book:value;}return cash;}
+    sell(id,quantity){if(!this.state.unlocked||!canConsumeMaterials(this.state.inventory,[{id,quantity}]))return false;const reserve=this.policy(id).mode==='excess'?this.policy(id).target:0;if(held(this.state.inventory,id)-quantity<reserve)return false;
+        const value=consumeMaterials(this.state.inventory,[{id,quantity}]);this.sim.money+=value;this.sim.stats.earned+=value;this.sim.stats.runEarned+=value;if(this.sim.recent.length)this.sim.recent.at(-1).earned+=value;return true;}
+    pipeline(id){const r=RAW_MATERIALS[id];if(!r)return held(this.state.inventory,id);const world=this.sim.planets[r.planetId];return held(this.state.inventory,id)+world.departments[r.department].stock.filter(l=>l.productId===r.productId).reduce((n,l)=>n+l.quantity,0)+world.ships.flatMap(s=>s.items).filter(i=>i.department===r.department&&i.productId===r.productId).reduce((n,i)=>n+i.quantity,0);}
+    band(level){return C.bands.find(b=>level>=b.from&&level<=b.to);}
+    upcoming(level=this.sim.planets[C.planet].departments[C.department].value){return C.bands.find(b=>b.from>level+1)??null;}
+    upgradeMaterials(world,department,level){return this.sim.materialUpgrades&&world===C.planet&&department===C.department?(this.band(level)?.materials??[]):[];}
+    describe(needs){return needs.map(i=>({...i,name:MATERIALS[i.id].name,held:held(this.state.inventory,i.id),missing:Math.max(0,i.quantity-held(this.state.inventory,i.id)),accessible:this.accessible(i.id)}));}
+    canConsume(needs){return canConsumeMaterials(this.state.inventory,needs);}
+    consume(needs){return !needs.length||consumeMaterials(this.state.inventory,needs)!==null;}
+    requirements(id,batches=1){return this.describe((RECIPES[id]?.ingredients??[]).map(i=>({...i,quantity:i.quantity*batches})));}
+    enqueue(id,batches=1){if(!this.accessible(id)||!RECIPES[id]||!Number.isSafeInteger(batches)||batches<1||batches>C.maxBatch||this.state.queue.length>=C.maxQueue)return false;
+        this.state.queue.push({id:this.state.nextJob++,recipe:id,batches,status:'waiting',startedAt:0,endsAt:0,value:0});this.start();return true;}
+    cancel(id){const index=this.state.queue.findIndex(j=>j.id===id&&j.status==='waiting');if(index<0)return false;this.state.queue.splice(index,1);return true;}
+    setTarget(id,target){if(!this.accessible(id)||!RECIPES[id]||!Number.isSafeInteger(target)||target<0||target>C.maximumInventory)return false;if(target===0)delete this.state.targets[id];else this.state.targets[id]=target;this.setPolicy(id,'store');return true;}
+    start(){if(this.state.queue.some(j=>j.status==='running'))return;for(const job of this.state.queue){if(job.status!=='waiting')continue;const r=RECIPES[job.recipe],needs=r.ingredients.map(i=>({...i,quantity:i.quantity*job.batches}));if(!canConsumeMaterials(this.state.inventory,needs))continue;
+        const estimate=needs.reduce((n,i)=>n+this.state.inventory[i.id].value*(i.quantity/this.state.inventory[i.id].quantity),0);if(estimate>C.maximumValue)continue;
+        const value=consumeMaterials(this.state.inventory,needs);job.value=value;job.status='running';job.startedAt=this.sim.elapsed;job.endsAt=this.sim.elapsed+r.seconds*job.batches;return;}}
+    tick(){this.unlock();if(!this.state.unlocked)return;
+        for(const job of [...this.state.queue])if(job.status==='running'&&job.endsAt<=this.sim.elapsed){const r=RECIPES[job.recipe];if(!addMaterial(this.state.inventory,r.id,r.output*job.batches,job.value))continue;this.state.queue.splice(this.state.queue.indexOf(job),1);this.state.crafted+=r.output*job.batches;
+        }
+        this.settleAutosell();
+        for(const [id,target] of Object.entries(this.state.targets)){const r=RECIPES[id],pending=this.state.queue.filter(j=>j.recipe===id).reduce((n,j)=>n+j.batches*r.output,0),missing=target-held(this.state.inventory,id)-pending;if(missing>0&&this.state.queue.length<C.maxQueue)this.enqueue(id,Math.min(C.maxBatch,C.repeatBatchLimit,Math.ceil(missing/r.output)));}
+        this.start();
+    }
+}

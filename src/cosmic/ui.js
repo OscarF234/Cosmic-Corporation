@@ -1,3 +1,7 @@
+import {materialIcon} from './materialArt.js';
+import {createProductionPicker} from './productionPicker.js';
+import {createCraftingUI} from './craftingUI.js';
+import {CRAFTING as CRAFTING} from './craftingConfig.js';
 import { planets, planetById, departmentById, research, galaxyThemes } from "./data.js";
 
 import { productArt, productArtLabel, isProductArtPending } from "./productArt.js";
@@ -23,7 +27,6 @@ import {purchaseAlerts, markAffordable} from "./purchaseAlerts.js";
 import {BackgroundMusic} from "./backgroundMusic.js";
 import {PACKAGING,packagingMax} from './packaging.js';
 import {BOOSTS} from './boosts.js';
-import {createResearchTree} from './researchTree.js';
 
 const el = (tag, cls = "", text = "") => {
     const e = document.createElement(tag);
@@ -97,7 +100,7 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         destroy: destroy
     };
     let lastGoal = null;
-    let holds = [], productionFrame = () => {}, refreshPanel = () => {}, refreshModal = () => {}, disposeModal = () => {}, noticeTimer, revealTimer, modalFocus, revealAnimation;
+    let holds = [], productionFrame = () => {}, refreshPanel = () => {}, refreshModal = () => {}, noticeTimer, revealTimer, modalFocus, revealAnimation, disposeModal = () => {};
     let lastLevelFeedback=-Infinity;
     const unlockAudio = () => { sounds.unlock(); music.unlock(); };
     document.addEventListener("pointerdown", unlockAudio, {
@@ -149,6 +152,8 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         buy.type = "button";
         card.append(heading, improvement);
         if(kind==='value')card.append(el('small','upgrade-hint','Click for one level · Hold to upgrade faster'));
+        const materialLine=el('div','upgrade-materials'), inspect=button('Materials & next band',()=>openCrafting('manufacturing'),'materials-inspect');let costSignature='';
+        if(kind==='value'){materialLine.append(inspect);card.append(materialLine);}
         card.append(buy);
         parent.append(card);
         if (kind === 'packaging') buy.addEventListener('click', () => {
@@ -173,10 +178,26 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
                 row('Units / ship',offer.before.capacity,offer.after.capacity,quantity);
                 row('Travel / leg',offer.before.seconds,offer.after.seconds,tripTime);
             } else {
-                feel.number(improvement,[offer.before,offer.after],values=>`${unitMoney(values[0])} → ${unitMoney(values[1])} / unit`);
+                feel.number(improvement,[simulation.workshop.primaryProduct(ui.selectedPlanet,offer.level).product.price,simulation.workshop.primaryProduct(ui.selectedPlanet,offer.nextLevel).product.price],values=>`${unitMoney(values[0])} → ${unitMoney(values[1])} / unit`);
             }
-            buy.textContent = offer.max ? 'MAXED' : `${kind==='packaging'?'UPGRADE':'LEVEL UP'} · ${formatMoney(offer.cost)}`;
+            const caption=offer.max?'MAXED':`${kind==='packaging'?'UPGRADE':'LEVEL UP'} \u00b7 ${formatMoney(offer.cost)}`;
+            const costs=kind==='value'?(offer.requirements??[]):[],signature=JSON.stringify([caption,costs.map(i=>[i.id,i.quantity])]);
+            if(signature!==costSignature){
+                costSignature=signature;buy.textContent=caption;
+                if(costs.length){const badges=el('span','buy-materials');for(const need of costs){const badge=el('span','buy-material-cost');badge.dataset.material=need.id;badge.append(materialIcon(need.id),el('span','',`\u00d7${quantity(need.quantity)}`));badges.append(badge);}buy.append(badges);}
+            }
+            buy.classList.toggle('has-materials',costs.length>0);
+            buy.setAttribute('aria-label',`${caption}${costs.length?'. Requires '+costs.map(i=>`${i.quantity} ${i.name}; ${quantity(i.held)} held`).join(', '):''}`);
             buy.title=kind==='value'?'Click for one level. Hold to purchase faster; stops when released or funds run out.':'Buy one Packaging & Shipping milestone.';
+            if(kind==='value'){
+                const relevant=ui.selectedPlanet===CRAFTING.planet&&offer.level>=CRAFTING.unlockLevel-50&&offer.level<=CRAFTING.bands.at(-1).to;
+                materialLine.hidden=!relevant;
+                if(relevant){
+                    inspect.title=offer.level<CRAFTING.unlockLevel?`Materials begin after Level ${CRAFTING.unlockLevel}`:'Inspect current and upcoming requirements';
+                    if(offer.reason)buy.title=offer.reason;
+                    else if(costs.length)buy.title=costs.map(i=>`${i.name}: ${quantity(i.held)} held / ${quantity(i.quantity)} required`).join(', ');
+                }
+            }
             buy.disabled = !offer.canBuy;
             markAffordable(buy, offer.canBuy);
         };
@@ -265,6 +286,9 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
             const productSection = el('section', 'dock-product'), upgradeSection = el('section', 'dock-upgrades');
             controls.append(productSection, upgradeSection);
             const hero = el("article", "product-hero"), productImage = el("img"), details = el("div", "product-copy"), productName = el("h3"), value = el("strong", "product-value"), description = el("p"), artTag = el("small", "art-source");
+            productImage.className='production-product-icon';productImage.tabIndex=0;productImage.setAttribute('role','button');
+            productImage.addEventListener('click',()=>openProductionPicker(id));
+            productImage.addEventListener('keydown',event=>{if(['Enter',' '].includes(event.key)){event.preventDefault();openProductionPicker(id);}});
             hero.append(productImage, details);
             details.append(productName, value, description);
             productSection.append(hero);
@@ -275,13 +299,14 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
             productionTrack.append(productionFill);production.append(productionInfo,productionTrack);details.append(production);
             productionTrack.setAttribute('role','progressbar');productionTrack.setAttribute('aria-label','Next manufactured unit');
             productionTrack.setAttribute('aria-valuemin','0');productionTrack.setAttribute('aria-valuemax','100');
+            let displayedShare=100;
             const meter=new ProductionMeter();
             productionFrame=()=>{
                 const rate=simulation.rate(id,type),units=simulation.productionUnits?.get(`${id}:${type}`)??0;
                 const sample=meter.sample(units,simulation.elapsed,simulation.fraction,rate);
                 productionFill.style.transform=`scaleX(${sample.progress})`;
                 productionTrack.setAttribute('aria-valuenow',String(Math.round(sample.progress*100)));
-                productionRate.textContent=`${formatNumber(rate*60)} / min`;
+                productionRate.textContent=`${formatNumber(rate*displayedShare/100*60)} / min${displayedShare<100?` (${quantity(displayedShare)}%)`:``}`;
                 if(sample.completed>0) {
                     feel.animate(productionTrack,'production',[{filter:'brightness(1.7)'},{filter:'brightness(1)'}],{duration:260});
                     feel.burst(productionTrack,config.accent,4);
@@ -305,7 +330,8 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
             let lastProduct = "",lastNextProduct='';
             refreshPanel = () => {
                 updateSummary();
-                const product = simulation.product(id, type), p = simulation.progress(id, type);
+                const primary=simulation.workshop.primaryProduct(id),product=primary.product,p=simulation.progress(id,type);displayedShare=primary.share;
+                productImage.title=`Change production / ${quantity(primary.share)}% ${product.name}`;productImage.setAttribute('aria-label',`Change production. ${product.name}, ${quantity(primary.share)}% allocated`);
                 if (lastProduct !== product.id) {
                     lastProduct = product.id;
                     if (!isProductArtPending(product)) productImage.src = productArt(product);
@@ -356,6 +382,9 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         panel.append(el("h2", "", "Earth"));
         const stats = el("div", "planet-summary");
         panel.append(stats);
+        const craftingActions=el('div','crafting-hq-actions');
+        craftingActions.append(button('Inventory',()=>openCrafting('inventory')),button('Exports',()=>openCrafting('exports')),button('Manufacturing',()=>openCrafting('manufacturing')));
+        panel.append(craftingActions);
         for (const config of planets) {
             const b = button(`${config.name}  ›`, (() => selectPlanet(config.id)), "headquarters-planet");
             panel.append(b);
@@ -367,9 +396,19 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         };
         refreshPanel();
     }
+    function openProductionPicker(planetId) {
+        showModal(`${planetById[planetId].name} / Production product`);body.scrollTop=0;
+        const picker=createProductionPicker(body,simulation,{planetId,onSelect:()=>{closeModal();changed();},onAllocations:()=>openCrafting('exports',planetId)});
+        refreshModal=picker.refresh;disposeModal=picker.destroy;
+    }
+    function openCrafting(tab='manufacturing',planetId=ui.selectedPlanet??CRAFTING.planet) {
+        showModal('Earth HQ / Materials & crafting');body.scrollTop=0;
+        const view=createCraftingUI(body,simulation,{tab,planetId,onChange:changed});
+        refreshModal=view.refresh;disposeModal=view.destroy;
+    }
     function showModal(title) {
-        stopHolds();
         disposeModal();disposeModal=()=>{};
+        stopHolds();
         if (modal.hidden) modalFocus = document.activeElement;
         get("modal-title").textContent = title;
         body.replaceChildren();
@@ -411,8 +450,43 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
     document.addEventListener("keydown", key);
     function openResearch() {
         showModal("Research");
-        const tree=createResearchTree(body,simulation,{onPurchase:changed,feedback:card=>feel.upgrade(card,'research')});
-        refreshModal=tree.refresh;disposeModal=tree.destroy;
+        const researchNote = el("p", "panel-note");
+        body.append(researchNote);
+        const list = el('ol', 'research-list');
+        body.append(list);
+        const cards = new Map;
+        for (const [index, tech] of research.entries()) {
+                const card = el("li", "research-node research-row"), title = el("h4");
+                card.dataset.research = tech.id;
+                const copy = el('div', 'research-copy'), actions = el('div', 'research-actions');
+                title.append(el("span", "research-symbol", symbol(tech.icon)), el('span', '', tech.name));
+                const requirement = el("small", "research-requirement"), buy = button("", (() => {
+                    if (simulation.buyResearch(tech.id)) {
+                        feel.upgrade(card,'research');
+                        changed();
+                    }
+                }), "research-buy");
+                copy.append(title, el("p", "", tech.description));
+                actions.append(requirement, buy);
+                card.append(el('span', 'research-step', String(index + 1)), copy, actions);
+                list.append(card);
+                cards.set(tech.id, {
+                    card: card,
+                    buy: buy,
+                    requirement: requirement
+                });
+        }
+        refreshModal = () => {
+            researchNote.textContent = `Buy research in order. Every earlier upgrade must be completed before the next. ${simulation.researchPoints} quest research points available; points automatically discount purchases. Research and unspent points stay permanent across galaxy prestige.`;
+            for (const tech of research) {
+                const offer = simulation.researchOffer(tech.id), v = cards.get(tech.id);
+                v.card.className = `research-node research-row ${offer.done ? "researched" : offer.available ? "available" : "locked"}`;
+                v.requirement.textContent = offer.requirement;
+                v.buy.textContent = offer.done ? "✓ RESEARCHED" : `Research / ${formatMoney(offer.cost)}`;
+                v.buy.disabled = !offer.canBuy;
+                markAffordable(v.buy, offer.canBuy);
+            }
+        };
         refreshModal();
     }
     function openCollection(type) {
@@ -691,6 +765,7 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
             sounds.play("milestone");
             notify(milestone.kind === "prestige" ? "A new galaxy. The next chapter starts now." : "CURVATURE PROPULSION online. Asterion Reach is now accessible.");
         } else if (events.some((e => e.kind === "research"))) sounds.play("upgrade");
+        if(events.some(e=>e.kind==='craftingUnlocked'))notify('Inventory & crafting unlocked! Click the product illustration to change production, or open Earth Exports to split production and reserve Apples. Cargo brings materials to inventory; Manufacturing prepares later upgrades.');
     }
     function reveal(event) {
         const notice = get("discovery");
@@ -757,7 +832,7 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         ui.attention = purchaseAlerts(simulation);
         feel.number(get('income'),[simulation.deliveredRate()],([rate])=>moneyRate(rate));
         get('income').title='Actual corporate revenue delivered to Earth, averaged over the last 60 seconds.';
-        const nextResearch = research.map(r=>simulation.researchOffer(r.id)).filter(offer=>offer.available).sort((a,b)=>a.cost-b.cost)[0];
+        const nextResearch = research.filter((r => simulation.researchOffer(r.id).available)).sort(((a, b) => a.cost - b.cost))[0];
         const researchButton = get("research-open");
         researchButton.hidden = false;
         markAffordable(researchButton, ui.attention.research);
@@ -797,8 +872,8 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
     get("research-open").addEventListener("click", openResearch);
     get("data-open").addEventListener("click", openData);
     function destroy() {
-        stopHolds();
         disposeModal();
+        stopHolds();
         clearTimeout(noticeTimer);
         clearTimeout(revealTimer);
         feel.destroy();

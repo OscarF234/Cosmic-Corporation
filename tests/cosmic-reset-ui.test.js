@@ -167,35 +167,31 @@ test('new systems reveal gradually and previewing one does not bypass research',
 });
 test('upgrade and research controls show the same affordability as actual quotes',t=>{
     const env=environment(),simulation=new CosmicSimulation();let ui;t.after(()=>{ui?.destroy();env.restore();});ui=createCosmicUI(simulation,createCosmicStore());
-    const buy=env.nodes().find(n=>n.dataset.upgrade==='value').querySelector('button');simulation.money=0;ui.update();assert.equal(buy.dataset.affordable,'false');
+    const buy=env.nodes().find(n=>n.dataset.upgrade==='value').querySelector('.buy-button');simulation.money=0;ui.update();assert.equal(buy.dataset.affordable,'false');
     simulation.money=simulation.quote('venus','fruit','value').cost;ui.update();assert.equal(buy.dataset.affordable,'true');assert.equal(buy.attributes['aria-description'],'Available to buy');
-    simulation.money=simulation.researchOffer('production').cost;ui.update();assert.equal(env.document.getElementById('research-open').dataset.affordable,'true');
-    simulation.researchPoints=2;simulation.money=simulation.researchOffer('production').cost;ui.update();
-    assert.ok(env.document.getElementById('research-open').title.includes(economyMoney(simulation.money)));
-    assert.ok(env.document.getElementById('research-open').title.includes('100% funded'));
+    simulation.money=150;ui.update();assert.equal(env.document.getElementById('research-open').dataset.affordable,'true');
     simulation.money=0;ui.update();assert.equal(env.document.getElementById('research-open').dataset.affordable,'false');
 });
 
-test('research shows connected branches and enables independent choices', t => {
+test('research is one ordered list of cards and only the next purchase is enabled', t => {
     const env = environment(), simulation = new CosmicSimulation();
     let ui;
     t.after(() => { ui?.destroy(); env.restore(); });
     simulation.money = 1e30;
     ui = createCosmicUI(simulation, createCosmicStore());
     env.click('Research');
-    const grid = env.nodes().find(node => node.className === 'research-tree-grid');
-    assert.ok(grid);assert.equal(grid.children.length,research.length);
-    const card=id=>grid.children.find(node=>node.dataset.research===id);
-    for(const id of ['production','capacity','charter'])assert.equal(card(id).querySelector('button').disabled,false);
-    assert.equal(card('materials').querySelector('button').disabled,true);
-    card('production').querySelector('button').click();
-    assert.deepEqual(simulation.researched,['production']);
-    assert.equal(card('production').querySelector('button').disabled,true);
-    assert.equal(card('materials').querySelector('button').disabled,false);
-    assert.equal(card('capacity').querySelector('button').disabled,false);
-    const paths=env.nodes().filter(node=>node.tagName==='path');
-    assert.equal(paths.length,research.reduce((n,tech)=>n+tech.requires.length,0));
-    assert.ok(paths.some(node=>node.dataset.from==='materials'&&node.dataset.to==='infrastructure'));
+    const list = env.nodes().find(node => node.className === 'research-list');
+    assert.ok(list);
+    assert.equal(list.tagName, 'ol');
+    assert.equal(list.children.length, research.length);
+    assert.deepEqual(list.children.map(row => row.dataset.research), research.map(tech => tech.id));
+    assert.equal(env.nodes().some(node => ['research-grid', 'research-board', 'research-links'].includes(node.className)), false);
+    for (const [index, row] of list.children.entries()) assert.equal(row.querySelector('button').disabled, index !== 0);
+    list.children[0].querySelector('button').click();
+    assert.deepEqual(simulation.researched, [research[0].id]);
+    assert.equal(list.children[0].querySelector('button').disabled, true);
+    assert.equal(list.children[1].querySelector('button').disabled, false);
+    assert.equal(list.children[2].querySelector('button').disabled, true);
 });
 
 test('Enable effects turns screen shake back on and exposes a working preview button', t => {
@@ -299,10 +295,16 @@ test('switching planets cancels an active level hold and binds both cards to the
     t.mock.timers.enable({apis:['setTimeout','Date']});
     const env=environment(),s=new CosmicSimulation();let ui;t.after(()=>{ui?.destroy();env.restore();});s.money=1e20;
     s.planets.aurora.owned=s.planets.aurora.departments.bakery.owned=true;s.ensureShips('aurora');
-    ui=createCosmicUI(s,createCosmicStore());const b=env.nodes().find(n=>n.dataset.upgrade==='value').querySelector('button');
+    ui=createCosmicUI(s,createCosmicStore());const b=env.nodes().find(n=>n.dataset.upgrade==='value').querySelector('.buy-button');
     b.dispatchEvent(Object.assign(new Event('pointerdown',{cancelable:true}),{button:0,pointerId:1,isPrimary:true}));
     assert.equal(s.planets.venus.departments.fruit.value,2);ui.selectPlanet('aurora');t.mock.timers.tick(2000);
     assert.equal(s.planets.venus.departments.fruit.value,2);assert.equal(s.planets.aurora.departments.bakery.value,1);
     env.nodes().find(n=>n.dataset.upgrade==='packaging').querySelector('button').click();
     assert.equal(s.planets.aurora.packaging,1);assert.equal(s.planets.venus.packaging,0);
+});
+
+test('material requirements render inside the purchase button and the inspector is a separate button',t=>{
+ const env=environment(),s=new CosmicSimulation();let ui;t.after(()=>{ui?.destroy();env.restore();});s.planets.venus.departments.fruit.value=500;s.workshop.unlock(false);ui=createCosmicUI(s,createCosmicStore());
+ const card=env.nodes().find(n=>n.dataset.upgrade==='value'),buy=card.querySelector('.buy-button'),inspect=card.querySelector('.materials-inspect'),cost=buy.querySelector('.buy-material-cost');
+ assert.equal(inspect.tagName,'button');assert.equal(inspect.textContent,'Materials & next band');assert.equal(cost.dataset.material,'product:fruit:apple');assert.equal(cost.querySelector('img').src,'./assets/products-v2/apple.png');assert.equal(cost.children.at(-1).textContent,'\u00d73');assert.equal(buy.disabled,true);
 });

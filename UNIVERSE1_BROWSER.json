@@ -1,0 +1,32 @@
+{
+  "layouts": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "overflow": false
+    }
+  ],
+  "reveals": [
+    "hidden1",
+    "hidden2",
+    "hidden3",
+    "hidden4"
+  ],
+  "completed": 4,
+  "runtimeErrors": [],
+  "screenshots": [
+    "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-universe1-G5Ehe0\\hidden-worlds-1920x1080.png",
+    "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-universe1-G5Ehe0\\hidden-worlds-1280x800.png",
+    "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-universe1-G5Ehe0\\unlock-Xenara.png",
+    "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-universe1-G5Ehe0\\unlock-Prismora.png",
+    "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-universe1-G5Ehe0\\unlock-Vitarion.png",
+    "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-universe1-G5Ehe0\\unlock-Asterelle.png",
+    "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-universe1-G5Ehe0\\universe-1-complete.png",
+    "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-universe1-G5Ehe0\\four-hidden-worlds-complete.png"
+  ]
+}

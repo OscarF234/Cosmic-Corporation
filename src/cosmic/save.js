@@ -2,6 +2,7 @@ import { CosmicSimulation } from "./simulation.js";
 
 import { planets, legacyPlanets, planetById, departmentById, previousDepartmentById, legacyDepartmentById, researchById, RULES } from "./data.js";
 import { validateIndustrySave, migrateIndustrySave } from "./industrySave.js";
+import {prepareBuild5Save} from "./build5Compatibility.js";
 import { migrateProductLevel } from "./progression.js";
 import { breakthroughIndex, maxBreakthroughs } from "./campaign.js";
 import { previousWorldDepartments, migrateHomeWorlds } from "./worldMigration.js";
@@ -26,6 +27,7 @@ const check = ok => {
 };
 
 export function validateCosmicSave(input) {
+    input=prepareBuild5Save(input);
     if (input?.state?.worldLayoutVersion === 3) return validateIndustrySave(input);
     check(input?.version === 1 && input?.game === "cosmic-corporation" && finite(input.savedAt, 1e13));
     const d = input.state;
@@ -122,6 +124,7 @@ export function restoreCosmicSave(simulation, input, now = Date.now()) {
     simulation.clockAnchor=Math.max(now,save.savedAt);
     const awaySeconds = Math.max(0, (now - save.savedAt) / 1e3);
     const seconds = Math.min(RULES.offlineSeconds, awaySeconds);
+    const craftedBefore=simulation.crafting.crafted,inventoryBefore=Object.values(simulation.crafting.inventory).reduce((n,i)=>n+i.quantity,0);
     const before = simulation.money,stats={...simulation.stats},active=simulation.boosts.active.map(b=>b.type);
     simulation.advance(seconds,{emitEvents:false});
     simulation.expireBoosts(Math.max(0,awaySeconds-seconds));
@@ -130,6 +133,7 @@ export function restoreCosmicSave(simulation, input, now = Date.now()) {
         seconds: seconds,
         awaySeconds: awaySeconds,
         earned: simulation.money - before,
+        crafted:simulation.crafting.crafted-craftedBefore,inventoryChange:Object.values(simulation.crafting.inventory).reduce((n,i)=>n+i.quantity,0)-inventoryBefore,
         produced:simulation.stats.produced-stats.produced,delivered:simulation.stats.delivered-stats.delivered,
         expiredBoosts:active.filter(type=>!simulation.boosts.active.some(b=>b.type===type)),
         clockAdjusted:save.savedAt-now>ECONOMY.offline.futureToleranceSeconds*1000,

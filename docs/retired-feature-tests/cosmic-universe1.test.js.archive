@@ -1,0 +1,90 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {CosmicSimulation,freshPlanet} from '../src/cosmic/simulation.js';
+import {planets,archivedPlanets,planetById,departmentById} from '../src/cosmic/data.js';
+import {UNIVERSE1 as U} from '../src/cosmic/universe1Config.js';
+import {ECONOMY} from '../src/cosmic/economyConfig.js';
+import {evaluateUniverse1} from '../src/cosmic/universe1.js';
+import {captureCosmicSave,validateCosmicSave,restoreCosmicSave} from '../src/cosmic/save.js';
+import {revealedMapPlanets} from '../src/cosmic/mapProgression.js';
+import {productArt,isProductArtPending} from '../src/cosmic/universeProductArt.js';
+import {ownWorld} from './helpers/cosmic-fixtures.js';
+const level=(s,id,n)=>{const world=planetById[id];s.planets[id].departments[world.department].value=n;for(const p of departmentById[world.department].catalog)if(p.unlockLevel<=n)s.remember(world.department,p.id);};
+const ready=()=>{const s=new CosmicSimulation();U.normalWorlds.forEach(id=>ownWorld(s,id));level(s,'venus',500);s.factory.ensureUnlocked();s.manufacturing.fulfilled=100;s.manufacturing.crafted=1000;s.manufacturing.completedRecipes=U.hidden.flatMap(p=>p.recipe?[p.recipe]:[]);s.evaluateQuests();return s;};
+
+test('Universe 1 has exactly six preserved normal worlds and four fifty-product hidden worlds',()=>{
+    assert.equal(planets.length,10);assert.equal(new Set(planets.map(p=>p.id)).size,10);
+    assert.deepEqual(planets.filter(p=>!p.hidden).map(p=>p.id),U.normalWorlds);
+    for(const world of planets){const catalog=departmentById[world.department].catalog;assert.equal(catalog.length,50);assert.equal(new Set(catalog.map(p=>p.id)).size,50);assert.equal(new Set(catalog.map(p=>p.name)).size,50);assert.equal(catalog.at(-1).unlockLevel,4800);}
+    for(const world of planets.filter(p=>!p.hidden)){const previous=archivedPlanets.find(p=>p.id===world.id);for(const key of ['name','cost','factor','routeDistance','milestoneOffset'])assert.equal(world[key],previous[key]);assert.equal(world.economyOrder,previous.order);}
+    for(const id of ['living','celestial'])for(const p of departmentById[id].catalog){assert.equal(isProductArtPending(p),false);assert.match(productArt(p),/^data:image\/svg\+xml/);}
+});
+
+test('all six normal planets establish through money without spending tokens or requiring research',()=>{
+    const s=new CosmicSimulation();s.money=1e200;s.manufacturing.tokens=43;
+    for(const world of planets.filter(p=>!p.hidden).slice(1)){
+        for(const need of s.planetOffer(world.id).needs){if(need.kind==='planet')ownWorld(s,need.planet);if(need.level)level(s,need.planet,need.level);}
+        const before=s.money,offer=s.planetOffer(world.id);assert.equal(offer.canBuy,true,world.name);assert.equal(s.buyPlanet(world.id),true);assert.equal(s.money,before-offer.cost);assert.equal(s.manufacturing.tokens,43);assert.equal(s.buyPlanet(world.id),false);
+    }
+    assert.equal(Object.values(s.planets).filter(p=>p.owned).length,6);
+});
+
+test('hidden charters deduct exact configurable token costs once in fixed order and never overspend',()=>{
+    const s=ready();s.money=123;
+    for(const [index,world] of U.hidden.entries()){
+        if(index){const previous=U.hidden[index-1];level(s,previous.id,world.previousLevel);}
+        s.manufacturing.tokens=world.tokens-1;assert.equal(s.buyPlanet(world.id),false);assert.equal(s.manufacturing.tokens,world.tokens-1);
+        s.manufacturing.tokens=world.tokens;
+        if(index<U.hidden.length-1)assert.equal(s.buyPlanet(U.hidden[index+1].id),false);
+        assert.equal(s.buyPlanet(world.id),true);assert.equal(s.manufacturing.tokens,0);assert.equal(s.money,123);assert.equal(s.buyPlanet(world.id),false);assert.equal(s.manufacturing.tokens,0);
+        assert.ok(s.universe1.charters.includes(world.id));assert.equal(s.planets[world.id].departments[world.department].owned,true);
+    }
+    const copy=new CosmicSimulation();restoreCosmicSave(copy,captureCosmicSave(s,10000),10000);assert.deepEqual(copy.universe1,s.universe1);assert.equal(copy.manufacturing.tokens,0);
+});
+
+test('manufacturing, order experience, normal worlds and prior hidden levels enforce the configured gates',()=>{
+    const s=new CosmicSimulation();s.manufacturing.tokens=1e6;assert.equal(s.buyPlanet('alien'),false);
+    level(s,'venus',500);s.factory.ensureUnlocked();assert.match(s.planetOffer('alien').requirement,/normal worlds/);ownWorld(s,'aurora');assert.match(s.planetOffer('alien').requirement,/Earth orders/);
+    s.manufacturing.fulfilled=5;s.manufacturing.crafted=10;assert.equal(s.buyPlanet('alien'),true);
+    s.manufacturing.fulfilled=15;s.manufacturing.crafted=50;ownWorld(s,'mars');assert.match(s.planetOffer('mineral').requirement,/Manufacture Alien Welcome Box/);s.manufacturing.completedRecipes.push('crafted:alien-welcome-box');assert.match(s.planetOffer('mineral').requirement,/Product Level/);level(s,'alien',300);assert.equal(s.buyPlanet('mineral'),true);
+});
+
+test('hidden completion requires current-run fifty discoveries and the actual level cap; achievements are permanent and emitted once',()=>{
+    const s=ready();s.money=1e280;
+    for(const world of U.hidden){ownWorld(s,world.id);level(s,world.id,4800);evaluateUniverse1(s);assert.equal(s.universe1Progress().completed,0);}
+    for(const world of U.hidden){level(s,world.id,ECONOMY.maxProductLevel-1);assert.equal(s.buyUpgrade(world.id,world.department,'level'),true);assert.equal(s.buyUpgrade(world.id,world.department,'level'),false);}
+    assert.equal(s.universe1Progress().completed,4);assert.equal(s.universe1Progress().complete,true);const events=s.drainEvents();assert.equal(events.filter(e=>e.kind==='hiddenComplete').length,4);assert.equal(events.filter(e=>e.kind==='universeComplete').length,1);
+    evaluateUniverse1(s);assert.deepEqual(s.drainEvents(),[]);
+    const copy=new CosmicSimulation();restoreCosmicSave(copy,captureCosmicSave(s,10000),10000);assert.equal(copy.universe1Progress().complete,true);assert.deepEqual(copy.drainEvents(),[]);
+    copy.researched=['production','capacity','charter','materials','drives','catalog','infrastructure','curvature','commerce'];copy.stats.earned=copy.stats.runEarned=1e120;assert.equal(copy.prestige(),true);assert.equal(copy.universe1Progress().complete,true);assert.equal(copy.planets.alien.owned,false);assert.equal(copy.planetOffer('alien').tokenCost,0);
+});
+
+test('all ten worlds produce, deliver, discover and buy both existing upgrades normally',()=>{
+    const s=ready();s.money=1e250;
+    for(const world of U.hidden)ownWorld(s,world.id);
+    for(const world of planets){const original=s.product(world.id,world.department).price;assert.equal(s.buyUpgrade(world.id,world.department,'level',10),true);assert.ok(s.product(world.id,world.department).price>original);assert.equal(s.buyPackaging(world.id),true);assert.equal(s.planets[world.id].packaging,1);}
+    s.advance(250,{emitEvents:false});for(const world of planets)assert.ok(s.planets[world.id].ships.length>0);assert.ok(s.stats.delivered>0);validateCosmicSave(captureCosmicSave(s));
+});
+
+test('old 30-world saves retain retired industries in a frozen snapshot and remove dangling active references',()=>{
+    const source=new CosmicSimulation(),save=captureCosmicSave(source,10000),s=save.state;s.worldLayoutVersion=3;delete s.universe1;delete s.retired;
+    s.planets=Object.fromEntries(archivedPlanets.map(p=>[p.id,p.id==='venus'?source.planets.venus:freshPlanet(p)]));
+    const retired=s.planets.cinder;retired.owned=retired.departments.clothing.owned=true;retired.departments.clothing.value=250;retired.departments.clothing.stock=[{productId:departmentById.clothing.catalog[0].id,quantity:7,value:40}];
+    retired.ships=[{id:s.nextCargoId++,planetId:'cinder',state:'loading',departedAt:0,arrivesAt:0,readyAt:4,items:[],quantity:0,value:0}];s.stats.produced=7;
+    s.discoveries.push(`clothing:${departmentById.clothing.catalog[0].id}`);s.runDiscoveries.push(s.discoveries.at(-1));const original=structuredClone(save);
+    const migrated=validateCosmicSave(save);assert.deepEqual(save,original);assert.equal(migrated.state.worldLayoutVersion,4);assert.equal(Object.keys(migrated.state.planets).length,10);assert.equal(migrated.state.planets.cinder,undefined);assert.deepEqual(migrated.state.retired.state,original.state);
+    const copy=new CosmicSimulation();restoreCosmicSave(copy,migrated,10000);copy.advance(60);assert.equal(copy.retired.state.planets.cinder.departments.clothing.stock[0].quantity,7);assert.ok(copy.discoveries.includes(s.discoveries.at(-1)));validateCosmicSave(captureCosmicSave(copy));
+});
+
+test('hidden worlds reveal one mysterious frontier after manufacturing, not all four at the start',()=>{
+    const s=new CosmicSimulation();assert.equal(revealedMapPlanets(s).some(p=>p.hidden),false);level(s,'venus',500);s.factory.ensureUnlocked();assert.deepEqual(revealedMapPlanets(s).filter(p=>p.hidden).map(p=>p.id),['alien']);ownWorld(s,'alien');assert.deepEqual(revealedMapPlanets(s).filter(p=>p.hidden).map(p=>p.id),['alien','mineral']);
+});
+
+test('manufacturing completion receipts persist, reject invalid recipes, and survive prestige resets',()=>{
+    const s=ready();s.manufacturing.completedRecipes=[];const id='crafted:orchard-salad';
+    s.manufacturing.inventory['product:fruit:apple']={quantity:2,value:2};s.manufacturing.inventory['product:fruit:banana']={quantity:1,value:1};
+    assert.equal(s.factory.enqueue(id,1),true);s.advance(20);assert.deepEqual(s.manufacturing.completedRecipes,[id]);
+    const saved=captureCosmicSave(s,10000),copy=new CosmicSimulation();restoreCosmicSave(copy,saved,10000);assert.deepEqual(copy.manufacturing.completedRecipes,[id]);
+    copy.factory.resetForPrestige();assert.deepEqual(copy.manufacturing.completedRecipes,[id]);
+    const bad=structuredClone(saved);bad.state.manufacturing.completedRecipes.push('crafted:missing');assert.throws(()=>validateCosmicSave(bad));
+});

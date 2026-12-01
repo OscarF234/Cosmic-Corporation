@@ -1,0 +1,242 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {CosmicSimulation} from '../src/cosmic/simulation.js';
+import {planets,departmentById,research} from '../src/cosmic/data.js';
+import {RECIPES,RECIPE_BY_ID,RAW_PRODUCTS,rawId} from '../src/cosmic/manufacturingRecipes.js';
+import {MANUFACTURING as M} from '../src/cosmic/manufacturingConfig.js';
+import {addInventory,amount} from '../src/cosmic/manufacturingInventory.js';
+import {captureCosmicSave,validateCosmicSave,restoreCosmicSave} from '../src/cosmic/save.js';
+import {ownWorld} from './helpers/cosmic-fixtures.js';
+
+const apple=rawId('fruit','apple'),banana=rawId('fruit','banana'),salad='crafted:orchard-salad';
+const near=(a,b)=>assert.ok(Math.abs(a-b)<=Math.max(1e-7,Math.abs(b)*1e-9),`${a} != ${b}`);
+function level(s,world,n){const p=planets.find(p=>p.id===world);s.planets[world].departments[p.department].value=n;
+    for(const r of departmentById[p.department].catalog)if(r.unlockLevel<=n)s.remember(p.department,r.id);}
+function ready(){const s=new CosmicSimulation();level(s,'venus',500);s.factory.ensureUnlocked();s.drainEvents();return s;}
+const stock=(s,id,q,value=q)=>assert.equal(addInventory(s.manufacturing.inventory,id,q,value),true);
+const seed=()=>{const s=ready();stock(s,apple,60,120);stock(s,banana,30,90);return s;};
+const save=s=>validateCosmicSave(captureCosmicSave(s,100000));
+
+test('manufacturing unlocks once at level 500 and leaves planetary defaults intact',()=>{
+    const s=new CosmicSimulation();assert.equal(s.factory.setAllocations('venus',{[apple]:100}),false);
+    level(s,'venus',499);s.advance(1);assert.equal(s.manufacturing.unlocked,false);
+    s.money=1e20;assert.equal(s.buyUpgrade('venus','fruit','value'),true);assert.equal(s.manufacturing.unlocked,true);
+    assert.equal(s.manufacturing.orders.length,1);assert.equal(s.manufacturing.orders[0].recipe,salad);
+    assert.equal(s.drainEvents().filter(e=>e.kind==='manufacturingUnlocked').length,1);
+    s.advance(100);assert.equal(s.drainEvents().filter(e=>e.kind==='manufacturingUnlocked').length,0);
+    assert.deepEqual(s.manufacturing.inventory,{});assert.deepEqual(s.manufacturing.allocations,{});assert.deepEqual(s.manufacturing.policies,{});
+});
+test('all recipes retain valid catalog IDs and reachable Universe 1 recipes can be crafted',()=>{
+    assert.ok(RECIPES.length>=50);assert.equal(new Set(RECIPES.map(r=>r.id)).size,RECIPES.length);
+    const s=ready();s.researched=research.filter(r=>!r.galaxy).map(r=>r.id);
+    for(const p of planets){ownWorld(s,p.id);level(s,p.id,10000);}
+    const visited=new Set(),visit=id=>{
+        if(visited.has(id))return;
+        const r=RECIPE_BY_ID[id];assert.ok(r);assert.ok(r.ingredients.length>=2&&r.ingredients.length<=5);assert.ok(r.seconds>0);
+        for(const i of r.ingredients){assert.ok(Number.isInteger(i.quantity)&&i.quantity>0);if(RECIPE_BY_ID[i.id])visit(i.id);else assert.ok(RAW_PRODUCTS[i.id]);}
+        if(!s.factory.accessible(id)){visited.add(id);return;}
+        for(const i of r.ingredients)stock(s,i.id,i.quantity,10*i.quantity);
+        assert.equal(s.factory.enqueue(id),true);assert.equal(s.manufacturing.queue.find(j=>j.recipe===id).status,'running');
+        s.advance(r.seconds);assert.ok(amount(s.manufacturing.inventory,id)>=1,id);visited.add(id);
+    };
+    RECIPES.forEach(r=>visit(r.id));assert.equal(visited.size,RECIPES.length);save(s);
+});
+test('allocations reject invalid totals, locked resources, foreign planets and invalid numbers atomically',()=>{
+    const s=ready();assert.equal(s.factory.setAllocations('venus',{[apple]:25,[banana]:15}),true);
+    const prior=structuredClone(s.manufacturing.allocations);
+    for(const bad of [{[apple]:101},{[apple]:80,[banana]:30},{[apple]:-1},{[apple]:NaN},{[apple]:Infinity},{[rawId('fruit','genesis-fruit')]:10},{[rawId('bakery','white-bread')]:10}]){
+        assert.equal(s.factory.setAllocations('venus',bad),false);assert.deepEqual(s.manufacturing.allocations,prior);
+    }
+    const allocation=s.factory.allocation('venus');
+    const latest=rawId('fruit',s.product('venus','fruit').id);assert.deepEqual(allocation,{[latest]:100});
+    s.advance(100);near(s.stats.produced,s.rate('venus','fruit')*100);
+});
+test('delivered units enter either inventory or funds, never both; storage begins only at Earth',()=>{
+    const s=ready();s.factory.setAllocations('venus',{[apple]:100});s.factory.setPolicy(apple,'store');
+    const money=s.money;s.advance(4);assert.equal(amount(s.manufacturing.inventory,apple),0);assert.equal(s.money,money);
+    const ship=s.planets.venus.ships[0],quantity=ship.quantity,value=ship.value;
+    s.advance(s.transport('venus').seconds);near(amount(s.manufacturing.inventory,apple),quantity);near(s.money,money);near(s.stats.delivered,quantity);
+    const before=s.stats.earned;assert.equal(s.factory.sell(apple,quantity),true);near(s.money,money+value);near(s.stats.earned,before+value);
+    assert.equal(s.factory.sell(apple,quantity),false);near(s.money,money+value);assert.equal(s.manufacturing.inventory[apple],undefined);
+});
+test('excess autosell retains its target and manual sales protect reserved goods',()=>{
+    const s=ready();s.factory.setAllocations('venus',{[apple]:100});s.factory.setPolicy(apple,'excess',10);s.advance(200);
+    near(amount(s.manufacturing.inventory,apple),10);assert.ok(s.money>25);assert.equal(s.factory.sell(apple,1),false);
+    s.factory.setPolicy(apple,'store');assert.equal(s.factory.sell(apple,1),true);near(amount(s.manufacturing.inventory,apple),9);
+    const before=s.money;s.factory.setPolicy(apple,'sell');s.advance(100);assert.ok(s.money>before);near(amount(s.manufacturing.inventory,apple),9);
+});
+test('a storage policy change in flight uses the arrival setting without duplicating a boosted sale',()=>{
+    const s=ready();s.factory.setAllocations('venus',{[apple]:100});s.advance(4);const ship=s.planets.venus.ships[0],q=ship.quantity,value=ship.value;
+    s.factory.setPolicy(apple,'store');s.advance(s.transport('venus').seconds);near(s.money,25);near(s.manufacturing.inventory[apple].value,value);near(amount(s.manufacturing.inventory,apple),q);
+});
+test('recipe queue waits for actual inventory, consumes ingredients at start and credits goods once',()=>{
+    const s=ready();assert.equal(s.factory.enqueue(salad,3),true);assert.equal(s.manufacturing.queue[0].status,'waiting');
+    stock(s,apple,6,12);s.advance(20);assert.equal(amount(s.manufacturing.inventory,apple),6);assert.equal(s.manufacturing.queue[0].status,'waiting');
+    stock(s,banana,3,9);s.advance(1);assert.equal(s.manufacturing.queue[0].status,'running');assert.equal(amount(s.manufacturing.inventory,apple),0);assert.equal(amount(s.manufacturing.inventory,banana),0);
+    s.advance(59);assert.equal(amount(s.manufacturing.inventory,salad),0);s.advance(1);near(amount(s.manufacturing.inventory,salad),3);near(s.manufacturing.inventory[salad].value,21*M.craftedValueGain);
+    s.advance(100);near(amount(s.manufacturing.inventory,salad),3);assert.equal(s.manufacturing.crafted,3);
+});
+test('multiple jobs serialize, missing jobs do not block ready recipes, and pending cancellation refunds nothing',()=>{
+    const s=seed();const compote='crafted:berry-compote';s.factory.enqueue(compote);s.factory.enqueue(salad,2);s.factory.enqueue(salad,3);
+    assert.deepEqual(s.manufacturing.queue.map(j=>j.status),['waiting','running','waiting']);
+    const missing=s.manufacturing.queue[0].id;assert.equal(s.factory.cancel(missing),true);assert.equal(s.factory.cancel(s.manufacturing.queue[0].id),false);
+    s.advance(40);assert.equal(s.manufacturing.queue[0].status,'running');s.advance(60);near(amount(s.manufacturing.inventory,salad),5);assert.equal(s.manufacturing.queue.length,0);
+});
+test('queue boundaries reject noninteger, negative, excessive, unknown and prototype IDs',()=>{
+    const s=ready();for(const q of [0,-1,.5,NaN,Infinity,101])assert.equal(s.factory.enqueue(salad,q),false);
+    for(const id of ['missing','constructor','__proto__']){assert.equal(s.factory.enqueue(id),false);assert.equal(s.factory.accessible(id),false);assert.equal(s.factory.setPolicy(id,'store'),false);}
+    for(let n=0;n<M.maxQueue;n++)assert.equal(s.factory.enqueue(salad),true);
+    assert.equal(s.factory.enqueue(salad),false);assert.equal(s.manufacturing.queue.length,M.maxQueue);
+});
+test('market orders require accessible recipes, quote fixed rewards, consume goods and pay cash/tokens exactly once',()=>{
+    const s=ready(),order=structuredClone(s.manufacturing.orders[0]);assert.equal(s.factory.generateOrder(RECIPE_BY_ID['crafted:quantum-node']),false);
+    assert.equal(s.factory.fulfill(order.id),false);stock(s,salad,order.quantity,30);const before=s.money;
+    assert.equal(s.factory.fulfill(order.id),true);near(s.money,before+order.cash);assert.equal(s.manufacturing.tokens,order.tokens+3);
+    assert.equal(amount(s.manufacturing.inventory,salad),0);assert.equal(s.factory.fulfill(order.id),false);near(s.money,before+order.cash);
+    s.advance(M.market.interval);assert.equal(s.manufacturing.orders.length,M.market.slots);assert.ok(s.manufacturing.orders.every(o=>s.factory.accessible(o.recipe)));
+    const ids=s.manufacturing.orders.map(o=>o.id);s.advance(M.market.interval*2);assert.deepEqual(s.manufacturing.orders.map(o=>o.id),ids);
+});
+test('tokens unlock automation once, repeats yield to batches, and two workshops have independent jobs',()=>{
+    const s=seed();assert.equal(s.factory.buyAutomation('repeat'),false);s.manufacturing.tokens=100;
+    assert.equal(s.factory.buyAutomation('repeat'),true);assert.equal(s.factory.buyAutomation('repeat'),false);assert.equal(s.manufacturing.tokens,94);
+    assert.equal(s.factory.buyAutomation('workshop'),true);assert.equal(s.factory.setRepeat(salad,true),true);
+    s.factory.enqueue(salad,2);s.factory.enqueue(salad,3);assert.equal(s.manufacturing.queue.filter(j=>j.status==='running').length,2);
+    s.advance(61);assert.ok(amount(s.manufacturing.inventory,salad)>=5);assert.equal(s.factory.slots,2);save(s);
+});
+test('supply manager maintains raw targets and returns spare capacity to the newest product',()=>{
+    const s=ready();s.manufacturing.tokens=100;s.factory.buyAutomation('planner');assert.equal(s.factory.planSupply(salad,3,true),true);
+    near(Object.values(s.factory.allocation('venus')).reduce((a,b)=>a+b,0),100);assert.ok(s.manufacturing.supply[apple]);
+    stock(s,apple,6);stock(s,banana,3);const current=rawId('fruit',s.product('venus','fruit').id);near(s.factory.allocation('venus')[current],100);
+    assert.equal(s.factory.enqueue(salad,3),true);assert.ok(s.factory.allocation('venus')[apple]>0);
+    s.advance(1000);save(s);
+});
+test('automatic order fulfillment respects crafted reserves; manual fulfillment is explicit',()=>{
+    const s=ready();s.manufacturing.tokens=100;s.factory.buyAutomation('orders');const order=s.manufacturing.orders[0];
+    stock(s,salad,order.quantity);s.factory.setPolicy(salad,'excess',order.quantity);s.advance(1);assert.equal(s.manufacturing.fulfilled,0);
+    assert.equal(s.factory.fulfill(order.id),true);assert.equal(s.manufacturing.fulfilled,1);
+});
+test('stockpile diversion is an opportunity cost; reset restores the same baseline simulation',()=>{
+    const a=ready(),b=ready();a.factory.setAllocations('venus',{[apple]:50});a.factory.setPolicy(apple,'store');
+    assert.ok(a.projected('venus')<b.projected('venus'));a.advance(500);b.advance(500);assert.ok(a.money<b.money);
+    a.factory.resetAllocations('venus');a.factory.setPolicy(apple,'sell');near(a.projected('venus'),b.projected('venus'));
+    const outputs=a.productionPlan()[0].outputs;assert.equal(outputs.length,1);assert.equal(outputs[0].product.id,b.product('venus','fruit').id);
+});
+test('offline replay matches live deliveries, allocations, crafting, repeats, orders and expiring boosts exactly',()=>{
+    const live=ready();live.manufacturing.tokens=100;for(const id of ['planner','repeat','orders','workshop'])live.factory.buyAutomation(id);
+    live.factory.planSupply(salad,8,true);live.factory.setRepeat(salad,true);live.factory.enqueue(salad,3);
+    assert.equal(live.grantBoosts('test',{rush:1,overdrive:1,freight:1}),true);
+    assert.equal(live.activateBoost('market'),true);assert.equal(live.activateBoost('rush'),true);
+    assert.equal(live.activateBoost('overdrive','venus'),true);assert.equal(live.activateBoost('freight','venus'),true);
+    const initial=save(live),offline=new CosmicSimulation();const report=restoreCosmicSave(offline,initial,100000+3600*1000);
+    for(let n=0;n<3600;n++)live.advance(1,{emitEvents:false});near(report.earned,offline.money-initial.state.money);assert.deepEqual(offline.capture(),live.capture());
+    assert.ok(report.manufacturing.crafted>0);assert.ok(report.manufacturing.orders>0);save(offline);
+    const checkpoint=captureCosmicSave(offline,3700000),again=new CosmicSimulation();const second=restoreCosmicSave(again,checkpoint,3700000);assert.equal(second.earned,0);assert.deepEqual(again.capture(),offline.capture());
+});
+test('old saves migrate additively, all manufacturing states round-trip, and corrupt fields are rejected',()=>{
+    const s=seed();s.factory.enqueue(salad,2);s.factory.setAllocations('venus',{[apple]:40,[banana]:20});s.factory.setPolicy(apple,'excess',20);
+    const initial=save(s),copy=new CosmicSimulation();copy.restore(initial.state);assert.deepEqual(copy.capture(),s.capture());
+    const old=structuredClone(initial);delete old.state.manufacturing;const restored=new CosmicSimulation();restored.restore(validateCosmicSave(old).state);assert.equal(restored.manufacturing.unlocked,true);assert.deepEqual(restored.manufacturing.inventory,{});
+    const corrupt=[m=>m.inventory[apple].quantity=-1,m=>m.inventory[apple].value=Infinity,m=>m.tokens=-1,m=>m.allocations.venus[apple]=101,
+        m=>m.queue.push({...m.queue[0]}),m=>m.queue[0].endsAt++,m=>m.orders[0].recipe='crafted:not-real',m=>m.repeats.push(salad),m=>m.supply[apple]=2,
+        m=>m.automation.push('fake'),m=>m.policies[apple].mode='both',m=>m.nextOrder=0];
+    for(const mutate of corrupt){const bad=structuredClone(initial);mutate(bad.state.manufacturing);assert.throws(()=>validateCosmicSave(bad),/invalid corporation/);}
+});
+test('prestige keeps tokens/managers/achievements and lifetime product knowledge, resets physical manufacturing',()=>{
+    const s=seed();s.manufacturing.tokens=100;s.factory.buyAutomation('repeat');s.factory.enqueue(salad,3);s.advance(60);s.factory.fulfill(s.manufacturing.orders[0].id);
+    for(const p of planets.slice(0,9))ownWorld(s,p.id);s.researched=research.filter(r=>!r.galaxy).map(r=>r.id);s.stats.earned=s.stats.runEarned=1e40;
+    const tokens=s.manufacturing.tokens,knowledge=[...s.discoveries],crafted=s.manufacturing.crafted;assert.equal(s.prestige(),true);
+    assert.equal(s.manufacturing.tokens,tokens);assert.ok(s.manufacturing.automation.includes('repeat'));assert.equal(s.manufacturing.crafted,crafted);
+    assert.equal(s.manufacturing.unlocked,false);assert.deepEqual(s.manufacturing.inventory,{});assert.deepEqual(s.manufacturing.queue,[]);assert.ok(knowledge.every(k=>s.discoveries.includes(k)));
+    level(s,'venus',500);s.factory.ensureUnlocked();assert.equal(s.factory.known(apple),true);save(s);
+});
+test('fair cargo loading prevents small ingredient runs starving behind a huge newest-product backlog',()=>{
+    const s=ready(),current=s.product('venus','fruit');s.planets.venus.departments.fruit.stock=[{productId:current.id,quantity:1e6,value:1e6*current.price,unboostedValue:1e6*current.unboostedPrice}];
+    s.stats.produced=1e6;s.factory.selectProduction('venus',apple);s.factory.setPolicy(apple,'store');s.factory.setPolicy(banana,'store');
+    s.advance(50);assert.ok(amount(s.manufacturing.inventory,apple)>0);s.factory.selectProduction('venus',banana);s.advance(50);assert.ok(amount(s.manufacturing.inventory,banana)>0);
+    const waiting=Object.values(s.planets).flatMap(p=>Object.values(p.departments).flatMap(d=>d.stock)).reduce((n,l)=>n+l.quantity,0);
+    const transit=s.cargo.reduce((n,c)=>n+c.quantity,0);near(s.stats.produced,waiting+transit+s.stats.delivered);save(s);
+});
+test('ignoring manufacturing preserves normal production, delivered income and cargo timing',()=>{
+    const a=ready(),b=ready();b.manufacturing.unlocked=false;b.factory.ensureUnlocked=()=>false;
+    a.advance(5000);b.advance(5000);near(a.money,b.money);assert.deepEqual(a.stats,b.stats);assert.deepEqual(a.planets,b.planets);
+});
+test('lifetime ingredients after prestige cannot bypass current product sale values or create discoveries',()=>{
+    const s=ready(),future=RAW_PRODUCTS[rawId('fruit',departmentById.fruit.catalog.at(-1).id)];s.remember('fruit',future.productId);
+    const before=[...s.discoveries];assert.equal(s.factory.known(future.id),true);assert.ok(s.factory.product(future.id).price<=s.product('venus','fruit').price);
+    s.factory.setAllocations('venus',{[future.id]:50});s.factory.setPolicy(future.id,'store');s.advance(100);assert.ok(amount(s.manufacturing.inventory,future.id)>0);assert.deepEqual(s.discoveries,before);save(s);
+});
+test('managers can be paused independently without cancelling running jobs or losing their permanent purchase',()=>{
+    const s=seed();s.manufacturing.tokens=100;for(const id of ['repeat','orders','planner'])s.factory.buyAutomation(id);
+    s.factory.setRepeat(salad,true);s.factory.pauseManager('repeat',true);s.advance(100);assert.equal(s.manufacturing.crafted,0);
+    s.factory.pauseManager('repeat',false);s.advance(22);assert.ok(s.manufacturing.crafted>0);
+    s.factory.pauseManager('orders',true);stock(s,salad,3);s.advance(1);assert.equal(s.manufacturing.fulfilled,0);
+    s.factory.pauseManager('orders',false);s.advance(1);assert.equal(s.manufacturing.fulfilled,1);save(s);
+});
+test('a chained supply plan reserves intermediate goods even when they were previously set to autosell',()=>{
+    const s=ready(),party='crafted:orchard-party';s.factory.setPolicy(salad,'sell');
+    assert.equal(s.factory.planSupply(party,3),true);assert.equal(s.manufacturing.policies[salad].mode,'excess');assert.ok(s.manufacturing.policies[salad].target>=6);
+    near(Object.values(s.factory.allocation('venus')).reduce((a,b)=>a+b,0),100);
+    assert.equal(Object.keys(s.factory.allocation('venus')).length,1);assert.equal(Object.values(s.factory.allocation('venus'))[0],100);
+});
+test('market offers distinct cash, token and combined rewards without changing an existing quote',()=>{
+    const s=ready();s.manufacturing.orders=[];
+    for(let n=0;n<9;n++){
+        s.factory.generateOrder(RECIPE_BY_ID[salad]);const order=s.manufacturing.orders.at(-1),type=M.market.rewardTypes[order.rewardType];
+        assert.ok(type);if(!type.cash)assert.equal(order.cash,0);if(!type.tokens)assert.equal(order.tokens,0);
+        const before=structuredClone(order);level(s,'venus',600+n);assert.deepEqual(order,before);s.factory.dismiss(order.id);
+    }
+    s.manufacturing.orders=[];s.manufacturing.nextOrder=2;const types=new Set();
+    for(let n=0;n<9;n++){s.factory.generateOrder(RECIPE_BY_ID[salad]);types.add(s.manufacturing.orders[0].rewardType);s.factory.dismiss(s.manufacturing.orders[0].id);}
+    assert.equal(types.size,3);save(s);
+});
+test('extreme inventory precision cannot create free crafts or consume only some ingredients',()=>{
+    const s=ready();stock(s,apple,1e30);stock(s,banana,10);
+    assert.equal(s.factory.enqueue(salad,1),true);assert.equal(s.manufacturing.queue[0].status,'waiting');
+    s.advance(100);assert.equal(amount(s.manufacturing.inventory,salad),0);assert.equal(amount(s.manufacturing.inventory,banana),10);
+    assert.equal(s.factory.sell(apple,1),false);assert.equal(s.factory.sell(apple,1e30),true);assert.equal(amount(s.manufacturing.inventory,apple),0);
+});
+test('fractional legacy ship timestamps still load and arrive on the next integral simulation tick',()=>{
+    const s=new CosmicSimulation(),ship=s.planets.venus.ships[0];ship.readyAt=4.5;
+    s.advance(4);assert.equal(ship.state,'loading');s.advance(1);assert.equal(ship.state,'outbound');
+    ship.arrivesAt+=.5;save(s);const arrival=ship.arrivesAt,money=s.money;
+    s.advance(Math.floor(arrival)-s.elapsed);assert.equal(s.money,money);s.advance(1);assert.ok(s.money>money);assert.equal(ship.state,'returning');
+});
+test('older saves restore active boosts before quoting their first manufacturing contract',()=>{
+    const s=ready();s.activateBoost('market');const data=s.capture();delete data.manufacturing;
+    const migrated=new CosmicSimulation();migrated.restore(data);
+    const control=new CosmicSimulation();control.restore(s.capture());control.manufacturing.orders=[];control.factory.generateOrder(RECIPE_BY_ID[salad],true);
+    near(migrated.manufacturing.orders[0].cash,control.manufacturing.orders[0].cash);assert.deepEqual(migrated.boosts.active,s.boosts.active);save(migrated);
+});
+test('setting an excess target immediately sells existing excess and preserves the reserved stock',()=>{
+    const s=ready();stock(s,apple,100,500);const before=s.money;
+    assert.equal(s.factory.setPolicy(apple,'excess',20),true);near(amount(s.manufacturing.inventory,apple),20);near(s.money,before+400);
+    assert.equal(s.factory.setPolicy(apple,'excess',20),true);near(s.money,before+400);near(s.manufacturing.inventory[apple].value,100);save(s);
+});
+test('production selection before manufacturing unlock persists and produces exactly one discovered product',()=>{
+    const s=new CosmicSimulation();level(s,'venus',25);assert.equal(s.factory.selectProduction('venus',apple),true);
+    assert.deepEqual(s.factory.allocation('venus'),{[apple]:100});s.advance(30);
+    assert.ok(s.planets.venus.departments.fruit.stock.every(l=>l.productId==='apple'));
+    assert.ok(s.planets.venus.ships.every(ship=>ship.items.every(i=>i.productId==='apple')));
+    const restored=new CosmicSimulation();restored.restore(save(s).state);assert.equal(restored.factory.producing('venus'),apple);
+    assert.equal(s.factory.selectProduction('venus',rawId('fruit','mango')),false);
+    s.factory.selectProduction('venus',banana);assert.deepEqual(s.factory.allocation('venus'),{[banana]:100});
+    s.factory.selectProduction('venus');assert.equal(s.factory.currentProduct('venus').name,'Orange');save(s);
+});
+test('supply automation switches sequentially between ingredients without splitting a planet',()=>{
+    const s=ready();s.manufacturing.tokens=100;s.factory.buyAutomation('planner');s.factory.planSupply(salad,3,true);
+    const produced=new Set();
+    for(let n=0;n<100;n++){const allocation=s.factory.allocation('venus');assert.equal(Object.keys(allocation).length,1);assert.equal(Object.values(allocation)[0],100);produced.add(s.factory.producing('venus'));s.advance(1);}
+    assert.ok(produced.has(apple));assert.ok(produced.has(banana));assert.ok(amount(s.manufacturing.inventory,apple)>=6);assert.ok(amount(s.manufacturing.inventory,banana)>=3);
+    s.factory.selectProduction('venus',apple);assert.deepEqual(s.factory.allocation('venus'),{[apple]:100});assert.equal(s.manufacturing.supply[banana],undefined);
+});
+test('level purchase previews use the selected production product instead of the newest discovery',()=>{
+    const s=ready();s.factory.selectProduction('venus',apple);s.money=1e20;
+    const offer=s.upgradeOffer('venus','fruit','value');near(offer.before,s.factory.currentProduct('venus').price);
+    s.buyUpgrade('venus','fruit','value');near(offer.after,s.factory.currentProduct('venus').price);
+});
+
+test('planning a formerly reserved intermediate as an order output keeps the entire new batch',()=>{
+    const s=ready();s.factory.setPolicy(salad,'excess',1);stock(s,apple,10);stock(s,banana,5);
+    assert.equal(s.factory.planSupply(salad,5),true);assert.equal(s.factory.enqueue(salad,5),true);s.advance(100);
+    assert.equal(amount(s.manufacturing.inventory,salad),5);assert.equal(s.manufacturing.policies[salad].mode,'store');
+});

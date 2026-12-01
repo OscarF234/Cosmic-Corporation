@@ -7,6 +7,7 @@ import { quests, questMet } from './quests.js';
 import { PACKAGING, packagingMax, packagingBenefits } from './packaging.js';
 import { BOOSTS, BOOST_CONFIG, createBoostState, boostModifiers,deliveryRevenue } from './boosts.js';
 import { economyMoney } from './economyFormat.js';
+import {Crafting,createCraftingState} from './crafting.js';
 
 const clone = value => JSON.parse(JSON.stringify(value));
 const canonicalKind = kind => ({ level: 'value', efficiency: 'speed', fleet: 'transport' }[kind] ?? kind);
@@ -22,7 +23,8 @@ export const freshPlanet = (config, owned = false) => ({
 // The simulation owns the entire ship lifecycle. Rendering only reads cargo.
 // All legs use integral seconds so live ticks and offline replay are identical.
 export class CosmicSimulation {
-    constructor() {
+    constructor({materialUpgrades=true}={}) {
+        this.materialUpgrades=materialUpgrades;this.crafting=createCraftingState();this.workshop=new Crafting(this);this.legacyFeatures=null;
         this.money = RULES.startingCash;
         this.elapsed = 0; this.fraction = 0; this.galaxy = 0; this.charters = 0;
         this.researched = []; this.discoveries = []; this.runDiscoveries = [];
@@ -159,7 +161,7 @@ export class CosmicSimulation {
             .reduce((n,q) => n+q.reward.permanentIncome,0) : 0;
         const rewardRatio = (1+(this.permanentIncome+questIncome)*ECONOMY.quests.permanentIncomePerReward)
             / (1+this.permanentIncome*ECONOMY.quests.permanentIncomePerReward);
-        return Math.min(rate, route.throughput) * this.deliveryUnitValue(planetId,this.product(planetId,id,level)) * rewardRatio;
+        return Math.min(rate, route.throughput) * this.workshop.saleValue(planetId,level) * rewardRatio;
     }
     report(planetId) {
         const p = this.planets[planetId], stock = Object.values(p.departments).flatMap(d => d.stock);
@@ -291,14 +293,20 @@ export class CosmicSimulation {
         const level = shared ? p.transport : d[kind];
         const max = kind === 'value' ? ECONOMY.maxProductLevel : kind === 'speed' ? RULES.maxSpeed : RULES.maxTransport;
         const limit = amount === 'max' ? max - level : Math.min(max - level, [1,10,100].includes(amount) ? amount : 1);
-        let cost = 0, count = 0;
+        let cost = 0, count = 0;const totals={};
         while (count < limit) {
             const next = this.upgradeCost(planetId, department, kind, level + count);
-            if (amount === 'max' && cost + next > this.money) break;
-            cost += next; count++;
+            const materials=kind==='value'?this.workshop.upgradeMaterials(planetId,department,level+count+1):[];
+            if(amount==='max'&&(cost+next>this.money||this.workshop.describe(materials.map(i=>({...i,quantity:i.quantity+(totals[i.id]??0)}))).some(i=>i.missing||!i.accessible)))break;
+            cost += next;count++;for(const i of materials)totals[i.id]=(totals[i.id]??0)+i.quantity;
         }
-        return {level, count, cost, nextLevel:level+count, max:level>=max, canBuy:count>0 && cost<=this.money};
+        const materials=Object.entries(totals).map(([id,quantity])=>({id,quantity})),requirements=this.workshop.describe(materials);
+        const missing=requirements.filter(i=>i.missing>0||!i.accessible),materialBlocked=missing.length>0||!this.workshop.canConsume(materials);
+        return {level,count,cost,nextLevel:level+count,max:level>=max,materials,requirements,missing,materialBlocked,
+            reason:missing.map(i=>!i.accessible?`Unlock ${i.name}`:`Need ${i.missing.toLocaleString()} ${i.name}`).join(', ')||(materialBlocked?'Inventory quantity exceeds reliable spending precision.':''),
+            canBuy:count>0&&cost<=this.money&&!materialBlocked};
     }
+
     buyUpgrade(planetId, department, kind, amount = 1) {
         kind = canonicalKind(kind);
         if(kind==='packaging')return this.buyPackaging(planetId);
@@ -307,6 +315,7 @@ export class CosmicSimulation {
         const previous = kind === 'value' ? this.product(planetId, department) : null;
         const discoveryReward=kind==='value'?this.discoveryReward(planetId,department,q.nextLevel,q.level):null;
         const oldMastery = kind === 'value' ? this.productMastery(planetId, department) : 0;
+        if(!this.workshop.consume(q.materials??[]))return false;
         this.money -= q.cost;
         if (kind === 'transport') { this.planets[planetId].transport += q.count; this.ensureShips(planetId); }
         else this.planets[planetId].departments[department][kind] += q.count;
@@ -325,6 +334,7 @@ export class CosmicSimulation {
             if (previous.id !== product.id) this.emit({kind:'product', planetId, department, product, previous,
                 firstTime:newProducts.at(-1)?.firstTime ?? false,newProducts,discoveryReward,rate:this.rate(planetId,department)});
         }
+        this.workshop.unlock();
         this.evaluateQuests();
         return true;
     }
@@ -340,13 +350,12 @@ export class CosmicSimulation {
     researchOffer(id) {
         const r = researchById[id];
         if (!r) return {canBuy:false};
-        const done = this.researched.includes(id), missing = r.requires.filter(parent=>!this.researched.includes(parent));
+        const done = this.researched.includes(id), missing = research.slice(0,research.findIndex(t=>t.id===id)).find(t=>!this.researched.includes(t.id));
         const owned = Object.values(this.planets).filter(p=>p.owned).length;
-        const requirement = done?'':missing.length?`Requires ${missing.map(parent=>researchById[parent].name).join(' + ')}`:this.galaxy<(r.galaxy??0)?'Requires galaxy prestige':owned<(r.planets??0)?`Establish ${r.planets} worlds`:'';
-        const points = Math.min(this.researchPoints,Math.floor(ECONOMY.quests.researchDiscountCap/ECONOMY.quests.researchDiscountPerPoint));
-        const discount=points*ECONOMY.quests.researchDiscountPerPoint;
-        const cost = Math.ceil(r.cost*(1-discount));
-        return {...r, cost, baseCost:r.cost, points, discount, missing, done, requirement, available:!done&&!requirement, canBuy:!done&&!requirement&&this.money>=cost};
+        const requirement = done?'':missing?`Complete earlier research: ${missing.name}`:this.galaxy<(r.galaxy??0)?'Requires the next galaxy':owned<(r.planets??0)?`Establish ${r.planets} worlds`:'';
+        const points = Math.min(this.researchPoints,Math.floor(r.cost*ECONOMY.quests.researchDiscountCap/ECONOMY.quests.researchPointValue));
+        const cost = r.cost - points*ECONOMY.quests.researchPointValue;
+        return {...r, cost, baseCost:r.cost, points, done, requirement, available:!done&&!requirement, canBuy:!done&&!requirement&&this.money>=cost};
     }
     buyResearch(id) {
         const offer = this.researchOffer(id);
@@ -372,6 +381,7 @@ export class CosmicSimulation {
         this.planets[planets[0].id].nextDispatch=this.elapsed+ECONOMY.fleet.departureDelay;
         this.ensureShips(planets[0].id);
         this.stats.runEarned=0;
+        const profiles=this.crafting.profiles;this.crafting={...createCraftingState(),profiles};
         this.boosts.active=[];
         this.grantBoosts(`prestige:${this.galaxy}`,BOOST_CONFIG.prestigeReward);
         this.remember(planets[0].department,departmentById[planets[0].department].catalog[0].id);
@@ -402,7 +412,7 @@ export class CosmicSimulation {
             this.ensureShips(config.id);
             const planet=this.planets[config.id];
             return {config,planet,transport:this.transport(config.id),outputs:Object.entries(planet.departments).filter(([,d])=>d.owned)
-                .map(([id,d])=>({id,d,product:this.product(config.id,id),quantity:this.rate(config.id,id)}))};
+                .flatMap(([id,d])=>this.workshop.outputs(config.id,{id,d,product:this.product(config.id,id),quantity:this.rate(config.id,id)}))};
         });
     }
     tick(plan=this.productionPlan(),emitEvents=true) {
@@ -421,8 +431,7 @@ export class CosmicSimulation {
                 if(ship.state==='outbound'&&ship.arrivesAt<=this.elapsed) {
                     // Delivery boosts are evaluated at arrival, including exact
                     // expiry boundaries. Manufactured profit stays in the lot.
-                    const basis=ship.items.reduce((n,item)=>n+(item.unboostedValue??item.value),0);
-                    const revenue=deliveryRevenue(ship.value,basis,this.boostBonuses(config.id).delivery);
+                    const revenue=this.workshop.receive(ship,config.id);
                     this.money+=revenue;this.stats.earned+=revenue;this.stats.runEarned+=revenue;this.stats.delivered+=ship.quantity;
                     activity.earned+=revenue;activity.planets[config.id]=(activity.planets[config.id]??0)+revenue;
                     if(emitEvents)this.emit({kind:'delivery',planetId:config.id,value:revenue,quantity:ship.quantity});
@@ -439,21 +448,25 @@ export class CosmicSimulation {
             planet.ships=planet.ships.filter(s=>!s.retire||s.state!=='loading');
         }
         this.recent.push(activity);if(this.recent.length>60)this.recent.shift();
+        this.workshop.tick();
     }
     dispatch(planetId,transport=this.transport(planetId),ship) {
         const p=this.planets[planetId];
         ship??=p.ships.find(s=>s.state==='loading'&&!s.retire&&s.readyAt<=this.elapsed);
         if(!ship||ship.state!=='loading'||ship.readyAt>this.elapsed||ship.retire)return false;
         const items=[];let remaining=transport.capacity;
-        for(const [department,d] of Object.entries(p.departments)) for(const lot of d.stock) {
-            const quantity=Math.min(lot.quantity,remaining);
-            if(quantity<=1e-9)continue;
-            const value=lot.value*quantity/lot.quantity;
-            const basis=lot.unboostedValue??lot.value,unboostedValue=basis*quantity/lot.quantity;
+        const lots=Object.entries(p.departments).flatMap(([department,d])=>d.stock.map(lot=>({department,lot})));
+        const load=({department,lot},quota)=>{
+            const quantity=Math.min(lot.quantity,remaining,quota);if(quantity<=1e-9)return;
+            const value=lot.value*quantity/lot.quantity,basis=lot.unboostedValue??lot.value,unboostedValue=basis*quantity/lot.quantity;
             items.push({department,productId:lot.productId,quantity,value,unboostedValue});
-            lot.unboostedValue=Math.max(0,basis-unboostedValue);
-            lot.quantity=Math.max(0,lot.quantity-quantity);lot.value=Math.max(0,lot.value-value);remaining-=quantity;
+            lot.unboostedValue=Math.max(0,basis-unboostedValue);lot.quantity=Math.max(0,lot.quantity-quantity);lot.value=Math.max(0,lot.value-value);remaining-=quantity;
+        };
+        if(this.crafting.allocations[planetId]){
+            const shares=this.workshop.allocation(planetId);
+            for(const entry of lots)load(entry,transport.capacity*(shares[`product:${entry.department}:${entry.lot.productId}`]??0)/100);
         }
+        for(const entry of lots)load(entry,remaining);
         for(const d of Object.values(p.departments))d.stock=d.stock.filter(s=>s.quantity>1e-9);
         if(!items.length)return false;
         ship.items=items;ship.quantity=items.reduce((n,i)=>n+i.quantity,0);ship.value=items.reduce((n,i)=>n+i.value,0);
@@ -465,10 +478,11 @@ export class CosmicSimulation {
         return clone({version:1,progressionVersion:4,worldLayoutVersion:3,money:this.money,elapsed:this.elapsed,fraction:this.fraction,
             galaxy:this.galaxy,charters:this.charters,researched:this.researched,discoveries:this.discoveries,runDiscoveries:this.runDiscoveries,
             questClaims:this.questClaims,researchPoints:this.researchPoints,permanentIncome:this.permanentIncome,boosts:this.boosts,
-            planets:this.planets,nextCargoId:this.nextCargoId,recent:this.recent,stats:this.stats});
+            crafting:this.crafting,legacyFeatures:this.legacyFeatures,planets:this.planets,nextCargoId:this.nextCargoId,recent:this.recent,stats:this.stats});
     }
     restore(data) {
-        for(const key of Object.keys(this.capture()))if(!['version','progressionVersion','worldLayoutVersion','boosts'].includes(key))this[key]=clone(data[key]);
+        for(const key of Object.keys(this.capture()))if(!['version','progressionVersion','worldLayoutVersion','boosts','crafting','legacyFeatures'].includes(key))this[key]=clone(data[key]);
+        this.crafting=data.crafting?clone(data.crafting):createCraftingState();this.legacyFeatures=data.legacyFeatures?clone(data.legacyFeatures):null;this.workshop.unlock(false);
         this.boosts=data.boosts?clone(data.boosts):createBoostState();
         if(!data.boosts) {
             for(const id of this.questClaims)this.boosts.claims.push(`quest:${id}`);
@@ -477,16 +491,9 @@ export class CosmicSimulation {
         }
         this.events=[];this.productionUnits.clear();this.costCache.clear();
     }
-    researchTarget(id) {
-        const needed=new Set();
-        const visit=key=>{if(needed.has(key)||this.researched.includes(key))return;needed.add(key);researchById[key].requires.forEach(visit);};
-        visit(id);
-        return research.filter(tech=>needed.has(tech.id)&&tech.requires.every(parent=>this.researched.includes(parent)))
-            .sort((a,b)=>a.cost-b.cost)[0]??researchById[id];
-    }
     frontierGoal(id) {
         if(!this.canAccess(id)) {
-            const tech=this.researchTarget('curvature');
+            const tech=research.slice(0,research.findIndex(r=>r.id==='curvature')+1).find(r=>!this.researched.includes(r.id))??researchById.curvature;
             return {planetId:planets[0].id,kind:'research',research:tech.id,text:`Prepare interstellar freight: ${tech.name}`};
         }
         const offer=this.planetOffer(id),need=offer.needs[0];
@@ -507,7 +514,7 @@ export class CosmicSimulation {
             return this.frontierGoal(world.id);
         }
         if(!this.researched.includes('commerce')) {
-            const tech=this.researchTarget('commerce');
+            const tech=research.find(r=>!this.researched.includes(r.id));
             if(tech&&(tech.galaxy??0)<=this.galaxy)return {planetId:first.id,kind:'research',research:tech.id,text:`Research ${tech.name}`};
         }
         if(this.prestigeOffer().ready)return {planetId:first.id,kind:'prestige',text:`Optional prestige: earn ${this.prestigeOffer().reward} permanent charters`};

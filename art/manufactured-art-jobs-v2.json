@@ -1,0 +1,1451 @@
+{
+  "status": "usage-limit-reached",
+  "ready": 0,
+  "target": 54,
+  "styleReference": "art/source/products-v2/apple.png",
+  "tool": "built-in image_gen",
+  "resetAtUTC": "2026-12-01T15:41:56Z",
+  "resetAtEastern": "December 1, 2026, 10:41:56 AM EST",
+  "notes": [
+    "This queue is for the 54 newly added RECIPES / crafted resources, separate from the 880 unfinished department illustrations.",
+    "No manufactured PNGs have been generated or registered. Each product has a prepared subject-specific prompt.",
+    "Generate one actual transparent PNG per job using the approved Apple as style reference; inspect, crop/normalize to 512 RGBA with 410px visible framing, and preserve originals.",
+    "Do not run broad refactors or edit concurrent manufacturing gameplay/UI files without checking first. The current Manufacturing UI explicitly reserves pending artwork for crafted goods; integration will need a focused artwork resolver hook once PNGs exist.",
+    "Names, recipe IDs, ingredients, crafting time, economy and saves must remain unchanged."
+  ],
+  "jobs": [
+    {
+      "id": "crafted:orchard-salad",
+      "assetId": "crafted-orchard-salad",
+      "name": "Orchard Fruit Salad",
+      "group": "Foods & desserts",
+      "index": 0,
+      "ingredients": [
+        {
+          "id": "product:fruit:apple",
+          "name": "Apple",
+          "quantity": 2
+        },
+        {
+          "id": "product:fruit:banana",
+          "name": "Banana",
+          "quantity": 1
+        }
+      ],
+      "source": "art/source/manufactured-v2/orchard-salad.png",
+      "runtime": "public/assets/manufactured-v2/orchard-salad.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Orchard Fruit Salad. One squat mint ceramic bowl holding five chunky fresh fruit pieces: coral apple wedges, creamy banana slices and a small green leaf. A generous simple serving, no utensils or scattered fruit.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:berry-compote",
+      "assetId": "crafted-berry-compote",
+      "name": "Mixed Berry Compote",
+      "group": "Foods & desserts",
+      "index": 1,
+      "ingredients": [
+        {
+          "id": "product:fruit:strawberry",
+          "name": "Strawberry",
+          "quantity": 2
+        },
+        {
+          "id": "product:fruit:blueberry",
+          "name": "Blueberry",
+          "quantity": 2
+        }
+      ],
+      "source": "art/source/manufactured-v2/berry-compote.png",
+      "runtime": "public/assets/manufactured-v2/berry-compote.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Mixed Berry Compote. One small open glass preserve jar filled with deep purple berry compote, a broad magenta fruit swirl and three chunky strawberry/blueberry pieces visible at the top. Pale gold lid tucked behind, no label.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:tropical-salad",
+      "assetId": "crafted-tropical-salad",
+      "name": "Tropical Fruit Salad",
+      "group": "Foods & desserts",
+      "index": 2,
+      "ingredients": [
+        {
+          "id": "product:fruit:pineapple",
+          "name": "Pineapple",
+          "quantity": 1
+        },
+        {
+          "id": "product:fruit:mango",
+          "name": "Mango",
+          "quantity": 1
+        },
+        {
+          "id": "product:fruit:watermelon",
+          "name": "Watermelon",
+          "quantity": 2
+        }
+      ],
+      "source": "art/source/manufactured-v2/tropical-salad.png",
+      "runtime": "public/assets/manufactured-v2/tropical-salad.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Tropical Fruit Salad. One turquoise bowl holding broad golden pineapple wedges, orange mango chunks and one red watermelon triangle with a dark green rind. Compact balanced serving, five large pieces total.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:orchard-party",
+      "assetId": "crafted-orchard-party",
+      "name": "Orchard Party Platter",
+      "group": "Foods & desserts",
+      "index": 3,
+      "ingredients": [
+        {
+          "id": "crafted:orchard-salad",
+          "name": "Orchard Fruit Salad",
+          "quantity": 2
+        },
+        {
+          "id": "crafted:berry-compote",
+          "name": "Mixed Berry Compote",
+          "quantity": 1
+        },
+        {
+          "id": "product:fruit:grape",
+          "name": "Grape",
+          "quantity": 2
+        }
+      ],
+      "source": "art/source/manufactured-v2/orchard-party.png",
+      "runtime": "public/assets/manufactured-v2/orchard-party.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Orchard Party Platter. One oval pale blue party platter holding two broad groups of colorful orchard fruit, a small glass bowl of purple berry compote, and a compact four-berry purple grape cluster. Read as a single collectible serving.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:fruit-toast",
+      "assetId": "crafted-fruit-toast",
+      "name": "Fruit Breakfast Toast",
+      "group": "Foods & desserts",
+      "index": 4,
+      "ingredients": [
+        {
+          "id": "product:bakery:white-bread",
+          "name": "White Bread",
+          "quantity": 2
+        },
+        {
+          "id": "crafted:berry-compote",
+          "name": "Mixed Berry Compote",
+          "quantity": 1
+        }
+      ],
+      "source": "art/source/manufactured-v2/fruit-toast.png",
+      "runtime": "public/assets/manufactured-v2/fruit-toast.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Fruit Breakfast Toast. One thick golden toast slice with warm brown crust, a broad purple berry spread and three large fruit pieces: strawberry half, banana disk and blueberry. Gentle angled top view.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:banana-croissant",
+      "assetId": "crafted-banana-croissant",
+      "name": "Banana Croissant",
+      "group": "Foods & desserts",
+      "index": 5,
+      "ingredients": [
+        {
+          "id": "product:bakery:croissant",
+          "name": "Croissant",
+          "quantity": 1
+        },
+        {
+          "id": "product:fruit:banana",
+          "name": "Banana",
+          "quantity": 2
+        }
+      ],
+      "source": "art/source/manufactured-v2/banana-croissant.png",
+      "runtime": "public/assets/manufactured-v2/banana-croissant.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Banana Croissant. One plump golden croissant split along the center with three thick pale banana disks showing, chocolate-brown underside and broad simple pastry sections. No plate or crumbs.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:peach-danish",
+      "assetId": "crafted-peach-danish",
+      "name": "Peach-Topped Danish",
+      "group": "Foods & desserts",
+      "index": 6,
+      "ingredients": [
+        {
+          "id": "product:bakery:danish-pastry",
+          "name": "Danish Pastry",
+          "quantity": 1
+        },
+        {
+          "id": "product:fruit:peach",
+          "name": "Peach",
+          "quantity": 2
+        }
+      ],
+      "source": "art/source/manufactured-v2/peach-danish.png",
+      "runtime": "public/assets/manufactured-v2/peach-danish.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Peach-Topped Danish. One square golden Danish pastry with four chunky folded corners, ivory cream center and three overlapping coral peach wedges. One small upper-left pastry highlight.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:apple-pie-box",
+      "assetId": "crafted-apple-pie-box",
+      "name": "Apple Pie Gift Box",
+      "group": "Foods & desserts",
+      "index": 7,
+      "ingredients": [
+        {
+          "id": "product:bakery:apple-pie",
+          "name": "Apple Pie",
+          "quantity": 1
+        },
+        {
+          "id": "crafted:berry-compote",
+          "name": "Mixed Berry Compote",
+          "quantity": 1
+        },
+        {
+          "id": "product:fruit:apple",
+          "name": "Apple",
+          "quantity": 3
+        }
+      ],
+      "source": "art/source/manufactured-v2/apple-pie-box.png",
+      "runtime": "public/assets/manufactured-v2/apple-pie-box.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Apple Pie Gift Box. One open low coral gift box containing a small round golden apple pie with broad lattice strips, a tiny purple compote jar and one bright red apple; all elements contained in a compact gift-box silhouette.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:sandwich",
+      "assetId": "crafted-sandwich",
+      "name": "Chicken Picnic Sandwich",
+      "group": "Foods & desserts",
+      "index": 8,
+      "ingredients": [
+        {
+          "id": "product:bakery:white-bread",
+          "name": "White Bread",
+          "quantity": 2
+        },
+        {
+          "id": "product:meat:chicken-breast",
+          "name": "Chicken Breast",
+          "quantity": 1
+        }
+      ],
+      "source": "art/source/manufactured-v2/sandwich.png",
+      "runtime": "public/assets/manufactured-v2/sandwich.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Chicken Picnic Sandwich. One thick triangular picnic sandwich with two golden bread slices, broad pale chicken filling, green lettuce layer and coral tomato slice. A second triangle tucked partly behind, no toothpick.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:picnic",
+      "assetId": "crafted-picnic",
+      "name": "Family Picnic Hamper",
+      "group": "Foods & desserts",
+      "index": 9,
+      "ingredients": [
+        {
+          "id": "crafted:sandwich",
+          "name": "Chicken Picnic Sandwich",
+          "quantity": 2
+        },
+        {
+          "id": "crafted:orchard-salad",
+          "name": "Orchard Fruit Salad",
+          "quantity": 2
+        },
+        {
+          "id": "product:snack:potato-chips",
+          "name": "Potato Chips",
+          "quantity": 1
+        }
+      ],
+      "source": "art/source/manufactured-v2/picnic.png",
+      "runtime": "public/assets/manufactured-v2/picnic.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Family Picnic Hamper. One compact open honey-colored picnic hamper with a coral folded cloth, one chicken sandwich triangle, a mint fruit bowl and a small blue chips pouch, no lettering. Few large shapes, no woven microtexture.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:chocolate-banana",
+      "assetId": "crafted-chocolate-banana",
+      "name": "Chocolate Banana Bites",
+      "group": "Foods & desserts",
+      "index": 10,
+      "ingredients": [
+        {
+          "id": "product:fruit:banana",
+          "name": "Banana",
+          "quantity": 2
+        },
+        {
+          "id": "product:snack:chocolate-bar",
+          "name": "Chocolate Bar",
+          "quantity": 1
+        }
+      ],
+      "source": "art/source/manufactured-v2/chocolate-banana.png",
+      "runtime": "public/assets/manufactured-v2/chocolate-banana.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Chocolate Banana Bites. Three thick banana disks half dipped in dark chocolate, arranged as a compact overlapping cluster; pale ivory cut faces and broad brown coating, no plate or crumbs.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:berry-sundae",
+      "assetId": "crafted-berry-sundae",
+      "name": "Berry Compote Sundae",
+      "group": "Foods & desserts",
+      "index": 11,
+      "ingredients": [
+        {
+          "id": "crafted:berry-compote",
+          "name": "Mixed Berry Compote",
+          "quantity": 1
+        },
+        {
+          "id": "product:frost:vanilla-ice-cream",
+          "name": "Vanilla Ice Cream",
+          "quantity": 2
+        }
+      ],
+      "source": "art/source/manufactured-v2/berry-sundae.png",
+      "runtime": "public/assets/manufactured-v2/berry-sundae.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Berry Compote Sundae. One short pale blue sundae cup with two ivory ice-cream scoops, thick purple berry sauce and one strawberry half plus two blueberries. Clean broad folds, no sprinkles.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:icecream-sandwich-box",
+      "assetId": "crafted-icecream-sandwich-box",
+      "name": "Cookie Ice Cream Sandwich Box",
+      "group": "Foods & desserts",
+      "index": 12,
+      "ingredients": [
+        {
+          "id": "product:bakery:chocolate-chip-cookie",
+          "name": "Chocolate Chip Cookie",
+          "quantity": 2
+        },
+        {
+          "id": "product:frost:vanilla-ice-cream",
+          "name": "Vanilla Ice Cream",
+          "quantity": 1
+        }
+      ],
+      "source": "art/source/manufactured-v2/icecream-sandwich-box.png",
+      "runtime": "public/assets/manufactured-v2/icecream-sandwich-box.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Cookie Ice Cream Sandwich Box. One open mint rectangular dessert box containing two thick chocolate-chip cookie ice-cream sandwiches. Broad golden cookies with three chunky chocolate chips and pale ivory filling, no lettering.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:banana-split",
+      "assetId": "crafted-banana-split",
+      "name": "Deluxe Banana Split",
+      "group": "Foods & desserts",
+      "index": 13,
+      "ingredients": [
+        {
+          "id": "product:fruit:banana",
+          "name": "Banana",
+          "quantity": 1
+        },
+        {
+          "id": "crafted:berry-sundae",
+          "name": "Berry Compote Sundae",
+          "quantity": 1
+        },
+        {
+          "id": "product:snack:chocolate-bar",
+          "name": "Chocolate Bar",
+          "quantity": 1
+        }
+      ],
+      "source": "art/source/manufactured-v2/banana-split.png",
+      "runtime": "public/assets/manufactured-v2/banana-split.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Deluxe Banana Split. One low navy banana-split dish with two curved yellow banana halves framing three ice-cream scoops, broad purple berry and brown chocolate sauce, one red cherry. Compact silhouette, no tiny toppings.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:dessert-tower",
+      "assetId": "crafted-dessert-tower",
+      "name": "Celebration Dessert Tower",
+      "group": "Foods & desserts",
+      "index": 14,
+      "ingredients": [
+        {
+          "id": "crafted:banana-split",
+          "name": "Deluxe Banana Split",
+          "quantity": 2
+        },
+        {
+          "id": "crafted:icecream-sandwich-box",
+          "name": "Cookie Ice Cream Sandwich Box",
+          "quantity": 2
+        },
+        {
+          "id": "product:bakery:macaron",
+          "name": "Macaron",
+          "quantity": 3
+        }
+      ],
+      "source": "art/source/manufactured-v2/dessert-tower.png",
+      "runtime": "public/assets/manufactured-v2/dessert-tower.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Celebration Dessert Tower. One compact two-tier gold dessert stand, broad rounded tiers holding a few large coral and lavender macarons, two cookie ice-cream sandwiches and a small banana-split dessert at the top. No scattered decor.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:garden-soup",
+      "assetId": "crafted-garden-soup",
+      "name": "Garden Vegetable Soup",
+      "group": "Foods & desserts",
+      "index": 15,
+      "ingredients": [
+        {
+          "id": "product:vegetable:vegetable-carrot",
+          "name": "Carrot",
+          "quantity": 2
+        },
+        {
+          "id": "product:vegetable:vegetable-potato",
+          "name": "Potato",
+          "quantity": 2
+        },
+        {
+          "id": "product:vegetable:vegetable-tomato",
+          "name": "Tomato",
+          "quantity": 1
+        }
+      ],
+      "source": "art/source/manufactured-v2/garden-soup.png",
+      "runtime": "public/assets/manufactured-v2/garden-soup.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Garden Vegetable Soup. One squat coral soup bowl with two small handles, orange broth, three broad carrot disks, two golden potato chunks and one red tomato wedge; no steam, table or utensils.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:garden-feast",
+      "assetId": "crafted-garden-feast",
+      "name": "Garden Harvest Feast",
+      "group": "Foods & desserts",
+      "index": 16,
+      "ingredients": [
+        {
+          "id": "crafted:garden-soup",
+          "name": "Garden Vegetable Soup",
+          "quantity": 2
+        },
+        {
+          "id": "product:bakery:dinner-roll",
+          "name": "Dinner Roll",
+          "quantity": 3
+        },
+        {
+          "id": "product:vegetable:vegetable-sweet-corn",
+          "name": "Sweet Corn",
+          "quantity": 2
+        }
+      ],
+      "source": "art/source/manufactured-v2/garden-feast.png",
+      "runtime": "public/assets/manufactured-v2/garden-feast.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Garden Harvest Feast. One oval mint serving tray containing a small red bowl of chunky vegetable soup, two golden dinner rolls and one short yellow corn cob. Single compact prepared meal bundle.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:fruit-water",
+      "assetId": "crafted-fruit-water",
+      "name": "Orchard Infused Water",
+      "group": "Beverages",
+      "index": 17,
+      "ingredients": [
+        {
+          "id": "product:beverage:bottled-water",
+          "name": "Bottled Water",
+          "quantity": 2
+        },
+        {
+          "id": "product:fruit:orange",
+          "name": "Orange",
+          "quantity": 1
+        },
+        {
+          "id": "product:fruit:strawberry",
+          "name": "Strawberry",
+          "quantity": 1
+        }
+      ],
+      "source": "art/source/manufactured-v2/fruit-water.png",
+      "runtime": "public/assets/manufactured-v2/fruit-water.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Orchard Infused Water. One clear squat water bottle with a mint screw cap, pale blue water, one broad orange disk and two strawberry halves inside; one upper-left glass highlight, no label.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:mango-lassi",
+      "assetId": "crafted-mango-lassi",
+      "name": "Mango Lassi",
+      "group": "Beverages",
+      "index": 18,
+      "ingredients": [
+        {
+          "id": "product:fruit:mango",
+          "name": "Mango",
+          "quantity": 2
+        },
+        {
+          "id": "product:beverage:milk",
+          "name": "Milk",
+          "quantity": 1
+        }
+      ],
+      "source": "art/source/manufactured-v2/mango-lassi.png",
+      "runtime": "public/assets/manufactured-v2/mango-lassi.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Mango Lassi. One plump clear glass of creamy mango-orange lassi, a smooth ivory swirl and one broad orange mango wedge on the rim. No straw or tiny garnish.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:mocha",
+      "assetId": "crafted-mocha",
+      "name": "Chocolate Mocha",
+      "group": "Beverages",
+      "index": 19,
+      "ingredients": [
+        {
+          "id": "product:beverage:espresso",
+          "name": "Espresso",
+          "quantity": 1
+        },
+        {
+          "id": "product:beverage:milk",
+          "name": "Milk",
+          "quantity": 1
+        },
+        {
+          "id": "product:snack:chocolate-bar",
+          "name": "Chocolate Bar",
+          "quantity": 1
+        }
+      ],
+      "source": "art/source/manufactured-v2/mocha.png",
+      "runtime": "public/assets/manufactured-v2/mocha.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Chocolate Mocha. One squat navy ceramic mug of chocolate mocha, creamy tan foam with one broad dark chocolate swirl and a square chocolate piece tucked at the edge; no steam.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:fruit-float",
+      "assetId": "crafted-fruit-float",
+      "name": "Strawberry Watermelon Float",
+      "group": "Beverages",
+      "index": 20,
+      "ingredients": [
+        {
+          "id": "product:fruit:strawberry",
+          "name": "Strawberry",
+          "quantity": 1
+        },
+        {
+          "id": "product:fruit:watermelon",
+          "name": "Watermelon",
+          "quantity": 1
+        },
+        {
+          "id": "product:frost:vanilla-ice-cream",
+          "name": "Vanilla Ice Cream",
+          "quantity": 1
+        },
+        {
+          "id": "product:beverage:sparkling-water",
+          "name": "Sparkling Water",
+          "quantity": 1
+        }
+      ],
+      "source": "art/source/manufactured-v2/fruit-float.png",
+      "runtime": "public/assets/manufactured-v2/fruit-float.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Strawberry Watermelon Float. One clear tapered soda glass filled with pale pink fruit soda, one ivory ice-cream scoop, one chunky strawberry and a red watermelon wedge with mint rind on the rim. Few broad bubbles inside only.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:coffee-service",
+      "assetId": "crafted-coffee-service",
+      "name": "Café Tasting Service",
+      "group": "Beverages",
+      "index": 21,
+      "ingredients": [
+        {
+          "id": "crafted:mocha",
+          "name": "Chocolate Mocha",
+          "quantity": 2
+        },
+        {
+          "id": "product:bakery:croissant",
+          "name": "Croissant",
+          "quantity": 2
+        },
+        {
+          "id": "product:kitchen:kitchen-japanese-tea-set",
+          "name": "Japanese Tea Set",
+          "quantity": 1
+        }
+      ],
+      "source": "art/source/manufactured-v2/coffee-service.png",
+      "runtime": "public/assets/manufactured-v2/coffee-service.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Café Tasting Service. One compact dark blue serving tray holding two small mocha cups with ivory foam and two golden croissants. Single coherent tasting-service bundle, no table or room.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:weekend-outfit",
+      "assetId": "crafted-weekend-outfit",
+      "name": "Weekend Outfit",
+      "group": "Clothing & accessories",
+      "index": 22,
+      "ingredients": [
+        {
+          "id": "product:clothing:plain-t-shirt",
+          "name": "Plain T-Shirt",
+          "quantity": 1
+        },
+        {
+          "id": "product:clothing:denim-jeans",
+          "name": "Denim Jeans",
+          "quantity": 1
+        },
+        {
+          "id": "product:footwear:canvas-sneakers",
+          "name": "Canvas Sneakers",
+          "quantity": 1
+        }
+      ],
+      "source": "art/source/manufactured-v2/weekend-outfit.png",
+      "runtime": "public/assets/manufactured-v2/weekend-outfit.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Weekend Outfit. A compact outfit laid out without a wearer: a neatly folded coral T-shirt above folded blue jeans and one pair of chunky ivory canvas sneakers arranged below. Strong grouped silhouette, no mannequin or body.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:trail-outfit",
+      "assetId": "crafted-trail-outfit",
+      "name": "Trail Expedition Outfit",
+      "group": "Clothing & accessories",
+      "index": 23,
+      "ingredients": [
+        {
+          "id": "product:clothing:flannel-shirt",
+          "name": "Flannel Shirt",
+          "quantity": 1
+        },
+        {
+          "id": "product:footwear:hiking-boots",
+          "name": "Hiking Boots",
+          "quantity": 1
+        },
+        {
+          "id": "product:outdoor:outdoor-backpack",
+          "name": "Backpack",
+          "quantity": 1
+        }
+      ],
+      "source": "art/source/manufactured-v2/trail-outfit.png",
+      "runtime": "public/assets/manufactured-v2/trail-outfit.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Trail Expedition Outfit. A compact expedition outfit bundle: folded red flannel shirt with only four broad dark checks, a dark green backpack behind and a pair of chunky brown hiking boots in front. No person or mannequin.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:gala-outfit",
+      "assetId": "crafted-gala-outfit",
+      "name": "Gala Evening Ensemble",
+      "group": "Clothing & accessories",
+      "index": 24,
+      "ingredients": [
+        {
+          "id": "product:clothing:evening-gown",
+          "name": "Evening Gown",
+          "quantity": 1
+        },
+        {
+          "id": "product:footwear:dress-shoes",
+          "name": "Dress Shoes",
+          "quantity": 1
+        },
+        {
+          "id": "product:jewelry:jewelry-pearl-necklace",
+          "name": "Pearl Necklace",
+          "quantity": 1
+        }
+      ],
+      "source": "art/source/manufactured-v2/gala-outfit.png",
+      "runtime": "public/assets/manufactured-v2/gala-outfit.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Gala Evening Ensemble. A flowing compact violet evening gown displayed empty on a simple gold hanger, a loop of five large ivory pearls draped at its neckline and one navy dress shoe beside its hem. No wearer or mannequin.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:gem-brooch",
+      "assetId": "crafted-gem-brooch",
+      "name": "Amethyst Accent Brooch",
+      "group": "Clothing & accessories",
+      "index": 25,
+      "ingredients": [
+        {
+          "id": "product:jewelry:jewelry-gemstone-brooch",
+          "name": "Gemstone Brooch",
+          "quantity": 1
+        },
+        {
+          "id": "product:mineral:mineral-amethyst-cluster",
+          "name": "Amethyst Cluster",
+          "quantity": 2
+        }
+      ],
+      "source": "art/source/manufactured-v2/gem-brooch.png",
+      "runtime": "public/assets/manufactured-v2/gem-brooch.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Amethyst Accent Brooch. One ornate but simple gold brooch with a large violet amethyst cluster center made from three broad facets, two small teal side gems and a smooth curved gold pin setting. No letters.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:rose-care",
+      "assetId": "crafted-rose-care",
+      "name": "Rose Care Gift Set",
+      "group": "Home & garden",
+      "index": 26,
+      "ingredients": [
+        {
+          "id": "product:cosmetic:cosmetic-hand-cream",
+          "name": "Hand Cream",
+          "quantity": 1
+        },
+        {
+          "id": "product:cosmetic:cosmetic-bath-bomb",
+          "name": "Bath Bomb",
+          "quantity": 1
+        },
+        {
+          "id": "product:plant:plant-rose",
+          "name": "Rose",
+          "quantity": 3
+        }
+      ],
+      "source": "art/source/manufactured-v2/rose-care.png",
+      "runtime": "public/assets/manufactured-v2/rose-care.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Rose Care Gift Set. One open compact coral gift box containing a peach hand-cream tube, a lavender bath bomb and two chunky red roses. No text, ribbon particles or branding.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:reading-corner",
+      "assetId": "crafted-reading-corner",
+      "name": "Cozy Reading Corner",
+      "group": "Home & garden",
+      "index": 27,
+      "ingredients": [
+        {
+          "id": "product:furniture:furniture-bookshelf",
+          "name": "Bookshelf",
+          "quantity": 1
+        },
+        {
+          "id": "product:furniture:furniture-desk-lamp",
+          "name": "Desk Lamp",
+          "quantity": 1
+        },
+        {
+          "id": "product:media:media-paperback-novel",
+          "name": "Paperback Novel",
+          "quantity": 3
+        }
+      ],
+      "source": "art/source/manufactured-v2/reading-corner.png",
+      "runtime": "public/assets/manufactured-v2/reading-corner.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Cozy Reading Corner. One compact cozy reading-furniture bundle: a short golden bookshelf with three large colorful books and a small teal articulated desk lamp perched on top. No full room, walls or people.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:breakfast-nook",
+      "assetId": "crafted-breakfast-nook",
+      "name": "Breakfast Nook",
+      "group": "Home & garden",
+      "index": 28,
+      "ingredients": [
+        {
+          "id": "product:furniture:furniture-dining-table",
+          "name": "Dining Table",
+          "quantity": 1
+        },
+        {
+          "id": "product:furniture:furniture-dining-chair",
+          "name": "Dining Chair",
+          "quantity": 2
+        },
+        {
+          "id": "product:kitchen:kitchen-toaster",
+          "name": "Toaster",
+          "quantity": 1
+        }
+      ],
+      "source": "art/source/manufactured-v2/breakfast-nook.png",
+      "runtime": "public/assets/manufactured-v2/breakfast-nook.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Breakfast Nook. One compact warm oak breakfast table with two small teal chairs tucked on either side and a coral two-slot toaster on the tabletop. A single grouped furniture collectible, no surrounding room.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:terrarium",
+      "assetId": "crafted-terrarium",
+      "name": "Amethyst Terrarium",
+      "group": "Home & garden",
+      "index": 29,
+      "ingredients": [
+        {
+          "id": "product:plant:plant-glass-terrarium",
+          "name": "Glass Terrarium",
+          "quantity": 1
+        },
+        {
+          "id": "product:plant:plant-bioluminescent-moss",
+          "name": "Bioluminescent Moss",
+          "quantity": 1
+        },
+        {
+          "id": "product:mineral:mineral-amethyst-cluster",
+          "name": "Amethyst Cluster",
+          "quantity": 1
+        }
+      ],
+      "source": "art/source/manufactured-v2/terrarium.png",
+      "runtime": "public/assets/manufactured-v2/terrarium.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Amethyst Terrarium. One rounded clear glass terrarium with a thick cyan rim, two broad green leaves, a mint moss cushion and one chunky purple amethyst cluster inside. No external landscape.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:garden-retreat",
+      "assetId": "crafted-garden-retreat",
+      "name": "Indoor Garden Retreat",
+      "group": "Home & garden",
+      "index": 30,
+      "ingredients": [
+        {
+          "id": "crafted:terrarium",
+          "name": "Amethyst Terrarium",
+          "quantity": 2
+        },
+        {
+          "id": "product:furniture:furniture-hanging-chair",
+          "name": "Hanging Chair",
+          "quantity": 1
+        },
+        {
+          "id": "product:plant:plant-bonsai-tree",
+          "name": "Bonsai Tree",
+          "quantity": 1
+        }
+      ],
+      "source": "art/source/manufactured-v2/garden-retreat.png",
+      "runtime": "public/assets/manufactured-v2/garden-retreat.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Indoor Garden Retreat. One compact curved navy hanging-chair stand with coral egg-shaped seat, pale mint cushion, a small purple bonsai on one side and one small amethyst terrarium on the other. Grouped retreat product, no floor or room.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:studio",
+      "assetId": "crafted-studio",
+      "name": "Creator Studio",
+      "group": "Electronics",
+      "index": 31,
+      "ingredients": [
+        {
+          "id": "product:electronic:electronic-laptop",
+          "name": "Laptop",
+          "quantity": 1
+        },
+        {
+          "id": "product:electronic:electronic-digital-camera",
+          "name": "Digital Camera",
+          "quantity": 1
+        },
+        {
+          "id": "product:electronic:electronic-usb-flash-drive",
+          "name": "USB Flash Drive",
+          "quantity": 2
+        }
+      ],
+      "source": "art/source/manufactured-v2/studio.png",
+      "runtime": "public/assets/manufactured-v2/studio.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Creator Studio. One compact creator-equipment bundle: open deep navy laptop with a blank cyan screen, a coral-and-blue digital camera beside it and one chunky mint USB drive in front. No logos, text or person.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:gaming-station",
+      "assetId": "crafted-gaming-station",
+      "name": "Complete Gaming Station",
+      "group": "Electronics",
+      "index": 32,
+      "ingredients": [
+        {
+          "id": "product:electronic:electronic-desktop-computer",
+          "name": "Desktop Computer",
+          "quantity": 1
+        },
+        {
+          "id": "product:gaming:gaming-game-controller",
+          "name": "Game Controller",
+          "quantity": 1
+        },
+        {
+          "id": "product:gaming:gaming-gaming-keyboard",
+          "name": "Gaming Keyboard",
+          "quantity": 1
+        },
+        {
+          "id": "product:furniture:furniture-ergonomic-gaming-chair",
+          "name": "Ergonomic Gaming Chair",
+          "quantity": 1
+        }
+      ],
+      "source": "art/source/manufactured-v2/gaming-station.png",
+      "runtime": "public/assets/manufactured-v2/gaming-station.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Complete Gaming Station. One compact gaming station: navy computer desk with blank cyan monitor, four broad violet keyboard keys and one coral game controller, with a blue gaming chair tucked behind. No room, cables clutter or person.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:smart-home",
+      "assetId": "crafted-smart-home",
+      "name": "Connected Home Kit",
+      "group": "Electronics",
+      "index": 33,
+      "ingredients": [
+        {
+          "id": "product:electronic:electronic-smart-home-hub",
+          "name": "Smart Home Hub",
+          "quantity": 1
+        },
+        {
+          "id": "product:electronic:electronic-smartphone",
+          "name": "Smartphone",
+          "quantity": 1
+        },
+        {
+          "id": "product:furniture:furniture-desk-lamp",
+          "name": "Desk Lamp",
+          "quantity": 2
+        }
+      ],
+      "source": "art/source/manufactured-v2/smart-home.png",
+      "runtime": "public/assets/manufactured-v2/smart-home.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Connected Home Kit. One compact connected-home kit: chunky white and teal hub with a cyan inset panel, one coral smartphone showing simple colored tiles and a small yellow-and-blue desk lamp. No lettering or scene.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:robot-starter",
+      "assetId": "crafted-robot-starter",
+      "name": "Robotics Learning Kit",
+      "group": "Robotics",
+      "index": 34,
+      "ingredients": [
+        {
+          "id": "product:robotic:robotic-toy-robotic-arm",
+          "name": "Toy Robotic Arm",
+          "quantity": 1
+        },
+        {
+          "id": "product:robotic:robotic-line-following-robot",
+          "name": "Line-Following Robot",
+          "quantity": 1
+        },
+        {
+          "id": "product:electronic:electronic-tablet",
+          "name": "Tablet",
+          "quantity": 1
+        }
+      ],
+      "source": "art/source/manufactured-v2/robot-starter.png",
+      "runtime": "public/assets/manufactured-v2/robot-starter.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Robotics Learning Kit. One open coral science-kit case containing a chunky teal robotic gripper arm on a base, a small navy wheeled line-following machine and a blue tablet with a blank mint display. Mechanical tools only, no humanoid shape or face.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:pet-robot",
+      "assetId": "crafted-pet-robot",
+      "name": "Robot Companion Bundle",
+      "group": "Robotics",
+      "index": 35,
+      "ingredients": [
+        {
+          "id": "product:robotic:robotic-robot-dog",
+          "name": "Robot Dog",
+          "quantity": 1
+        },
+        {
+          "id": "product:pet:pet-smart-collar",
+          "name": "Smart Collar",
+          "quantity": 1
+        },
+        {
+          "id": "product:electronic:electronic-power-bank",
+          "name": "Power Bank",
+          "quantity": 2
+        }
+      ],
+      "source": "art/source/manufactured-v2/pet-robot.png",
+      "runtime": "public/assets/manufactured-v2/pet-robot.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Robot Companion Bundle. One compact blue and mint four-legged robotic pet machine with no face, a violet collar loop and a coral power-bank module beside it. A small rectangular sensor inset, no humanoid body or cartoon eyes.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:warehouse",
+      "assetId": "crafted-warehouse",
+      "name": "Automated Warehouse Cell",
+      "group": "Robotics",
+      "index": 36,
+      "ingredients": [
+        {
+          "id": "product:robotic:robotic-warehouse-sorting-robot",
+          "name": "Warehouse Sorting Robot",
+          "quantity": 2
+        },
+        {
+          "id": "product:robotic:robotic-autonomous-forklift",
+          "name": "Autonomous Forklift",
+          "quantity": 1
+        },
+        {
+          "id": "product:electronic:electronic-home-server",
+          "name": "Home Server",
+          "quantity": 1
+        }
+      ],
+      "source": "art/source/manufactured-v2/warehouse.png",
+      "runtime": "public/assets/manufactured-v2/warehouse.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Automated Warehouse Cell. One miniature automated warehouse module: two chunky violet conveyor sections leading through a teal sorting arch, with a small gold autonomous forklift holding a coral crate. Single compact equipment cluster, no building background.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:smart-workshop",
+      "assetId": "crafted-smart-workshop",
+      "name": "Connected Robot Workshop",
+      "group": "Robotics",
+      "index": 37,
+      "ingredients": [
+        {
+          "id": "crafted:robot-starter",
+          "name": "Robotics Learning Kit",
+          "quantity": 2
+        },
+        {
+          "id": "crafted:warehouse",
+          "name": "Automated Warehouse Cell",
+          "quantity": 1
+        },
+        {
+          "id": "product:electronic:electronic-3d-printer",
+          "name": "3D Printer",
+          "quantity": 1
+        }
+      ],
+      "source": "art/source/manufactured-v2/smart-workshop.png",
+      "runtime": "public/assets/manufactured-v2/smart-workshop.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Connected Robot Workshop. One compact connected workshop machine: navy platform supporting a teal mechanical gripper arm, short coral conveyor with two chunky crates and a purple box-shaped 3D printer with cyan window. No humanoid machines or room scene.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:field-lab",
+      "assetId": "crafted-field-lab",
+      "name": "Mobile Field Laboratory",
+      "group": "Advanced technology",
+      "index": 38,
+      "ingredients": [
+        {
+          "id": "crafted:studio",
+          "name": "Creator Studio",
+          "quantity": 1
+        },
+        {
+          "id": "product:outdoor:outdoor-solar-camping-kit",
+          "name": "Solar Camping Kit",
+          "quantity": 1
+        },
+        {
+          "id": "product:alchemy:alchemy-crystal-growth-solution",
+          "name": "Crystal Growth Solution",
+          "quantity": 1
+        }
+      ],
+      "source": "art/source/manufactured-v2/field-lab.png",
+      "runtime": "public/assets/manufactured-v2/field-lab.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Mobile Field Laboratory. One open portable navy laboratory case with a fold-out cyan solar panel, a small blank-screen laptop and a chunky lavender crystal-solution flask. Group equipment into one readable product silhouette.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:crystal-drive",
+      "assetId": "crafted-crystal-drive",
+      "name": "Prismatic Data Array",
+      "group": "Advanced technology",
+      "index": 39,
+      "ingredients": [
+        {
+          "id": "product:electronic:electronic-crystal-data-drive",
+          "name": "Crystal Data Drive",
+          "quantity": 2
+        },
+        {
+          "id": "product:mineral:mineral-quartz-pebble",
+          "name": "Quartz Pebble",
+          "quantity": 4
+        },
+        {
+          "id": "product:electronic:electronic-photonic-processor",
+          "name": "Photonic Processor",
+          "quantity": 1
+        }
+      ],
+      "source": "art/source/manufactured-v2/crystal-drive.png",
+      "runtime": "public/assets/manufactured-v2/crystal-drive.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Prismatic Data Array. One compact navy data-array module with three large cyan/violet prism drives seated in gold slots, one broad coral status strip and two simple connector sockets. No microcircuit noise.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:quantum-node",
+      "assetId": "crafted-quantum-node",
+      "name": "Quantum Network Node",
+      "group": "Advanced technology",
+      "index": 40,
+      "ingredients": [
+        {
+          "id": "product:electronic:electronic-quantum-circuit-board",
+          "name": "Quantum Circuit Board",
+          "quantity": 2
+        },
+        {
+          "id": "crafted:crystal-drive",
+          "name": "Prismatic Data Array",
+          "quantity": 1
+        },
+        {
+          "id": "product:electronic:electronic-quantum-entanglement-router",
+          "name": "Quantum Entanglement Router",
+          "quantity": 1
+        }
+      ],
+      "source": "art/source/manufactured-v2/quantum-node.png",
+      "runtime": "public/assets/manufactured-v2/quantum-node.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Quantum Network Node. One chunky indigo network-node appliance with two broad cyan side modules, a central magenta faceted core behind glass and two short gold connector prongs. No external effects or floating symbols.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:repair-swarm",
+      "assetId": "crafted-repair-swarm",
+      "name": "Autonomous Repair Swarm",
+      "group": "Advanced technology",
+      "index": 41,
+      "ingredients": [
+        {
+          "id": "product:robotic:robotic-nanobot-colony",
+          "name": "Nanobot Colony",
+          "quantity": 2
+        },
+        {
+          "id": "crafted:quantum-node",
+          "name": "Quantum Network Node",
+          "quantity": 1
+        },
+        {
+          "id": "product:electronic:electronic-micro-fusion-battery",
+          "name": "Micro Fusion Battery",
+          "quantity": 1
+        }
+      ],
+      "source": "art/source/manufactured-v2/repair-swarm.png",
+      "runtime": "public/assets/manufactured-v2/repair-swarm.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Autonomous Repair Swarm. A compact cluster of three small non-humanoid repair drones, one central navy hexagonal machine with a bright cyan core and two smaller violet disc-shaped drones with simple gold gripper tools. No faces, eyes or swarm of tiny specks.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:lunar-survey",
+      "assetId": "crafted-lunar-survey",
+      "name": "Lunar Survey Package",
+      "group": "Aerospace",
+      "index": 42,
+      "ingredients": [
+        {
+          "id": "product:aerospace:aerospace-lunar-rover",
+          "name": "Lunar Rover",
+          "quantity": 1
+        },
+        {
+          "id": "product:aerospace:aerospace-space-probe",
+          "name": "Space Probe",
+          "quantity": 1
+        },
+        {
+          "id": "product:outdoor:outdoor-compass",
+          "name": "Compass",
+          "quantity": 2
+        }
+      ],
+      "source": "art/source/manufactured-v2/lunar-survey.png",
+      "runtime": "public/assets/manufactured-v2/lunar-survey.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Lunar Survey Package. One compact lunar-survey bundle: a small chunky cream and teal six-wheel rover with gold mast, a blue probe module and a round coral compass unit. No astronaut, humanoid robot, lunar ground or scene.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:orbital-observatory",
+      "assetId": "crafted-orbital-observatory",
+      "name": "Orbital Observatory Package",
+      "group": "Aerospace",
+      "index": 43,
+      "ingredients": [
+        {
+          "id": "product:aerospace:aerospace-orbital-telescope",
+          "name": "Orbital Telescope",
+          "quantity": 1
+        },
+        {
+          "id": "product:aerospace:aerospace-communication-satellite",
+          "name": "Communication Satellite",
+          "quantity": 1
+        },
+        {
+          "id": "crafted:crystal-drive",
+          "name": "Prismatic Data Array",
+          "quantity": 1
+        }
+      ],
+      "source": "art/source/manufactured-v2/orbital-observatory.png",
+      "runtime": "public/assets/manufactured-v2/orbital-observatory.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Orbital Observatory Package. One compact orbital observatory assembly with a wide navy telescope tube, large pale cyan lens, two chunky gold solar wings and a small purple communication dish attached. No starfield or external glow.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:colony-supply",
+      "assetId": "crafted-colony-supply",
+      "name": "Colony Supply Mission",
+      "group": "Aerospace",
+      "index": 44,
+      "ingredients": [
+        {
+          "id": "product:aerospace:aerospace-cargo-shuttle",
+          "name": "Cargo Shuttle",
+          "quantity": 1
+        },
+        {
+          "id": "crafted:garden-feast",
+          "name": "Garden Harvest Feast",
+          "quantity": 3
+        },
+        {
+          "id": "crafted:warehouse",
+          "name": "Automated Warehouse Cell",
+          "quantity": 1
+        }
+      ],
+      "source": "art/source/manufactured-v2/colony-supply.png",
+      "runtime": "public/assets/manufactured-v2/colony-supply.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Colony Supply Mission. One chunky teal cargo shuttle with broad coral cargo pods and a few gold and mint supply containers locked into its open rear bay. No crew, exhaust, background or loose particles.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:deep-space-lab",
+      "assetId": "crafted-deep-space-lab",
+      "name": "Deep Space Research Laboratory",
+      "group": "Aerospace",
+      "index": 45,
+      "ingredients": [
+        {
+          "id": "crafted:field-lab",
+          "name": "Mobile Field Laboratory",
+          "quantity": 1
+        },
+        {
+          "id": "crafted:orbital-observatory",
+          "name": "Orbital Observatory Package",
+          "quantity": 1
+        },
+        {
+          "id": "product:aerospace:aerospace-orbital-habitat",
+          "name": "Orbital Habitat",
+          "quantity": 1
+        }
+      ],
+      "source": "art/source/manufactured-v2/deep-space-lab.png",
+      "runtime": "public/assets/manufactured-v2/deep-space-lab.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Deep Space Research Laboratory. One compact standalone deep-space laboratory module with ivory and navy cylindrical body, broad cyan observation window, two gold solar wings and a short violet telescope attached. No occupants or surrounding space scene.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:arcane-timekeeper",
+      "assetId": "crafted-arcane-timekeeper",
+      "name": "Enchanted Timekeeper",
+      "group": "Cosmic manufacturing",
+      "index": 46,
+      "ingredients": [
+        {
+          "id": "product:chrono:chrono-mechanical-orrery",
+          "name": "Mechanical Orrery",
+          "quantity": 1
+        },
+        {
+          "id": "product:arcane:arcane-rune-stone",
+          "name": "Rune Stone",
+          "quantity": 3
+        },
+        {
+          "id": "product:mineral:mineral-moonstone",
+          "name": "Moonstone",
+          "quantity": 2
+        }
+      ],
+      "source": "art/source/manufactured-v2/arcane-timekeeper.png",
+      "runtime": "public/assets/manufactured-v2/arcane-timekeeper.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Enchanted Timekeeper. One enchanted timekeeper object: chunky violet mechanical orrery on a navy base, two broad gold orbital rings surrounding a pale moonstone sphere, a small teal rune slab inset. No text, numbers or loose stars.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:starlight-garden",
+      "assetId": "crafted-starlight-garden",
+      "name": "Starlight Conservatory",
+      "group": "Cosmic manufacturing",
+      "index": 47,
+      "ingredients": [
+        {
+          "id": "crafted:garden-retreat",
+          "name": "Indoor Garden Retreat",
+          "quantity": 1
+        },
+        {
+          "id": "product:plant:plant-stardust-fern",
+          "name": "Stardust Fern",
+          "quantity": 2
+        },
+        {
+          "id": "product:alien:alien-pocket-nebula-moss",
+          "name": "Pocket Nebula Moss",
+          "quantity": 1
+        }
+      ],
+      "source": "art/source/manufactured-v2/starlight-garden.png",
+      "runtime": "public/assets/manufactured-v2/starlight-garden.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Starlight Conservatory. One compact glass-domed conservatory product with gold ribs, mint base, two broad blue fern fronds and one violet bonsai inside. Botanical interior kept simple, no full landscape.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:nebula-banquet",
+      "assetId": "crafted-nebula-banquet",
+      "name": "Nebula Banquet",
+      "group": "Cosmic manufacturing",
+      "index": 48,
+      "ingredients": [
+        {
+          "id": "crafted:dessert-tower",
+          "name": "Celebration Dessert Tower",
+          "quantity": 1
+        },
+        {
+          "id": "crafted:garden-feast",
+          "name": "Garden Harvest Feast",
+          "quantity": 2
+        },
+        {
+          "id": "product:fruit:apple",
+          "name": "Apple",
+          "quantity": 4
+        },
+        {
+          "id": "product:frost:nebula-ice-cream",
+          "name": "Nebula Ice Cream",
+          "quantity": 1
+        }
+      ],
+      "source": "art/source/manufactured-v2/nebula-banquet.png",
+      "runtime": "public/assets/manufactured-v2/nebula-banquet.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Nebula Banquet. One compact two-tier celestial serving platter in navy and gold, holding a magenta ice-cream coupe, two large macarons, a small fruit bowl and a golden roll. Indigo/coral food accents, no external nebula or sparkles.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:stellar-rescue",
+      "assetId": "crafted-stellar-rescue",
+      "name": "Stellar Rescue Fleet",
+      "group": "Cosmic manufacturing",
+      "index": 49,
+      "ingredients": [
+        {
+          "id": "crafted:repair-swarm",
+          "name": "Autonomous Repair Swarm",
+          "quantity": 1
+        },
+        {
+          "id": "product:aerospace:aerospace-phoenix-class-starship",
+          "name": "Phoenix-Class Starship",
+          "quantity": 1
+        },
+        {
+          "id": "product:robotic:robotic-search-and-rescue-robot",
+          "name": "Search-and-Rescue Robot",
+          "quantity": 2
+        }
+      ],
+      "source": "art/source/manufactured-v2/stellar-rescue.png",
+      "runtime": "public/assets/manufactured-v2/stellar-rescue.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Stellar Rescue Fleet. A compact rescue fleet collectible containing one central chunky navy-and-gold starship and two smaller teal disc-shaped utility craft tucked beside it. No faces, crew, humanoids, weapons or exhaust.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:chronal-archive",
+      "assetId": "crafted-chronal-archive",
+      "name": "Chronal Memory Archive",
+      "group": "Cosmic manufacturing",
+      "index": 50,
+      "ingredients": [
+        {
+          "id": "crafted:quantum-node",
+          "name": "Quantum Network Node",
+          "quantity": 1
+        },
+        {
+          "id": "crafted:arcane-timekeeper",
+          "name": "Enchanted Timekeeper",
+          "quantity": 1
+        },
+        {
+          "id": "product:media:media-memory-film-crystal",
+          "name": "Memory Film Crystal",
+          "quantity": 3
+        },
+        {
+          "id": "product:chrono:chrono-time-locked-safe",
+          "name": "Time-Locked Safe",
+          "quantity": 1
+        }
+      ],
+      "source": "art/source/manufactured-v2/chronal-archive.png",
+      "runtime": "public/assets/manufactured-v2/chronal-archive.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Chronal Memory Archive. One thick indigo archive vault with a gold ring mechanism enclosing a broad cyan memory crystal, two lavender book-like data cartridges seated at base and a compact hourglass-shaped side inset. No words, numbers or external effects.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:cosmic-sanctuary",
+      "assetId": "crafted-cosmic-sanctuary",
+      "name": "Cosmic Creature Sanctuary",
+      "group": "Cosmic manufacturing",
+      "index": 51,
+      "ingredients": [
+        {
+          "id": "product:pet:pet-celestial-creature-sanctuary",
+          "name": "Celestial Creature Sanctuary",
+          "quantity": 1
+        },
+        {
+          "id": "crafted:starlight-garden",
+          "name": "Starlight Conservatory",
+          "quantity": 1
+        },
+        {
+          "id": "product:alien:alien-starwhale-pearl",
+          "name": "Starwhale Pearl",
+          "quantity": 2
+        }
+      ],
+      "source": "art/source/manufactured-v2/cosmic-sanctuary.png",
+      "runtime": "public/assets/manufactured-v2/cosmic-sanctuary.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Cosmic Creature Sanctuary. One compact gold-ribbed glass habitat dome on a navy base, with two broad mint leaves and one smooth pearlescent egg-shaped pod inside, a small lavender shell ornament attached outside. No creatures, humans or full landscape.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:genesis-expedition",
+      "assetId": "crafted-genesis-expedition",
+      "name": "Genesis Expedition Ark",
+      "group": "Cosmic manufacturing",
+      "index": 52,
+      "ingredients": [
+        {
+          "id": "crafted:deep-space-lab",
+          "name": "Deep Space Research Laboratory",
+          "quantity": 1
+        },
+        {
+          "id": "crafted:stellar-rescue",
+          "name": "Stellar Rescue Fleet",
+          "quantity": 1
+        },
+        {
+          "id": "crafted:nebula-banquet",
+          "name": "Nebula Banquet",
+          "quantity": 2
+        },
+        {
+          "id": "product:aerospace:aerospace-starborn-ark",
+          "name": "Starborn Ark",
+          "quantity": 1
+        }
+      ],
+      "source": "art/source/manufactured-v2/genesis-expedition.png",
+      "runtime": "public/assets/manufactured-v2/genesis-expedition.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Genesis Expedition Ark. One grand compact expedition ark vessel, sturdy ivory and navy body with broad gold wing structures, cyan dome and coral supply pods attached. Gentle three-quarter view, no passengers, tiny windows clutter, exhaust or starfield.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    },
+    {
+      "id": "crafted:reality-garden",
+      "assetId": "crafted-reality-garden",
+      "name": "Garden Beyond Reality",
+      "group": "Cosmic manufacturing",
+      "index": 53,
+      "ingredients": [
+        {
+          "id": "crafted:cosmic-sanctuary",
+          "name": "Cosmic Creature Sanctuary",
+          "quantity": 1
+        },
+        {
+          "id": "crafted:chronal-archive",
+          "name": "Chronal Memory Archive",
+          "quantity": 1
+        },
+        {
+          "id": "product:oddity:oddity-pocket-sized-universe",
+          "name": "Pocket-Sized Universe",
+          "quantity": 1
+        },
+        {
+          "id": "product:vegetable:vegetable-genesis-seed-pod",
+          "name": "Genesis Seed Pod",
+          "quantity": 2
+        }
+      ],
+      "source": "art/source/manufactured-v2/reality-garden.png",
+      "runtime": "public/assets/manufactured-v2/reality-garden.png",
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved Apple collection STYLE reference only; create the specifically named crafted product, not another apple.\nManufactured goods collection: a compact assembled item, prepared food, or coherent bundled product. Broader bundles use a few large ingredient silhouettes, not a full room illustration. All parts follow the same contour weight, upper-left lighting and 2–4 cel tones per material.\nSubject: Garden Beyond Reality. One compact spherical garden terrarium on a sculptural gold base, broad violet outer ring, inside a single mint tree with three foliage masses, a small pale blue time crystal and one coral seed pod. Self-contained magical object, no external cosmic landscape.\nCentered square collectible, 76% largest canvas extent, transparent RGBA. No decorative background, card/frame, ground plane, baked shadow, exterior glow, haze, particles, text, logos, humans, humanoid characters or mannequins. Readable at 64px."
+    }
+  ]
+}

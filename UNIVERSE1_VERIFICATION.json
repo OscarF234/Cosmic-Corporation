@@ -1,0 +1,39 @@
+{
+  "tests": {
+    "total": 421,
+    "passed": 421,
+    "failed": 0
+  },
+  "productionBuild": "passed",
+  "buildWarning": "Existing Phaser bundle exceeds 500 kB",
+  "normalPlanets": 6,
+  "hiddenPlanets": 4,
+  "productsPerPlanet": 50,
+  "activeProducts": 500,
+  "catalogProductsPreservedOrAdded": 1600,
+  "saveLayoutVersion": 4,
+  "browser": {
+    "viewports": [
+      [
+        1920,
+        1080
+      ],
+      [
+        1280,
+        800
+      ]
+    ],
+    "runtimeErrors": 0,
+    "verified": [
+      "token balance",
+      "hidden inspector and silhouettes",
+      "sequential token purchases",
+      "showcase recipe gates",
+      "scaled hidden1-hidden4 shakes",
+      "all four completion states",
+      "save persistence"
+    ]
+  },
+  "manufacturingBrowser": "passed existing full ingredient-to-order workflow",
+  "scope": "Universe 1 only"
+}

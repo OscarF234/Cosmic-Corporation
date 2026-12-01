@@ -1,0 +1,51 @@
+{
+  "productionBuild": "passed",
+  "buildWarning": "Existing Phaser chunk exceeds 500 kB",
+  "tests": {
+    "total": 411,
+    "passed": 409,
+    "failed": 2,
+    "knownUnrelatedFailures": [
+      "map renders only the selected system and selecting another system reframes without changing the simulation",
+      "planet exclamation marks follow real affordable purchases and stay attached to the moving planet"
+    ],
+    "error": "cargoFlightPoint is not defined in the existing map scene test harness"
+  },
+  "manufacturingTests": 30,
+  "recipesValidatedAndCrafted": 54,
+  "browser": {
+    "viewports": [
+      [
+        1920,
+        1080
+      ],
+      [
+        1280,
+        800
+      ],
+      [
+        900,
+        700
+      ]
+    ],
+    "runtimeErrors": 0,
+    "horizontalOverflow": false,
+    "tested": [
+      "Earth has only Custom Orders action",
+      "Manufacturing below Research opens recipes and queue",
+      "Make items selects recipe and order quantity",
+      "single-product selection through planet illustration",
+      "sequential ingredient delivery, crafting and order fulfillment",
+      "cash/token rewards and browser save write",
+      "recipe search and pagination",
+      "follow newest discoveries reset",
+      "unchanged two-card planetary dock"
+    ]
+  },
+  "incompleteRecipes": [],
+  "limitations": [
+    "Worst-case 24-hour replay with 30 planets and 720 ships took about 20 seconds on this machine; endgame offline loading remains a performance limitation.",
+    "Balance comparisons use fixed-development fixtures and need campaign playtesting."
+  ],
+  "workflow": "single-product-planets-custom-orders"
+}

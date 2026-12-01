@@ -1,0 +1,87 @@
+{
+  "verifiedAt": "2026-12-01T04:16:06.881595+00:00",
+  "baseline": "075ffdb Build 5",
+  "scope": "Verdara levels 501-1000; first 500 money-only; other planets and >1000 unchanged money requirements",
+  "tests": {
+    "command": "npm.cmd test",
+    "passed": 399,
+    "failed": 0,
+    "skipped": 0,
+    "dedicatedMaterialTests": 23,
+    "log": "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-inventory-final-full.log"
+  },
+  "build": {
+    "command": "npm.cmd run build-nolog",
+    "exitCode": 0,
+    "warning": "Existing Vite chunk size >500 kB advisory"
+  },
+  "browser": {
+    "command": "node scripts/cosmic-material-crafting-check.mjs",
+    "viewports": [
+      [
+        1920,
+        1080
+      ],
+      [
+        1280,
+        800
+      ]
+    ],
+    "errors": [],
+    "hold": {
+      "before": {
+        "money": 100002612688578.27,
+        "level": 500,
+        "cost": 901328312
+      },
+      "after": {
+        "money": 100001711360266.27,
+        "level": 505,
+        "apple": 0,
+        "disabled": true
+      }
+    },
+    "screenshots": [
+      "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-material-crafting-5IPftj\\planet-1920x1080.png",
+      "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-material-crafting-5IPftj\\production-picker-1920x1080.png",
+      "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-material-crafting-5IPftj\\selected-apple-1920x1080.png",
+      "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-material-crafting-5IPftj\\exports-1920x1080.png",
+      "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-material-crafting-5IPftj\\manufacturing-1920x1080.png",
+      "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-material-crafting-5IPftj\\planet-1280x800.png",
+      "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-material-crafting-5IPftj\\production-picker-1280x800.png",
+      "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-material-crafting-5IPftj\\selected-apple-1280x800.png",
+      "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-material-crafting-5IPftj\\exports-1280x800.png",
+      "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-material-crafting-5IPftj\\manufacturing-1280x800.png",
+      "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-material-crafting-5IPftj\\crafted-requirement-icon.png",
+      "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-material-crafting-5IPftj\\first-craft-completed.png",
+      "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-material-crafting-5IPftj\\hold-stopped-at-material-shortage.png",
+      "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-material-crafting-5IPftj\\all-ten-recipes.png"
+    ],
+    "checkedProductPicker": true,
+    "checkedMaterialIcons": true,
+    "checkedRequirementsButton": true,
+    "bottomBarOverflow": false
+  },
+  "simulation": {
+    "command": "node scripts/crafting-balance.mjs",
+    "scenarioCount": 6,
+    "allReached1000": true,
+    "details": "MATERIAL_CRAFTING_BALANCE.json"
+  },
+  "report": "MATERIAL_CRAFTING_REPORT.md",
+  "preservationManifest": "MATERIAL_CRAFTING_BASELINE.json",
+  "artModified": false,
+  "gitDestructiveOperationsUsed": false,
+  "materialCostsPerLevel": [
+    3,
+    2,
+    2,
+    3,
+    3,
+    3,
+    4,
+    4
+  ],
+  "repeatBatchLimit": 2,
+  "inventoryVerification": "INVENTORY_VERIFICATION.json"
+}

@@ -14,7 +14,8 @@ export const pacingProfiles=['levels','shipping','balanced','casual'];
 const median=xs=>xs.length?[...xs].sort((a,b)=>a-b)[Math.floor(xs.length/2)]:0;
 export function discoveryProbe({profile='balanced',seconds=86400,campaign=false,researchEnabled=true,boosts=false,stopAtProduct=50,captureEnd=false,finishCollection=false}={}) {
     if(!pacingProfiles.includes(profile)||!Number.isFinite(seconds)||seconds<=0)throw Error('Invalid pacing scenario');
-    const s=new CosmicSimulation(),products=[],milestones=[],expansions=[],packaging=[],technologies=[],purchases=[],snapshots=[],boostUses=[],levelBursts=[];
+    // This historical probe measures the unchanged money-only Build 5 curve.
+    const s=new CosmicSimulation({materialUpgrades:false}),products=[],milestones=[],expansions=[],packaging=[],technologies=[],purchases=[],snapshots=[],boostUses=[],levelBursts=[];
     let decisions=0,nextSnapshot=0,nextVisit=120,visitEnds=120,blocked=0,levelPurchases=0,discoveryPurchases=0;
     const investments=new Map();
     const cheapestResearch=()=>research.map(r=>s.researchOffer(r.id)).filter(r=>r.available).sort((a,b)=>a.cost-b.cost)[0];

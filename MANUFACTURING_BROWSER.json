@@ -1,0 +1,119 @@
+{
+  "layouts": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "view": "orders",
+      "horizontalOverflow": false,
+      "inside": true,
+      "recipeCards": 0,
+      "orderCards": 1,
+      "productChoices": 0
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "view": "manufacturing",
+      "horizontalOverflow": false,
+      "inside": true,
+      "recipeCards": 4,
+      "orderCards": 0,
+      "productChoices": 0
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "view": "production",
+      "horizontalOverflow": false,
+      "inside": true,
+      "recipeCards": 0,
+      "orderCards": 0,
+      "productChoices": 12
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "view": "orders",
+      "horizontalOverflow": false,
+      "inside": true,
+      "recipeCards": 0,
+      "orderCards": 1,
+      "productChoices": 0
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "view": "manufacturing",
+      "horizontalOverflow": false,
+      "inside": true,
+      "recipeCards": 4,
+      "orderCards": 0,
+      "productChoices": 0
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "view": "production",
+      "horizontalOverflow": false,
+      "inside": true,
+      "recipeCards": 0,
+      "orderCards": 0,
+      "productChoices": 12
+    },
+    {
+      "width": 900,
+      "height": 700,
+      "view": "orders",
+      "horizontalOverflow": false,
+      "inside": true,
+      "recipeCards": 0,
+      "orderCards": 1,
+      "productChoices": 0
+    },
+    {
+      "width": 900,
+      "height": 700,
+      "view": "manufacturing",
+      "horizontalOverflow": false,
+      "inside": true,
+      "recipeCards": 4,
+      "orderCards": 0,
+      "productChoices": 0
+    },
+    {
+      "width": 900,
+      "height": 700,
+      "view": "production",
+      "horizontalOverflow": false,
+      "inside": true,
+      "recipeCards": 0,
+      "orderCards": 0,
+      "productChoices": 12
+    }
+  ],
+  "firstOrder": {
+    "money": 1046226657.3014387,
+    "tokens": 8,
+    "fulfilled": 1
+  },
+  "screenshots": [
+    "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-manufacturing-xujd6X\\orders-1920x1080.png",
+    "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-manufacturing-xujd6X\\manufacturing-1920x1080.png",
+    "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-manufacturing-xujd6X\\production-1920x1080.png",
+    "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-manufacturing-xujd6X\\planet-art-1920x1080.png",
+    "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-manufacturing-xujd6X\\orders-1280x800.png",
+    "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-manufacturing-xujd6X\\manufacturing-1280x800.png",
+    "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-manufacturing-xujd6X\\production-1280x800.png",
+    "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-manufacturing-xujd6X\\planet-art-1280x800.png",
+    "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-manufacturing-xujd6X\\orders-900x700.png",
+    "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-manufacturing-xujd6X\\manufacturing-900x700.png",
+    "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-manufacturing-xujd6X\\production-900x700.png",
+    "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-manufacturing-xujd6X\\planet-art-900x700.png",
+    "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-manufacturing-xujd6X\\custom-order-fulfilled.png",
+    "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-manufacturing-xujd6X\\planet-dock-preserved.png",
+    "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-manufacturing-xujd6X\\advanced-recipes.png",
+    "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-manufacturing-xujd6X\\corporate-managers.png"
+  ],
+  "errors": [],
+  "workflow": "single-product-planets-custom-orders"
+}

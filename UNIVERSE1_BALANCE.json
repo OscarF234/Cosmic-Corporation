@@ -1,0 +1,774 @@
+{
+  "config": {
+    "version": 1,
+    "normalWorlds": [
+      "venus",
+      "aurora",
+      "mars",
+      "elysium",
+      "europa",
+      "vegetable"
+    ],
+    "completion": {
+      "products": 50,
+      "requireMaximumLevel": true
+    },
+    "hidden": [
+      {
+        "id": "alien",
+        "name": "Xenara",
+        "department": "alien",
+        "tokens": 30,
+        "orders": 5,
+        "crafted": 10,
+        "normalWorlds": 2,
+        "factor": 1000000,
+        "system": "veiled",
+        "template": 0,
+        "palette": [
+          "#75cbb2",
+          "#3f3269",
+          "#c5ff88"
+        ],
+        "accent": "#baff88",
+        "kind": "garden",
+        "revealRank": 1
+      },
+      {
+        "id": "mineral",
+        "name": "Prismora",
+        "department": "mineral",
+        "tokens": 120,
+        "orders": 15,
+        "crafted": 50,
+        "normalWorlds": 3,
+        "previousLevel": 300,
+        "recipe": "crafted:alien-welcome-box",
+        "recipeName": "Alien Welcome Box",
+        "factor": 1000000000000,
+        "system": "veiled",
+        "template": 2,
+        "palette": [
+          "#a797f4",
+          "#354f7e",
+          "#e2d3ff"
+        ],
+        "accent": "#d6beff",
+        "kind": "ice",
+        "revealRank": 2
+      },
+      {
+        "id": "vitarion",
+        "name": "Vitarion",
+        "department": "living",
+        "tokens": 300,
+        "orders": 35,
+        "crafted": 150,
+        "normalWorlds": 5,
+        "previousLevel": 750,
+        "recipe": "crafted:crystal-keepsake",
+        "recipeName": "Crystal Keepsake Set",
+        "factor": 1e+21,
+        "system": "celestial",
+        "template": 0,
+        "palette": [
+          "#67d5c1",
+          "#20494f",
+          "#e3de83"
+        ],
+        "accent": "#8cffdd",
+        "kind": "garden",
+        "revealRank": 3
+      },
+      {
+        "id": "asterelle",
+        "name": "Asterelle",
+        "department": "celestial",
+        "tokens": 600,
+        "orders": 70,
+        "crafted": 400,
+        "normalWorlds": 6,
+        "previousLevel": 1500,
+        "recipe": "crafted:living-power-cell",
+        "recipeName": "Living Power Cell",
+        "factor": 1e+30,
+        "system": "celestial",
+        "template": 2,
+        "palette": [
+          "#f4beed",
+          "#494283",
+          "#fff0be"
+        ],
+        "accent": "#ffdfa8",
+        "kind": "ice",
+        "revealRank": 4
+      }
+    ]
+  },
+  "results": [
+    {
+      "normalWorlds": 2,
+      "profile": "active",
+      "seconds": 4275,
+      "firstOrder": 105,
+      "orders": 5,
+      "crafted": 24,
+      "tokens": 31,
+      "actions": 11,
+      "completedRecipes": [
+        "crafted:orchard-salad",
+        "crafted:tropical-salad",
+        "crafted:berry-compote",
+        "crafted:banana-croissant"
+      ],
+      "managers": [],
+      "timeline": [
+        {
+          "planet": "Xenara",
+          "seconds": 4260,
+          "orders": 5,
+          "crafted": 24,
+          "cost": 30,
+          "tokensRemaining": 31
+        }
+      ],
+      "queue": [
+        {
+          "recipe": "crafted:orchard-salad",
+          "quantity": 6,
+          "status": "waiting",
+          "missing": [
+            {
+              "id": "product:fruit:banana",
+              "quantity": 1,
+              "name": "Banana",
+              "required": 6,
+              "held": 3.1451275177404794,
+              "missing": 2.8548724822595206,
+              "planetId": "venus"
+            }
+          ]
+        },
+        {
+          "recipe": "crafted:berry-compote",
+          "quantity": 3,
+          "status": "waiting",
+          "missing": [
+            {
+              "id": "product:fruit:strawberry",
+              "quantity": 2,
+              "name": "Strawberry",
+              "required": 6,
+              "held": 0,
+              "missing": 6,
+              "planetId": "venus"
+            },
+            {
+              "id": "product:fruit:blueberry",
+              "quantity": 2,
+              "name": "Blueberry",
+              "required": 6,
+              "held": 0,
+              "missing": 6,
+              "planetId": "venus"
+            }
+          ]
+        },
+        {
+          "recipe": "crafted:orchard-party",
+          "quantity": 3,
+          "status": "waiting",
+          "missing": [
+            {
+              "id": "crafted:orchard-salad",
+              "quantity": 2,
+              "name": "Orchard Fruit Salad",
+              "required": 6,
+              "held": 0,
+              "missing": 6
+            },
+            {
+              "id": "crafted:berry-compote",
+              "quantity": 1,
+              "name": "Mixed Berry Compote",
+              "required": 3,
+              "held": 0,
+              "missing": 3
+            }
+          ]
+        }
+      ],
+      "production": {
+        "venus": "product:fruit:apple",
+        "aurora": "product:bakery:cinnamon-roll",
+        "alien": "product:alien:alien-alien-pebble"
+      },
+      "runtimeMs": 153
+    },
+    {
+      "normalWorlds": 2,
+      "profile": "casual",
+      "seconds": 5115,
+      "firstOrder": 615,
+      "orders": 5,
+      "crafted": 24,
+      "tokens": 31,
+      "actions": 11,
+      "completedRecipes": [
+        "crafted:orchard-salad",
+        "crafted:tropical-salad",
+        "crafted:berry-compote",
+        "crafted:banana-croissant"
+      ],
+      "managers": [],
+      "timeline": [
+        {
+          "planet": "Xenara",
+          "seconds": 5100,
+          "orders": 5,
+          "crafted": 24,
+          "cost": 30,
+          "tokensRemaining": 31
+        }
+      ],
+      "queue": [
+        {
+          "recipe": "crafted:orchard-salad",
+          "quantity": 6,
+          "status": "waiting",
+          "missing": [
+            {
+              "id": "product:fruit:apple",
+              "quantity": 2,
+              "name": "Apple",
+              "required": 12,
+              "held": 6,
+              "missing": 6,
+              "planetId": "venus"
+            }
+          ]
+        },
+        {
+          "recipe": "crafted:berry-compote",
+          "quantity": 3,
+          "status": "waiting",
+          "missing": [
+            {
+              "id": "product:fruit:strawberry",
+              "quantity": 2,
+              "name": "Strawberry",
+              "required": 6,
+              "held": 0,
+              "missing": 6,
+              "planetId": "venus"
+            }
+          ]
+        },
+        {
+          "recipe": "crafted:orchard-party",
+          "quantity": 3,
+          "status": "waiting",
+          "missing": [
+            {
+              "id": "crafted:orchard-salad",
+              "quantity": 2,
+              "name": "Orchard Fruit Salad",
+              "required": 6,
+              "held": 0,
+              "missing": 6
+            },
+            {
+              "id": "crafted:berry-compote",
+              "quantity": 1,
+              "name": "Mixed Berry Compote",
+              "required": 3,
+              "held": 0,
+              "missing": 3
+            }
+          ]
+        }
+      ],
+      "production": {
+        "venus": "product:fruit:apple",
+        "aurora": "product:bakery:cinnamon-roll",
+        "alien": "product:alien:alien-alien-pebble"
+      },
+      "runtimeMs": 134
+    },
+    {
+      "normalWorlds": 2,
+      "profile": "idle-checks",
+      "seconds": 10815,
+      "firstOrder": 3615,
+      "orders": 5,
+      "crafted": 41,
+      "tokens": 3,
+      "actions": 11,
+      "completedRecipes": [
+        "crafted:orchard-salad",
+        "crafted:berry-compote",
+        "crafted:orchard-party"
+      ],
+      "managers": [
+        "planner",
+        "orders"
+      ],
+      "timeline": [
+        {
+          "planet": "Xenara",
+          "seconds": 10800,
+          "orders": 5,
+          "crafted": 41,
+          "cost": 30,
+          "tokensRemaining": 3
+        }
+      ],
+      "queue": [
+        {
+          "recipe": "crafted:tropical-salad",
+          "quantity": 3,
+          "status": "waiting",
+          "missing": [
+            {
+              "id": "product:fruit:watermelon",
+              "quantity": 2,
+              "name": "Watermelon",
+              "required": 6,
+              "held": 4.717691276610719,
+              "missing": 1.2823087233892814,
+              "planetId": "venus"
+            }
+          ]
+        }
+      ],
+      "production": {
+        "venus": "product:fruit:grape",
+        "aurora": "product:bakery:cinnamon-roll",
+        "alien": "product:alien:alien-alien-pebble"
+      },
+      "runtimeMs": 343
+    },
+    {
+      "normalWorlds": 6,
+      "profile": "active",
+      "seconds": 127095,
+      "firstOrder": 105,
+      "orders": 101,
+      "crafted": 957,
+      "tokens": 2,
+      "actions": 192,
+      "completedRecipes": [
+        "crafted:orchard-salad",
+        "crafted:mango-lassi",
+        "crafted:garden-soup",
+        "crafted:garden-feast",
+        "crafted:berry-compote",
+        "crafted:peach-danish",
+        "crafted:alien-welcome-box",
+        "crafted:xeno-display",
+        "crafted:orchard-party",
+        "crafted:fruit-water",
+        "crafted:banana-croissant",
+        "crafted:tropical-salad",
+        "crafted:crystal-keepsake",
+        "crafted:sandwich",
+        "crafted:picnic",
+        "crafted:apple-pie-box",
+        "crafted:fruit-toast",
+        "crafted:chocolate-banana",
+        "crafted:tea-biscuit-service",
+        "crafted:harvest-box",
+        "crafted:living-power-cell",
+        "crafted:mineral-lantern",
+        "crafted:mocha",
+        "crafted:self-mending-lamp",
+        "crafted:symbiotic-garden-kit"
+      ],
+      "managers": [],
+      "timeline": [
+        {
+          "planet": "Xenara",
+          "seconds": 5985,
+          "orders": 5,
+          "crafted": 36,
+          "cost": 30,
+          "tokensRemaining": 36
+        },
+        {
+          "planet": "Prismora",
+          "seconds": 14655,
+          "orders": 15,
+          "crafted": 139,
+          "cost": 120,
+          "tokensRemaining": 13
+        },
+        {
+          "planet": "Vitarion",
+          "seconds": 37800,
+          "orders": 43,
+          "crafted": 349,
+          "cost": 300,
+          "tokensRemaining": 6
+        },
+        {
+          "planet": "Asterelle",
+          "seconds": 127080,
+          "orders": 101,
+          "crafted": 957,
+          "cost": 600,
+          "tokensRemaining": 2
+        }
+      ],
+      "queue": [
+        {
+          "recipe": "crafted:living-power-cell",
+          "quantity": 3,
+          "status": "running",
+          "missing": [
+            {
+              "id": "product:living:living-living-battery",
+              "quantity": 2,
+              "name": "Living Battery",
+              "required": 6,
+              "held": 0,
+              "missing": 6,
+              "planetId": "vitarion"
+            },
+            {
+              "id": "product:living:living-breathing-circuit",
+              "quantity": 1,
+              "name": "Breathing Circuit",
+              "required": 3,
+              "held": 0,
+              "missing": 3,
+              "planetId": "vitarion"
+            },
+            {
+              "id": "product:mineral:mineral-quartz-pebble",
+              "quantity": 3,
+              "name": "Quartz Pebble",
+              "required": 9,
+              "held": 0,
+              "missing": 9,
+              "planetId": "mineral"
+            }
+          ]
+        },
+        {
+          "recipe": "crafted:crystal-keepsake",
+          "quantity": 3,
+          "status": "waiting",
+          "missing": [
+            {
+              "id": "product:mineral:mineral-quartz-pebble",
+              "quantity": 3,
+              "name": "Quartz Pebble",
+              "required": 9,
+              "held": 0,
+              "missing": 9,
+              "planetId": "mineral"
+            },
+            {
+              "id": "product:mineral:mineral-amethyst-cluster",
+              "quantity": 1,
+              "name": "Amethyst Cluster",
+              "required": 3,
+              "held": 0,
+              "missing": 3,
+              "planetId": "mineral"
+            },
+            {
+              "id": "product:alien:alien-alien-coin",
+              "quantity": 1,
+              "name": "Alien Coin",
+              "required": 3,
+              "held": 0,
+              "missing": 3,
+              "planetId": "alien"
+            }
+          ]
+        },
+        {
+          "recipe": "crafted:self-mending-lamp",
+          "quantity": 3,
+          "status": "waiting",
+          "missing": [
+            {
+              "id": "crafted:living-power-cell",
+              "quantity": 1,
+              "name": "Living Power Cell",
+              "required": 3,
+              "held": 0,
+              "missing": 3
+            },
+            {
+              "id": "product:living:living-regenerative-cable",
+              "quantity": 2,
+              "name": "Regenerative Cable",
+              "required": 6,
+              "held": 0,
+              "missing": 6,
+              "planetId": "vitarion"
+            }
+          ]
+        }
+      ],
+      "production": {
+        "venus": "product:fruit:grape",
+        "aurora": "product:bakery:eclair",
+        "mars": "product:meat:golden-wagyu",
+        "elysium": "product:snack:wasabi-peas",
+        "europa": "product:beverage:fresh-fruit-punch",
+        "vegetable": "product:vegetable:vegetable-heirloom-tomato",
+        "alien": "product:alien:alien-alien-coin",
+        "mineral": "product:mineral:mineral-quartz-pebble",
+        "vitarion": "product:living:living-regenerative-cable",
+        "asterelle": "product:celestial:celestial-starlight-vial"
+      },
+      "runtimeMs": 6270
+    },
+    {
+      "normalWorlds": 6,
+      "profile": "casual",
+      "seconds": 135915,
+      "firstOrder": 615,
+      "orders": 99,
+      "crafted": 938,
+      "tokens": 6,
+      "actions": 193,
+      "completedRecipes": [
+        "crafted:orchard-salad",
+        "crafted:mango-lassi",
+        "crafted:garden-soup",
+        "crafted:garden-feast",
+        "crafted:berry-compote",
+        "crafted:sandwich",
+        "crafted:alien-welcome-box",
+        "crafted:banana-croissant",
+        "crafted:picnic",
+        "crafted:fruit-water",
+        "crafted:tea-biscuit-service",
+        "crafted:peach-danish",
+        "crafted:crystal-keepsake",
+        "crafted:harvest-box",
+        "crafted:apple-pie-box",
+        "crafted:xeno-display",
+        "crafted:fruit-toast",
+        "crafted:chocolate-banana",
+        "crafted:orchard-party",
+        "crafted:mineral-lantern",
+        "crafted:living-power-cell",
+        "crafted:mocha",
+        "crafted:self-mending-lamp",
+        "crafted:symbiotic-garden-kit"
+      ],
+      "managers": [],
+      "timeline": [
+        {
+          "planet": "Xenara",
+          "seconds": 6300,
+          "orders": 5,
+          "crafted": 36,
+          "cost": 30,
+          "tokensRemaining": 36
+        },
+        {
+          "planet": "Prismora",
+          "seconds": 16500,
+          "orders": 15,
+          "crafted": 106,
+          "cost": 120,
+          "tokensRemaining": 21
+        },
+        {
+          "planet": "Vitarion",
+          "seconds": 45000,
+          "orders": 41,
+          "crafted": 334,
+          "cost": 300,
+          "tokensRemaining": 6
+        },
+        {
+          "planet": "Asterelle",
+          "seconds": 135900,
+          "orders": 99,
+          "crafted": 938,
+          "cost": 600,
+          "tokensRemaining": 6
+        }
+      ],
+      "queue": [
+        {
+          "recipe": "crafted:crystal-keepsake",
+          "quantity": 8,
+          "status": "running",
+          "missing": [
+            {
+              "id": "product:mineral:mineral-quartz-pebble",
+              "quantity": 3,
+              "name": "Quartz Pebble",
+              "required": 24,
+              "held": 20.099999999999998,
+              "missing": 3.900000000000002,
+              "planetId": "mineral"
+            },
+            {
+              "id": "product:alien:alien-alien-coin",
+              "quantity": 1,
+              "name": "Alien Coin",
+              "required": 8,
+              "held": 0,
+              "missing": 8,
+              "planetId": "alien"
+            }
+          ]
+        },
+        {
+          "recipe": "crafted:banana-croissant",
+          "quantity": 5,
+          "status": "waiting",
+          "missing": [
+            {
+              "id": "product:bakery:croissant",
+              "quantity": 1,
+              "name": "Croissant",
+              "required": 5,
+              "held": 0,
+              "missing": 5,
+              "planetId": "aurora"
+            },
+            {
+              "id": "product:fruit:banana",
+              "quantity": 2,
+              "name": "Banana",
+              "required": 10,
+              "held": 9.435382553221439,
+              "missing": 0.564617446778561,
+              "planetId": "venus"
+            }
+          ]
+        }
+      ],
+      "production": {
+        "venus": "product:fruit:banana",
+        "aurora": "product:bakery:croissant",
+        "mars": "product:meat:golden-wagyu",
+        "elysium": "product:snack:wasabi-peas",
+        "europa": "product:beverage:fresh-fruit-punch",
+        "vegetable": "product:vegetable:vegetable-heirloom-tomato",
+        "alien": "product:alien:alien-spiral-coral",
+        "mineral": "product:mineral:mineral-labradorite",
+        "vitarion": "product:living:living-living-cooling-system",
+        "asterelle": "product:celestial:celestial-starlight-vial"
+      },
+      "runtimeMs": 5688
+    },
+    {
+      "normalWorlds": 6,
+      "profile": "idle-checks",
+      "seconds": 216015,
+      "firstOrder": 3615,
+      "orders": 108,
+      "crafted": 970,
+      "tokens": 6,
+      "actions": 116,
+      "completedRecipes": [
+        "crafted:orchard-salad",
+        "crafted:mocha",
+        "crafted:garden-soup",
+        "crafted:garden-feast",
+        "crafted:berry-compote",
+        "crafted:sandwich",
+        "crafted:mango-lassi",
+        "crafted:banana-croissant",
+        "crafted:alien-welcome-box",
+        "crafted:apple-pie-box",
+        "crafted:orchard-party",
+        "crafted:tropical-salad",
+        "crafted:chocolate-banana",
+        "crafted:crystal-keepsake",
+        "crafted:tea-biscuit-service",
+        "crafted:peach-danish",
+        "crafted:mineral-lantern",
+        "crafted:fruit-water",
+        "crafted:fruit-toast",
+        "crafted:harvest-box",
+        "crafted:picnic",
+        "crafted:living-power-cell",
+        "crafted:self-mending-lamp",
+        "crafted:xeno-display",
+        "crafted:symbiotic-garden-kit"
+      ],
+      "managers": [
+        "planner",
+        "orders",
+        "workshop"
+      ],
+      "timeline": [
+        {
+          "planet": "Xenara",
+          "seconds": 18000,
+          "orders": 7,
+          "crafted": 41,
+          "cost": 30,
+          "tokensRemaining": 2
+        },
+        {
+          "planet": "Prismora",
+          "seconds": 37800,
+          "orders": 16,
+          "crafted": 132,
+          "cost": 120,
+          "tokensRemaining": 0
+        },
+        {
+          "planet": "Vitarion",
+          "seconds": 93600,
+          "orders": 46,
+          "crafted": 394,
+          "cost": 300,
+          "tokensRemaining": 1
+        },
+        {
+          "planet": "Asterelle",
+          "seconds": 216000,
+          "orders": 108,
+          "crafted": 970,
+          "cost": 600,
+          "tokensRemaining": 6
+        }
+      ],
+      "queue": [
+        {
+          "recipe": "crafted:berry-compote",
+          "quantity": 3,
+          "status": "waiting",
+          "missing": [
+            {
+              "id": "product:fruit:strawberry",
+              "quantity": 2,
+              "name": "Strawberry",
+              "required": 6,
+              "held": 3,
+              "missing": 3,
+              "planetId": "venus"
+            }
+          ]
+        }
+      ],
+      "production": {
+        "venus": "product:fruit:grape",
+        "aurora": "product:bakery:eclair",
+        "mars": "product:meat:golden-wagyu",
+        "elysium": "product:snack:wasabi-peas",
+        "europa": "product:beverage:fresh-fruit-punch",
+        "vegetable": "product:vegetable:vegetable-heirloom-tomato",
+        "alien": "product:alien:alien-spiral-coral",
+        "mineral": "product:mineral:mineral-labradorite",
+        "vitarion": "product:living:living-living-cooling-system",
+        "asterelle": "product:celestial:celestial-starlight-vial"
+      },
+      "runtimeMs": 52304
+    }
+  ]
+}

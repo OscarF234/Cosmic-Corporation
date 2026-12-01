@@ -6,7 +6,7 @@ import {ProductionMeter} from '../src/cosmic/productionMeter.js';
 
 test('bulk and individual value purchases pay the same costs when crossing automatic bonuses',()=>{
     for(const start of [140,440]) {
-        const bulk=new CosmicSimulation(),single=new CosmicSimulation();
+        const bulk=new CosmicSimulation({materialUpgrades:false}),single=new CosmicSimulation({materialUpgrades:false});
         for(const s of [bulk,single]) {s.money=1e30;s.planets.venus.departments.fruit.value=start;}
         const quote=bulk.quote('venus','fruit','value',100);
         assert.equal(bulk.buyUpgrade('venus','fruit','value',100),true);
@@ -20,9 +20,9 @@ test('bulk and individual value purchases pay the same costs when crossing autom
 
 test('old earned/paid milestones are honored without spending money or replaying unlocks',()=>{
     for(const alreadyPaid of [0,1]) {
-        const s=new CosmicSimulation();s.planets.venus.departments.fruit.value=150;
+        const s=new CosmicSimulation({materialUpgrades:false});s.planets.venus.departments.fruit.value=150;
         s.planets.venus.departments.fruit.mastery=alreadyPaid;
-        const save=captureCosmicSave(s,10000),copy=new CosmicSimulation();restoreCosmicSave(copy,save,save.savedAt);
+        const save=captureCosmicSave(s,10000),copy=new CosmicSimulation({materialUpgrades:false});restoreCosmicSave(copy,save,save.savedAt);
         assert.equal(copy.money,s.money);assert.equal(copy.planets.venus.departments.fruit.mastery,alreadyPaid);
         assert.equal(copy.productMastery('venus','fruit'),2);
         assert.equal(copy.product('venus','fruit').price,s.product('venus','fruit').price);
@@ -31,13 +31,13 @@ test('old earned/paid milestones are honored without spending money or replaying
 });
 
 test('production readout records actual manufacturing without changing goods, cash or save schema',()=>{
-    const s=new CosmicSimulation(),meter=new ProductionMeter();
+    const s=new CosmicSimulation({materialUpgrades:false}),meter=new ProductionMeter();
     meter.sample(0,s.elapsed,s.fraction,s.rate('venus','fruit'));
     s.advance(1);assert.equal(s.productionUnits.get('venus:fruit'),s.stats.produced);
     assert.equal(meter.sample(s.productionUnits.get('venus:fruit'),s.elapsed,s.fraction,s.rate('venus','fruit')).completed,0);
     s.advance(1);
     assert.equal(meter.sample(s.productionUnits.get('venus:fruit'),s.elapsed,s.fraction,s.rate('venus','fruit')).completed,1);
     assert.equal(s.money,25);assert.equal(s.capture().productionUnits,undefined);
-    const copy=new CosmicSimulation(),save=captureCosmicSave(s,10000);restoreCosmicSave(copy,save,save.savedAt);
+    const copy=new CosmicSimulation({materialUpgrades:false}),save=captureCosmicSave(s,10000);restoreCosmicSave(copy,save,save.savedAt);
     assert.equal(copy.productionUnits.size,0,'Historical completions never replay on restore');
 });

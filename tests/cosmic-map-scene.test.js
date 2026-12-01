@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { CosmicSimulation } from '../src/cosmic/simulation.js';
 import { planets, headquarters, galaxyThemes } from '../src/cosmic/data.js';
-import { orbitPosition } from '../src/cosmic/spaceMotion.js';
+import { orbitPosition, cargoFlightPoint } from '../src/cosmic/spaceMotion.js';
 import { createDiscoveryOrbits, discoveryMapView, discoveryMapKey, mapPlanetRevealed, relevantMapSystem } from '../src/cosmic/mapProgression.js';
 import { layoutPlanetLabels } from '../src/cosmic/mapLabels.js';
 import { purchaseAlerts } from '../src/cosmic/purchaseAlerts.js';
@@ -15,7 +15,7 @@ function sceneAdapter() {
     const source = readFileSync(new URL('../src/cosmic/SpaceScene.js', import.meta.url), 'utf8')
         .replace(/^import .*;[\r\n]*/gm, '').replace(/^export /gm, '');
     const CosmicScene = runInNewContext(`${source}\nCosmicScene;`, {
-        Scene: class {}, planets, headquarters, galaxyThemes, orbitPosition,
+        Scene: class {}, planets, headquarters, galaxyThemes, orbitPosition, cargoFlightPoint,
         createDiscoveryOrbits, discoveryMapView, discoveryMapKey, mapPlanetRevealed, relevantMapSystem, layoutPlanetLabels,
         motionReduced: () => true,
         PhaserMath: { Clamp: (value, min, max) => Math.min(max, Math.max(min, value)), Linear: (a, b, t) => a + (b - a) * t }

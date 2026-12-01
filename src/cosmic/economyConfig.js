@@ -1,7 +1,7 @@
 // Candidate tuning, not a final balance claim. All gameplay knobs live here;
 // scripts/idle-economy.mjs exercises these same rules without rendering.
 export const ECONOMY = Object.freeze({
-    version: 14,
+    version: 11,
     maxProductLevel: 10000,
     maxEfficiency: 50,
     maxFleet: 24,
@@ -36,29 +36,11 @@ export const ECONOMY = Object.freeze({
     prestige: { minimumWorlds: 9, minimumEarned: 1e12, rewardUnit: 1e12, rewardPower:.25, maxReward: 30, incomePerCharter: .12 },
     offline: { maximumSeconds:24*3600, futureToleranceSeconds:60, maximumTimestamp:1e13 },
     numeric: { maximumStoredAmount:1e290 },
-    quests: { researchDiscountPerPoint:.01, researchDiscountCap: .25, permanentIncomePerReward: .01 },
-    // Fixed research investments: reference world, Product Level and number of
-    // level prices. They follow balance changes, never the player's current bank.
+    quests: { researchPointValue: 25, researchDiscountCap: .25, permanentIncomePerReward: .01 },
     researchCosts: {
-        production:{world:0,level:25,levels:24}, capacity:{world:0,level:25,levels:40},
-        charter:{world:0,level:25,levels:60}, materials:{world:0,level:100,levels:16},
-        drives:{world:0,level:150,levels:10}, catalog:{world:0,level:100,levels:6},
-        infrastructure:{world:1,level:675,levels:100}, curvature:{world:1,level:1050,levels:300},
-        commerce:{world:4,level:1050,levels:60}, exotic:{world:0,level:975,levels:2000},
-        quality:{world:0,level:375,levels:20}, manifests:{world:0,level:375,levels:30},
-        marketing:{world:0,level:375,levels:40}, workflows:{world:0,level:600,levels:60},
-        routing:{world:0,level:600,levels:80}, procurement:{world:0,level:600,levels:100},
-        automation:{world:0,level:900,levels:300}, containers:{world:0,level:900,levels:360},
-        licensing:{world:0,level:900,levels:400}, cultivation:{world:2,level:750,levels:150},
-        navigation:{world:2,level:750,levels:180}, forecasting:{world:2,level:750,levels:200},
-        fabrication:{world:3,level:750,levels:100}, docking:{world:3,level:750,levels:120},
-        exchange:{world:3,level:750,levels:150}, synthesis:{world:7,level:900,levels:80},
-        slipstream:{world:7,level:900,levels:100}, contracts:{world:7,level:900,levels:120}
-    },
-    researchWorldRequirements:{infrastructure:2,curvature:3,commerce:6,
-        workflows:2,routing:2,procurement:2,automation:2,containers:2,licensing:2,
-        cultivation:3,navigation:3,forecasting:3,fabrication:4,docking:4,exchange:4,
-        synthesis:9,slipstream:9,contracts:9}
+        production:150, capacity:250, drives:1500, charter:500, materials:2e4,
+        catalog:1e4, infrastructure:5e5, curvature:1e7, commerce:2e10, exotic:5e5
+    }
 });
 
 export const milestoneThresholds = offset => ECONOMY.milestones.map(m => ({ ...m, level: m.level + (offset ?? 0) }));
