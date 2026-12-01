@@ -112,7 +112,24 @@ export class Crafting {
         const refunds=needs.map(i=>({...i,value:this.state.inventory[i.id].value*(i.quantity/this.state.inventory[i.id].quantity)}));
         const value=consumeMaterials(this.state.inventory,needs);job.refunds=refunds;job.value=value;job.status='running';job.startedAt=this.sim.elapsed;job.secondsPerBatch=this.seconds(job.recipe);job.endsAt=this.sim.elapsed+job.secondsPerBatch*job.batches;free--;}}
     tick(){this.unlock();if(!this.state.unlocked)return;
-        for(const job of [...this.state.queue])if(job.status==='running'&&job.endsAt<=this.sim.elapsed){const r=RECIPES[job.recipe];if(!addMaterial(this.state.inventory,r.id,r.output*job.batches,job.value))continue;this.state.queue.splice(this.state.queue.indexOf(job),1);this.state.crafted+=r.output*job.batches;
+        for(const job of [...this.state.queue]){
+            if(job.status!=='running')continue;
+            const r=RECIPES[job.recipe];
+            // batches, value and refunds describe only the unfinished work.
+            // Keeping endsAt as the final deadline also preserves older saves.
+            while(job.startedAt+job.secondsPerBatch<=this.sim.elapsed){
+                const value=job.value/job.batches;
+                if(!addMaterial(this.state.inventory,r.id,r.output,value))break;
+                this.state.crafted+=r.output;
+                if(job.batches===1){this.state.queue.splice(this.state.queue.indexOf(job),1);break;}
+                const remaining=job.batches-1;
+                if(job.refunds)job.refunds=job.refunds.map((refund,index)=>({
+                    ...refund,quantity:r.ingredients[index].quantity*remaining,
+                    value:refund.value-refund.value/job.batches
+                }));
+                job.value=Math.max(0,job.value-value);job.batches=remaining;
+                job.startedAt+=job.secondsPerBatch;
+            }
         }
         this.settleAutosell();
         for(const [id,target] of Object.entries(this.state.targets)){const r=RECIPES[id],pending=this.state.queue.filter(j=>j.recipe===id).reduce((n,j)=>n+j.batches*r.output,0),missing=target-held(this.state.inventory,id)-pending;if(missing>0&&this.state.queue.length<C.maxQueue)this.enqueue(id,Math.min(C.maxBatch,C.repeatBatchLimit,Math.ceil(missing/r.output)));}

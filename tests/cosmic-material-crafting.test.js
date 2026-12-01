@@ -1,4 +1,4 @@
-import {materialBandsForPlanet} from '../src/cosmic/planetMaterialCosts.js';
+﻿import {materialBandsForPlanet} from '../src/cosmic/planetMaterialCosts.js';
 import {ownWorld} from './helpers/cosmic-fixtures.js';
 ﻿import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -61,7 +61,7 @@ test('all ten recipes use real reachable materials and a cycle-free dependency c
 });
 test('queues consume ingredients when starting, complete once, skip waiting shortages and conserve book value',()=>{
  const s=fixture(700);assert.equal(s.workshop.enqueue('crafted:strawberry-puree',2),true);assert.equal(s.crafting.queue[0].status,'waiting');stock(s,apple,8,80);assert.equal(s.workshop.enqueue(juice,2),true);assert.equal(held(s.crafting.inventory,apple),0);assert.equal(s.crafting.queue[1].status,'running');
- s.advance(byId[juice].seconds*2-1);assert.equal(held(s.crafting.inventory,juice),0);s.advance(1);assert.equal(held(s.crafting.inventory,juice),16);assert.equal(s.crafting.inventory[juice].value,80);s.advance(100);assert.equal(held(s.crafting.inventory,juice),16);stock(s,berry,8,16);s.advance(51);assert.equal(held(s.crafting.inventory,'crafted:strawberry-puree'),16);assert.equal(s.crafting.queue.length,0);
+ s.advance(byId[juice].seconds*2-1);assert.equal(held(s.crafting.inventory,juice),8);s.advance(1);assert.equal(held(s.crafting.inventory,juice),16);assert.equal(s.crafting.inventory[juice].value,80);s.advance(100);assert.equal(held(s.crafting.inventory,juice),16);stock(s,berry,8,16);s.advance(51);assert.equal(held(s.crafting.inventory,'crafted:strawberry-puree'),16);assert.equal(s.crafting.queue.length,0);
 });
 test('repeat targets account for queued outputs and crafted autosell respects its explicit policy',()=>{
  const s=fixture();s.money=0;stock(s,apple,40,400);s.workshop.setTarget(juice,24);s.advance(61);assert.equal(held(s.crafting.inventory,juice),24);assert.equal(s.crafting.queue.length,0);s.advance(100);assert.equal(held(s.crafting.inventory,juice),24);s.workshop.setTarget(juice,0);s.workshop.setPolicy(juice,'sell');const money=s.money;s.workshop.enqueue(juice,1);s.advance(20);assert.equal(held(s.crafting.inventory,juice),0);assert.ok(s.money>=money+280);
