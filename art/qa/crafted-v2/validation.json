@@ -1,0 +1,182 @@
+[
+  {
+    "id": "crafted:pressed-apple-juice",
+    "runtime": "public/assets/crafted-v2/pressed-apple-juice.png",
+    "bounds": [
+      124,
+      51,
+      387,
+      461
+    ],
+    "size": [
+      512,
+      512
+    ],
+    "alpha": [
+      0,
+      255
+    ]
+  },
+  {
+    "id": "crafted:strawberry-puree",
+    "runtime": "public/assets/crafted-v2/strawberry-puree.png",
+    "bounds": [
+      51,
+      62,
+      461,
+      449
+    ],
+    "size": [
+      512,
+      512
+    ],
+    "alpha": [
+      0,
+      255
+    ]
+  },
+  {
+    "id": "crafted:berry-compote-pilot",
+    "runtime": "public/assets/crafted-v2/berry-compote-pilot.png",
+    "bounds": [
+      84,
+      51,
+      428,
+      461
+    ],
+    "size": [
+      512,
+      512
+    ],
+    "alpha": [
+      0,
+      255
+    ]
+  },
+  {
+    "id": "crafted:orchard-smoothie",
+    "runtime": "public/assets/crafted-v2/orchard-smoothie.png",
+    "bounds": [
+      134,
+      51,
+      378,
+      461
+    ],
+    "size": [
+      512,
+      512
+    ],
+    "alpha": [
+      0,
+      255
+    ]
+  },
+  {
+    "id": "crafted:tropical-juice",
+    "runtime": "public/assets/crafted-v2/tropical-juice.png",
+    "bounds": [
+      121,
+      51,
+      391,
+      461
+    ],
+    "size": [
+      512,
+      512
+    ],
+    "alpha": [
+      0,
+      255
+    ]
+  },
+  {
+    "id": "crafted:fruit-preserve",
+    "runtime": "public/assets/crafted-v2/fruit-preserve.png",
+    "bounds": [
+      70,
+      51,
+      441,
+      461
+    ],
+    "size": [
+      512,
+      512
+    ],
+    "alpha": [
+      0,
+      255
+    ]
+  },
+  {
+    "id": "crafted:mixed-fruit-juice",
+    "runtime": "public/assets/crafted-v2/mixed-fruit-juice.png",
+    "bounds": [
+      123,
+      51,
+      389,
+      461
+    ],
+    "size": [
+      512,
+      512
+    ],
+    "alpha": [
+      0,
+      255
+    ]
+  },
+  {
+    "id": "crafted:rainbow-smoothie",
+    "runtime": "public/assets/crafted-v2/rainbow-smoothie.png",
+    "bounds": [
+      120,
+      51,
+      392,
+      461
+    ],
+    "size": [
+      512,
+      512
+    ],
+    "alpha": [
+      0,
+      255
+    ]
+  },
+  {
+    "id": "crafted:glazed-fruit-mix",
+    "runtime": "public/assets/crafted-v2/glazed-fruit-mix.png",
+    "bounds": [
+      51,
+      78,
+      461,
+      433
+    ],
+    "size": [
+      512,
+      512
+    ],
+    "alpha": [
+      0,
+      255
+    ]
+  },
+  {
+    "id": "crafted:corporate-fruit-crate",
+    "runtime": "public/assets/crafted-v2/corporate-fruit-crate.png",
+    "bounds": [
+      65,
+      51,
+      446,
+      461
+    ],
+    "size": [
+      512,
+      512
+    ],
+    "alpha": [
+      0,
+      255
+    ]
+  }
+]

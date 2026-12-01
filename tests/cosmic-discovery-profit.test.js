@@ -109,7 +109,7 @@ test('prestige rediscovery restores the progression bonus without new lifetime d
     const s=new CosmicSimulation();s.money=1e60;for(const p of planets.slice(0,9))ownWorld(s,p.id);
     s.researched=research.filter(r=>!r.galaxy).map(r=>r.id);s.buyUpgrade('venus','fruit','level',10);
     const discoveries=[...s.discoveries];s.stats.earned=s.stats.runEarned=ECONOMY.prestige.minimumEarned;
-    assert.equal(s.prestige(),true);assert.equal(s.product('venus','fruit').discoveryProfitMultiplier,1);
+    assert.equal(s.prestige(),false);s.planets.venus.departments.fruit.value=1;s.runDiscoveries=['fruit:apple'];s.drainEvents();assert.equal(s.product('venus','fruit').discoveryProfitMultiplier,1);
     s.money=10000;s.buyUpgrade('venus','fruit','level',10);
     const event=s.drainEvents().find(e=>e.kind==='product');assert.equal(event.firstTime,false);
     assert.equal(s.product('venus','fruit').discoveryProfitMultiplier,2);assert.deepEqual(s.discoveries,discoveries);

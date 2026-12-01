@@ -103,3 +103,5 @@ export default function startCosmicCorporation() {
 }
 
 import './crafting.css';
+
+import './craftingResearch.css';

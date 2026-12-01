@@ -110,7 +110,7 @@ test('boost claims survive reload and prestige, and rediscovered milestones do n
     copy.grantBoosts('prestige-fixture',{rush:1});copy.activateBoost('rush');
     for(const world of planets.slice(0,9))ownWorld(copy,world.id);
     copy.researched=research.filter(r=>!(r.galaxy>0)).map(r=>r.id);copy.stats.earned=copy.stats.runEarned=1e30;
-    assert.equal(copy.prestige(),true);assert.deepEqual(copy.boosts.active,[]);assert.equal(copy.boosts.inventory.overdrive,count);
+    const active=structuredClone(copy.boosts.active);assert.equal(copy.prestige(),false);assert.deepEqual(copy.boosts.active,active);copy.planets.venus.departments.fruit.value=1;copy.runDiscoveries=['fruit:apple'];copy.drainEvents();assert.equal(copy.boosts.inventory.overdrive,count);
     copy.money=1e40;copy.buyUpgrade('venus','fruit','level',100);assert.equal(copy.boosts.inventory.overdrive,count);
     assert.equal(copy.drainEvents().filter(e=>e.kind==='product').at(-1).firstTime,false);
     const old=structuredClone(saved);delete old.state.boosts;const migrated=new CosmicSimulation();restoreCosmicSave(migrated,old,old.savedAt);

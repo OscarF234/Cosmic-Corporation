@@ -1,0 +1,25 @@
+{
+  "layouts": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "horizontalOverflow": false,
+      "craftingResearchOnly": true,
+      "cards": 15
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "horizontalOverflow": false,
+      "craftingResearchOnly": true,
+      "cards": 15
+    }
+  ],
+  "singleProductBefore2000": true,
+  "splitAt2000": true,
+  "lockedIndependentlyOnHearthwyn": true,
+  "prestigeRemoved": true,
+  "retiredResearchRemoved": true,
+  "screenshots": "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-sustained-ui-YVYNkI",
+  "errors": []
+}

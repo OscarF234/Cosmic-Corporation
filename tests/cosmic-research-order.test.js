@@ -6,46 +6,14 @@ import { captureCosmicSave, restoreCosmicSave } from '../src/cosmic/save.js';
 import { purchaseAlerts } from '../src/cosmic/purchaseAlerts.js';
 import { ownWorld } from './helpers/cosmic-fixtures.js';
 
-test('research requires every earlier entry even with unlimited funds', () => {
-    const simulation = new CosmicSimulation();
-    simulation.money = 1e60;
-    ownWorld(simulation, 'mars');
-    ownWorld(simulation, 'europa');
-    for (const [index, tech] of research.entries()) {
-        for (const later of research.slice(index + 1)) assert.equal(simulation.buyResearch(later.id), false);
-        if (tech.galaxy) {
-            assert.equal(simulation.buyResearch(tech.id), false, 'Keep the next-galaxy requirement');
-            simulation.galaxy = tech.galaxy;
-        }
-        assert.equal(simulation.buyResearch(tech.id), true, tech.id);
-        assert.equal(simulation.buyResearch(tech.id), false, 'Never charge or apply a bonus twice');
-    }
+test('non-crafting research cannot be purchased or advertised even with unlimited funds',()=>{
+ const s=new CosmicSimulation();s.money=1e100;
+ for(const tech of research){const before=s.capture();assert.equal(s.researchOffer(tech.id).canBuy,false);assert.equal(s.buyResearch(tech.id),false);assert.deepEqual(s.capture(),before);}
+ assert.equal(purchaseAlerts(s).research,false);
 });
-
-test('existing branch-era research keeps its bonuses but new purchases must fill earlier gaps', () => {
-    const simulation = new CosmicSimulation();
-    simulation.money = 1e9;
-    simulation.researched = ['production', 'materials'];
-    const saved = captureCosmicSave(simulation, 10000), reloaded = new CosmicSimulation();
-    restoreCosmicSave(reloaded, saved, saved.savedAt);
-    assert.deepEqual(reloaded.researched, ['production', 'materials']);
-    assert.equal(reloaded.bonuses().value, simulation.bonuses().value);
-    assert.equal(reloaded.researchOffer('materials').done, true);
-    assert.equal(reloaded.buyResearch('infrastructure'), false);
-    assert.match(reloaded.researchOffer('infrastructure').requirement, /Expanded Cargo Bays/);
-    assert.equal(reloaded.buyResearch('capacity'), true);
-    assert.equal(reloaded.buyResearch('drives'), false, 'Corporate Charter comes first');
-    assert.equal(reloaded.buyResearch('charter'), true);
-    assert.equal(reloaded.buyResearch('drives'), true);
-});
-
-test('the interstellar goal and research alert follow the first incomplete step', () => {
-    const simulation = new CosmicSimulation();
-    simulation.money = 1e30;
-    assert.equal(simulation.frontierGoal('mars').research, research[0].id);
-    assert.equal(purchaseAlerts(simulation).research, true);
-    simulation.buyResearch(research[0].id);
-    assert.equal(simulation.frontierGoal('mars').research, research[1].id);
-    assert.equal(simulation.researchOffer('materials').canBuy, false);
-    assert.equal(simulation.researchOffer(research[1].id).canBuy, true);
+test('previously purchased research and bonuses survive saves while expansion has no retired gate',()=>{
+ const s=new CosmicSimulation();s.researched=['production','materials'];const bonus=s.bonuses();
+ const file=captureCosmicSave(s,10000),copy=new CosmicSimulation();restoreCosmicSave(copy,file,10000);
+ assert.deepEqual(copy.researched,s.researched);assert.deepEqual(copy.bonuses(),bonus);assert.equal(copy.buyResearch('capacity'),false);
+ assert.equal(copy.canAccess('mars'),true);assert.notEqual(copy.frontierGoal('mars').kind,'research');
 });

@@ -1,3 +1,4 @@
+import {ECONOMY} from './economyConfig.js';
 import {planetById} from './data.js';
 import {CRAFTING as C} from './craftingConfig.js';
 import {materialBandsForPlanet} from './planetMaterialCosts.js';
@@ -16,7 +17,7 @@ export class Crafting {
     recipeUnlocked(id){const tech=RECIPE_RESEARCH[id];return !tech||this.state.legacyRecipes?.includes(id)||this.state.researched?.includes(tech);}
     migrateResearch(){
         if(this.state.researchVersion===undefined){
-            const known=(id,seen=new Set())=>{if(seen.has(id))return false;if(RAW_MATERIALS[id])return this.known(id);const r=RECIPES[id];return !!r&&this.sim.planets[C.planet].departments[C.department].value>=r.level&&r.ingredients.every(i=>known(i.id,new Set(seen).add(id)));};
+            const known=(id,seen=new Set())=>{if(seen.has(id))return false;if(RAW_MATERIALS[id])return this.known(id);const r=RECIPES[id];return !!r&&this.sim.planets[C.planet].departments[C.department].value>=(r.legacyLevel??r.level)&&r.ingredients.every(i=>known(i.id,new Set(seen).add(id)));};
             this.state.legacyRecipes=Object.keys(RECIPES).filter(id=>known(id));
             this.state.researched=[];this.state.researchVersion=1;
         }
@@ -29,13 +30,13 @@ export class Crafting {
         const missing=tech.requires.find(parent=>!this.researchComplete(parent));
         const level=this.sim.planets[C.planet].departments[C.department].value;
         const requirement=!this.state.unlocked?'Open crafting at Verdara level 500':missing?`Research ${CRAFTING_RESEARCH_BY_ID[missing].name}`:level<tech.level?`Verdara level ${tech.level}`:'';
-        const requirements=this.describe(tech.materials);
-        return {...tech,done,requirement,requirements,available:!done&&!requirement,
-            canBuy:!done&&!requirement&&this.sim.money>=tech.cost&&requirements.every(i=>!i.missing)&&this.canConsume(tech.materials)};
+        const requirements=this.describe(tech.materials),points=Math.min(this.sim.researchPoints,Math.floor(tech.cost*ECONOMY.quests.researchDiscountCap/ECONOMY.quests.researchPointValue)),cost=tech.cost-points*ECONOMY.quests.researchPointValue;
+        return {...tech,cost,points,baseCost:tech.cost,done,requirement,requirements,available:!done&&!requirement,
+            canBuy:!done&&!requirement&&this.sim.money>=cost&&requirements.every(i=>!i.missing)&&this.canConsume(tech.materials)};
     }
     buyResearch(id){
         const offer=this.researchOffer(id);if(!offer.canBuy||!this.consume(offer.materials))return false;
-        this.sim.money-=offer.cost;this.state.researched.push(id);
+        this.sim.money-=offer.cost;this.sim.researchPoints-=offer.points;this.state.researched.push(id);
         this.start();this.sim.emit({kind:'research',research:id,workshop:true});return true;
     }
     researchOffers(){return CRAFTING_RESEARCH.map(tech=>this.researchOffer(tech.id));}
@@ -43,22 +44,25 @@ export class Crafting {
     known(id){const r=Object.hasOwn(RAW_MATERIALS,id)?RAW_MATERIALS[id]:null;return !!r&&this.sim.planets[r.planetId]?.owned&&(this.sim.planets[r.planetId].departments[r.department].value>=r.unlockLevel||this.sim.discoveries.includes(`${r.department}:${r.productId}`));}
     accessible(id,seen=new Set()){
         if(!this.state.unlocked||seen.has(id)||!Object.hasOwn(MATERIALS,id))return false;if(RAW_MATERIALS[id])return this.known(id);
-        const r=RECIPES[id];return this.recipeUnlocked(id)&&this.sim.planets[C.planet].departments[C.department].value>=r.level&&r.ingredients.every(i=>this.accessible(i.id,new Set(seen).add(id)));
+        const r=RECIPES[id];return this.recipeUnlocked(id)&&(this.sim.planets[C.planet].departments[C.department].value>=r.level||this.state.legacyRecipes?.includes(id)||this.state.researched?.includes(RECIPE_RESEARCH[id]))&&r.ingredients.every(i=>this.accessible(i.id,new Set(seen).add(id)));
     }
     product(id,levelOverride){const r=RAW_MATERIALS[id],level=levelOverride??this.sim.planets[r.planetId].departments[r.department].value;
         const current=this.sim.product(r.planetId,r.department,level);if(current.id===r.productId)return current;
         const tier=this.sim.product(r.planetId,r.department,current.unlockLevel),past=this.sim.product(r.planetId,r.department,Math.min(level,r.unlockLevel));
         const price=Math.min(current.price,past.price*(current.price/tier.price));return {...past,...r,id:r.productId,price,unboostedPrice:price/this.sim.boostBonuses(r.planetId).profit};
     }
+    canSplit(world){const p=planetById[world];return !!p&&this.state.unlocked&&this.sim.planets[world]?.owned&&this.sim.planets[world].departments[p.department].value>=C.splitProductionLevel;}
     setAllocations(world,entries){
         if(!this.state.unlocked||!this.sim.planets[world]?.owned||!entries||Array.isArray(entries)||Object.keys(entries).length>50)return false;
         if(!Object.entries(entries).every(([id,p])=>this.known(id)&&RAW_MATERIALS[id].planetId===world&&Number.isFinite(p)&&p>=0&&p<=100)||Object.values(entries).reduce((a,b)=>a+b,0)>100)return false;
-        this.state.allocations[world]=Object.fromEntries(Object.entries(entries).filter(([,p])=>p>0));return true;
+        const positive=Object.entries(entries).filter(([,p])=>p>0);
+        if(!this.canSplit(world)&&positive.length&&(positive.length!==1||positive[0][1]!==100))return false;
+        this.state.allocations[world]=Object.fromEntries(positive);return true;
     }
     reset(world){if(!this.sim.planets[world]?.owned)return false;delete this.state.allocations[world];return true;}
     saveProfile(world){if(!this.sim.planets[world]?.owned)return false;this.state.profiles[world]={...this.state.allocations[world]};return true;}
     restoreProfile(world){return this.setAllocations(world,this.state.profiles[world]??{});}
-    allocation(world,level){const d=planetById[world].department,latest=rawId(d,this.sim.product(world,d,level).id),entries={...this.state.allocations[world]};entries[latest]=(entries[latest]??0)+Math.max(0,100-Object.values(entries).reduce((a,b)=>a+b,0));return entries;}
+    allocation(world,level){const d=planetById[world].department,latest=rawId(d,this.sim.product(world,d,level).id),entries={...this.state.allocations[world]};entries[latest]=(entries[latest]??0)+Math.max(0,100-Object.values(entries).reduce((a,b)=>a+b,0));if(!this.canSplit(world)&&Object.keys(entries).length>1){const [id]=Object.entries(entries).sort((a,b)=>b[1]-a[1])[0];return {[id]:100};}return entries;}
     selectProduct(world,id){return this.setAllocations(world,{[id]:100});}
     primaryProduct(world,level){const [id,share]=Object.entries(this.allocation(world,level)).sort((a,b)=>b[1]-a[1])[0];return {id,share,product:this.product(id,level)};}
     outputs(world,base){if(!this.state.allocations[world])return [base];return Object.entries(this.allocation(world)).filter(([,p])=>p>0).map(([id,p])=>({...base,product:this.product(id),quantity:base.quantity*p/100}));}
@@ -88,8 +92,8 @@ export class Crafting {
     canConsume(needs){return canConsumeMaterials(this.state.inventory,needs);}
     consume(needs){return !needs.length||consumeMaterials(this.state.inventory,needs)!==null;}
     requirements(id,batches=1){return this.describe((RECIPES[id]?.ingredients??[]).map(i=>({...i,quantity:i.quantity*batches})));}
-    enqueue(id,batches=1){if(!this.accessible(id)||!RECIPES[id]||!Number.isSafeInteger(batches)||batches<1||batches>C.maxBatch||this.state.queue.length>=C.maxQueue)return false;
-        this.state.queue.push({id:this.state.nextJob++,recipe:id,batches,status:'waiting',startedAt:0,endsAt:0,value:0});this.start();return true;}
+    enqueue(id,batches=1,automatic=false){if(!this.accessible(id)||!RECIPES[id]||!Number.isSafeInteger(batches)||batches<1||batches>C.maxBatch||this.state.queue.length>=C.maxQueue)return false;
+        this.state.queue.push({id:this.state.nextJob++,recipe:id,batches,...(automatic?{automatic:true}:{}),status:'waiting',startedAt:0,endsAt:0,value:0});this.start();return true;}
     cancel(id){
         const index=this.state.queue.findIndex(j=>j.id===id);if(index<0)return false;
         const job=this.state.queue[index];
@@ -106,7 +110,7 @@ export class Crafting {
         delete this.state.targets[job.recipe];
         this.state.queue.splice(index,1);this.start();return true;
     }
-    setTarget(id,target){if(!this.accessible(id)||!RECIPES[id]||!Number.isSafeInteger(target)||target<0||target>C.maximumInventory)return false;if(target===0)delete this.state.targets[id];else this.state.targets[id]=target;this.setPolicy(id,'store');return true;}
+    setTarget(id,target){if(!this.accessible(id)||!RECIPES[id]||!Number.isSafeInteger(target)||target<0||target>C.maximumInventory)return false;if(target===0){delete this.state.targets[id];this.state.queue=this.state.queue.filter(j=>!(j.recipe===id&&j.automatic&&j.status==='waiting'));}else this.state.targets[id]=target;this.setPolicy(id,'store');return true;}
     start(){let free=this.slots-this.state.queue.filter(j=>j.status==='running').length;if(free<=0)return;for(const job of this.state.queue){if(free<=0)break;if(job.status!=='waiting'||!this.accessible(job.recipe))continue;const r=RECIPES[job.recipe],needs=r.ingredients.map(i=>({...i,quantity:i.quantity*job.batches}));if(!canConsumeMaterials(this.state.inventory,needs))continue;
         const estimate=needs.reduce((n,i)=>n+this.state.inventory[i.id].value*(i.quantity/this.state.inventory[i.id].quantity),0);if(estimate>C.maximumValue)continue;
         const refunds=needs.map(i=>({...i,value:this.state.inventory[i.id].value*(i.quantity/this.state.inventory[i.id].quantity)}));
@@ -132,7 +136,7 @@ export class Crafting {
             }
         }
         this.settleAutosell();
-        for(const [id,target] of Object.entries(this.state.targets)){const r=RECIPES[id],pending=this.state.queue.filter(j=>j.recipe===id).reduce((n,j)=>n+j.batches*r.output,0),missing=target-held(this.state.inventory,id)-pending;if(missing>0&&this.state.queue.length<C.maxQueue)this.enqueue(id,Math.min(C.maxBatch,C.repeatBatchLimit,Math.ceil(missing/r.output)));}
+        for(const [id,target] of Object.entries(this.state.targets)){const r=RECIPES[id],pending=this.state.queue.filter(j=>j.recipe===id).reduce((n,j)=>n+j.batches*r.output,0),missing=target-held(this.state.inventory,id)-pending;if(missing>0&&this.state.queue.length<C.maxQueue&&!this.state.queue.some(j=>j.recipe===id&&j.status==='waiting'))this.enqueue(id,Math.min(C.maxBatch,C.repeatBatchLimit,Math.ceil(missing/r.output)),true);}
         this.start();
     }
 }

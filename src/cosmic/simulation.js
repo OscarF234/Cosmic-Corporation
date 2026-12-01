@@ -175,7 +175,7 @@ export class CosmicSimulation {
             returning: p.ships.filter(s => s.state === 'returning').length };
     }
     deliveredRate() { return this.recent.reduce((n, r) => n + r.earned, 0) / Math.max(1, this.recent.length); }
-    canAccess(planetId) { return planetById[planetId]?.system === 'sol' || this.researched.includes('curvature'); }
+    canAccess(planetId) { return !!planetById[planetId]; }
     planetCost(planetId) { return planetById[planetId]?.cost ?? Infinity; }
     preparationNeeds(requirements = []) {
         return requirements.flatMap(r => {
@@ -356,7 +356,7 @@ export class CosmicSimulation {
         const requirement = done?'':missing?`Complete earlier research: ${missing.name}`:this.galaxy<(r.galaxy??0)?'Requires the next galaxy':owned<(r.planets??0)?`Establish ${r.planets} worlds`:'';
         const points = Math.min(this.researchPoints,Math.floor(r.cost*ECONOMY.quests.researchDiscountCap/ECONOMY.quests.researchPointValue));
         const cost = r.cost - points*ECONOMY.quests.researchPointValue;
-        return {...r, cost, baseCost:r.cost, points, done, requirement, available:!done&&!requirement, canBuy:!done&&!requirement&&this.money>=cost};
+        return {...r, cost, baseCost:r.cost, points, done, requirement, available:false, canBuy:false};
     }
     buyResearch(id) {
         const offer = this.researchOffer(id);
@@ -368,7 +368,7 @@ export class CosmicSimulation {
     }
     prestigeOffer() {
         const p=ECONOMY.prestige, owned=Object.values(this.planets).filter(world=>world.owned).length;
-        const ready=this.researched.includes('commerce')&&owned>=p.minimumWorlds&&this.stats.runEarned>=p.minimumEarned;
+        const ready=false; // Prestige is paused; saved charters and bonuses are retained.
         const reward=Math.min(p.maxReward,Math.max(1,Math.floor((this.stats.runEarned/p.rewardUnit)**p.rewardPower)));
         return {ready,reward,bonus:1+(this.charters+reward)*p.incomePerCharter,
             requirement:`Interstellar Commerce + ${p.minimumWorlds} worlds + ${economyMoney(p.minimumEarned)} delivered this galaxy`};
@@ -505,7 +505,6 @@ export class CosmicSimulation {
         const first=planets[0],d=this.planets[first.id].departments[first.department];
         const target=(world,level,text)=>({planetId:world.id,department:world.department,targetLevel:level,kind:'value',text});
         if(d.value<25)return target(first,25,`${first.name} / ${first.title}: discover ${this.product(first.id,first.department,25).name} at Lv 25`);
-        if(!this.researched.includes('production'))return {planetId:first.id,kind:'research',research:'production',text:'Research Precision Assembly'};
         const world=planets.find(p=>!this.planets[p.id].owned);
         if(world) {
             if(this.planetOffer(world.id).needs.some(need=>need.return))return this.frontierGoal(world.id);
@@ -514,11 +513,8 @@ export class CosmicSimulation {
                 return {planetId:previous.id,kind:'transport',targetLevel:2,text:`Expand ${previous.name} to two ships`};
             return this.frontierGoal(world.id);
         }
-        if(!this.researched.includes('commerce')) {
-            const tech=research.find(r=>!this.researched.includes(r.id));
-            if(tech&&(tech.galaxy??0)<=this.galaxy)return {planetId:first.id,kind:'research',research:tech.id,text:`Research ${tech.name}`};
-        }
-        if(this.prestigeOffer().ready)return {planetId:first.id,kind:'prestige',text:`Optional prestige: earn ${this.prestigeOffer().reward} permanent charters`};
+        const workshopTech=this.workshop.researchOffers().find(t=>t.available);
+        if(workshopTech)return {planetId:first.id,kind:'research',research:workshopTech.id,text:`Crafting research: ${workshopTech.name}`};
         const comeback=planets.map(p=>({p,offer:this.breakthroughOffer(p.id,p.department)})).filter(row=>!row.offer.max)
             .sort((a,b)=>(a.offer.product.unlockLevel-this.planets[a.p.id].departments[a.p.department].value)-(b.offer.product.unlockLevel-this.planets[b.p.id].departments[b.p.department].value))[0];
         return comeback?target(comeback.p,comeback.offer.product.unlockLevel,`${comeback.p.name}: ${comeback.offer.name}`):{planetId:first.id,text:'Grow your interstellar corporation'};

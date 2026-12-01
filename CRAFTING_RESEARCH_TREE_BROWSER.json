@@ -1,0 +1,34 @@
+{
+  "layouts": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "nodes": 15,
+      "edges": 23,
+      "drawnEdges": true,
+      "horizontalOverflow": false,
+      "boardOverflow": false,
+      "inspectorVisible": true,
+      "selected": "recipe-smoothie"
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "nodes": 15,
+      "edges": 23,
+      "drawnEdges": true,
+      "horizontalOverflow": false,
+      "boardOverflow": false,
+      "inspectorVisible": true,
+      "selected": "recipe-smoothie"
+    }
+  ],
+  "actualPrerequisiteEdges": 23,
+  "mergePrerequisites": 3,
+  "exactCashSpent": 40000000000000000,
+  "juiceSpent": 32,
+  "parentsNavigable": true,
+  "purchaseSaved": true,
+  "screenshots": "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-research-tree-jT4hs4",
+  "errors": []
+}

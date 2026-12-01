@@ -1,4 +1,4 @@
-﻿import {materialBandsForPlanet} from '../src/cosmic/planetMaterialCosts.js';
+import {materialBandsForPlanet} from '../src/cosmic/planetMaterialCosts.js';
 import {ownWorld} from './helpers/cosmic-fixtures.js';
 ﻿import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -23,9 +23,9 @@ test('cash-only introduction ends precisely at level 500; ordinary cash costs ar
  assert.ok(cash>q.cost);
 });
 test('bulk purchases aggregate requirements across bands and deduct cash and materials atomically',()=>{
- const s=fixture(595);stock(s,apple,15);stock(s,juice,10);const q=s.quote('venus','fruit','level',10);assert.deepEqual(q.materials,[{id:apple,quantity:15},{id:juice,quantity:10}]);s.money=q.cost;
- assert.equal(s.buyUpgrade('venus','fruit','level',10),true);assert.equal(s.money,0);assert.deepEqual(s.crafting.inventory,{});assert.equal(s.planets.venus.departments.fruit.value,605);
- const bad=fixture(595);stock(bad,apple,15);stock(bad,juice,9);const before=bad.capture();assert.equal(bad.buyUpgrade('venus','fruit','level',10),false);assert.deepEqual(bad.capture(),before);
+ const s=fixture(C.bands[0].to-5);stock(s,apple,15);stock(s,juice,10);const q=s.quote('venus','fruit','level',10);assert.deepEqual(q.materials,[{id:apple,quantity:15},{id:juice,quantity:10}]);s.money=q.cost;
+ assert.equal(s.buyUpgrade('venus','fruit','level',10),true);assert.equal(s.money,0);assert.deepEqual(s.crafting.inventory,{});assert.equal(s.planets.venus.departments.fruit.value,C.bands[0].to+5);
+ const bad=fixture(C.bands[0].to-5);stock(bad,apple,15);stock(bad,juice,9);const before=bad.capture();assert.equal(bad.buyUpgrade('venus','fruit','level',10),false);assert.deepEqual(bad.capture(),before);
  const poor=fixture();stock(poor,apple,10);poor.money=0;const old=poor.capture();assert.equal(poor.buyUpgrade('venus','fruit','level'),false);assert.deepEqual(poor.capture(),old);
 });
 test('MAX stops exactly at the limiting material; repeated single purchases stop safely',()=>{
@@ -37,37 +37,37 @@ test('inventory duplicate requirements are aggregated, with no precision or nega
  const s=fixture();stock(s,apple,1e30);assert.equal(s.quote('venus','fruit','level').canBuy,false);assert.equal(s.buyUpgrade('venus','fruit','level'),false);assert.equal(held(s.crafting.inventory,apple),1e30);
 });
 test('allocations are bounded, default the remainder to newest, save/restore/reset without free resources',()=>{
- const s=fixture();const before=s.stats.produced;assert.equal(s.workshop.setAllocations('venus',{[apple]:20,[berry]:30}),true);const allocation=s.workshop.allocation('venus');near(Object.values(allocation).reduce((a,b)=>a+b,0),100);assert.equal(allocation[apple],20);assert.equal(allocation[berry],30);
- assert.equal(s.workshop.saveProfile('venus'),true);const old=structuredClone(s.crafting.allocations);assert.equal(s.workshop.setAllocations('venus',{[apple]:70,[berry]:40}),false);assert.deepEqual(s.crafting.allocations,old);assert.equal(s.workshop.setAllocations('venus',{'product:fruit:golden-apple':50}),false);
+ const s=fixture(2000);const before=s.stats.produced;assert.equal(s.workshop.setAllocations('venus',{[apple]:20,[berry]:30}),true);const allocation=s.workshop.allocation('venus');near(Object.values(allocation).reduce((a,b)=>a+b,0),100);assert.equal(allocation[apple],20);assert.equal(allocation[berry],30);
+ assert.equal(s.workshop.saveProfile('venus'),true);const old=structuredClone(s.crafting.allocations);assert.equal(s.workshop.setAllocations('venus',{[apple]:70,[berry]:40}),false);assert.deepEqual(s.crafting.allocations,old);assert.equal(s.workshop.setAllocations('venus',{'product:fruit:not-a-product':50}),false);
  s.workshop.reset('venus');assert.equal(Object.keys(s.workshop.allocation('venus')).length,1);s.workshop.restoreProfile('venus');assert.deepEqual(s.crafting.allocations,old);assert.equal(s.stats.produced,before);
 });
 test('default production and deliveries exactly match the money-only baseline',()=>{
  const a=fixture(),b=new CosmicSimulation({materialUpgrades:false});b.restore(a.capture());for(const n of [1,3,17,600]){a.advance(n);b.advance(n);assert.deepEqual(a.capture(),b.capture());}assert.deepEqual(a.crafting.inventory,{});
 });
 test('allocated ingredients only enter Earth inventory on delivery and cargo conserves produced units',()=>{
- const s=fixture();s.money=0;s.workshop.setAllocations('venus',{[apple]:25});s.workshop.setPolicy(apple,'store');s.advance(4);assert.equal(held(s.crafting.inventory,apple),0);assert.equal(s.money,0);assert.ok(s.planets.venus.ships.some(x=>x.state==='outbound'));
+ const s=fixture(2000);s.money=0;s.workshop.setAllocations('venus',{[apple]:25});s.workshop.setPolicy(apple,'store');s.advance(4);assert.equal(held(s.crafting.inventory,apple),0);assert.equal(s.money,0);assert.ok(s.planets.venus.ships.some(x=>x.state==='outbound'));
  s.advance(600);assert.ok(held(s.crafting.inventory,apple)>0);assert.ok(s.money>0);
  const p=s.planets.venus,d=p.departments.fruit;near(s.stats.produced,d.stock.reduce((n,i)=>n+i.quantity,0)+p.ships.reduce((n,i)=>n+i.quantity,0)+s.stats.delivered);
- const a=held(s.crafting.inventory,apple),storedValue=s.crafting.inventory[apple].value,cash=s.money;assert.equal(s.workshop.sell(apple,a),true);near(s.money-cash,storedValue);assert.equal(held(s.crafting.inventory,apple),0);assert.equal(s.workshop.sell(apple,a),false);
+ s.money=0;const a=held(s.crafting.inventory,apple),storedValue=s.crafting.inventory[apple].value,cash=s.money;assert.equal(s.workshop.sell(apple,a),true);near(s.money-cash,storedValue);assert.equal(held(s.crafting.inventory,apple),0);assert.equal(s.workshop.sell(apple,a),false);
 });
 test('delivery storage, autosell and stock targets are mutually exclusive accounting outcomes',()=>{
  for(const [mode,target,kept]of [['sell',0,0],['store',0,10],['excess',4,4]]){const s=fixture();s.workshop.setPolicy(apple,mode,target);const cash=s.workshop.receive({items:[{department:'fruit',productId:'apple',quantity:10,value:100,unboostedValue:100}]},'venus');assert.equal(held(s.crafting.inventory,apple),kept);assert.equal(cash,100-kept*10);assert.equal((s.crafting.inventory[apple]?.value??0)+cash,100);}
  const s=fixture();stock(s,apple,5,50);s.workshop.setPolicy(apple,'excess',4);assert.equal(s.workshop.sell(apple,2),false);assert.equal(s.workshop.sell(apple,1),true);assert.equal(held(s.crafting.inventory,apple),4);
 });
 test('all ten recipes use real reachable materials and a cycle-free dependency chain',()=>{
- assert.equal(recipes.length,10);assert.equal(new Set(recipes.map(r=>r.id)).size,10);const s=fixture(1000);
+ assert.equal(recipes.length,10);assert.equal(new Set(recipes.map(r=>r.id)).size,10);const s=fixture(4800);
  for(const r of recipes){assert.equal(s.workshop.accessible(r.id),true);assert.ok(r.output>0&&r.seconds>0&&r.purpose);for(const i of r.ingredients){assert.ok(RAW_MATERIALS[i.id]||byId[i.id]);if(RAW_MATERIALS[i.id])assert.ok(RAW_MATERIALS[i.id].unlockLevel<=r.level);else assert.ok(byId[i.id].level<=r.level);}}
  const fresh=fixture();assert.equal(recipes.filter(r=>fresh.workshop.accessible(r.id)).length,1);for(const band of C.bands)for(const i of band.materials){const a=fixture(band.from-1);assert.equal(a.workshop.accessible(i.id),true);}
 });
 test('queues consume ingredients when starting, complete once, skip waiting shortages and conserve book value',()=>{
- const s=fixture(700);assert.equal(s.workshop.enqueue('crafted:strawberry-puree',2),true);assert.equal(s.crafting.queue[0].status,'waiting');stock(s,apple,8,80);assert.equal(s.workshop.enqueue(juice,2),true);assert.equal(held(s.crafting.inventory,apple),0);assert.equal(s.crafting.queue[1].status,'running');
+ const s=fixture(1400);assert.equal(s.workshop.enqueue('crafted:strawberry-puree',2),true);assert.equal(s.crafting.queue[0].status,'waiting');stock(s,apple,8,80);assert.equal(s.workshop.enqueue(juice,2),true);assert.equal(held(s.crafting.inventory,apple),0);assert.equal(s.crafting.queue[1].status,'running');
  s.advance(byId[juice].seconds*2-1);assert.equal(held(s.crafting.inventory,juice),8);s.advance(1);assert.equal(held(s.crafting.inventory,juice),16);assert.equal(s.crafting.inventory[juice].value,80);s.advance(100);assert.equal(held(s.crafting.inventory,juice),16);stock(s,berry,8,16);s.advance(51);assert.equal(held(s.crafting.inventory,'crafted:strawberry-puree'),16);assert.equal(s.crafting.queue.length,0);
 });
 test('repeat targets account for queued outputs and crafted autosell respects its explicit policy',()=>{
  const s=fixture();s.money=0;stock(s,apple,40,400);s.workshop.setTarget(juice,24);s.advance(61);assert.equal(held(s.crafting.inventory,juice),24);assert.equal(s.crafting.queue.length,0);s.advance(100);assert.equal(held(s.crafting.inventory,juice),24);s.workshop.setTarget(juice,0);s.workshop.setPolicy(juice,'sell');const money=s.money;s.workshop.enqueue(juice,1);s.advance(20);assert.equal(held(s.crafting.inventory,juice),0);assert.ok(s.money>=money+280);
 });
 test('live and offline crafting use identical production, actual deliveries and queue completion',()=>{
- const a=fixture(700);a.money=1000;a.workshop.setAllocations('venus',{[apple]:20,[berry]:20});a.workshop.setPolicy(apple,'store');a.workshop.setPolicy(berry,'store');a.workshop.setTarget(juice,80);a.workshop.enqueue('crafted:strawberry-puree',10);a.advance(51.25);const saved=captureCosmicSave(a,100000);validateCosmicSave(saved);const b=new CosmicSimulation();
+ const a=fixture(2000);a.money=1000;a.workshop.setAllocations('venus',{[apple]:20,[berry]:20});a.workshop.setPolicy(apple,'store');a.workshop.setPolicy(berry,'store');a.workshop.setTarget(juice,80);a.workshop.enqueue('crafted:strawberry-puree',10);a.advance(51.25);const saved=captureCosmicSave(a,100000);validateCosmicSave(saved);const b=new CosmicSimulation();
  a.advance(3600.5);const report=restoreCosmicSave(b,saved,3700500);assert.deepEqual(b.capture(),a.capture());assert.ok(report.earned>0);assert.ok(b.crafting.crafted>0);
  const checkpoint=captureCosmicSave(b,3700500);const c=new CosmicSimulation();restoreCosmicSave(c,checkpoint,3700500);assert.deepEqual(c.capture(),b.capture());
 });
@@ -91,28 +91,28 @@ test('reserved cargo preserves the existing additive boost basis without paying 
  assert.equal(s.workshop.sell(apple,10),false);
 });
 test('all thirty planets have reachable local material bands, preserving cash costs and the money-only ranges',()=>{
- const s=fixture(1000),baseline=new CosmicSimulation({materialUpgrades:false});
+ const s=fixture(10000),baseline=new CosmicSimulation({materialUpgrades:false});
  for(const p of planets){
-  ownWorld(s,p.id);ownWorld(baseline,p.id);const bands=materialBandsForPlanet(p.id);assert.equal(bands.length,8);
+  ownWorld(s,p.id);ownWorld(baseline,p.id);const bands=materialBandsForPlanet(p.id);assert.equal(bands.length,C.bands.length);
   for(const band of bands){
    s.planets[p.id].departments[p.department].value=band.from-1;
    baseline.planets[p.id].departments[p.department].value=band.from-1;
    const q=s.quote(p.id,p.department,'level');assert.deepEqual(q.materials,band.materials);assert.equal(q.cost,baseline.quote(p.id,p.department,'level').cost);
-   for(const need of q.requirements){assert.equal(need.accessible,true,`${p.name}: ${need.id}`);assert.ok(need.quantity>1);if(p.id!==C.planet)assert.equal(RAW_MATERIALS[need.id].planetId,p.id);}
+   for(const need of q.requirements){assert.equal(need.accessible,true,`${p.name}: ${need.id}`);assert.ok(need.quantity>=1);if(p.id!==C.planet)assert.equal(RAW_MATERIALS[need.id].planetId,p.id);}
   }
-  for(const level of [1,499,1000,2000]){s.planets[p.id].departments[p.department].value=level;assert.deepEqual(s.quote(p.id,p.department,'level').materials,[]);}
+  for(const level of [1,499,10000]){s.planets[p.id].departments[p.department].value=level;assert.deepEqual(s.quote(p.id,p.department,'level').materials,[]);}
   assert.deepEqual(s.quote(p.id,p.department,'packaging').materials??[],[]);
  }
  assert.deepEqual(materialBandsForPlanet('invalid'),[]);
 });
 
 test('other planets spend multiple local materials and cash atomically, including bulk band transitions',()=>{
- const s=fixture();ownWorld(s,'aurora');const bands=materialBandsForPlanet('aurora');s.planets.aurora.departments.bakery.value=974;
+ const s=fixture();ownWorld(s,'aurora');const bands=materialBandsForPlanet('aurora');s.planets.aurora.departments.bakery.value=bands[6].to-1;
  const q=s.quote('aurora','bakery','level',10),need=new Map();for(const i of [...bands[6].materials,...Array.from({length:9},()=>bands[7].materials).flat()])need.set(i.id,(need.get(i.id)??0)+i.quantity);
  assert.deepEqual(new Map(q.materials.map(i=>[i.id,i.quantity])),need);
  for(const i of q.materials)stock(s,i.id,i.quantity);s.money=q.cost;const short=q.materials.at(-1);s.crafting.inventory[short.id].quantity--;
  const before=s.capture();assert.equal(s.buyUpgrade('aurora','bakery','level',10),false);assert.deepEqual(s.capture(),before);s.crafting.inventory[short.id].quantity++;
- assert.equal(s.buyUpgrade('aurora','bakery','level',10),true);assert.equal(s.planets.aurora.departments.bakery.value,984);assert.equal(s.money,0);for(const i of q.materials)assert.equal(held(s.crafting.inventory,i.id),0);
+ assert.equal(s.buyUpgrade('aurora','bakery','level',10),true);assert.equal(s.planets.aurora.departments.bakery.value,bands[6].to+9);assert.equal(s.money,0);for(const i of q.materials)assert.equal(held(s.crafting.inventory,i.id),0);
 });
 
 test('other planets explain the global inventory unlock rather than requiring an already known product',()=>{
@@ -149,7 +149,7 @@ test('legacy autosell defaults stay unchanged and excess targets are honored for
  s.workshop.toggleAllAutosell(false);assert.equal(s.workshop.policy(apple).mode,'store');assert.equal(s.workshop.policy(apple).target,4);validateCosmicSave(captureCosmicSave(s));
 });
 test('global and individual autosell settings persist through save/offline crafting without duplicate payouts',()=>{
- const a=fixture();a.money=0;a.workshop.toggleAllAutosell(false);a.workshop.setAllocations('venus',{[apple]:30});stock(a,apple,8,80);a.workshop.enqueue(juice,2);a.advance(7.25);const file=captureCosmicSave(a,1000),b=new CosmicSimulation();a.advance(600.5);restoreCosmicSave(b,file,601500);assert.deepEqual(b.capture(),a.capture());assert.equal(b.crafting.autosellDefault,false);assert.ok(held(b.crafting.inventory,juice)>0);assert.ok(held(b.crafting.inventory,apple)>0);
+ const a=fixture(2000);a.money=0;a.workshop.toggleAllAutosell(false);a.workshop.setAllocations('venus',{[apple]:30});stock(a,apple,8,80);a.workshop.enqueue(juice,2);a.advance(7.25);const file=captureCosmicSave(a,1000),b=new CosmicSimulation();a.advance(600.5);restoreCosmicSave(b,file,601500);assert.deepEqual(b.capture(),a.capture());assert.equal(b.crafting.autosellDefault,false);assert.ok(held(b.crafting.inventory,juice)>0);assert.ok(held(b.crafting.inventory,apple)>0);
  b.workshop.toggleAllAutosell(true);const pending=captureCosmicSave(b,700000),c=new CosmicSimulation();restoreCosmicSave(c,pending,701000);const once=captureCosmicSave(c,701000),d=new CosmicSimulation();restoreCosmicSave(d,once,701000);assert.deepEqual(d.capture(),c.capture());assert.deepEqual(d.crafting.inventory,{});assert.equal(d.crafting.autosellDefault,true);
  const invalid=structuredClone(file);invalid.state.crafting.autosellDefault='sell';assert.throws(()=>validateCosmicSave(invalid));const locked=new CosmicSimulation();assert.equal(locked.workshop.toggleAllAutosell(false),false);
 });

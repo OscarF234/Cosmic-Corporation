@@ -18,7 +18,7 @@ function stock(s,id,quantity){assert.equal(s.workshop.setPolicy(id,'store'),true
 function purchase(s,id){const offer=s.workshop.researchOffer(id);for(const i of offer.materials)stock(s,i.id,i.quantity);assert.equal(s.workshop.buyResearch(id),true,id);}
 
 test('juice takes eight seconds; new recipes require research and charge both costs atomically',()=>{
-    const s=setup(600);assert.equal(s.workshop.seconds(juice),8);assert.equal(s.workshop.accessible(juice),true);
+    const s=setup(1000);assert.equal(s.workshop.seconds(juice),8);assert.equal(s.workshop.accessible(juice),true);
     assert.equal(s.workshop.accessible(puree),false);assert.equal(s.workshop.enqueue(puree),false);
     const offer=s.workshop.researchOffer('recipe-puree'),before=s.capture();
     assert.equal(s.workshop.buyResearch('recipe-puree'),false);assert.deepEqual(s.capture(),before);
@@ -32,7 +32,7 @@ test('juice takes eight seconds; new recipes require research and charge both co
 });
 
 test('research chains unlock every recipe without requiring their own output',()=>{
-    const s=setup(1000);
+    const s=setup(4800);
     for(const tech of CRAFTING_RESEARCH){
         for(const i of tech.materials)assert.equal(s.workshop.accessible(i.id),true,`${tech.id}: ${i.id} must be obtainable first`);
         purchase(s,tech.id);
@@ -45,7 +45,7 @@ test('research chains unlock every recipe without requiring their own output',()
 });
 
 test('station research starts waiting jobs in parallel without duplicating ingredients or outputs',()=>{
-    const s=setup(550);stock(s,apple,12);s.workshop.enqueue(juice);s.workshop.enqueue(juice);s.workshop.enqueue(juice);
+    const s=setup(1500);stock(s,apple,12);s.workshop.enqueue(juice);s.workshop.enqueue(juice);s.workshop.enqueue(juice);
     assert.equal(s.crafting.queue.filter(j=>j.status==='running').length,1);
     purchase(s,'craft-station-2');assert.equal(s.workshop.slots,2);
     assert.equal(s.crafting.queue.filter(j=>j.status==='running').length,2);assert.equal(held(s.crafting.inventory,apple),4);
@@ -55,7 +55,7 @@ test('station research starts waiting jobs in parallel without duplicating ingre
 });
 
 test('speed research improves earlier recipes while running jobs keep their quoted time',()=>{
-    const s=setup();stock(s,apple,8);s.workshop.enqueue(juice);
+    const s=setup(750);stock(s,apple,8);s.workshop.enqueue(juice);
     const first=s.crafting.queue[0];assert.equal(first.endsAt,8);
     purchase(s,'craft-speed-1');assert.equal(s.workshop.seconds(juice),7);assert.equal(first.endsAt,8);
     s.workshop.enqueue(juice);validateCosmicSave(captureCosmicSave(s));
@@ -64,7 +64,7 @@ test('speed research improves earlier recipes while running jobs keep their quot
 });
 
 test('parallel researched crafting and idle earnings match live play across save/load',()=>{
-    const a=setup(700);purchase(a,'craft-speed-1');purchase(a,'craft-station-2');purchase(a,'recipe-puree');
+    const a=setup(1500);purchase(a,'craft-speed-1');purchase(a,'craft-station-2');purchase(a,'recipe-puree');
     stock(a,apple,80);stock(a,'product:fruit:strawberry',40);a.workshop.enqueue(juice,10);a.workshop.enqueue(puree,10);a.advance(3.25);
     const file=captureCosmicSave(a,100000),b=new CosmicSimulation();validateCosmicSave(file);
     a.advance(100.5);restoreCosmicSave(b,file,200500);assert.deepEqual(b.capture(),a.capture());
@@ -90,11 +90,9 @@ test('invalid research, missing prerequisites and forged running durations are r
     }
 });
 
-test('workshop research and station purchases survive prestige while physical jobs reset',()=>{
-    const s=setup(700);purchase(s,'craft-speed-1');purchase(s,'craft-station-2');purchase(s,'recipe-puree');
-    for(const p of planets)ownWorld(s,p.id);s.researched=research.filter(r=>!r.galaxy).map(r=>r.id);s.stats.runEarned=1e100;
-    const learned=[...s.crafting.researched];assert.equal(s.prestige(),true);
-    assert.deepEqual(s.crafting.researched,learned);assert.equal(s.workshop.slots,2);assert.equal(s.workshop.seconds(juice),7);
-    assert.equal(s.crafting.unlocked,false);assert.deepEqual(s.crafting.queue,[]);assert.deepEqual(s.crafting.inventory,{});
+test('paused prestige cannot reset workshop research, jobs or inventory',()=>{
+    const s=setup(1500);purchase(s,'craft-speed-1');purchase(s,'craft-station-2');purchase(s,'recipe-puree');
+    for(const p of planets)ownWorld(s,p.id);s.researched=research.filter(r=>!r.galaxy).map(r=>r.id);s.stats.earned=s.stats.runEarned=1e100;
+    const before=s.capture();assert.equal(s.prestigeOffer().ready,false);assert.equal(s.prestige(),false);assert.deepEqual(s.capture(),before);
     validateCosmicSave(captureCosmicSave(s));
 });

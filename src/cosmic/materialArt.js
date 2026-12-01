@@ -1,17 +1,16 @@
 import {RAW_MATERIALS,MATERIALS} from './craftingRecipes.js';
 import {productArt,isProductArtPending} from './productArt.js';
-// Reuse existing approved illustrations as material icons; no new artwork.
+// Dedicated generated crafting illustrations; raw goods keep their product art.
 const craftedIcons={
- 'crafted:pressed-apple-juice':'apple-juice', 'crafted:strawberry-puree':'strawberry',
- 'crafted:berry-compote-pilot':'blueberry', 'crafted:orchard-smoothie':'mango-smoothie',
- 'crafted:tropical-juice':'orange-juice', 'crafted:fruit-preserve':'cherry',
- 'crafted:mixed-fruit-juice':'fresh-fruit-punch', 'crafted:rainbow-smoothie':'celestial-smoothie',
- 'crafted:glazed-fruit-mix':'peach'
+ 'crafted:pressed-apple-juice':'pressed-apple-juice', 'crafted:strawberry-puree':'strawberry-puree',
+ 'crafted:berry-compote-pilot':'berry-compote-pilot', 'crafted:orchard-smoothie':'orchard-smoothie',
+ 'crafted:tropical-juice':'tropical-juice', 'crafted:fruit-preserve':'fruit-preserve',
+ 'crafted:mixed-fruit-juice':'mixed-fruit-juice', 'crafted:rainbow-smoothie':'rainbow-smoothie',
+ 'crafted:glazed-fruit-mix':'glazed-fruit-mix', 'crafted:corporate-fruit-crate':'corporate-fruit-crate'
 };
 export function materialArtwork(id){
  const raw=RAW_MATERIALS[id];if(raw){const product={...raw,id:raw.productId};return isProductArtPending(product)?null:productArt(product);}
- if(id==='crafted:corporate-fruit-crate')return './assets/world-v2/crate.png';
- return craftedIcons[id]?`./assets/products-v2/${craftedIcons[id]}.png`:null;
+ return craftedIcons[id]?`./assets/crafted-v2/${craftedIcons[id]}.png`:null;
 }
 export function materialIcon(id,document=globalThis.document){
  const frame=document.createElement('span');frame.className='material-art';const src=materialArtwork(id),name=MATERIALS[id]?.name??'Material';

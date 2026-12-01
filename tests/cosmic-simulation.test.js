@@ -13,7 +13,7 @@ import { captureSave } from '../src/game/simulation/saveGame.js';
 const near=(a,b)=>assert.ok(Math.abs(a-b)<=Math.max(1e-6,Math.abs(b)*1e-10),`${a} != ${b}`);
 const rich=()=>{const s=new CosmicSimulation();s.money=1e60;return s;};
 const stock=s=>Object.values(s.planets).flatMap(p=>Object.values(p.departments).flatMap(d=>d.stock));
-const completeResearch=s=>{for(const tech of research.filter(t=>!t.galaxy))assert.equal(s.buyResearch(tech.id),true,tech.id);};
+const completeResearch=s=>{s.researched=research.filter(t=>!t.galaxy).map(t=>t.id);}; // Legacy-save fixture
 
 test('Earth HQ and exactly one owned industry start a 30-planet, 1500-product corporation',()=>{
     const s=new CosmicSimulation();assert.equal(s.money,25);assert.equal(s.product('venus','fruit').name,'Apple');
@@ -116,20 +116,15 @@ test('research remains ordered, is applied once, and preserves cargo and levels'
 test('automatic quests award permanent progression once, including across save and prestige',()=>{
     const s=rich();s.buyUpgrade('venus','fruit','level',10);assert.ok(s.researchPoints>0);
     const claims=[...s.questClaims],points=s.researchPoints;s.evaluateQuests();assert.deepEqual(s.questClaims,claims);assert.equal(s.researchPoints,points);
-    const offer=s.researchOffer('production');assert.ok(offer.cost<offer.baseCost);s.buyResearch('production');assert.equal(s.researchPoints,points-offer.points+3);
+    const offer=s.researchOffer('production');assert.ok(offer.cost<offer.baseCost);assert.equal(s.buyResearch('production'),false);assert.equal(s.researchPoints,points);
     s.buyUpgrade('venus',null,'fleet');assert.equal(s.permanentIncome,1);
     const saved=captureCosmicSave(s,10000),copy=new CosmicSimulation();restoreCosmicSave(copy,saved,saved.savedAt);
     copy.evaluateQuests();assert.deepEqual(copy.capture(),s.capture());
 });
-test('prestige resets its run but retains lifetime discoveries, quests, research and strong permanent benefits',()=>{
-    const s=rich();for(const p of planets.slice(0,9))ownWorld(s,p.id);completeResearch(s);s.buyUpgrade('venus','fruit','level',100);
-    assert.equal(s.prestige(),false);s.stats.runEarned=ECONOMY.prestige.minimumEarned;s.stats.earned=s.stats.runEarned;
-    const kept=[...s.researched],discoveries=[...s.discoveries],claims=[...s.questClaims],base=s.bonuses().value,offer=s.prestigeOffer();
-    assert.equal(s.prestige(),true);assert.equal(s.charters,offer.reward);assert.equal(s.galaxy,1);assert.equal(s.money,25);assert.equal(s.cargo.length,0);
-    assert.deepEqual(s.researched,kept);assert.deepEqual(s.discoveries,discoveries);assert.deepEqual(s.runDiscoveries,['fruit:apple']);
-    assert.ok(claims.every(id=>s.questClaims.includes(id)));assert.ok(s.bonuses().value>=base*(1+offer.reward*ECONOMY.prestige.incomePerCharter));assert.equal(s.stats.runEarned,0);
-    assert.equal(Object.values(s.planets).filter(p=>p.owned).length,1);assert.equal(s.planets.venus.departments.fruit.value,1);
-    validateCosmicSave(captureCosmicSave(s));
+test('paused prestige preserves the entire corporation even when the old requirements are met',()=>{
+ const s=rich();for(const p of planets.slice(0,9))ownWorld(s,p.id);completeResearch(s);s.buyUpgrade('venus','fruit','level',100);
+ s.stats.earned=s.stats.runEarned=ECONOMY.prestige.minimumEarned;const before=s.capture();
+ assert.equal(s.prestigeOffer().ready,false);assert.equal(s.prestige(),false);assert.deepEqual(s.capture(),before);validateCosmicSave(captureCosmicSave(s));
 });
 test('save/load retains ships in every phase with no duplicated earnings or offline rewards',()=>{
     for(const elapsed of [2,4,10,16,17]) {

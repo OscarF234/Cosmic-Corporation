@@ -14,7 +14,7 @@ test('the opening reveals the next destination and the first completed system re
     assert.deepEqual(ids(), ['venus', 'aurora', 'cinder']);
     simulation.planets.cinder.owned = true;
     assert.deepEqual(ids(), planets.slice(0,6).map(planet => planet.id));
-    assert.equal(simulation.canAccess('mars'), false, 'Revealing a destination does not grant its research');
+    assert.equal(simulation.canAccess('mars'), true, 'Expansion no longer depends on retired research');
     simulation.planets.cinder.owned = false;
     simulation.planets.aurora.owned = true;
     assert.equal(mapPlanetRevealed(simulation, 'aurora'), true, 'Previously owned worlds remain visible');

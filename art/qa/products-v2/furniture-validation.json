@@ -266,6 +266,76 @@
     "mode": "RGBA"
   },
   {
+    "id": "furniture-grand-piano",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      69,
+      51,
+      443,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-smart-desk",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      82,
+      461,
+      430
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-floating-shelf",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      121,
+      461,
+      391
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-massage-recliner",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      59,
+      51,
+      452,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-ergonomic-gaming-chair",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      111,
+      51,
+      400,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
     "id": "furniture-indoor-fountain-table",
     "size": [
       512,
@@ -275,6 +345,356 @@
       55,
       51,
       456,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-self-making-bed",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      63,
+      461,
+      448
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-holographic-fireplace",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      52,
+      51,
+      460,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-living-wood-chair",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      85,
+      51,
+      426,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-crystal-chandelier",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      71,
+      51,
+      440,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-gravity-defying-table",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      102,
+      461,
+      409
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-elven-canopy-bed",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      74,
+      51,
+      438,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-dragon-throne",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      65,
+      51,
+      446,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-moonstone-vanity",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      92,
+      51,
+      419,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-phoenix-feather-sofa",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      82,
+      461,
+      429
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-royal-observatory-desk",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      58,
+      51,
+      453,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-spiritwood-bookshelf",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      105,
+      51,
+      407,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-enchanted-wardrobe",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      97,
+      51,
+      415,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-cloudrest-hammock",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      85,
+      461,
+      426
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-titans-dining-table",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      121,
+      461,
+      391
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-starforged-throne",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      90,
+      51,
+      421,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-nebula-lounge",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      78,
+      51,
+      434,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-comet-glass-table",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      106,
+      461,
+      406
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-quantum-folding-room",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      66,
+      461,
+      445
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-aurora-sleep-pod",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      77,
+      461,
+      435
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-pulsar-chandelier",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      78,
+      51,
+      433,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-orbiting-bookshelf",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      96,
+      51,
+      415,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-black-hole-armchair",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      55,
+      51,
+      456,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-dimension-door-wardrobe",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      93,
+      51,
+      418,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-celestial-palace-bed",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      62,
+      51,
+      450,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "furniture-universe-in-a-room",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      73,
+      51,
+      439,
       461
     ],
     "mode": "RGBA"

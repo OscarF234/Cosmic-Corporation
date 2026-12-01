@@ -9,7 +9,7 @@ export function goalProgress(simulation, goal = simulation.nextGoal()) {
     else if(goal.kind==='transport')fraction=planet?.transport/goal.targetLevel;
     else if(goal.kind==='department')fraction=simulation.money/simulation.departmentOffer(goal.planetId,goal.department).cost;
     else if(goal.kind==='planet')fraction=simulation.money/simulation.planetOffer(goal.planetId).cost;
-    else if(goal.kind==='research')fraction=simulation.money/simulation.researchOffer(goal.research).cost;
+    else if(goal.kind==='research')fraction=simulation.money/(simulation.workshop.researchOffer(goal.research).cost??simulation.researchOffer(goal.research).cost);
     else fraction=1;
     return {key,text:goal.text,fraction:clamp(fraction)};
 }

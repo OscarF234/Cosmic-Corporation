@@ -71,7 +71,7 @@ export function validateCosmicSave(input) {
             check(Array.isArray(entry.stock) && entry.stock.length <= 50 && new Set(entry.stock.map((s => s.productId))).size === entry.stock.length && entry.stock.every((s => validateItem(s, id))));
             check(p.owned || entry.stock.length === 0);
         }
-        check(config.system === "sol" || !p.owned || d.researched.includes("curvature"));
+        // Expansion now uses normal planet prerequisites; old research is retained only as save data.
     }
     check(Array.isArray(d.cargo) && d.cargo.length <= (oldLayout ? 1e3 : 3e3) && new Set(d.cargo.map((c => c.id))).size === d.cargo.length);
     for (const c of d.cargo) {

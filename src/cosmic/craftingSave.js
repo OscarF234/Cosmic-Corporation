@@ -16,7 +16,7 @@ export function validateCrafting(s,game){
         ||!researched.every(id=>CRAFTING_RESEARCH_BY_ID[id].requires.every(parent=>researched.includes(parent)||legacyRecipes.includes(CRAFTING_RESEARCH_BY_ID[parent]?.recipe)))
         ||!unique(legacyRecipes,Object.keys(RECIPES).length,id=>Object.hasOwn(RECIPES,id)))return false;
     const known=id=>Object.hasOwn(RAW_MATERIALS,id)&&game.planets[RAW_MATERIALS[id].planetId]?.owned&&(game.planets[RAW_MATERIALS[id].planetId].departments[RAW_MATERIALS[id].department].value>=RAW_MATERIALS[id].unlockLevel||game.discoveries.includes(`${RAW_MATERIALS[id].department}:${RAW_MATERIALS[id].productId}`));
-    const accessible=(id,seen=new Set())=>{if(!Object.hasOwn(MATERIALS,id)||seen.has(id))return false;if(RAW_MATERIALS[id])return known(id);const r=RECIPES[id],tech=RECIPE_RESEARCH[id];return (legacy||!tech||legacyRecipes.includes(id)||researched.includes(tech))&&game.planets[C.planet].departments[C.department].value>=r.level&&r.ingredients.every(i=>accessible(i.id,new Set(seen).add(id)));};
+    const accessible=(id,seen=new Set())=>{if(!Object.hasOwn(MATERIALS,id)||seen.has(id))return false;if(RAW_MATERIALS[id])return known(id);const r=RECIPES[id],tech=RECIPE_RESEARCH[id];return (legacy||!tech||legacyRecipes.includes(id)||researched.includes(tech))&&(game.planets[C.planet].departments[C.department].value>=(legacy?(r.legacyLevel??r.level):r.level)||legacyRecipes.includes(id)||researched.includes(tech))&&r.ingredients.every(i=>accessible(i.id,new Set(seen).add(id)));};
     for(const key of ['allocations','profiles']){
         if(!record(s[key])||Object.keys(s[key]).length>Object.keys(game.planets).length)return false;
         for(const [world,shares] of Object.entries(s[key]))if(!game.planets[world]||!record(shares)||Object.keys(shares).length>50||!Object.entries(shares).every(([id,n])=>Object.hasOwn(RAW_MATERIALS,id)&&RAW_MATERIALS[id].planetId===world&&number(n,100)&&(key==='profiles'||known(id)))||Object.values(shares).reduce((a,b)=>a+b,0)>100)return false;
@@ -26,6 +26,7 @@ export function validateCrafting(s,game){
     if(!record(s.targets)||!Object.entries(s.targets).every(([id,n])=>Object.hasOwn(RECIPES,id)&&accessible(id)&&integer(n,1,C.maximumInventory)))return false;
     if(!Array.isArray(s.queue)||s.queue.length>C.maxQueue||new Set(s.queue.map(j=>j?.id)).size!==s.queue.length)return false;
     for(const j of s.queue){
+        if(j?.automatic!==undefined&&typeof j.automatic!=='boolean')return false;
         if(!j||!integer(j.id,1,s.nextJob-1)||!Object.hasOwn(RECIPES,j.recipe)||!accessible(j.recipe)||!integer(j.batches,1,C.maxBatch)||!['waiting','running'].includes(j.status)||!number(j.value)||!integer(j.startedAt,0,game.elapsed)||!integer(j.endsAt))return false;
         if(j.status==='waiting'&&(j.startedAt!==0||j.endsAt!==0||j.value!==0||j.secondsPerBatch!==undefined||j.refunds!==undefined))return false;
         if(j.status==='running'){

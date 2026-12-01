@@ -24,7 +24,7 @@ export const quests = planets.flatMap((planet, index) => [
 ]);
 
 export function questMet(simulation, quest, upgrade) {
-    if (quest.kind === 'research') return simulation.researched.includes(quest.research);
+    if (quest.kind === 'research'||quest.kind === 'prestige') return false;
     if (quest.kind === 'prestige') return simulation.galaxy >= quest.target;
     if (quest.kind === 'return'&&!simulation.planets[quest.afterPlanet]?.owned) return false;
     const planet = simulation.planets[quest.planet];

@@ -7,18 +7,19 @@ const raw=(id,quantity)=>({id:rawId('fruit',id),quantity});
 const made=(id,quantity)=>({id:`crafted:${id}`,quantity});
 // Retain the original durations only to validate jobs already running in old saves.
 const cycleSeconds={'pressed-apple-juice':8,'strawberry-puree':12,'berry-compote-pilot':15,'orchard-smoothie':15,'tropical-juice':18,'fruit-preserve':20,'mixed-fruit-juice':25,'rainbow-smoothie':30,'glazed-fruit-mix':30,'corporate-fruit-crate':45};
-const recipe=(id,name,level,seconds,ingredients,purpose)=>({id:`crafted:${id}`,name,level,seconds:cycleSeconds[id]??Math.min(300,seconds),legacySeconds:seconds,output:8,ingredients,purpose,kind:'crafted'});
+const legacyLevels={'pressed-apple-juice': 500, 'strawberry-puree': 600, 'berry-compote-pilot': 650, 'orchard-smoothie': 700, 'tropical-juice': 750, 'fruit-preserve': 800, 'mixed-fruit-juice': 825, 'rainbow-smoothie': 850, 'glazed-fruit-mix': 875, 'corporate-fruit-crate': 900};
+const recipe=(id,name,level,seconds,ingredients,purpose)=>({legacyLevel:legacyLevels[id],id:`crafted:${id}`,name,level,seconds:cycleSeconds[id]??Math.min(300,seconds),legacySeconds:seconds,output:8,ingredients,purpose,kind:'crafted'});
 export const CRAFTING_RECIPES=[
-    recipe('pressed-apple-juice','Pressed Apple Juice',500,20,[raw('apple',4)],'Required for Product Levels 601-675 and remains useful in smoothies and fruit blends.'),
-    recipe('strawberry-puree','Strawberry Puree',600,25,[raw('strawberry',4)],'Required for Product Levels 676-750 and supplies preserves and berry compote.'),
-    recipe('berry-compote-pilot','Blueberry Compote',650,30,[made('strawberry-puree',2),raw('blueberry',2)],'Required for Product Levels 751-825; save some for Rainbow Smoothies.'),
-    recipe('orchard-smoothie','Orchard Smoothie',700,30,[made('pressed-apple-juice',2),raw('banana',2)],'Required for Product Levels 826-900 and supplies the final corporate fruit blend.'),
-    recipe('tropical-juice','Tropical Juice',750,30,[raw('pineapple',2),raw('mango',2)],'A reusable ingredient in mixed juices and Rainbow Smoothies.'),
-    recipe('fruit-preserve','Strawberry Cherry Preserve',800,40,[made('strawberry-puree',2),raw('cherry',1)],'Adds a fruit glaze to late pilot upgrade materials.'),
-    recipe('mixed-fruit-juice','Mixed Fruit Juice',825,40,[made('pressed-apple-juice',2),made('tropical-juice',2)],'Required for Product Levels 901-950 and later fills Corporate Fruit Crates.'),
-    recipe('rainbow-smoothie','Rainbow Smoothie',850,50,[made('orchard-smoothie',2),made('berry-compote-pilot',2),made('tropical-juice',1)],'Combines earlier materials for the final crate recipe.'),
-    recipe('glazed-fruit-mix','Glazed Fruit Mix',875,45,[made('fruit-preserve',2),raw('peach',2)],'Required for Product Levels 951-975 and supplies the final crate.'),
-    recipe('corporate-fruit-crate','Corporate Fruit Crate',900,60,[made('mixed-fruit-juice',2),made('rainbow-smoothie',2),made('glazed-fruit-mix',2),raw('apple',4)],'Required for Product Levels 976-1000; the final milestone of this crafting pilot.')
+    recipe('pressed-apple-juice','Pressed Apple Juice',500,20,[raw('apple',4)],'An upgrade staple used directly through later stages and in smoothies and mixed juices.'),
+    recipe('strawberry-puree','Strawberry Puree',750,25,[raw('strawberry',4)],'Supports long upgrade stages, compotes, preserves and later smoothies.'),
+    recipe('berry-compote-pilot','Blueberry Compote',1000,30,[made('strawberry-puree',2),raw('blueberry',2)],'A recurring upgrade material, also needed for Rainbow Smoothies.'),
+    recipe('orchard-smoothie','Orchard Smoothie',1250,30,[made('pressed-apple-juice',2),raw('banana',2)],'Supports upgrades and remains part of the Rainbow Smoothie production chain.'),
+    recipe('tropical-juice','Tropical Juice',1500,30,[raw('pineapple',2),raw('mango',2)],'Supplies Mixed Fruit Juice and Rainbow Smoothies throughout the later game.'),
+    recipe('fruit-preserve','Strawberry Cherry Preserve',1750,40,[made('strawberry-puree',2),raw('cherry',1)],'Supplies Glazed Fruit Mix and returns as a direct late-game upgrade material.'),
+    recipe('mixed-fruit-juice','Mixed Fruit Juice',2000,40,[made('pressed-apple-juice',2),made('tropical-juice',2)],'A recurring upgrade material and a key ingredient in Corporate Fruit Crates.'),
+    recipe('rainbow-smoothie','Rainbow Smoothie',2500,50,[made('orchard-smoothie',2),made('berry-compote-pilot',2),made('tropical-juice',1)],'Supports advanced upgrades and Corporate Fruit Crates.'),
+    recipe('glazed-fruit-mix','Glazed Fruit Mix',2250,45,[made('fruit-preserve',2),raw('peach',2)],'Supports advanced upgrades and remains useful in every Corporate Fruit Crate.'),
+    recipe('corporate-fruit-crate','Corporate Fruit Crate',3000,60,[made('mixed-fruit-juice',2),made('rainbow-smoothie',2),made('glazed-fruit-mix',2),raw('apple',4)],'A long-term upgrade material that brings older fruit crafts together.')
 ];
 export const CRAFTING_RECIPE_BY_ID=Object.fromEntries(CRAFTING_RECIPES.map(r=>[r.id,r]));
 export const MATERIALS={...RAW_MATERIALS,...CRAFTING_RECIPE_BY_ID};

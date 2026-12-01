@@ -1,0 +1,87 @@
+{
+  "status": "complete",
+  "target": 10,
+  "jobs": [
+    {
+      "id": "crafted:pressed-apple-juice",
+      "assetId": "crafted-pressed-apple-juice",
+      "name": "Pressed Apple Juice",
+      "source": "art/source/crafted-v2/pressed-apple-juice.png",
+      "runtime": "public/assets/crafted-v2/pressed-apple-juice.png",
+      "prompt": "Use case: stylized-concept. Asset type: one transparent collectible product PNG for Cosmic Corporation. Input image is the approved APPLE STYLE REFERENCE only, not the subject. Match its semi-flat polished 2D cartoon collection: moderate smooth dark navy outer outlines, thinner inner edges, broad cel-shaded shapes with 2–4 colors per material, upper-left lighting, one restrained highlight, clean saturated colors and rounded dimensional silhouettes. Subject: PRESSED APPLE JUICE, one squat clear glass bottle with rounded shoulders, short neck and mint-green ridged screw cap, filled with cloudy golden apple juice. Small cream label showing only a simple red apple illustration with a green leaf, absolutely no words. Amber lower-right liquid shadow, pale golden upper-left plane, one clean glass highlight. Compact gentle three-quarter side view, bold readable silhouette at 64px. The bottle is the entire subject, no fruit beside it, no straw, no human/face, no background scenery. Center on square canvas, largest dimension 76%, balanced transparent padding. Actual transparent RGBA background. No ground plane, baked drop shadow, glow, particles, text, letters, numbers, frame, watermark, photorealism, painterly texture, excessive glossy rendering or pixel art."
+    },
+    {
+      "id": "crafted:strawberry-puree",
+      "assetId": "crafted-strawberry-puree",
+      "name": "Strawberry Puree",
+      "source": "art/source/crafted-v2/strawberry-puree.png",
+      "runtime": "public/assets/crafted-v2/strawberry-puree.png",
+      "prompt": "Use case: stylized-concept. Asset type: one transparent collectible product PNG for Cosmic Corporation. Input image is the approved APPLE STYLE REFERENCE only, not the subject. Match its semi-flat polished 2D cartoon collection: moderate smooth dark navy outer outlines, thinner inner edges, broad cel-shaded shapes with 2–4 colors per material, upper-left lighting, one restrained highlight, clean saturated colors and rounded dimensional silhouettes.\nSubject: STRAWBERRY PUREE. one low wide clear jar filled with smooth coral-red strawberry puree, chunky mint-green screw lid, cream oval badge showing a red strawberry with three broad seed marks. Broad ruby lower-right shadow, pale coral upper-left light plane.\nGentle three-quarter side view; coherent isolated single item, centered on square canvas, largest dimension about 76%, balanced transparent padding. Actual transparent RGBA background. Readable at 64px. No background scenery, ground plane, baked drop shadow, glow, particles, text, letters, numbers, frame, watermark, humans, humanoids, faces, photorealism, painterly texture, excessive glossy rendering or pixel art. No extra props beside the item."
+    },
+    {
+      "id": "crafted:berry-compote-pilot",
+      "assetId": "crafted-berry-compote-pilot",
+      "name": "Blueberry Compote",
+      "source": "art/source/crafted-v2/berry-compote-pilot.png",
+      "runtime": "public/assets/crafted-v2/berry-compote-pilot.png",
+      "prompt": "Use case: stylized-concept. Asset type: one transparent collectible product PNG for Cosmic Corporation. Input image is the approved APPLE STYLE REFERENCE only, not the subject. Match its semi-flat polished 2D cartoon collection: moderate smooth dark navy outer outlines, thinner inner edges, broad cel-shaded shapes with 2–4 colors per material, upper-left lighting, one restrained highlight, clean saturated colors and rounded dimensional silhouettes.\nSubject: BLUEBERRY COMPOTE. one short round clear preserve jar filled with deep indigo blueberry compote; three large berry shapes visible through glass, broad violet-cobalt cel planes, periwinkle ridged screw lid, cream round badge with a compact trio of blue berries and mint leaf.\nGentle three-quarter side view; coherent isolated single item, centered on square canvas, largest dimension about 76%, balanced transparent padding. Actual transparent RGBA background. Readable at 64px. No background scenery, ground plane, baked drop shadow, glow, particles, text, letters, numbers, frame, watermark, humans, humanoids, faces, photorealism, painterly texture, excessive glossy rendering or pixel art. No extra props beside the item."
+    },
+    {
+      "id": "crafted:orchard-smoothie",
+      "assetId": "crafted-orchard-smoothie",
+      "name": "Orchard Smoothie",
+      "source": "art/source/crafted-v2/orchard-smoothie.png",
+      "runtime": "public/assets/crafted-v2/orchard-smoothie.png",
+      "prompt": "Use case: stylized-concept. Asset type: one transparent collectible product PNG for Cosmic Corporation. Input image is the approved APPLE STYLE REFERENCE only, not the subject. Match its semi-flat polished 2D cartoon collection: moderate smooth dark navy outer outlines, thinner inner edges, broad cel-shaded shapes with 2–4 colors per material, upper-left lighting, one restrained highlight, clean saturated colors and rounded dimensional silhouettes.\nSubject: ORCHARD SMOOTHIE. one rounded tall takeaway smoothie cup filled with pale honey-cream apple-and-banana smoothie, mint-green flat lid and short broad bent coral straw, simple cream badge with red apple wedge and banana slice. Warm ochre side shadow; compact cup, not a juice bottle.\nGentle three-quarter side view; coherent isolated single item, centered on square canvas, largest dimension about 76%, balanced transparent padding. Actual transparent RGBA background. Readable at 64px. No background scenery, ground plane, baked drop shadow, glow, particles, text, letters, numbers, frame, watermark, humans, humanoids, faces, photorealism, painterly texture, excessive glossy rendering or pixel art. No extra props beside the item."
+    },
+    {
+      "id": "crafted:tropical-juice",
+      "assetId": "crafted-tropical-juice",
+      "name": "Tropical Juice",
+      "source": "art/source/crafted-v2/tropical-juice.png",
+      "runtime": "public/assets/crafted-v2/tropical-juice.png",
+      "prompt": "Use case: stylized-concept. Asset type: one transparent collectible product PNG for Cosmic Corporation. Input image is the approved APPLE STYLE REFERENCE only, not the subject. Match its semi-flat polished 2D cartoon collection: moderate smooth dark navy outer outlines, thinner inner edges, broad cel-shaded shapes with 2–4 colors per material, upper-left lighting, one restrained highlight, clean saturated colors and rounded dimensional silhouettes.\nSubject: TROPICAL JUICE. one rounded square-shouldered glass bottle containing golden-orange pineapple and mango juice, teal screw lid, cream diamond-shaped badge with a simple golden pineapple silhouette and coral mango wedge; broad amber shadow and small pale upper-left highlight.\nGentle three-quarter side view; coherent isolated single item, centered on square canvas, largest dimension about 76%, balanced transparent padding. Actual transparent RGBA background. Readable at 64px. No background scenery, ground plane, baked drop shadow, glow, particles, text, letters, numbers, frame, watermark, humans, humanoids, faces, photorealism, painterly texture, excessive glossy rendering or pixel art. No extra props beside the item."
+    },
+    {
+      "id": "crafted:fruit-preserve",
+      "assetId": "crafted-fruit-preserve",
+      "name": "Strawberry Cherry Preserve",
+      "source": "art/source/crafted-v2/fruit-preserve.png",
+      "runtime": "public/assets/crafted-v2/fruit-preserve.png",
+      "prompt": "Use case: stylized-concept. Asset type: one transparent collectible product PNG for Cosmic Corporation. Input image is the approved APPLE STYLE REFERENCE only, not the subject. Match its semi-flat polished 2D cartoon collection: moderate smooth dark navy outer outlines, thinner inner edges, broad cel-shaded shapes with 2–4 colors per material, upper-left lighting, one restrained highlight, clean saturated colors and rounded dimensional silhouettes.\nSubject: STRAWBERRY CHERRY PRESERVE. one squat wide clear jam jar containing rich ruby-red preserve, small coral-and-cream fabric lid cover with four broad scallops tied by a dark crimson band, cream round badge with one red cherry and one strawberry; broad wine-red lower plane, warm scarlet upper plane.\nGentle three-quarter side view; coherent isolated single item, centered on square canvas, largest dimension about 76%, balanced transparent padding. Actual transparent RGBA background. Readable at 64px. No background scenery, ground plane, baked drop shadow, glow, particles, text, letters, numbers, frame, watermark, humans, humanoids, faces, photorealism, painterly texture, excessive glossy rendering or pixel art. No extra props beside the item."
+    },
+    {
+      "id": "crafted:mixed-fruit-juice",
+      "assetId": "crafted-mixed-fruit-juice",
+      "name": "Mixed Fruit Juice",
+      "source": "art/source/crafted-v2/mixed-fruit-juice.png",
+      "runtime": "public/assets/crafted-v2/mixed-fruit-juice.png",
+      "prompt": "Use case: stylized-concept. Asset type: one transparent collectible product PNG for Cosmic Corporation. Input image is the approved APPLE STYLE REFERENCE only, not the subject. Match its semi-flat polished 2D cartoon collection: moderate smooth dark navy outer outlines, thinner inner edges, broad cel-shaded shapes with 2–4 colors per material, upper-left lighting, one restrained highlight, clean saturated colors and rounded dimensional silhouettes.\nSubject: MIXED FRUIT JUICE. one compact pear-shaped glass juice carafe with a chunky teal stopper, saturated orange-coral mixed juice, cream oval badge with a red apple, golden pineapple wedge and mint leaf as three big shapes; broad garnet side shadow and controlled warm upper-left light.\nGentle three-quarter side view; coherent isolated single item, centered on square canvas, largest dimension about 76%, balanced transparent padding. Actual transparent RGBA background. Readable at 64px. No background scenery, ground plane, baked drop shadow, glow, particles, text, letters, numbers, frame, watermark, humans, humanoids, faces, photorealism, painterly texture, excessive glossy rendering or pixel art. No extra props beside the item."
+    },
+    {
+      "id": "crafted:rainbow-smoothie",
+      "assetId": "crafted-rainbow-smoothie",
+      "name": "Rainbow Smoothie",
+      "source": "art/source/crafted-v2/rainbow-smoothie.png",
+      "runtime": "public/assets/crafted-v2/rainbow-smoothie.png",
+      "prompt": "Use case: stylized-concept. Asset type: one transparent collectible product PNG for Cosmic Corporation. Input image is the approved APPLE STYLE REFERENCE only, not the subject. Match its semi-flat polished 2D cartoon collection: moderate smooth dark navy outer outlines, thinner inner edges, broad cel-shaded shapes with 2–4 colors per material, upper-left lighting, one restrained highlight, clean saturated colors and rounded dimensional silhouettes.\nSubject: RAINBOW SMOOTHIE. one plump rounded clear smoothie cup, lavender dome lid, short broad mint straw, three distinct smooth horizontal layers of berry-purple, mango-gold and coral-pink smoothie. A small pale mint star badge without text. Colorful but no outside glow, no sparkles.\nGentle three-quarter side view; coherent isolated single item, centered on square canvas, largest dimension about 76%, balanced transparent padding. Actual transparent RGBA background. Readable at 64px. No background scenery, ground plane, baked drop shadow, glow, particles, text, letters, numbers, frame, watermark, humans, humanoids, faces, photorealism, painterly texture, excessive glossy rendering or pixel art. No extra props beside the item."
+    },
+    {
+      "id": "crafted:glazed-fruit-mix",
+      "assetId": "crafted-glazed-fruit-mix",
+      "name": "Glazed Fruit Mix",
+      "source": "art/source/crafted-v2/glazed-fruit-mix.png",
+      "runtime": "public/assets/crafted-v2/glazed-fruit-mix.png",
+      "prompt": "Use case: stylized-concept. Asset type: one transparent collectible product PNG for Cosmic Corporation. Input image is the approved APPLE STYLE REFERENCE only, not the subject. Match its semi-flat polished 2D cartoon collection: moderate smooth dark navy outer outlines, thinner inner edges, broad cel-shaded shapes with 2–4 colors per material, upper-left lighting, one restrained highlight, clean saturated colors and rounded dimensional silhouettes.\nSubject: GLAZED FRUIT MIX. one compact low oval teal serving bowl containing five large chunky glazed fruit pieces: honey-gold peach wedges, scarlet cherry, coral strawberry and a plum-purple fruit cube, thick amber glaze shown by two broad curved ribbons lying on fruit, no drips outside bowl, no separate props.\nGentle three-quarter side view; coherent isolated single item, centered on square canvas, largest dimension about 76%, balanced transparent padding. Actual transparent RGBA background. Readable at 64px. No background scenery, ground plane, baked drop shadow, glow, particles, text, letters, numbers, frame, watermark, humans, humanoids, faces, photorealism, painterly texture, excessive glossy rendering or pixel art. No extra props beside the item."
+    },
+    {
+      "id": "crafted:corporate-fruit-crate",
+      "assetId": "crafted-corporate-fruit-crate",
+      "name": "Corporate Fruit Crate",
+      "source": "art/source/crafted-v2/corporate-fruit-crate.png",
+      "runtime": "public/assets/crafted-v2/corporate-fruit-crate.png",
+      "prompt": "Use case: stylized-concept. Asset type: one transparent collectible product PNG for Cosmic Corporation. Input image is the approved APPLE STYLE REFERENCE only, not the subject. Match its semi-flat polished 2D cartoon collection: moderate smooth dark navy outer outlines, thinner inner edges, broad cel-shaded shapes with 2–4 colors per material, upper-left lighting, one restrained highlight, clean saturated colors and rounded dimensional silhouettes.\nSubject: CORPORATE FRUIT CRATE. one compact three-quarter-view premium dark-teal shipping crate with broad bronze corner braces, an open top revealing three distinct sealed fruit drink bottles in ruby, gold and violet plus one red apple. Cream plate on front showing a simple three-leaf fruit emblem, no text or numbers. Coherent collectible bundle, not a warehouse scene.\nGentle three-quarter side view; coherent isolated single item, centered on square canvas, largest dimension about 76%, balanced transparent padding. Actual transparent RGBA background. Readable at 64px. No background scenery, ground plane, baked drop shadow, glow, particles, text, letters, numbers, frame, watermark, humans, humanoids, faces, photorealism, painterly texture, excessive glossy rendering or pixel art. No extra props beside the item."
+    }
+  ],
+  "ready": 10
+}

@@ -5,12 +5,12 @@ import {discoveryProbe} from '../scripts/discovery-pacing.mjs';
 import {captureCosmicSave,restoreCosmicSave} from '../src/cosmic/save.js';
 
 test('real delivered income supports a quick introduction and regular first-ten discoveries without boosts',()=>{
-    const result=discoveryProbe({profile:'balanced',seconds:420,stopAtProduct:10});
+    const result=discoveryProbe({profile:'balanced',seconds:900,stopAtProduct:10});
     assert.equal(result.products.length,9);assert.equal(result.boostUses.length,0);
     assert.ok(result.products[0].second>=8&&result.products[0].second<=23,'The first discovery follows an earned shipment');
     assert.ok(result.products[1].gap>=10&&result.products[1].gap<=45);
-    for(const p of result.products.filter(p=>p.number>=6))assert.ok(p.gap>=30&&p.gap<=75,`${p.number}: ${p.gap}s`);
-    assert.ok(result.products.at(-1).second>=300&&result.products.at(-1).second<=450);
+    for(const p of result.products.filter(p=>p.number>=6))assert.ok(p.gap>=40&&p.gap<=210,`${p.number}: ${p.gap}s`);
+    assert.ok(result.products.at(-1).second>=600&&result.products.at(-1).second<=900);
     assert.ok(result.final.money>=0);assert.ok(result.final.delivered>0);
 });
 
@@ -22,7 +22,7 @@ test('time alone never discovers a product, and quote prices do not depend on el
 });
 
 test('Hearthwyn is attainable with Verdara held at level 300 and earned delivery money',()=>{
-    const run=discoveryProbe({profile:'balanced',seconds:600,stopAtProduct:10,captureEnd:true});
+    const run=discoveryProbe({profile:'balanced',seconds:900,stopAtProduct:10,captureEnd:true});
     const s=new CosmicSimulation();restoreCosmicSave(s,run.endSave,run.endSave.savedAt);
     assert.equal(s.planets.venus.departments.fruit.value,300);
     const starts=s.elapsed;
@@ -33,10 +33,10 @@ test('Hearthwyn is attainable with Verdara held at level 300 and earned delivery
 });
 
 test('later isolated discoveries require sustained earned investment and logistics purchases are spaced out',()=>{
-    const run=discoveryProbe({profile:'balanced',seconds:24*3600});
+    const run=discoveryProbe({profile:'balanced',seconds:48*3600});
     assert.equal(run.products.at(-1).number,50);
     for(const product of run.products.filter(p=>p.number>=21))
-        assert.ok(product.gap>=570&&product.gap<=3600,`${product.number}: ${product.gap}s`);
+        assert.ok(product.gap>=1200&&product.gap<=5400,`${product.number}: ${product.gap}s`);
     assert.ok(run.packaging[0].second>=120);
     for(let i=1;i<run.packaging.length;i++)
         assert.ok(run.packaging[i].second-run.packaging[i-1].second>=300,'Logistics cannot be swept up every few seconds on the baseline curve');

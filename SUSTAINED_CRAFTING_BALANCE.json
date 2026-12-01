@@ -1,0 +1,338 @@
+{
+  "assumptions": "Single planet from a fresh save; actual production, shipping, cash, material and research spending. No boosts, retired research, prestige, expansion or gifted ingredients. Single-product plans before Level 2000. Active checks each minute; casual checks every ten minutes. Seven-day observation limit.",
+  "results": [
+    {
+      "profile": "money-only",
+      "goal": 4800,
+      "level": 4800,
+      "elapsed": 120371,
+      "marks": {
+        "500": 2615,
+        "750": 5667,
+        "1000": 9000,
+        "1100": 10249,
+        "1500": 23532,
+        "2000": 41398,
+        "2500": 59306,
+        "3000": 73174,
+        "3600": 88838,
+        "4200": 104502,
+        "4800": 120370
+      },
+      "research": [],
+      "wait": {
+        "money": 120371,
+        "materials": 0,
+        "both": 0,
+        "away": 0
+      },
+      "purchases": 4799,
+      "productionChanges": 0,
+      "averagePlanSeconds": 0,
+      "stuck": false
+    },
+    {
+      "profile": "prepared",
+      "goal": 4800,
+      "level": 4800,
+      "elapsed": 122029,
+      "marks": {
+        "500": 2615,
+        "750": 5965,
+        "1000": 9264,
+        "1100": 10573,
+        "1500": 24398,
+        "2000": 43128,
+        "2500": 61254,
+        "3000": 75322,
+        "3600": 91061,
+        "4200": 106785,
+        "4800": 122028
+      },
+      "research": [
+        {
+          "id": "craft-speed-1",
+          "second": 8496,
+          "level": 955
+        },
+        {
+          "id": "recipe-puree",
+          "second": 10596,
+          "level": 1100
+        },
+        {
+          "id": "recipe-compote",
+          "second": 24636,
+          "level": 1500
+        },
+        {
+          "id": "craft-station-2",
+          "second": 35076,
+          "level": 1785
+        },
+        {
+          "id": "recipe-smoothie",
+          "second": 43236,
+          "level": 2000
+        },
+        {
+          "id": "craft-speed-2",
+          "second": 49296,
+          "level": 2182
+        },
+        {
+          "id": "recipe-tropical",
+          "second": 60936,
+          "level": 2490
+        },
+        {
+          "id": "recipe-mixed-juice",
+          "second": 61476,
+          "level": 2500
+        },
+        {
+          "id": "recipe-preserve",
+          "second": 75396,
+          "level": 3000
+        },
+        {
+          "id": "recipe-glaze",
+          "second": 75516,
+          "level": 3000
+        },
+        {
+          "id": "craft-station-3",
+          "second": 75576,
+          "level": 3000
+        },
+        {
+          "id": "recipe-rainbow",
+          "second": 89256,
+          "level": 3528
+        },
+        {
+          "id": "recipe-crate",
+          "second": 106836,
+          "level": 4200
+        },
+        {
+          "id": "craft-speed-3",
+          "second": 109896,
+          "level": 4336
+        }
+      ],
+      "wait": {
+        "money": 117740,
+        "materials": 2551,
+        "both": 1738,
+        "away": 0
+      },
+      "purchases": 4799,
+      "productionChanges": 120,
+      "averagePlanSeconds": 984.2016806722689,
+      "stuck": false
+    },
+    {
+      "profile": "reactive",
+      "goal": 4800,
+      "level": 4800,
+      "elapsed": 124034,
+      "marks": {
+        "500": 2615,
+        "750": 6344,
+        "1000": 9891,
+        "1100": 11317,
+        "1500": 25686,
+        "2000": 45612,
+        "2500": 63464,
+        "3000": 77082,
+        "3600": 92730,
+        "4200": 108669,
+        "4800": 124033
+      },
+      "research": [
+        {
+          "id": "craft-speed-1",
+          "second": 8556,
+          "level": 914
+        },
+        {
+          "id": "recipe-puree",
+          "second": 11436,
+          "level": 1100
+        },
+        {
+          "id": "recipe-compote",
+          "second": 25956,
+          "level": 1500
+        },
+        {
+          "id": "craft-station-2",
+          "second": 36396,
+          "level": 1764
+        },
+        {
+          "id": "recipe-smoothie",
+          "second": 45696,
+          "level": 2000
+        },
+        {
+          "id": "craft-speed-2",
+          "second": 51156,
+          "level": 2160
+        },
+        {
+          "id": "recipe-tropical",
+          "second": 63516,
+          "level": 2500
+        },
+        {
+          "id": "recipe-mixed-juice",
+          "second": 63696,
+          "level": 2500
+        },
+        {
+          "id": "recipe-preserve",
+          "second": 77196,
+          "level": 3000
+        },
+        {
+          "id": "craft-station-3",
+          "second": 77256,
+          "level": 3000
+        },
+        {
+          "id": "recipe-glaze",
+          "second": 77316,
+          "level": 3000
+        },
+        {
+          "id": "recipe-rainbow",
+          "second": 92796,
+          "level": 3600
+        },
+        {
+          "id": "recipe-crate",
+          "second": 108756,
+          "level": 4200
+        },
+        {
+          "id": "craft-speed-3",
+          "second": 109356,
+          "level": 4232
+        }
+      ],
+      "wait": {
+        "money": 114490,
+        "materials": 5429,
+        "both": 4115,
+        "away": 0
+      },
+      "purchases": 4799,
+      "productionChanges": 280,
+      "averagePlanSeconds": 431.18279569892474,
+      "stuck": false
+    },
+    {
+      "profile": "casual",
+      "goal": 4800,
+      "level": 4800,
+      "elapsed": 138601,
+      "marks": {
+        "500": 3027,
+        "750": 9600,
+        "1000": 13800,
+        "1100": 16200,
+        "1500": 32400,
+        "2000": 56400,
+        "2500": 73800,
+        "3000": 87600,
+        "3600": 105002,
+        "4200": 121800,
+        "4800": 138600
+      },
+      "research": [
+        {
+          "id": "craft-speed-1",
+          "second": 11428,
+          "level": 902
+        },
+        {
+          "id": "recipe-puree",
+          "second": 16228,
+          "level": 1100
+        },
+        {
+          "id": "recipe-compote",
+          "second": 32428,
+          "level": 1500
+        },
+        {
+          "id": "craft-station-2",
+          "second": 32428,
+          "level": 1500
+        },
+        {
+          "id": "recipe-smoothie",
+          "second": 52228,
+          "level": 1968
+        },
+        {
+          "id": "craft-speed-2",
+          "second": 61828,
+          "level": 2160
+        },
+        {
+          "id": "recipe-tropical",
+          "second": 72628,
+          "level": 2464
+        },
+        {
+          "id": "recipe-mixed-juice",
+          "second": 74428,
+          "level": 2500
+        },
+        {
+          "id": "recipe-preserve",
+          "second": 87628,
+          "level": 3000
+        },
+        {
+          "id": "craft-station-3",
+          "second": 88228,
+          "level": 3000
+        },
+        {
+          "id": "recipe-glaze",
+          "second": 88828,
+          "level": 3000
+        },
+        {
+          "id": "recipe-rainbow",
+          "second": 103228,
+          "level": 3540
+        },
+        {
+          "id": "craft-speed-3",
+          "second": 118228,
+          "level": 4072
+        },
+        {
+          "id": "recipe-crate",
+          "second": 121828,
+          "level": 4200
+        }
+      ],
+      "wait": {
+        "money": 5984,
+        "materials": 1332,
+        "both": 31,
+        "away": 131100
+      },
+      "purchases": 4799,
+      "productionChanges": 80,
+      "averagePlanSeconds": 1708.860759493671,
+      "stuck": false
+    }
+  ]
+}

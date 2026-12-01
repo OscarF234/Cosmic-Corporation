@@ -4,8 +4,7 @@ import { mapPlanetRevealed } from './mapProgression.js';
 // Use actual quotes and prerequisites, never cash alone. Aggregate once per UI
 // refresh so map badges and department selectors point to the same purchases.
 export function purchaseAlerts(simulation) {
-    const result = { planets: {}, research: research.some(tech => simulation.researchOffer(tech.id).canBuy)
-        || (simulation.workshop?.researchOffers?.()??[]).some(offer=>offer.canBuy) };
+    const result = { planets: {}, research: (simulation.workshop?.researchOffers?.()??[]).some(offer=>offer.canBuy) };
     for (const planet of planets) {
         const state = simulation.planets[planet.id];
         const entry = result.planets[planet.id] = { any: false, unlock: false, departments: {} };
