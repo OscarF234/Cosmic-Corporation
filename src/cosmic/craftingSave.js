@@ -27,12 +27,21 @@ export function validateCrafting(s,game){
     if(!Array.isArray(s.queue)||s.queue.length>C.maxQueue||new Set(s.queue.map(j=>j?.id)).size!==s.queue.length)return false;
     for(const j of s.queue){
         if(!j||!integer(j.id,1,s.nextJob-1)||!Object.hasOwn(RECIPES,j.recipe)||!accessible(j.recipe)||!integer(j.batches,1,C.maxBatch)||!['waiting','running'].includes(j.status)||!number(j.value)||!integer(j.startedAt,0,game.elapsed)||!integer(j.endsAt))return false;
-        if(j.status==='waiting'&&(j.startedAt!==0||j.endsAt!==0||j.value!==0||j.secondsPerBatch!==undefined))return false;
+        if(j.status==='waiting'&&(j.startedAt!==0||j.endsAt!==0||j.value!==0||j.secondsPerBatch!==undefined||j.refunds!==undefined))return false;
         if(j.status==='running'){
             const recipe=RECIPES[j.recipe],speeds=[craftingSeconds(recipe,[]),recipe.legacySeconds],prefix=[];
             for(const tech of CRAFTING_RESEARCH.filter(t=>t.speed&&researched.includes(t.id))){prefix.push(tech.id);speeds.push(craftingSeconds(recipe,prefix));}
             const seconds=j.secondsPerBatch??(legacy?(j.endsAt-j.startedAt)/j.batches:NaN);
             if(!integer(seconds,5,300)||!speeds.includes(seconds)||j.endsAt!==j.startedAt+seconds*j.batches)return false;
+            if(j.refunds!==undefined){
+                if(!Array.isArray(j.refunds)||j.refunds.length!==recipe.ingredients.length)return false;
+                for(let i=0;i<recipe.ingredients.length;i++){
+                    const refund=j.refunds[i],ingredient=recipe.ingredients[i];
+                    if(!record(refund)||refund.id!==ingredient.id||refund.quantity!==ingredient.quantity*j.batches||!number(refund.value))return false;
+                }
+                const total=j.refunds.reduce((n,i)=>n+i.value,0);
+                if(!number(total)||Math.abs(total-j.value)>Math.max(1e-10,j.value*1e-12))return false;
+            }
         }
     }
     if(s.queue.filter(j=>j.status==='running').length>craftingBonuses(researched).stations)return false;

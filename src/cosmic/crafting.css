@@ -60,3 +60,5 @@
 .recipe-advanced summary{cursor:pointer;min-height:20px}.recipe-advanced[open]{color:#dbf2ec}
 .recipe-advanced .crafting-toolbar,.recipe-advanced .crafting-policy{margin:6px 0}.recipe-advanced .crafting-policy select{min-width:100px}
 @media(max-width:650px){.inventory-columns{grid-template-columns:1fr}.inventory-list{max-height:42vh}.inventory-heading .inventory-master{margin-left:0}.crafting-recipe{aspect-ratio:auto;min-height:340px}}
+
+.crafting-job-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.crafting-job-heading strong{flex:1;min-width:180px}.crafting-job-heading button{flex-shrink:0}

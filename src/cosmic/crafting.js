@@ -90,11 +90,27 @@ export class Crafting {
     requirements(id,batches=1){return this.describe((RECIPES[id]?.ingredients??[]).map(i=>({...i,quantity:i.quantity*batches})));}
     enqueue(id,batches=1){if(!this.accessible(id)||!RECIPES[id]||!Number.isSafeInteger(batches)||batches<1||batches>C.maxBatch||this.state.queue.length>=C.maxQueue)return false;
         this.state.queue.push({id:this.state.nextJob++,recipe:id,batches,status:'waiting',startedAt:0,endsAt:0,value:0});this.start();return true;}
-    cancel(id){const index=this.state.queue.findIndex(j=>j.id===id&&j.status==='waiting');if(index<0)return false;this.state.queue.splice(index,1);return true;}
+    cancel(id){
+        const index=this.state.queue.findIndex(j=>j.id===id);if(index<0)return false;
+        const job=this.state.queue[index];
+        if(job.status==='running'){
+            // Older jobs saved only the combined book value. Preserve that total
+            // when returning their inputs; new jobs retain each original lot.
+            const needs=RECIPES[job.recipe].ingredients.map(i=>({...i,quantity:i.quantity*job.batches})),total=needs.reduce((n,i)=>n+i.quantity,0);
+            const refunds=job.refunds??needs.map(i=>({...i,value:job.value*(i.quantity/total)}));
+            const inventory={...this.state.inventory};
+            for(const i of refunds)if(!addMaterial(inventory,i.id,i.quantity,i.value))return false;
+            this.state.inventory=inventory;
+        }
+        // Otherwise a maintain-stock target would recreate the cancelled job.
+        delete this.state.targets[job.recipe];
+        this.state.queue.splice(index,1);this.start();return true;
+    }
     setTarget(id,target){if(!this.accessible(id)||!RECIPES[id]||!Number.isSafeInteger(target)||target<0||target>C.maximumInventory)return false;if(target===0)delete this.state.targets[id];else this.state.targets[id]=target;this.setPolicy(id,'store');return true;}
     start(){let free=this.slots-this.state.queue.filter(j=>j.status==='running').length;if(free<=0)return;for(const job of this.state.queue){if(free<=0)break;if(job.status!=='waiting'||!this.accessible(job.recipe))continue;const r=RECIPES[job.recipe],needs=r.ingredients.map(i=>({...i,quantity:i.quantity*job.batches}));if(!canConsumeMaterials(this.state.inventory,needs))continue;
         const estimate=needs.reduce((n,i)=>n+this.state.inventory[i.id].value*(i.quantity/this.state.inventory[i.id].quantity),0);if(estimate>C.maximumValue)continue;
-        const value=consumeMaterials(this.state.inventory,needs);job.value=value;job.status='running';job.startedAt=this.sim.elapsed;job.secondsPerBatch=this.seconds(job.recipe);job.endsAt=this.sim.elapsed+job.secondsPerBatch*job.batches;free--;}}
+        const refunds=needs.map(i=>({...i,value:this.state.inventory[i.id].value*(i.quantity/this.state.inventory[i.id].quantity)}));
+        const value=consumeMaterials(this.state.inventory,needs);job.refunds=refunds;job.value=value;job.status='running';job.startedAt=this.sim.elapsed;job.secondsPerBatch=this.seconds(job.recipe);job.endsAt=this.sim.elapsed+job.secondsPerBatch*job.batches;free--;}}
     tick(){this.unlock();if(!this.state.unlocked)return;
         for(const job of [...this.state.queue])if(job.status==='running'&&job.endsAt<=this.sim.elapsed){const r=RECIPES[job.recipe];if(!addMaterial(this.state.inventory,r.id,r.output*job.batches,job.value))continue;this.state.queue.splice(this.state.queue.indexOf(job),1);this.state.crafted+=r.output*job.batches;
         }
