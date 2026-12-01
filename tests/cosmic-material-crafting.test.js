@@ -1,14 +1,19 @@
+import {materialBandsForPlanet} from '../src/cosmic/planetMaterialCosts.js';
+import {ownWorld} from './helpers/cosmic-fixtures.js';
 ﻿import test from 'node:test';
 import assert from 'node:assert/strict';
 import {CosmicSimulation} from '../src/cosmic/simulation.js';
 import {departmentById,planets} from '../src/cosmic/data.js';
 import {CRAFTING as C} from '../src/cosmic/craftingConfig.js';
+import {CRAFTING_RESEARCH} from '../src/cosmic/craftingResearch.js';
 import {CRAFTING_RECIPES as recipes,CRAFTING_RECIPE_BY_ID as byId,RAW_MATERIALS} from '../src/cosmic/craftingRecipes.js';
 import {addMaterial,consumeMaterials,inventoryAmount as held} from '../src/cosmic/craftingInventory.js';
 import {captureCosmicSave,validateCosmicSave,restoreCosmicSave,createCosmicStore} from '../src/cosmic/save.js';
 const apple='product:fruit:apple',berry='product:fruit:strawberry',juice='crafted:pressed-apple-juice';
 const near=(a,b)=>assert.ok(Math.abs(a-b)<=Math.max(1e-7,Math.abs(b)*1e-10),`${a} != ${b}`);
-function fixture(level=500){const s=new CosmicSimulation();s.planets.venus.departments.fruit.value=level;for(const p of departmentById.fruit.catalog)if(p.unlockLevel<=level)s.remember('fruit',p.id);s.workshop.unlock(false);s.money=1e100;return s;}
+// These inventory/transport fixtures have already learned their level's recipes.
+// Purchase gates and research payments are exercised in cosmic-workshop-research.
+function fixture(level=500){const s=new CosmicSimulation();s.planets.venus.departments.fruit.value=level;for(const p of departmentById.fruit.catalog)if(p.unlockLevel<=level)s.remember('fruit',p.id);s.workshop.unlock(false);s.crafting.researched=CRAFTING_RESEARCH.filter(t=>t.recipe&&t.level<=level).map(t=>t.id);s.money=1e100;return s;}
 function stock(s,id,n,value=n){s.workshop.setPolicy(id,'store');assert.equal(addMaterial(s.crafting.inventory,id,n,value),true);}
 test('cash-only introduction ends precisely at level 500; ordinary cash costs are unchanged',()=>{
  const a=fixture(499),b=new CosmicSimulation({materialUpgrades:false});b.planets.venus.departments.fruit.value=499;
@@ -56,7 +61,7 @@ test('all ten recipes use real reachable materials and a cycle-free dependency c
 });
 test('queues consume ingredients when starting, complete once, skip waiting shortages and conserve book value',()=>{
  const s=fixture(700);assert.equal(s.workshop.enqueue('crafted:strawberry-puree',2),true);assert.equal(s.crafting.queue[0].status,'waiting');stock(s,apple,8,80);assert.equal(s.workshop.enqueue(juice,2),true);assert.equal(held(s.crafting.inventory,apple),0);assert.equal(s.crafting.queue[1].status,'running');
- s.advance(39);assert.equal(held(s.crafting.inventory,juice),0);s.advance(1);assert.equal(held(s.crafting.inventory,juice),16);assert.equal(s.crafting.inventory[juice].value,80);s.advance(100);assert.equal(held(s.crafting.inventory,juice),16);stock(s,berry,8,16);s.advance(51);assert.equal(held(s.crafting.inventory,'crafted:strawberry-puree'),16);assert.equal(s.crafting.queue.length,0);
+ s.advance(byId[juice].seconds*2-1);assert.equal(held(s.crafting.inventory,juice),0);s.advance(1);assert.equal(held(s.crafting.inventory,juice),16);assert.equal(s.crafting.inventory[juice].value,80);s.advance(100);assert.equal(held(s.crafting.inventory,juice),16);stock(s,berry,8,16);s.advance(51);assert.equal(held(s.crafting.inventory,'crafted:strawberry-puree'),16);assert.equal(s.crafting.queue.length,0);
 });
 test('repeat targets account for queued outputs and crafted autosell respects its explicit policy',()=>{
  const s=fixture();s.money=0;stock(s,apple,40,400);s.workshop.setTarget(juice,24);s.advance(61);assert.equal(held(s.crafting.inventory,juice),24);assert.equal(s.crafting.queue.length,0);s.advance(100);assert.equal(held(s.crafting.inventory,juice),24);s.workshop.setTarget(juice,0);s.workshop.setPolicy(juice,'sell');const money=s.money;s.workshop.enqueue(juice,1);s.advance(20);assert.equal(held(s.crafting.inventory,juice),0);assert.ok(s.money>=money+280);
@@ -85,8 +90,40 @@ test('reserved cargo preserves the existing additive boost basis without paying 
  assert.equal(s.crafting.inventory[apple].value,400);s.advance(301);const before=s.money;assert.equal(s.workshop.sell(apple,10),true);near(s.money-before,400);assert.equal(held(s.crafting.inventory,apple),0);
  assert.equal(s.workshop.sell(apple,10),false);
 });
-test('only the configured Verdara pilot consumes materials; later levels and other industries stay unchanged',()=>{
- const s=fixture(1000);assert.deepEqual(s.quote('venus','fruit','level').materials,[]);s.planets.aurora.owned=s.planets.aurora.departments.bakery.owned=true;s.planets.aurora.departments.bakery.value=700;assert.deepEqual(s.quote('aurora','bakery','level').materials,[]);
+test('all thirty planets have reachable local material bands, preserving cash costs and the money-only ranges',()=>{
+ const s=fixture(1000),baseline=new CosmicSimulation({materialUpgrades:false});
+ for(const p of planets){
+  ownWorld(s,p.id);ownWorld(baseline,p.id);const bands=materialBandsForPlanet(p.id);assert.equal(bands.length,8);
+  for(const band of bands){
+   s.planets[p.id].departments[p.department].value=band.from-1;
+   baseline.planets[p.id].departments[p.department].value=band.from-1;
+   const q=s.quote(p.id,p.department,'level');assert.deepEqual(q.materials,band.materials);assert.equal(q.cost,baseline.quote(p.id,p.department,'level').cost);
+   for(const need of q.requirements){assert.equal(need.accessible,true,`${p.name}: ${need.id}`);assert.ok(need.quantity>1);if(p.id!==C.planet)assert.equal(RAW_MATERIALS[need.id].planetId,p.id);}
+  }
+  for(const level of [1,499,1000,2000]){s.planets[p.id].departments[p.department].value=level;assert.deepEqual(s.quote(p.id,p.department,'level').materials,[]);}
+  assert.deepEqual(s.quote(p.id,p.department,'packaging').materials??[],[]);
+ }
+ assert.deepEqual(materialBandsForPlanet('invalid'),[]);
+});
+
+test('other planets spend multiple local materials and cash atomically, including bulk band transitions',()=>{
+ const s=fixture();ownWorld(s,'aurora');const bands=materialBandsForPlanet('aurora');s.planets.aurora.departments.bakery.value=974;
+ const q=s.quote('aurora','bakery','level',10),need=new Map();for(const i of [...bands[6].materials,...Array.from({length:9},()=>bands[7].materials).flat()])need.set(i.id,(need.get(i.id)??0)+i.quantity);
+ assert.deepEqual(new Map(q.materials.map(i=>[i.id,i.quantity])),need);
+ for(const i of q.materials)stock(s,i.id,i.quantity);s.money=q.cost;const short=q.materials.at(-1);s.crafting.inventory[short.id].quantity--;
+ const before=s.capture();assert.equal(s.buyUpgrade('aurora','bakery','level',10),false);assert.deepEqual(s.capture(),before);s.crafting.inventory[short.id].quantity++;
+ assert.equal(s.buyUpgrade('aurora','bakery','level',10),true);assert.equal(s.planets.aurora.departments.bakery.value,984);assert.equal(s.money,0);for(const i of q.materials)assert.equal(held(s.crafting.inventory,i.id),0);
+});
+
+test('other planets explain the global inventory unlock rather than requiring an already known product',()=>{
+ const s=new CosmicSimulation();ownWorld(s,'aurora');s.planets.aurora.departments.bakery.value=500;s.money=1e100;
+ const q=s.quote('aurora','bakery','level');assert.equal(q.canBuy,false);assert.equal(q.reason,'Unlock inventory at Verdara Level 500');assert.equal(s.buyUpgrade('aurora','bakery','level'),false);
+});
+
+test('local material production survives saves and offline shipping, and can buy levels after Earth delivery',()=>{
+ const a=fixture();ownWorld(a,'aurora');a.planets.aurora.departments.bakery.value=500;const id=materialBandsForPlanet('aurora')[0].materials[0].id;
+ a.workshop.selectProduct('aurora',id);a.workshop.setPolicy(id,'store');a.advance(3);assert.equal(held(a.crafting.inventory,id),0);
+ const file=captureCosmicSave(a,1000),b=new CosmicSimulation();a.advance(600);restoreCosmicSave(b,file,601000);assert.deepEqual(a.capture(),b.capture());assert.ok(held(b.crafting.inventory,id)>=3);assert.equal(b.buyUpgrade('aurora','bakery','level'),true);assert.equal(b.planets.aurora.departments.bakery.value,501);
 });
 
 test('quick product selection changes the primary illustration data and actual production, then resets to newest',()=>{

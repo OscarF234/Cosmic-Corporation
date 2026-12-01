@@ -11,3 +11,52 @@
 .cosmic-app .planet-panel [data-upgrade=value]:has(.has-materials) .upgrade-hint{margin-bottom:4px}
 
 .inventory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.inventory-item{background:#172f3a;border:1px solid #3e5b67;border-radius:10px;padding:14px;min-width:0;display:flex;flex-direction:column;gap:8px}.inventory-item .material-row{font-size:16px}.inventory-quantity{font-size:22px;color:#b5f4d8;line-height:1.2}.crafting-panel .inventory-master,.crafting-panel .inventory-switch{display:flex;align-items:center;gap:9px;cursor:pointer}.inventory-master{padding:12px;border:1px solid #5b8c86;border-radius:8px;background:#1b3d43;font-size:17px}.crafting-panel input[type=checkbox]{width:20px;height:20px;min-height:0;padding:0;margin:0;accent-color:#91dfbd;flex-shrink:0}.inventory-item>p{font-size:13px;margin:0}.inventory-item>button{margin-top:auto}.inventory-item>small{font-size:12px}.inventory-item .material-art{width:56px;height:56px}.inventory-grid .inventory-item[hidden]{display:none}@media(max-width:1000px){.inventory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.inventory-grid{grid-template-columns:1fr}.inventory-master{font-size:15px}}
+
+/* Dense inventory lists: each category keeps its own place and pagination. */
+.inventory-heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.inventory-heading h3{margin:0}.inventory-heading .inventory-master{margin-left:auto;padding:6px 9px;font-size:13px;border-radius:2px}
+.inventory-filters input[type=search]{flex:1;min-width:120px}.inventory-filters{font-size:13px}
+.inventory-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.inventory-column{min-width:0;border:1px solid #385663;background:#10232f}
+.inventory-column h4{margin:0;padding:10px 12px;border-bottom:2px solid #69cbb4;font-size:14px;color:#b8f3de}
+.inventory-column:nth-child(2) h4{border-bottom-color:#85b7e7;color:#bcdbfa}
+.inventory-list{max-height:53vh;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#436875 #10232f}
+.inventory-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto 64px;align-items:center;gap:2px 9px;padding:8px 10px;border-bottom:1px solid #2a414e}
+.inventory-row:nth-child(even){background:#152b36}.inventory-row:last-child{border-bottom:0}
+.inventory-row>.material-art{grid-row:1/3;width:34px;height:34px}
+.inventory-identity{display:flex;flex-direction:column;min-width:0;font-size:14px;line-height:1.25;overflow-wrap:anywhere}
+.inventory-identity small{font-size:11px;color:#8daeba;margin-top:3px}
+.inventory-row .inventory-quantity{font-size:16px;text-align:right;overflow-wrap:anywhere;max-width:120px;font-variant-numeric:tabular-nums}
+.inventory-row-detail{grid-column:2/4;grid-row:2;font-size:11px;color:#9cbcc8;overflow-wrap:anywhere}
+.inventory-row-actions{grid-column:4;grid-row:1/3;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:5px;font-size:11px}
+.crafting-panel .inventory-row-actions .inventory-switch{gap:4px}
+.crafting-panel .inventory-row-actions button{min-height:25px;padding:2px 14px;border-radius:2px;font-size:12px}
+.crafting-panel .inventory-row-actions input{width:15px;height:15px}
+.inventory-pagination{display:flex;align-items:center;justify-content:center;gap:16px;padding:6px;border-top:1px solid #385663}
+.inventory-pagination[hidden]{display:none}.inventory-pagination button{min-height:26px;padding:0 12px}
+.inventory-empty{padding:16px;font-size:13px;color:#98b6c2}
+
+/* Products and ingredient illustrations take precedence over policy controls. */
+.crafting-recipes{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;align-items:start}
+.crafting-recipe{display:flex;flex-direction:column;gap:9px;aspect-ratio:1;padding:14px;border-radius:2px;border-top:2px solid #79cdb6;background:#132b37}
+.recipe-heading{display:flex;align-items:center;gap:12px;min-height:64px}
+.recipe-heading>.material-art{width:64px;height:64px}.recipe-heading>div{min-width:0}
+.crafting-panel .recipe-heading h3{font-size:17px;line-height:1.2;margin:0 0 5px;overflow-wrap:anywhere}
+.recipe-stock{font-size:12px;color:#afdbc9}
+.recipe-ingredient-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:#adc8d2;border-bottom:1px solid #385563;padding-bottom:4px}
+.recipe-ingredient-heading small{font-size:10px;white-space:nowrap}
+.recipe-ingredients{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;flex:1}
+.recipe-ingredient{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:7px;align-items:center;font-size:12px;line-height:1.2}
+.recipe-ingredient .material-art{width:28px;height:28px}.recipe-ingredient span{overflow-wrap:anywhere}
+.recipe-ingredient strong{text-align:right;max-width:120px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.recipe-timing{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 0;border-top:1px solid #385563;font-size:13px;color:#b8f5df}
+.recipe-timing small{font-size:11px;color:#abc9d4;text-align:right}
+.recipe-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.recipe-actions label{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:12px}
+.crafting-panel .recipe-actions input{width:66px;min-width:0}
+.crafting-panel .crafting-recipe button,.crafting-panel .crafting-recipe input,.crafting-panel .crafting-recipe select{border-radius:2px;min-height:31px;font-size:12px}
+.recipe-quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.recipe-advanced{border-top:1px solid #385563;padding-top:6px;font-size:12px;color:#a8c9d4}
+.recipe-advanced summary{cursor:pointer;min-height:20px}.recipe-advanced[open]{color:#dbf2ec}
+.recipe-advanced .crafting-toolbar,.recipe-advanced .crafting-policy{margin:6px 0}.recipe-advanced .crafting-policy select{min-width:100px}
+@media(max-width:650px){.inventory-columns{grid-template-columns:1fr}.inventory-list{max-height:42vh}.inventory-heading .inventory-master{margin-left:0}.crafting-recipe{aspect-ratio:auto;min-height:340px}}

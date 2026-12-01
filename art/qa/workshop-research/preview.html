@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><base href="/"><title>Workshop Research QA — isolated save</title></head>
+<body><div id="app"></div><script type="module">
+// Dedicated QA origin only: never seed the player's regular localhost save.
+if(location.hostname!=='127.0.0.1'||location.port!=='8094')throw Error('Open this QA preview only on 127.0.0.1:8094');
+const {CosmicSimulation}=await import('/src/cosmic/simulation.js');
+const {departmentById}=await import('/src/cosmic/data.js');
+const {addMaterial}=await import('/src/cosmic/craftingInventory.js');
+const {captureCosmicSave}=await import('/src/cosmic/save.js');
+const s=new CosmicSimulation();s.money=1e100;s.planets.venus.departments.fruit.value=600;
+for(const p of departmentById.fruit.catalog)if(p.unlockLevel<=600)s.remember('fruit',p.id);
+s.workshop.unlock(false);s.workshop.toggleAllAutosell(false);
+addMaterial(s.crafting.inventory,'product:fruit:apple',200,400);
+addMaterial(s.crafting.inventory,'crafted:pressed-apple-juice',80,160);
+localStorage.setItem('cosmic-corporation-save-v1',JSON.stringify(captureCosmicSave(s,Date.now())));
+localStorage.setItem('cosmic-presentation',JSON.stringify({muted:true,intensity:'reduced',volume:0}));
+await import('/src/main.js');
+document.querySelector('#research-open').click();
+</script></body></html>

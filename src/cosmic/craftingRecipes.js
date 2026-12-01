@@ -5,7 +5,9 @@ export const RAW_MATERIALS=Object.fromEntries(departments.flatMap(d=>d.catalog.m
 })));
 const raw=(id,quantity)=>({id:rawId('fruit',id),quantity});
 const made=(id,quantity)=>({id:`crafted:${id}`,quantity});
-const recipe=(id,name,level,seconds,ingredients,purpose)=>({id:`crafted:${id}`,name,level,seconds,output:8,ingredients,purpose,kind:'crafted'});
+// Retain the original durations only to validate jobs already running in old saves.
+const cycleSeconds={'pressed-apple-juice':8,'strawberry-puree':12,'berry-compote-pilot':15,'orchard-smoothie':15,'tropical-juice':18,'fruit-preserve':20,'mixed-fruit-juice':25,'rainbow-smoothie':30,'glazed-fruit-mix':30,'corporate-fruit-crate':45};
+const recipe=(id,name,level,seconds,ingredients,purpose)=>({id:`crafted:${id}`,name,level,seconds:cycleSeconds[id]??Math.min(300,seconds),legacySeconds:seconds,output:8,ingredients,purpose,kind:'crafted'});
 export const CRAFTING_RECIPES=[
     recipe('pressed-apple-juice','Pressed Apple Juice',500,20,[raw('apple',4)],'Required for Product Levels 601-675 and remains useful in smoothies and fruit blends.'),
     recipe('strawberry-puree','Strawberry Puree',600,25,[raw('strawberry',4)],'Required for Product Levels 676-750 and supplies preserves and berry compote.'),

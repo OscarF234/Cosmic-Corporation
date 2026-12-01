@@ -1,22 +1,49 @@
 {
+  "localMaterialLevelsBought": 2,
+  "localMaterialTypes": 3,
+  "localCashSpent": 400979118806709,
   "layouts": [
     {
       "width": 1920,
       "height": 1080,
+      "quickButtonBelowResearch": true,
+      "quickButtonAligned": true,
       "horizontalOverflow": false,
       "inside": true,
-      "items": 16,
+      "items": 18,
       "masterChecked": false,
       "mixed": false
     },
     {
       "width": 1280,
       "height": 800,
+      "quickButtonBelowResearch": true,
+      "quickButtonAligned": true,
       "horizontalOverflow": false,
       "inside": true,
-      "items": 16,
+      "items": 18,
       "masterChecked": false,
       "mixed": false
+    },
+    {
+      "view": "local-materials",
+      "width": 1920,
+      "height": 1080,
+      "costIcons": 3,
+      "buttonInside": true,
+      "verticalOverflow": false,
+      "horizontalOverflow": false,
+      "quickButtonClearOfQuest": true
+    },
+    {
+      "view": "local-materials",
+      "width": 1280,
+      "height": 800,
+      "costIcons": 3,
+      "buttonInside": true,
+      "verticalOverflow": false,
+      "horizontalOverflow": false,
+      "quickButtonClearOfQuest": true
     }
   ],
   "individualSales": 200,
@@ -25,25 +52,10 @@
   "masterAppliesBeyondFilters": true,
   "settingsSaved": true,
   "screenshots": [
-    "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-inventory-GoDtpv\\inventory-1920x1080.png",
-    "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-inventory-GoDtpv\\inventory-1280x800.png"
+    "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-inventory-Pax6rq\\inventory-1920x1080.png",
+    "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-inventory-Pax6rq\\inventory-1280x800.png",
+    "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-inventory-Pax6rq\\local-materials-1920x1080.png",
+    "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-inventory-Pax6rq\\local-materials-1280x800.png"
   ],
-  "errors": [],
-  "verifiedAt": "2026-12-01T04:16:06.871259+00:00",
-  "tests": {
-    "command": "npm.cmd test",
-    "passed": 399,
-    "failed": 0,
-    "skipped": 0,
-    "craftingCases": 23,
-    "log": "C:\\Users\\XFeng\\AppData\\Local\\Temp\\cosmic-inventory-final-full.log"
-  },
-  "filtersSurviveCrafting": true,
-  "legacyAutosellDefaultsPreserved": true,
-  "futureItemPreferenceSaved": true,
-  "build": {
-    "command": "npm.cmd run build-nolog",
-    "exitCode": 0,
-    "warning": "Existing Vite chunk-size advisory"
-  }
+  "errors": []
 }

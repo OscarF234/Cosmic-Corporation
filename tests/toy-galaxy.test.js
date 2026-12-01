@@ -1,3 +1,5 @@
+import {materialBandsForPlanet} from '../src/cosmic/planetMaterialCosts.js';
+import {addMaterial} from '../src/cosmic/craftingInventory.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { toyDepartment, toys } from '../src/game/data/toys.js';
@@ -28,7 +30,10 @@ test('Toy Galaxy owns its planet and retains all fifty discoveries through its o
     const s=new CosmicSimulation(),p=homePlanetByDepartment.toy;s.money=1e200;ownWorld(s,p.id);
     assert.deepEqual(p.departments,['toy']);assert.equal(s.product(p.id,'toy').name,'Rubber Duck');
     s.advance(4);assert.ok(s.cargo.some(c=>c.planetId===p.id&&c.items.every(i=>i.department==='toy')));
-    s.buyUpgrade(p.id,'toy','level','max');assert.equal(s.product(p.id,'toy').name,'Omniverse Playset');
+    s.planets.venus.departments.fruit.value=500;s.workshop.unlock(false);
+    // Supply the new local material bands before buying through the collection.
+    for(const band of materialBandsForPlanet(p.id))for(const i of band.materials)addMaterial(s.crafting.inventory,i.id,i.quantity*(band.to-band.from+1),0);
+    while(s.buyUpgrade(p.id,'toy','level','max')){}assert.equal(s.product(p.id,'toy').name,'Omniverse Playset');
     assert.equal(s.discoveries.filter(k=>k.startsWith('toy:')).length,50);assert.equal(s.progress(p.id,'toy').next,null);
     validateCosmicSave(captureCosmicSave(s));
 });

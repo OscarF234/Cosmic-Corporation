@@ -8,6 +8,7 @@ import { PACKAGING, packagingMax, packagingBenefits } from './packaging.js';
 import { BOOSTS, BOOST_CONFIG, createBoostState, boostModifiers,deliveryRevenue } from './boosts.js';
 import { economyMoney } from './economyFormat.js';
 import {Crafting,createCraftingState} from './crafting.js';
+import {CRAFTING} from './craftingConfig.js';
 
 const clone = value => JSON.parse(JSON.stringify(value));
 const canonicalKind = kind => ({ level: 'value', efficiency: 'speed', fleet: 'transport' }[kind] ?? kind);
@@ -303,7 +304,7 @@ export class CosmicSimulation {
         const materials=Object.entries(totals).map(([id,quantity])=>({id,quantity})),requirements=this.workshop.describe(materials);
         const missing=requirements.filter(i=>i.missing>0||!i.accessible),materialBlocked=missing.length>0||!this.workshop.canConsume(materials);
         return {level,count,cost,nextLevel:level+count,max:level>=max,materials,requirements,missing,materialBlocked,
-            reason:missing.map(i=>!i.accessible?`Unlock ${i.name}`:`Need ${i.missing.toLocaleString()} ${i.name}`).join(', ')||(materialBlocked?'Inventory quantity exceeds reliable spending precision.':''),
+            reason:materials.length&&!this.crafting.unlocked?`Unlock inventory at ${planetById[CRAFTING.planet].name} Level ${CRAFTING.unlockLevel}`:missing.map(i=>!i.accessible?`Unlock ${i.name}`:`Need ${i.missing.toLocaleString()} ${i.name}`).join(', ')||(materialBlocked?'Inventory quantity exceeds reliable spending precision.':''),
             canBuy:count>0&&cost<=this.money&&!materialBlocked};
     }
 
@@ -381,7 +382,7 @@ export class CosmicSimulation {
         this.planets[planets[0].id].nextDispatch=this.elapsed+ECONOMY.fleet.departureDelay;
         this.ensureShips(planets[0].id);
         this.stats.runEarned=0;
-        const profiles=this.crafting.profiles;this.crafting={...createCraftingState(),profiles};
+        const {profiles,researched,legacyRecipes}=this.crafting;this.crafting={...createCraftingState(),profiles,researched,legacyRecipes};
         this.boosts.active=[];
         this.grantBoosts(`prestige:${this.galaxy}`,BOOST_CONFIG.prestigeReward);
         this.remember(planets[0].department,departmentById[planets[0].department].catalog[0].id);
@@ -482,7 +483,7 @@ export class CosmicSimulation {
     }
     restore(data) {
         for(const key of Object.keys(this.capture()))if(!['version','progressionVersion','worldLayoutVersion','boosts','crafting','legacyFeatures'].includes(key))this[key]=clone(data[key]);
-        this.crafting=data.crafting?clone(data.crafting):createCraftingState();this.legacyFeatures=data.legacyFeatures?clone(data.legacyFeatures):null;this.workshop.unlock(false);
+        this.crafting=data.crafting?clone(data.crafting):createCraftingState();this.legacyFeatures=data.legacyFeatures?clone(data.legacyFeatures):null;this.workshop.migrateResearch();this.workshop.unlock(false);
         this.boosts=data.boosts?clone(data.boosts):createBoostState();
         if(!data.boosts) {
             for(const id of this.questClaims)this.boosts.claims.push(`quest:${id}`);
