@@ -7,10 +7,14 @@ import { migrateProductLevel } from "./progression.js";
 import { breakthroughIndex, maxBreakthroughs } from "./campaign.js";
 import { previousWorldDepartments, migrateHomeWorlds } from "./worldMigration.js";
 import {ECONOMY} from './economyConfig.js';
+import {readSaveEnvelope, sealCosmicSave, sameSaveData} from './saveFormat.js';
+import {withSaveHeader, migrateSaveCompatibility, finishSaveMigration} from './saveCompatibility.js';
+export {sealCosmicSave} from './saveFormat.js';
 
 export const SAVE_KEY = "cosmic-corporation-save-v1";
 
 export const BACKUP_KEY = `${SAVE_KEY}-backup`;
+export const RECOVERY_KEY = `${SAVE_KEY}-before-update`;
 
 export const LEGACY_KEY = "idle-empire-save";
 
@@ -27,6 +31,12 @@ const check = ok => {
 };
 
 export function validateCosmicSave(input) {
+    readSaveEnvelope(input);
+    const migrated = migrateSaveCompatibility(prepareBuild5Save(input));
+    return finishSaveMigration(validateCosmicState(migrated), input);
+}
+
+function validateCosmicState(input) {
     input=prepareBuild5Save(input);
     if (input?.state?.worldLayoutVersion === 3) return validateIndustrySave(input);
     check(input?.version === 1 && input?.game === "cosmic-corporation" && finite(input.savedAt, 1e13));
@@ -99,13 +109,14 @@ export function validateCosmicSave(input) {
     }
     if (oldLayout) {
         migrateHomeWorlds(save.state);
-        return validateCosmicSave(save);
+        return validateCosmicState(save);
     }
-    if (retune) return validateCosmicSave(save);
+    if (retune) return validateCosmicState(save);
     return validateIndustrySave(migrateIndustrySave(save));
 }
 
-export const captureCosmicSave = (simulation, now = Date.now()) => ({
+// Mutable snapshots are sealed at the storage/export boundary, after validation.
+export const captureCosmicSave = (simulation, now = Date.now()) => withSaveHeader({
     game: "cosmic-corporation",
     version: 1,
     savedAt: checkedTimestamp(Math.max(checkedTimestamp(now),simulation.clockAnchor??0)),
@@ -149,39 +160,73 @@ export function createCosmicStore(storage) {
     // caller's load/write error handling, rather than during game startup.
     const access = () => storage ?? globalThis.localStorage;
     const parse = text => text ? validateCosmicSave(JSON.parse(text)) : null;
-    let recovered = false;
+    let recovered = false, migrated = false, pendingOriginal = null, blocked = false;
     return {
         get recovered() { return recovered; },
+        get migrated() { return migrated; },
+        recoveryText() { return pendingOriginal ?? access().getItem(RECOVERY_KEY); },
         load() {
             recovered = false;
+            migrated = false;
+            pendingOriginal = null;
+            blocked = false;
             const target = access();
-            let originalError;
+            let originalError, original, backup;
             try {
-                const saved = parse(target.getItem(SAVE_KEY));
-                if (saved) return saved;
+                original = target.getItem(SAVE_KEY);
+                const saved = parse(original);
+                if (saved) {
+                    migrated = !sameSaveData(JSON.parse(original), saved);
+                    if (migrated) pendingOriginal = original;
+                    return saved;
+                }
             } catch (error) { originalError = error; }
+            // Never silently roll a newer game's progress back to an older copy.
+            if (originalError?.code === 'SAVE_NEWER_VERSION') {
+                pendingOriginal = original; blocked = true; throw originalError;
+            }
             try {
-                const saved = parse(target.getItem(BACKUP_KEY));
-                if (saved) { recovered = true; return saved; }
+                backup = target.getItem(BACKUP_KEY);
+                const saved = parse(backup);
+                if (saved) {
+                    recovered = true;
+                    migrated = !sameSaveData(JSON.parse(backup), saved);
+                    pendingOriginal = original || (migrated ? backup : null);
+                    return saved;
+                }
             } catch (error) { originalError ??= error; }
-            if (originalError) throw originalError;
+            if (originalError) { pendingOriginal = original || backup; blocked = !!pendingOriginal; throw originalError; }
             return null;
         },
-        write(simulation, { resetBackup = false } = {}) {
+        write(simulation, { resetBackup = false, replaceUnreadable = false } = {}) {
+            if (blocked && !resetBackup && !replaceUnreadable)
+                throw new Error('Saving is paused to preserve the unreadable save. Import a save or explicitly reset progress first.');
             // Never replace a reloadable save with data the loader would reject.
-            const saved = validateCosmicSave(captureCosmicSave(simulation));
+            const saved = sealCosmicSave(validateCosmicSave(captureCosmicSave(simulation)));
             const text = JSON.stringify(saved);
             const target = access();
             let previous;
             if (!resetBackup) {
+                const old = target.getItem(SAVE_KEY);
                 try {
-                    const old = target.getItem(SAVE_KEY);
-                    if (parse(old)) previous = old;
-                } catch {}
+                    const valid = parse(old);
+                    if (valid) {
+                        previous = old;
+                        if (!sameSaveData(JSON.parse(old),valid)) pendingOriginal ??= old;
+                    }
+                } catch (error) {
+                    pendingOriginal ??= old;
+                    if (!recovered && !replaceUnreadable) throw error;
+                }
             }
+            // Keep the byte-for-byte original before the first migrated/recovered
+            // write. If this fails, do not overwrite the only recoverable file.
+            if (pendingOriginal && !resetBackup) target.setItem(RECOVERY_KEY,pendingOriginal);
             // A backup/quota failure must not prevent the primary save attempt.
             if (previous) try { target.setItem(BACKUP_KEY, previous); } catch {}
             target.setItem(SAVE_KEY, text);
+            pendingOriginal = null;
+            blocked = false;
             simulation.clockAnchor=Math.max(simulation.clockAnchor??0,saved.savedAt);
             if (!previous) try { target.setItem(BACKUP_KEY, text); } catch {}
             return true;

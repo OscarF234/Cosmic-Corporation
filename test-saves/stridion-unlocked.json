@@ -1,0 +1,1627 @@
+{
+  "game": "cosmic-corporation",
+  "version": 1,
+  "savedAt": 1796185565684,
+  "state": {
+    "version": 1,
+    "progressionVersion": 4,
+    "worldLayoutVersion": 3,
+    "money": 4.120439208307366e+25,
+    "elapsed": 60,
+    "fraction": 0,
+    "galaxy": 0,
+    "charters": 0,
+    "researched": [],
+    "discoveries": [
+      "fruit:apple",
+      "fruit:banana",
+      "fruit:orange",
+      "fruit:strawberry",
+      "fruit:blueberry",
+      "fruit:watermelon",
+      "fruit:pineapple",
+      "fruit:mango",
+      "fruit:cherry",
+      "fruit:peach",
+      "fruit:kiwi",
+      "fruit:grape",
+      "fruit:dragon-fruit",
+      "fruit:pomegranate",
+      "fruit:starfruit",
+      "fruit:passion-fruit",
+      "fruit:lychee",
+      "fruit:durian",
+      "fruit:golden-apple",
+      "fruit:ruby-cherry",
+      "fruit:crystal-grape",
+      "fruit:rainbow-melon",
+      "fruit:frostberry",
+      "fruit:honey-peach",
+      "fruit:moonberry",
+      "fruit:sunfruit",
+      "fruit:silver-pear",
+      "fruit:giant-strawberry",
+      "fruit:emerald-kiwi",
+      "bakery:white-bread",
+      "bakery:baguette",
+      "bakery:dinner-roll",
+      "bakery:bagel",
+      "bakery:croissant",
+      "bakery:breadstick",
+      "bakery:pretzel",
+      "bakery:sourdough-bread",
+      "bakery:garlic-bread",
+      "bakery:cinnamon-roll",
+      "bakery:blueberry-muffin",
+      "bakery:chocolate-chip-cookie",
+      "bakery:donut",
+      "bakery:danish-pastry",
+      "bakery:banana-bread",
+      "bakery:apple-pie",
+      "bakery:chocolate-brownie",
+      "bakery:cheesecake",
+      "bakery:strawberry-tart",
+      "bakery:eclair",
+      "bakery:macaron",
+      "bakery:cream-puff",
+      "bakery:fruit-danish",
+      "bakery:black-forest-cake",
+      "bakery:red-velvet-cake",
+      "bakery:tiramisu",
+      "bakery:baklava",
+      "bakery:mille-feuille",
+      "bakery:souffle",
+      "clothing:plain-t-shirt",
+      "clothing:cotton-tank-top",
+      "clothing:polo-shirt",
+      "clothing:denim-jeans",
+      "clothing:cargo-shorts",
+      "clothing:hoodie",
+      "clothing:sweatpants",
+      "clothing:flannel-shirt",
+      "clothing:knit-sweater",
+      "clothing:denim-jacket",
+      "clothing:leather-jacket",
+      "clothing:trench-coat",
+      "clothing:summer-dress",
+      "clothing:business-suit",
+      "clothing:evening-gown",
+      "clothing:silk-pajamas",
+      "clothing:cashmere-sweater",
+      "clothing:velvet-blazer",
+      "clothing:designer-streetwear-set",
+      "clothing:luxury-tuxedo",
+      "clothing:sequin-dress",
+      "clothing:embroidered-kimono",
+      "clothing:royal-robe",
+      "clothing:diamond-studded-jacket",
+      "clothing:golden-silk-gown",
+      "clothing:carbon-fiber-jacket",
+      "clothing:temperature-regulating-suit",
+      "clothing:color-changing-hoodie",
+      "clothing:holographic-dress",
+      "meat:chicken-breast",
+      "meat:pork-chop",
+      "meat:ground-beef",
+      "meat:bacon",
+      "meat:turkey",
+      "meat:beef-steak",
+      "meat:lamb-chop",
+      "meat:ham",
+      "meat:beef-brisket",
+      "meat:wagyu-beef",
+      "meat:duck-breast",
+      "meat:venison",
+      "meat:bison-steak",
+      "meat:wild-boar",
+      "meat:rabbit",
+      "meat:ostrich-steak",
+      "meat:alligator-meat",
+      "meat:kangaroo-steak",
+      "meat:mystery-meat",
+      "meat:golden-wagyu",
+      "meat:dodo-drumstick",
+      "meat:bigfoot-bites",
+      "meat:mammoth-steak",
+      "meat:sabertooth-steak",
+      "meat:triceratops-ribs",
+      "meat:velociraptor-nuggets",
+      "meat:pterodactyl-wings",
+      "meat:brontosaurus-steak",
+      "meat:t-rex-steak",
+      "footwear:flip-flops"
+    ],
+    "runDiscoveries": [
+      "fruit:apple",
+      "fruit:banana",
+      "fruit:orange",
+      "fruit:strawberry",
+      "fruit:blueberry",
+      "fruit:watermelon",
+      "fruit:pineapple",
+      "fruit:mango",
+      "fruit:cherry",
+      "fruit:peach",
+      "fruit:kiwi",
+      "fruit:grape",
+      "fruit:dragon-fruit",
+      "fruit:pomegranate",
+      "fruit:starfruit",
+      "fruit:passion-fruit",
+      "fruit:lychee",
+      "fruit:durian",
+      "fruit:golden-apple",
+      "fruit:ruby-cherry",
+      "fruit:crystal-grape",
+      "fruit:rainbow-melon",
+      "fruit:frostberry",
+      "fruit:honey-peach",
+      "fruit:moonberry",
+      "fruit:sunfruit",
+      "fruit:silver-pear",
+      "fruit:giant-strawberry",
+      "fruit:emerald-kiwi",
+      "bakery:white-bread",
+      "bakery:baguette",
+      "bakery:dinner-roll",
+      "bakery:bagel",
+      "bakery:croissant",
+      "bakery:breadstick",
+      "bakery:pretzel",
+      "bakery:sourdough-bread",
+      "bakery:garlic-bread",
+      "bakery:cinnamon-roll",
+      "bakery:blueberry-muffin",
+      "bakery:chocolate-chip-cookie",
+      "bakery:donut",
+      "bakery:danish-pastry",
+      "bakery:banana-bread",
+      "bakery:apple-pie",
+      "bakery:chocolate-brownie",
+      "bakery:cheesecake",
+      "bakery:strawberry-tart",
+      "bakery:eclair",
+      "bakery:macaron",
+      "bakery:cream-puff",
+      "bakery:fruit-danish",
+      "bakery:black-forest-cake",
+      "bakery:red-velvet-cake",
+      "bakery:tiramisu",
+      "bakery:baklava",
+      "bakery:mille-feuille",
+      "bakery:souffle",
+      "clothing:plain-t-shirt",
+      "clothing:cotton-tank-top",
+      "clothing:polo-shirt",
+      "clothing:denim-jeans",
+      "clothing:cargo-shorts",
+      "clothing:hoodie",
+      "clothing:sweatpants",
+      "clothing:flannel-shirt",
+      "clothing:knit-sweater",
+      "clothing:denim-jacket",
+      "clothing:leather-jacket",
+      "clothing:trench-coat",
+      "clothing:summer-dress",
+      "clothing:business-suit",
+      "clothing:evening-gown",
+      "clothing:silk-pajamas",
+      "clothing:cashmere-sweater",
+      "clothing:velvet-blazer",
+      "clothing:designer-streetwear-set",
+      "clothing:luxury-tuxedo",
+      "clothing:sequin-dress",
+      "clothing:embroidered-kimono",
+      "clothing:royal-robe",
+      "clothing:diamond-studded-jacket",
+      "clothing:golden-silk-gown",
+      "clothing:carbon-fiber-jacket",
+      "clothing:temperature-regulating-suit",
+      "clothing:color-changing-hoodie",
+      "clothing:holographic-dress",
+      "meat:chicken-breast",
+      "meat:pork-chop",
+      "meat:ground-beef",
+      "meat:bacon",
+      "meat:turkey",
+      "meat:beef-steak",
+      "meat:lamb-chop",
+      "meat:ham",
+      "meat:beef-brisket",
+      "meat:wagyu-beef",
+      "meat:duck-breast",
+      "meat:venison",
+      "meat:bison-steak",
+      "meat:wild-boar",
+      "meat:rabbit",
+      "meat:ostrich-steak",
+      "meat:alligator-meat",
+      "meat:kangaroo-steak",
+      "meat:mystery-meat",
+      "meat:golden-wagyu",
+      "meat:dodo-drumstick",
+      "meat:bigfoot-bites",
+      "meat:mammoth-steak",
+      "meat:sabertooth-steak",
+      "meat:triceratops-ribs",
+      "meat:velociraptor-nuggets",
+      "meat:pterodactyl-wings",
+      "meat:brontosaurus-steak",
+      "meat:t-rex-steak",
+      "footwear:flip-flops"
+    ],
+    "questClaims": [],
+    "researchPoints": 0,
+    "permanentIncome": 0,
+    "boosts": {
+      "inventory": {
+        "market": 1
+      },
+      "active": [],
+      "claims": [
+        "welcome"
+      ]
+    },
+    "crafting": {
+      "version": 1,
+      "researchVersion": 1,
+      "researched": [],
+      "legacyRecipes": [],
+      "unlocked": true,
+      "autosellDefault": null,
+      "allocations": {},
+      "profiles": {},
+      "policies": {},
+      "inventory": {},
+      "queue": [],
+      "targets": {},
+      "nextJob": 1,
+      "crafted": 0
+    },
+    "retail": {
+      "version": 1,
+      "priority": "crafting",
+      "bufferBaskets": 5,
+      "reserves": {},
+      "made": [],
+      "businesses": {},
+      "cursor": 0
+    },
+    "legacyFeatures": null,
+    "planets": {
+      "venus": {
+        "owned": true,
+        "transport": 6,
+        "engine": 1,
+        "packaging": 5,
+        "nextDispatch": 4,
+        "ships": [
+          {
+            "id": 2,
+            "planetId": "venus",
+            "state": "outbound",
+            "departedAt": 58,
+            "arrivesAt": 62,
+            "readyAt": 58,
+            "quantity": 31.37514100787748,
+            "value": 4576144948818486,
+            "items": [
+              {
+                "department": "fruit",
+                "productId": "emerald-kiwi",
+                "quantity": 31.37514100787748,
+                "value": 4576144948818486,
+                "unboostedValue": 4576144948818486
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "planetId": "venus",
+            "state": "outbound",
+            "departedAt": 59,
+            "arrivesAt": 63,
+            "readyAt": 59,
+            "quantity": 7.84378525196937,
+            "value": 1144036237204621.5,
+            "items": [
+              {
+                "department": "fruit",
+                "productId": "emerald-kiwi",
+                "quantity": 7.84378525196937,
+                "value": 1144036237204621.5,
+                "unboostedValue": 1144036237204621.5
+              }
+            ]
+          },
+          {
+            "id": 4,
+            "planetId": "venus",
+            "state": "outbound",
+            "departedAt": 60,
+            "arrivesAt": 64,
+            "readyAt": 60,
+            "quantity": 7.84378525196937,
+            "value": 1144036237204621.5,
+            "items": [
+              {
+                "department": "fruit",
+                "productId": "emerald-kiwi",
+                "quantity": 7.84378525196937,
+                "value": 1144036237204621.5,
+                "unboostedValue": 1144036237204621.5
+              }
+            ]
+          },
+          {
+            "id": 5,
+            "planetId": "venus",
+            "state": "loading",
+            "departedAt": 56,
+            "arrivesAt": 60,
+            "readyAt": 61,
+            "quantity": 0,
+            "value": 0,
+            "items": []
+          },
+          {
+            "id": 6,
+            "planetId": "venus",
+            "state": "returning",
+            "departedAt": 57,
+            "arrivesAt": 61,
+            "readyAt": 53,
+            "quantity": 0,
+            "value": 0,
+            "items": []
+          },
+          {
+            "id": 7,
+            "planetId": "venus",
+            "state": "returning",
+            "departedAt": 58,
+            "arrivesAt": 62,
+            "readyAt": 54,
+            "quantity": 0,
+            "value": 0,
+            "items": []
+          }
+        ],
+        "legacyTransportBonus": 1,
+        "departments": {
+          "fruit": {
+            "owned": true,
+            "value": 2000,
+            "speed": 22,
+            "mastery": 0,
+            "legacyMultiplier": 1,
+            "stock": []
+          }
+        }
+      },
+      "aurora": {
+        "owned": true,
+        "transport": 6,
+        "engine": 1,
+        "packaging": 5,
+        "nextDispatch": 4,
+        "ships": [
+          {
+            "id": 8,
+            "planetId": "aurora",
+            "state": "returning",
+            "departedAt": 56,
+            "arrivesAt": 63,
+            "readyAt": 49,
+            "quantity": 0,
+            "value": 0,
+            "items": []
+          },
+          {
+            "id": 9,
+            "planetId": "aurora",
+            "state": "returning",
+            "departedAt": 57,
+            "arrivesAt": 64,
+            "readyAt": 50,
+            "quantity": 0,
+            "value": 0,
+            "items": []
+          },
+          {
+            "id": 10,
+            "planetId": "aurora",
+            "state": "returning",
+            "departedAt": 58,
+            "arrivesAt": 65,
+            "readyAt": 51,
+            "quantity": 0,
+            "value": 0,
+            "items": []
+          },
+          {
+            "id": 11,
+            "planetId": "aurora",
+            "state": "returning",
+            "departedAt": 59,
+            "arrivesAt": 66,
+            "readyAt": 52,
+            "quantity": 0,
+            "value": 0,
+            "items": []
+          },
+          {
+            "id": 12,
+            "planetId": "aurora",
+            "state": "returning",
+            "departedAt": 60,
+            "arrivesAt": 67,
+            "readyAt": 53,
+            "quantity": 0,
+            "value": 0,
+            "items": []
+          },
+          {
+            "id": 13,
+            "planetId": "aurora",
+            "state": "outbound",
+            "departedAt": 54,
+            "arrivesAt": 61,
+            "readyAt": 54,
+            "quantity": 7.84378525196937,
+            "value": 381345412401540500,
+            "items": [
+              {
+                "department": "bakery",
+                "productId": "souffle",
+                "quantity": 7.84378525196937,
+                "value": 381345412401540500,
+                "unboostedValue": 381345412401540500
+              }
+            ]
+          }
+        ],
+        "legacyTransportBonus": 1,
+        "departments": {
+          "bakery": {
+            "owned": true,
+            "value": 2000,
+            "speed": 22,
+            "mastery": 0,
+            "legacyMultiplier": 1,
+            "stock": [
+              {
+                "productId": "souffle",
+                "quantity": 47.062711511816225,
+                "value": 2288072474409243100,
+                "unboostedValue": 2288072474409243100
+              }
+            ]
+          }
+        }
+      },
+      "cinder": {
+        "owned": true,
+        "transport": 6,
+        "engine": 1,
+        "packaging": 5,
+        "nextDispatch": 4,
+        "ships": [
+          {
+            "id": 14,
+            "planetId": "cinder",
+            "state": "returning",
+            "departedAt": 56,
+            "arrivesAt": 66,
+            "readyAt": 46,
+            "quantity": 0,
+            "value": 0,
+            "items": []
+          },
+          {
+            "id": 15,
+            "planetId": "cinder",
+            "state": "returning",
+            "departedAt": 57,
+            "arrivesAt": 67,
+            "readyAt": 47,
+            "quantity": 0,
+            "value": 0,
+            "items": []
+          },
+          {
+            "id": 16,
+            "planetId": "cinder",
+            "state": "returning",
+            "departedAt": 58,
+            "arrivesAt": 68,
+            "readyAt": 48,
+            "quantity": 0,
+            "value": 0,
+            "items": []
+          },
+          {
+            "id": 17,
+            "planetId": "cinder",
+            "state": "returning",
+            "departedAt": 59,
+            "arrivesAt": 69,
+            "readyAt": 49,
+            "quantity": 0,
+            "value": 0,
+            "items": []
+          },
+          {
+            "id": 18,
+            "planetId": "cinder",
+            "state": "returning",
+            "departedAt": 60,
+            "arrivesAt": 70,
+            "readyAt": 50,
+            "quantity": 0,
+            "value": 0,
+            "items": []
+          },
+          {
+            "id": 19,
+            "planetId": "cinder",
+            "state": "outbound",
+            "departedAt": 51,
+            "arrivesAt": 61,
+            "readyAt": 51,
+            "quantity": 7.84378525196937,
+            "value": 381345412401540500000,
+            "items": [
+              {
+                "department": "clothing",
+                "productId": "holographic-dress",
+                "quantity": 7.84378525196937,
+                "value": 381345412401540500000,
+                "unboostedValue": 381345412401540500000
+              }
+            ]
+          }
+        ],
+        "legacyTransportBonus": 1,
+        "departments": {
+          "clothing": {
+            "owned": true,
+            "value": 2000,
+            "speed": 22,
+            "mastery": 0,
+            "legacyMultiplier": 1,
+            "stock": [
+              {
+                "productId": "holographic-dress",
+                "quantity": 70.59406726772434,
+                "value": 3.432108711613864e+21,
+                "unboostedValue": 3.432108711613864e+21
+              }
+            ]
+          }
+        }
+      },
+      "mars": {
+        "owned": true,
+        "transport": 6,
+        "engine": 1,
+        "packaging": 5,
+        "nextDispatch": 4,
+        "ships": [
+          {
+            "id": 20,
+            "planetId": "mars",
+            "state": "outbound",
+            "departedAt": 58,
+            "arrivesAt": 71,
+            "readyAt": 58,
+            "quantity": 57.855999999999995,
+            "value": 8.438446287536003e+24,
+            "items": [
+              {
+                "department": "meat",
+                "productId": "t-rex-steak",
+                "quantity": 57.855999999999995,
+                "value": 8.438446287536003e+24,
+                "unboostedValue": 8.438446287536003e+24
+              }
+            ]
+          },
+          {
+            "id": 21,
+            "planetId": "mars",
+            "state": "outbound",
+            "departedAt": 59,
+            "arrivesAt": 72,
+            "readyAt": 59,
+            "quantity": 57.855999999999995,
+            "value": 8.438446287536004e+24,
+            "items": [
+              {
+                "department": "meat",
+                "productId": "t-rex-steak",
+                "quantity": 57.855999999999995,
+                "value": 8.438446287536004e+24,
+                "unboostedValue": 8.438446287536004e+24
+              }
+            ]
+          },
+          {
+            "id": 22,
+            "planetId": "mars",
+            "state": "outbound",
+            "departedAt": 60,
+            "arrivesAt": 73,
+            "readyAt": 60,
+            "quantity": 57.855999999999995,
+            "value": 8.438446287536004e+24,
+            "items": [
+              {
+                "department": "meat",
+                "productId": "t-rex-steak",
+                "quantity": 57.855999999999995,
+                "value": 8.438446287536004e+24,
+                "unboostedValue": 8.438446287536004e+24
+              }
+            ]
+          },
+          {
+            "id": 23,
+            "planetId": "mars",
+            "state": "loading",
+            "departedAt": 47,
+            "arrivesAt": 60,
+            "readyAt": 61,
+            "quantity": 0,
+            "value": 0,
+            "items": []
+          },
+          {
+            "id": 24,
+            "planetId": "mars",
+            "state": "returning",
+            "departedAt": 48,
+            "arrivesAt": 61,
+            "readyAt": 35,
+            "quantity": 0,
+            "value": 0,
+            "items": []
+          },
+          {
+            "id": 25,
+            "planetId": "mars",
+            "state": "returning",
+            "departedAt": 49,
+            "arrivesAt": 62,
+            "readyAt": 36,
+            "quantity": 0,
+            "value": 0,
+            "items": []
+          }
+        ],
+        "legacyTransportBonus": 1,
+        "departments": {
+          "meat": {
+            "owned": true,
+            "value": 2000,
+            "speed": 22,
+            "mastery": 0,
+            "legacyMultiplier": 1,
+            "stock": [
+              {
+                "productId": "t-rex-steak",
+                "quantity": 14.682846047264832,
+                "value": 2.1415308303028997e+24,
+                "unboostedValue": 2.1415308303028997e+24
+              }
+            ]
+          }
+        }
+      },
+      "solara": {
+        "owned": true,
+        "transport": 1,
+        "engine": 1,
+        "packaging": 0,
+        "nextDispatch": 4,
+        "ships": [
+          {
+            "id": 26,
+            "planetId": "solara",
+            "state": "outbound",
+            "departedAt": 53,
+            "arrivesAt": 77,
+            "readyAt": 53,
+            "quantity": 16,
+            "value": 12000000000000.004,
+            "items": [
+              {
+                "department": "footwear",
+                "productId": "flip-flops",
+                "quantity": 16,
+                "value": 12000000000000.004,
+                "unboostedValue": 12000000000000.004
+              }
+            ]
+          }
+        ],
+        "legacyTransportBonus": 1,
+        "departments": {
+          "footwear": {
+            "owned": true,
+            "value": 1,
+            "speed": 1,
+            "mastery": 0,
+            "legacyMultiplier": 1,
+            "stock": [
+              {
+                "productId": "flip-flops",
+                "quantity": 28.799999999999994,
+                "value": 21599999999999.996,
+                "unboostedValue": 21599999999999.996
+              }
+            ]
+          }
+        }
+      },
+      "elysium": {
+        "owned": false,
+        "transport": 1,
+        "engine": 1,
+        "packaging": 0,
+        "nextDispatch": 4,
+        "ships": [],
+        "legacyTransportBonus": 1,
+        "departments": {
+          "snack": {
+            "owned": false,
+            "value": 1,
+            "speed": 1,
+            "mastery": 0,
+            "legacyMultiplier": 1,
+            "stock": []
+          }
+        }
+      },
+      "europa": {
+        "owned": false,
+        "transport": 1,
+        "engine": 1,
+        "packaging": 0,
+        "nextDispatch": 4,
+        "ships": [],
+        "legacyTransportBonus": 1,
+        "departments": {
+          "beverage": {
+            "owned": false,
+            "value": 1,
+            "speed": 1,
+            "mastery": 0,
+            "legacyMultiplier": 1,
+            "stock": []
+          }
+        }
+      },
+      "glacia": {
+        "owned": false,
+        "transport": 1,
+        "engine": 1,
+        "packaging": 0,
+        "nextDispatch": 4,
+        "ships": [],
+        "legacyTransportBonus": 1,
+        "departments": {
+          "frost": {
+            "owned": false,
+            "value": 1,
+            "speed": 1,
+            "mastery": 0,
+            "legacyMultiplier": 1,
+            "stock": []
+          }
+        }
+      },
+      "ludara": {
+        "owned": false,
+        "transport": 1,
+        "engine": 1,
+        "packaging": 0,
+        "nextDispatch": 4,
+        "ships": [],
+        "legacyTransportBonus": 1,
+        "departments": {
+          "toy": {
+            "owned": false,
+            "value": 1,
+            "speed": 1,
+            "mastery": 0,
+            "legacyMultiplier": 1,
+            "stock": []
+          }
+        }
+      },
+      "vegetable": {
+        "owned": false,
+        "transport": 1,
+        "engine": 1,
+        "packaging": 0,
+        "nextDispatch": 4,
+        "ships": [],
+        "legacyTransportBonus": 1,
+        "departments": {
+          "vegetable": {
+            "owned": false,
+            "value": 1,
+            "speed": 1,
+            "mastery": 0,
+            "legacyMultiplier": 1,
+            "stock": []
+          }
+        }
+      },
+      "plant": {
+        "owned": false,
+        "transport": 1,
+        "engine": 1,
+        "packaging": 0,
+        "nextDispatch": 4,
+        "ships": [],
+        "legacyTransportBonus": 1,
+        "departments": {
+          "plant": {
+            "owned": false,
+            "value": 1,
+            "speed": 1,
+            "mastery": 0,
+            "legacyMultiplier": 1,
+            "stock": []
+          }
+        }
+      },
+      "cosmetic": {
+        "owned": false,
+        "transport": 1,
+        "engine": 1,
+        "packaging": 0,
+        "nextDispatch": 4,
+        "ships": [],
+        "legacyTransportBonus": 1,
+        "departments": {
+          "cosmetic": {
+            "owned": false,
+            "value": 1,
+            "speed": 1,
+            "mastery": 0,
+            "legacyMultiplier": 1,
+            "stock": []
+          }
+        }
+      },
+      "furniture": {
+        "owned": false,
+        "transport": 1,
+        "engine": 1,
+        "packaging": 0,
+        "nextDispatch": 4,
+        "ships": [],
+        "legacyTransportBonus": 1,
+        "departments": {
+          "furniture": {
+            "owned": false,
+            "value": 1,
+            "speed": 1,
+            "mastery": 0,
+            "legacyMultiplier": 1,
+            "stock": []
+          }
+        }
+      },
+      "kitchen": {
+        "owned": false,
+        "transport": 1,
+        "engine": 1,
+        "packaging": 0,
+        "nextDispatch": 4,
+        "ships": [],
+        "legacyTransportBonus": 1,
+        "departments": {
+          "kitchen": {
+            "owned": false,
+            "value": 1,
+            "speed": 1,
+            "mastery": 0,
+            "legacyMultiplier": 1,
+            "stock": []
+          }
+        }
+      },
+      "media": {
+        "owned": false,
+        "transport": 1,
+        "engine": 1,
+        "packaging": 0,
+        "nextDispatch": 4,
+        "ships": [],
+        "legacyTransportBonus": 1,
+        "departments": {
+          "media": {
+            "owned": false,
+            "value": 1,
+            "speed": 1,
+            "mastery": 0,
+            "legacyMultiplier": 1,
+            "stock": []
+          }
+        }
+      },
+      "gaming": {
+        "owned": false,
+        "transport": 1,
+        "engine": 1,
+        "packaging": 0,
+        "nextDispatch": 4,
+        "ships": [],
+        "legacyTransportBonus": 1,
+        "departments": {
+          "gaming": {
+            "owned": false,
+            "value": 1,
+            "speed": 1,
+            "mastery": 0,
+            "legacyMultiplier": 1,
+            "stock": []
+          }
+        }
+      },
+      "electronic": {
+        "owned": false,
+        "transport": 1,
+        "engine": 1,
+        "packaging": 0,
+        "nextDispatch": 4,
+        "ships": [],
+        "legacyTransportBonus": 1,
+        "departments": {
+          "electronic": {
+            "owned": false,
+            "value": 1,
+            "speed": 1,
+            "mastery": 0,
+            "legacyMultiplier": 1,
+            "stock": []
+          }
+        }
+      },
+      "mineral": {
+        "owned": false,
+        "transport": 1,
+        "engine": 1,
+        "packaging": 0,
+        "nextDispatch": 4,
+        "ships": [],
+        "legacyTransportBonus": 1,
+        "departments": {
+          "mineral": {
+            "owned": false,
+            "value": 1,
+            "speed": 1,
+            "mastery": 0,
+            "legacyMultiplier": 1,
+            "stock": []
+          }
+        }
+      },
+      "jewelry": {
+        "owned": false,
+        "transport": 1,
+        "engine": 1,
+        "packaging": 0,
+        "nextDispatch": 4,
+        "ships": [],
+        "legacyTransportBonus": 1,
+        "departments": {
+          "jewelry": {
+            "owned": false,
+            "value": 1,
+            "speed": 1,
+            "mastery": 0,
+            "legacyMultiplier": 1,
+            "stock": []
+          }
+        }
+      },
+      "collectible": {
+        "owned": false,
+        "transport": 1,
+        "engine": 1,
+        "packaging": 0,
+        "nextDispatch": 4,
+        "ships": [],
+        "legacyTransportBonus": 1,
+        "departments": {
+          "collectible": {
+            "owned": false,
+            "value": 1,
+            "speed": 1,
+            "mastery": 0,
+            "legacyMultiplier": 1,
+            "stock": []
+          }
+        }
+      },
+      "pet": {
+        "owned": false,
+        "transport": 1,
+        "engine": 1,
+        "packaging": 0,
+        "nextDispatch": 4,
+        "ships": [],
+        "legacyTransportBonus": 1,
+        "departments": {
+          "pet": {
+            "owned": false,
+            "value": 1,
+            "speed": 1,
+            "mastery": 0,
+            "legacyMultiplier": 1,
+            "stock": []
+          }
+        }
+      },
+      "outdoor": {
+        "owned": false,
+        "transport": 1,
+        "engine": 1,
+        "packaging": 0,
+        "nextDispatch": 4,
+        "ships": [],
+        "legacyTransportBonus": 1,
+        "departments": {
+          "outdoor": {
+            "owned": false,
+            "value": 1,
+            "speed": 1,
+            "mastery": 0,
+            "legacyMultiplier": 1,
+            "stock": []
+          }
+        }
+      },
+      "vehicle": {
+        "owned": false,
+        "transport": 1,
+        "engine": 1,
+        "packaging": 0,
+        "nextDispatch": 4,
+        "ships": [],
+        "legacyTransportBonus": 1,
+        "departments": {
+          "vehicle": {
+            "owned": false,
+            "value": 1,
+            "speed": 1,
+            "mastery": 0,
+            "legacyMultiplier": 1,
+            "stock": []
+          }
+        }
+      },
+      "robotic": {
+        "owned": false,
+        "transport": 1,
+        "engine": 1,
+        "packaging": 0,
+        "nextDispatch": 4,
+        "ships": [],
+        "legacyTransportBonus": 1,
+        "departments": {
+          "robotic": {
+            "owned": false,
+            "value": 1,
+            "speed": 1,
+            "mastery": 0,
+            "legacyMultiplier": 1,
+            "stock": []
+          }
+        }
+      },
+      "alchemy": {
+        "owned": false,
+        "transport": 1,
+        "engine": 1,
+        "packaging": 0,
+        "nextDispatch": 4,
+        "ships": [],
+        "legacyTransportBonus": 1,
+        "departments": {
+          "alchemy": {
+            "owned": false,
+            "value": 1,
+            "speed": 1,
+            "mastery": 0,
+            "legacyMultiplier": 1,
+            "stock": []
+          }
+        }
+      },
+      "arcane": {
+        "owned": false,
+        "transport": 1,
+        "engine": 1,
+        "packaging": 0,
+        "nextDispatch": 4,
+        "ships": [],
+        "legacyTransportBonus": 1,
+        "departments": {
+          "arcane": {
+            "owned": false,
+            "value": 1,
+            "speed": 1,
+            "mastery": 0,
+            "legacyMultiplier": 1,
+            "stock": []
+          }
+        }
+      },
+      "aerospace": {
+        "owned": false,
+        "transport": 1,
+        "engine": 1,
+        "packaging": 0,
+        "nextDispatch": 4,
+        "ships": [],
+        "legacyTransportBonus": 1,
+        "departments": {
+          "aerospace": {
+            "owned": false,
+            "value": 1,
+            "speed": 1,
+            "mastery": 0,
+            "legacyMultiplier": 1,
+            "stock": []
+          }
+        }
+      },
+      "alien": {
+        "owned": false,
+        "transport": 1,
+        "engine": 1,
+        "packaging": 0,
+        "nextDispatch": 4,
+        "ships": [],
+        "legacyTransportBonus": 1,
+        "departments": {
+          "alien": {
+            "owned": false,
+            "value": 1,
+            "speed": 1,
+            "mastery": 0,
+            "legacyMultiplier": 1,
+            "stock": []
+          }
+        }
+      },
+      "chrono": {
+        "owned": false,
+        "transport": 1,
+        "engine": 1,
+        "packaging": 0,
+        "nextDispatch": 4,
+        "ships": [],
+        "legacyTransportBonus": 1,
+        "departments": {
+          "chrono": {
+            "owned": false,
+            "value": 1,
+            "speed": 1,
+            "mastery": 0,
+            "legacyMultiplier": 1,
+            "stock": []
+          }
+        }
+      },
+      "oddity": {
+        "owned": false,
+        "transport": 1,
+        "engine": 1,
+        "packaging": 0,
+        "nextDispatch": 4,
+        "ships": [],
+        "legacyTransportBonus": 1,
+        "departments": {
+          "oddity": {
+            "owned": false,
+            "value": 1,
+            "speed": 1,
+            "mastery": 0,
+            "legacyMultiplier": 1,
+            "stock": []
+          }
+        }
+      }
+    },
+    "nextCargoId": 27,
+    "recent": [
+      {
+        "earned": 0,
+        "planets": {}
+      },
+      {
+        "earned": 0,
+        "planets": {}
+      },
+      {
+        "earned": 0,
+        "planets": {}
+      },
+      {
+        "earned": 0,
+        "planets": {}
+      },
+      {
+        "earned": 0,
+        "planets": {}
+      },
+      {
+        "earned": 0,
+        "planets": {}
+      },
+      {
+        "earned": 0,
+        "planets": {}
+      },
+      {
+        "earned": 4576144948818486,
+        "planets": {
+          "venus": 4576144948818486
+        }
+      },
+      {
+        "earned": 1144036237204621.5,
+        "planets": {
+          "venus": 1144036237204621.5
+        }
+      },
+      {
+        "earned": 1144036237204621.5,
+        "planets": {
+          "venus": 1144036237204621.5
+        }
+      },
+      {
+        "earned": 1526525685843366700,
+        "planets": {
+          "venus": 1144036237204621.5,
+          "aurora": 1525381649606162000
+        }
+      },
+      {
+        "earned": 382489448638745100,
+        "planets": {
+          "venus": 1144036237204621.5,
+          "aurora": 381345412401540500
+        }
+      },
+      {
+        "earned": 382489448638745100,
+        "planets": {
+          "venus": 1144036237204621.5,
+          "aurora": 381345412401540500
+        }
+      },
+      {
+        "earned": 1.5257629950185636e+21,
+        "planets": {
+          "aurora": 381345412401540500,
+          "cinder": 1.525381649606162e+21
+        }
+      },
+      {
+        "earned": 381726757813942000000,
+        "planets": {
+          "aurora": 381345412401540500,
+          "cinder": 381345412401540500000
+        }
+      },
+      {
+        "earned": 381726757813942000000,
+        "planets": {
+          "aurora": 381345412401540500,
+          "cinder": 381345412401540500000
+        }
+      },
+      {
+        "earned": 4.576526298807033e+24,
+        "planets": {
+          "venus": 4576144948818486,
+          "cinder": 381345412401540500000,
+          "mars": 4.5761449488184865e+24
+        }
+      },
+      {
+        "earned": 1.1444175837610594e+24,
+        "planets": {
+          "venus": 1144036237204621.5,
+          "cinder": 381345412401540500000,
+          "mars": 1.1440362372046216e+24
+        }
+      },
+      {
+        "earned": 1.1444175837610594e+24,
+        "planets": {
+          "venus": 1144036237204621.5,
+          "cinder": 381345412401540500000,
+          "mars": 1.1440362372046216e+24
+        }
+      },
+      {
+        "earned": 1.1440362383486578e+24,
+        "planets": {
+          "venus": 1144036237204621.5,
+          "mars": 1.1440362372046216e+24
+        }
+      },
+      {
+        "earned": 1.1440362383486578e+24,
+        "planets": {
+          "venus": 1144036237204621.5,
+          "mars": 1.1440362372046216e+24
+        }
+      },
+      {
+        "earned": 1.1440362383486578e+24,
+        "planets": {
+          "venus": 1144036237204621.5,
+          "mars": 1.1440362372046216e+24
+        }
+      },
+      {
+        "earned": 0,
+        "planets": {}
+      },
+      {
+        "earned": 0,
+        "planets": {}
+      },
+      {
+        "earned": 0,
+        "planets": {}
+      },
+      {
+        "earned": 2817391574127486000,
+        "planets": {
+          "venus": 4576144948818486,
+          "aurora": 2812815429178667500
+        }
+      },
+      {
+        "earned": 1383128143475483600,
+        "planets": {
+          "venus": 1144036237204621.5,
+          "aurora": 1381984107238279000
+        }
+      },
+      {
+        "earned": 382491848638745100,
+        "planets": {
+          "venus": 1144036237204621.5,
+          "aurora": 381345412401540500,
+          "solara": 2400000000000
+        }
+      },
+      {
+        "earned": 382489448638745100,
+        "planets": {
+          "venus": 1144036237204621.5,
+          "aurora": 381345412401540500
+        }
+      },
+      {
+        "earned": 382489448638745100,
+        "planets": {
+          "venus": 1144036237204621.5,
+          "aurora": 381345412401540500
+        }
+      },
+      {
+        "earned": 382489448638745100,
+        "planets": {
+          "venus": 1144036237204621.5,
+          "aurora": 381345412401540500
+        }
+      },
+      {
+        "earned": 0,
+        "planets": {}
+      },
+      {
+        "earned": 0,
+        "planets": {}
+      },
+      {
+        "earned": 0,
+        "planets": {}
+      },
+      {
+        "earned": 2.8128200053236166e+21,
+        "planets": {
+          "venus": 4576144948818486,
+          "cinder": 2.8128154291786676e+21
+        }
+      },
+      {
+        "earned": 2.8128165732149053e+21,
+        "planets": {
+          "venus": 1144036237204621.5,
+          "cinder": 2.812815429178668e+21
+        }
+      },
+      {
+        "earned": 1.2385877089066303e+21,
+        "planets": {
+          "venus": 1144036237204621.5,
+          "cinder": 1.238586564870393e+21
+        }
+      },
+      {
+        "earned": 381346556437777700000,
+        "planets": {
+          "venus": 1144036237204621.5,
+          "cinder": 381345412401540500000
+        }
+      },
+      {
+        "earned": 381346556437777700000,
+        "planets": {
+          "venus": 1144036237204621.5,
+          "cinder": 381345412401540500000
+        }
+      },
+      {
+        "earned": 381346556437777700000,
+        "planets": {
+          "venus": 1144036237204621.5,
+          "cinder": 381345412401540500000
+        }
+      },
+      {
+        "earned": 2812815429178667500,
+        "planets": {
+          "aurora": 2812815429178667500
+        }
+      },
+      {
+        "earned": 1381984107238279000,
+        "planets": {
+          "aurora": 1381984107238279000
+        }
+      },
+      {
+        "earned": 381345412401540500,
+        "planets": {
+          "aurora": 381345412401540500
+        }
+      },
+      {
+        "earned": 8.43844667345756e+24,
+        "planets": {
+          "venus": 4576144948818486,
+          "aurora": 381345412401540500,
+          "mars": 8.438446287536003e+24
+        }
+      },
+      {
+        "earned": 8.438446670025453e+24,
+        "planets": {
+          "venus": 1144036237204621.5,
+          "aurora": 381345412401540500,
+          "mars": 8.438446287536004e+24
+        }
+      },
+      {
+        "earned": 8.438446670025453e+24,
+        "planets": {
+          "venus": 1144036237204621.5,
+          "aurora": 381345412401540500,
+          "mars": 8.438446287536004e+24
+        }
+      },
+      {
+        "earned": 3.285567068651558e+24,
+        "planets": {
+          "venus": 1144036237204621.5,
+          "mars": 3.2855670675075214e+24
+        }
+      },
+      {
+        "earned": 1.1440362383486578e+24,
+        "planets": {
+          "venus": 1144036237204621.5,
+          "mars": 1.1440362372046216e+24
+        }
+      },
+      {
+        "earned": 1.1440362383486578e+24,
+        "planets": {
+          "venus": 1144036237204621.5,
+          "mars": 1.1440362372046216e+24
+        }
+      },
+      {
+        "earned": 0,
+        "planets": {}
+      },
+      {
+        "earned": 0,
+        "planets": {}
+      },
+      {
+        "earned": 0,
+        "planets": {}
+      },
+      {
+        "earned": 4576144948818486,
+        "planets": {
+          "venus": 4576144948818486
+        }
+      },
+      {
+        "earned": 1144036237204621.5,
+        "planets": {
+          "venus": 1144036237204621.5
+        }
+      },
+      {
+        "earned": 1144036237204621.5,
+        "planets": {
+          "venus": 1144036237204621.5
+        }
+      },
+      {
+        "earned": 2.8156293886440836e+21,
+        "planets": {
+          "venus": 1144036237204621.5,
+          "aurora": 2812815429178667500,
+          "cinder": 2.8128154291786676e+21
+        }
+      },
+      {
+        "earned": 2.8141985573221433e+21,
+        "planets": {
+          "venus": 1144036237204621.5,
+          "aurora": 1381984107238279000,
+          "cinder": 2.812815429178668e+21
+        }
+      },
+      {
+        "earned": 1.238969054319032e+21,
+        "planets": {
+          "venus": 1144036237204621.5,
+          "aurora": 381345412401540500,
+          "cinder": 1.238586564870393e+21
+        }
+      },
+      {
+        "earned": 381726757813942000000,
+        "planets": {
+          "aurora": 381345412401540500,
+          "cinder": 381345412401540500000
+        }
+      },
+      {
+        "earned": 381726757813942000000,
+        "planets": {
+          "aurora": 381345412401540500,
+          "cinder": 381345412401540500000
+        }
+      }
+    ],
+    "stats": {
+      "produced": 1930.5084604726514,
+      "shipped": 1769.3688356458445,
+      "delivered": 1517.0505536300896,
+      "earned": 4.120439208307366e+25,
+      "runEarned": 4.120439208307366e+25
+    }
+  }
+}

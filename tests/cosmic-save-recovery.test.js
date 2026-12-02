@@ -38,6 +38,8 @@ test('long production runs reload despite accumulated rounding differences in sh
         state => state.stats.runEarned = state.stats.earned + Math.max(1,state.stats.earned*1e-6)
     ]) {
         const invalid = structuredClone(saved);
+        // Exercise accounting validation independently of file-integrity checks.
+        delete invalid.header.checksum;
         mutate(invalid.state);
         assert.throws(() => validateCosmicSave(invalid), /invalid corporation data/);
     }

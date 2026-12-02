@@ -64,10 +64,11 @@ export function createCraftingUI(host,simulation,{tab='manufacturing',planetId='
    const row=el('article','crafting-job'),r=RECIPES[job.recipe],detail=el('p'),bar=el('progress'),heading=el('div','crafting-job-heading'),title=el('strong'),running=job.status==='running';
    bar.max=1;bar.setAttribute('aria-label',`${r.name} next batch progress`);row.dataset.craftJob=job.id;row.dataset.status=job.status;heading.append(title);row.append(heading,bar,detail);
    hooks.push(()=>{
-    title.textContent=`${r.name} \u00b7 ${job.batches} ${job.batches===1?'batch':'batches'} left / ${job.batches*r.output} materials`;
+    const output=job.recipeSnapshot?.output??r.output;
+    title.textContent=`${r.name} \u00b7 ${job.batches} ${job.batches===1?'batch':'batches'} left / ${job.batches*output} materials`;
     const seconds=job.secondsPerBatch;
     bar.value=running?Math.max(0,Math.min(1,(simulation.elapsed+simulation.fraction-job.startedAt)/seconds)):0;
-    detail.textContent=running?`Next ${r.output} in ${formatIdleTime(Math.max(0,job.startedAt+seconds-simulation.elapsed))} \u00b7 ${formatIdleTime(Math.max(0,job.endsAt-simulation.elapsed))} total remaining`
+    detail.textContent=running?`Next ${output} in ${formatIdleTime(Math.max(0,job.startedAt+seconds-simulation.elapsed))} \u00b7 ${formatIdleTime(Math.max(0,job.endsAt-simulation.elapsed))} total remaining`
      :`Waiting: ${workshop.requirements(job.recipe,job.batches).filter(i=>i.missing>0).map(i=>`${count(i.missing)} ${i.name}`).join(', ')||'workshop busy'}`;
    });
    const cancel=button(running?'Cancel active craft':'Cancel queued craft',()=>act(()=>workshop.cancel(job.id),'Cancelled. Unused ingredients returned.'));

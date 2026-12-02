@@ -8,7 +8,7 @@ export function retailMaterialKnown(game,id,seen=new Set()){
  if(!game.crafting?.unlocked||!Object.hasOwn(MATERIALS,id)||seen.has(id))return false;
  const raw=RAW_MATERIALS[id];
  if(raw)return !!game.planets[raw.planetId]?.owned&&(game.planets[raw.planetId].departments[raw.department].value>=raw.unlockLevel||game.discoveries.includes(`${raw.department}:${raw.productId}`));
- const r=RECIPES[id];return recipeProgressAccessible(game,game.crafting,r,RECIPE_RESEARCH[id])&&r.ingredients.every(i=>retailMaterialKnown(game,i.id,new Set(seen).add(id)));
+ const r=RECIPES[id];return recipeProgressAccessible(game,game.crafting,r,RECIPE_RESEARCH[id])&&(game.crafting.legacyRecipes?.includes(id)||r.ingredients.every(i=>retailMaterialKnown(game,i.id,new Set(seen).add(id))));
 }
 export const retailSlotMatches=(slot,id)=>Object.hasOwn(MATERIALS,id)&&MATERIALS[id].kind===slot.kind
  &&(slot.department===undefined||RAW_MATERIALS[id]?.department===slot.department)&&(slot.departments===undefined||slot.departments.includes(RAW_MATERIALS[id]?.department))&&(slot.ids===undefined||slot.ids.includes(id));

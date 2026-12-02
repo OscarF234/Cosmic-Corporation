@@ -24,6 +24,12 @@ export class Crafting {
         }
         for(const job of this.state.queue)if(job.status==='running'&&job.secondsPerBatch===undefined)
             job.secondsPerBatch=(job.endsAt-job.startedAt)/job.batches;
+        for(const job of this.state.queue)if(job.status==='running'&&!job.recipeSnapshot){
+            const recipe=RECIPES[job.recipe];
+            job.recipeSnapshot={output:recipe.output,ingredients:job.refunds
+                ?job.refunds.map(i=>({id:i.id,quantity:i.quantity/job.batches}))
+                :recipe.ingredients.map(i=>({...i}))};
+        }
     }
     researchOffer(id){
         const tech=CRAFTING_RESEARCH_BY_ID[id];if(!tech)return {canBuy:false};
@@ -45,7 +51,7 @@ export class Crafting {
     known(id){const r=Object.hasOwn(RAW_MATERIALS,id)?RAW_MATERIALS[id]:null;return !!r&&this.sim.planets[r.planetId]?.owned&&(this.sim.planets[r.planetId].departments[r.department].value>=r.unlockLevel||this.sim.discoveries.includes(`${r.department}:${r.productId}`));}
     accessible(id,seen=new Set()){
         if(!this.state.unlocked||seen.has(id)||!Object.hasOwn(MATERIALS,id))return false;if(RAW_MATERIALS[id])return this.known(id);
-        const r=RECIPES[id];return recipeProgressAccessible(this.sim,this.state,r,RECIPE_RESEARCH[id])&&r.ingredients.every(i=>this.accessible(i.id,new Set(seen).add(id)));
+        const r=RECIPES[id];return recipeProgressAccessible(this.sim,this.state,r,RECIPE_RESEARCH[id])&&(this.state.legacyRecipes.includes(id)||r.ingredients.every(i=>this.accessible(i.id,new Set(seen).add(id))));
     }
     product(id,levelOverride){const r=RAW_MATERIALS[id],level=levelOverride??this.sim.planets[r.planetId].departments[r.department].value;
         const current=this.sim.product(r.planetId,r.department,level);if(current.id===r.productId)return current;
@@ -104,7 +110,7 @@ export class Crafting {
         if(job.status==='running'){
             // Older jobs saved only the combined book value. Preserve that total
             // when returning their inputs; new jobs retain each original lot.
-            const needs=RECIPES[job.recipe].ingredients.map(i=>({...i,quantity:i.quantity*job.batches})),total=needs.reduce((n,i)=>n+i.quantity,0);
+            const needs=(job.recipeSnapshot??RECIPES[job.recipe]).ingredients.map(i=>({...i,quantity:i.quantity*job.batches})),total=needs.reduce((n,i)=>n+i.quantity,0);
             const refunds=job.refunds??needs.map(i=>({...i,value:job.value*(i.quantity/total)}));
             const inventory={...this.state.inventory};
             for(const i of refunds)if(!addMaterial(inventory,i.id,i.quantity,i.value))return false;
@@ -118,11 +124,13 @@ export class Crafting {
     start(){let free=this.slots-this.state.queue.filter(j=>j.status==='running').length;if(free<=0)return;for(const job of this.state.queue){if(free<=0)break;if(job.status!=='waiting'||!this.accessible(job.recipe))continue;const r=RECIPES[job.recipe],needs=r.ingredients.map(i=>({...i,quantity:i.quantity*job.batches}));if(!this.canConsume(needs,'crafting'))continue;
         const estimate=needs.reduce((n,i)=>n+this.state.inventory[i.id].value*(i.quantity/this.state.inventory[i.id].quantity),0);if(estimate>C.maximumValue)continue;
         const refunds=needs.map(i=>({...i,value:this.state.inventory[i.id].value*(i.quantity/this.state.inventory[i.id].quantity)}));
-        const value=consumeMaterials(this.state.inventory,needs);job.refunds=refunds;job.value=value;job.status='running';job.startedAt=this.sim.elapsed;job.secondsPerBatch=this.seconds(job.recipe);job.endsAt=this.sim.elapsed+job.secondsPerBatch*job.batches;free--;}}
+        const value=consumeMaterials(this.state.inventory,needs);job.refunds=refunds;job.recipeSnapshot={output:r.output,ingredients:r.ingredients.map(i=>({...i}))};job.value=value;job.status='running';job.startedAt=this.sim.elapsed;job.secondsPerBatch=this.seconds(job.recipe);job.endsAt=this.sim.elapsed+job.secondsPerBatch*job.batches;free--;}}
     tick(){this.unlock();if(!this.state.unlocked)return;
         for(const job of [...this.state.queue]){
             if(job.status!=='running')continue;
-            const r=RECIPES[job.recipe];
+            // A paid batch keeps its original output, inputs and duration even
+            // when an update changes the recipe used by future batches.
+            const r={...RECIPES[job.recipe],...job.recipeSnapshot};
             // batches, value and refunds describe only the unfinished work.
             // Keeping endsAt as the final deadline also preserves older saves.
             while(job.startedAt+job.secondsPerBatch<=this.sim.elapsed){
@@ -146,7 +154,7 @@ export class Crafting {
         // cannot occupy every slot and prevent their ingredients being queued.
         const targets=Object.entries(this.state.targets).sort(([a],[b])=>CRAFTING_RECIPE_DEPTH[a]-CRAFTING_RECIPE_DEPTH[b]);
         for(const [id,target] of targets){
-            const r=RECIPES[id],pending=this.state.queue.filter(j=>j.recipe===id).reduce((n,j)=>n+j.batches*r.output,0),missing=target-held(this.state.inventory,id)-pending;
+            const r=RECIPES[id],pending=this.state.queue.filter(j=>j.recipe===id).reduce((n,j)=>n+j.batches*(j.recipeSnapshot?.output??r.output),0),missing=target-held(this.state.inventory,id)-pending;
             if(missing<=0||this.state.queue.some(j=>j.recipe===id&&j.status==='waiting'))continue;
             if(this.state.queue.length>=C.maxQueue){
                 // A player can add an ingredient target after assemblies have

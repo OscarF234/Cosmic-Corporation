@@ -19,7 +19,7 @@ import {economyMoney as formatMoney,economyRate,profitFactor} from './economyFor
 
 import { holdToRepeat } from "../game/ui/holdToRepeat.js";
 
-import { captureCosmicSave, validateCosmicSave, migrateLegacy } from "./save.js";
+import { captureCosmicSave, validateCosmicSave, migrateLegacy, sealCosmicSave } from "./save.js";
 import {FEEL, motionReduced, feelPreferences, UnlockTracker} from "./feelTuning.js";
 import {UIFeel} from "./uiFeel.js";
 import {ProductionMeter} from "./productionMeter.js";
@@ -489,7 +489,8 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
     }
 
     function download(data, name) {
-        const blob = new Blob([ JSON.stringify(data, null, 2) ], {
+        const exported = data?.game==='cosmic-corporation' ? sealCosmicSave(validateCosmicSave(data)) : data;
+        const blob = new Blob([ typeof exported==='string' ? exported : JSON.stringify(exported, null, 2) ], {
             type: "application/json"
         }), url = URL.createObjectURL(blob), a = document.createElement("a");
         a.href = url;
@@ -571,6 +572,10 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         actions.append(button('Boost inventory',openBoosts));
         actions.append(button("Product art preview", openArtPreview, "art-preview-open"));
         actions.append(button("Export corporation", (() => download(captureCosmicSave(simulation), "cosmic-corporation.json"))));
+        try {
+            const original = store.recoveryText?.();
+            if (original) actions.append(button('Download original save',()=>download(original,'cosmic-corporation-before-update.json')));
+        } catch {}
         const file = el("input");
         file.type = "file";
         file.accept = ".json,application/json";

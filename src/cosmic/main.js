@@ -19,14 +19,15 @@ import "./uiClarity.css";
 
 export default function startCosmicCorporation() {
     const simulation = new CosmicSimulation(), store = createCosmicStore();
-    let writable = true, warning = "", recovered = false, offline, ui, scene;
+    let writable = true, warning = "", recovered = false, migrated = false, offline, ui, scene;
     try {
         const saved = store.load();
         if (saved) offline = restoreCosmicSave(simulation, saved);
         recovered = store.recovered;
+        migrated = store.migrated;
     } catch (error) {
         writable = false;
-        warning = `Save could not be loaded: ${error.message} Autosave is paused to preserve it. Export your current game or import a valid save in Data / Settings.`;
+        warning = `Save could not be loaded: ${error.message} Autosave is paused to preserve it. Download the original save or import a valid save in Data / Settings.`;
     }
     let storageError = false;
     const save = () => {
@@ -44,10 +45,16 @@ export default function startCosmicCorporation() {
     ui = createCosmicUI(simulation, store, {
         save: save,
         onImport(data) {
-            restoreCosmicSave(simulation, data);
+            // Persist a validated candidate first; a failed import must not
+            // replace the current run or overwrite an unreadable original.
+            const candidate = new CosmicSimulation();
+            restoreCosmicSave(candidate, data);
+            store.write(candidate,{replaceUnreadable:true});
+            simulation.restore(candidate.capture());
+            simulation.clockAnchor=candidate.clockAnchor;
             if (scene?.lastClock) scene.lastClock = Date.now();
             writable = true;
-            save();
+            storageError = false;
         },
         onReset() {
             resetCosmicProgress(simulation, store);
@@ -86,7 +93,9 @@ export default function startCosmicCorporation() {
     }));
     game.events.once("ready", (() => resize.observe(container)));
     game.events.once("destroy", (() => resize.disconnect()));
+    if (migrated && !warning && offline?.seconds<5) save();
     if (warning) ui.notify(warning, true); else if (recovered) ui.notify("Recovered your last good save. Autosave is active.");
+    else if (migrated) ui.notify('Save updated for this version. Your original save is available in Settings.');
     if (!warning && offline?.seconds >= 5) {
         // Checkpoint credited earnings before displaying them. Continue only
         // dismisses the report; refreshing must never claim the same time twice.
