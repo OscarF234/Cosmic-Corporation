@@ -6,6 +6,7 @@ import { quests } from './quests.js';
 import { packagingMax } from './packaging.js';
 import {validateBoostState} from './boosts.js';
 import {validateCrafting} from './craftingSave.js';
+import {validateRetail} from './retailSave.js';
 
 const check = condition => { if (!condition) throw new Error('This save contains invalid corporation data.'); };
 const finite = (value, max = ECONOMY.numeric.maximumStoredAmount) => Number.isFinite(value) && value >= 0 && value <= max;
@@ -37,6 +38,7 @@ export function validateIndustrySave(input) {
     check(s.planets && Object.keys(s.planets).length === planets.length && s.planets[planets[0].id]?.owned);
     check(s.boosts===undefined||validateBoostState(s.boosts,s.planets,s.elapsed));
     check(validateCrafting(s.crafting,s));
+    check(validateRetail(s.retail,s));
     const shipIds = new Set();
     const validItem = (item, department) => item && departmentById[department].catalog.some(p=>p.id===item.productId)
         && finite(item.quantity,1e30) && finite(item.value)

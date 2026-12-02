@@ -1,3 +1,4 @@
+import {createRetailUI} from './retailUI.js';
 import {createInventoryUI} from './inventoryUI.js';
 import {planets,planetById} from './data.js';
 import {CRAFTING as C} from './craftingConfig.js';
@@ -16,12 +17,12 @@ export function createCraftingUI(host,simulation,{tab='manufacturing',planetId='
  const workshop=simulation.workshop,state=()=>simulation.crafting,root=el('div','crafting-panel'),nav=el('nav','crafting-nav'),status=el('p','crafting-status'),content=el('div');host.append(root);root.append(nav,status,content);
  status.setAttribute('role','status');let selectedWorld=planetById[planetId]&&simulation.planets[planetId].owned?planetId:C.planet,query='',page=0,craftPage='craft',hooks=[],signature='';
  const act=(fn,message='Saved.')=>{if(fn()===false){status.textContent='Insufficient resources or production capacity.';return;}status.textContent=message;onChange();render();};
- nav.append(button('Inventory',()=>{tab='inventory';page=0;host.scrollTop=0;render();}),button('Exports',()=>{tab='exports';page=0;host.scrollTop=0;render();}),button('Manufacturing',()=>{tab='manufacturing';host.scrollTop=0;render();}));
+ nav.append(button('Inventory',()=>{tab='inventory';page=0;host.scrollTop=0;render();}),button('Exports',()=>{tab='exports';page=0;host.scrollTop=0;render();}),button('Manufacturing',()=>{tab='manufacturing';host.scrollTop=0;render();}),button('Retail',()=>{tab='retail';host.scrollTop=0;render();}));
  function policyControls(id){const p=workshop.policy(id),row=el('div','crafting-policy'),mode=el('select'),target=number(p.target,`${MATERIALS[id].name} stock target`);
   for(const [value,label] of [['sell','Autosell'],['store','Reserve in inventory'],['excess','Keep target, sell excess']]){const o=el('option','',label);o.value=value;mode.append(o);}mode.value=p.mode;mode.setAttribute('aria-label',`${MATERIALS[id].name} autosell`);
   mode.addEventListener('change',()=>act(()=>workshop.setPolicy(id,mode.value,Number(target.value))));target.addEventListener('change',()=>act(()=>workshop.setPolicy(id,mode.value,Number(target.value))));
-  const sell=button('Sell stored excess',()=>{const reserve=workshop.policy(id).mode==='excess'?workshop.policy(id).target:0;act(()=>workshop.sell(id,Math.max(0,held(state().inventory,id)-reserve)),'Inventory sold.');});
-  hooks.push(()=>sell.disabled=held(state().inventory,id)<=(workshop.policy(id).mode==='excess'?workshop.policy(id).target:0));row.append(mode,el('label','','Stock target'),target,sell);return row;
+  const sell=button('Sell stored excess',()=>{act(()=>workshop.sell(id,workshop.sellable(id)),'Inventory sold.');});
+  hooks.push(()=>sell.disabled=workshop.sellable(id)<=0);row.append(mode,el('label','','Stock target'),target,sell);return row;
  }
  function bands(){const section=el('section','crafting-bands'),level=simulation.planets[selectedWorld].departments[planetById[selectedWorld].department].value,current=workshop.band(level+1,selectedWorld),next=workshop.upcoming(level,selectedWorld),worlds=el('select');
   for(const p of planets.filter(p=>simulation.planets[p.id].owned)){const o=el('option','',p.name);o.value=p.id;worlds.append(o);}worlds.value=selectedWorld;worlds.setAttribute('aria-label','Material requirements planet');worlds.addEventListener('change',()=>{selectedWorld=worlds.value;render();});
@@ -77,13 +78,14 @@ export function createCraftingUI(host,simulation,{tab='manufacturing',planetId='
  }
  function craftRecipes(){
   const grid=el('div','crafting-recipes');content.append(grid);
-  for(const r of CRAFTING_RECIPES.filter(r=>workshop.accessible(r.id))){
+  const localRecipes=CRAFTING_RECIPES.filter(r=>(r.planetId??C.planet)===selectedWorld);
+  for(const r of localRecipes.filter(r=>workshop.accessible(r.id))){
    const card=el('article','crafting-recipe');card.dataset.recipe=r.id;
    const title=el('header','recipe-heading'),identity=el('div'),stock=el('small','recipe-stock'),batch=number(10,`${r.name} batches`,C.maxBatch),ingredients=el('ul','recipe-ingredients'),time=el('div','recipe-timing'),batchTime=el('strong'),total=el('small'),actions=el('div','recipe-actions');batch.min=1;
    identity.append(el('h3','',r.name),stock);title.append(art(r.id),identity);title.title=r.purpose;
    const ingredientHeading=el('div','recipe-ingredient-heading'),ingredientLabel=el('strong','','Ingredients');ingredientHeading.append(ingredientLabel,el('small','','Have / Need'));
    card.append(title,ingredientHeading,ingredients,time);
-   const views=r.ingredients.map(i=>{const row=el('li','recipe-ingredient'),name=el('span','',MATERIALS[i.id].name),amount=el('strong');row.append(art(i.id),name,amount);ingredients.append(row);return {row,amount};});
+   const views=r.ingredients.map(i=>{const material=MATERIALS[i.id],row=el('li','recipe-ingredient'),name=el('span','',material.name),amount=el('strong');row.title=RAW_MATERIALS[i.id]?`${planetById[material.planetId].name} \u00b7 Level ${material.unlockLevel}`:`${planetById[material.planetId??C.planet].name} \u00b7 ${material.name} recipe`;row.append(art(i.id),name,amount);ingredients.append(row);return {row,amount};});
    time.append(batchTime,total);
    const refresh=()=>{
     const n=Math.min(C.maxBatch,Math.max(1,Math.floor(Number(batch.value)||1)));
@@ -97,10 +99,18 @@ export function createCraftingUI(host,simulation,{tab='manufacturing',planetId='
    advanced.append(el('summary','','Repeat & selling'));
    repeat.append(el('label','','Keep stock'),target,button('Maintain target',()=>act(()=>workshop.setTarget(r.id,Number(target.value)),'Stock target saved.')),button('Stop repeat',()=>act(()=>workshop.setTarget(r.id,0))));advanced.append(repeat,policyControls(r.id));card.append(advanced);grid.append(card);
   }
-  const upcoming=CRAFTING_RECIPES.filter(r=>!workshop.accessible(r.id)).sort((a,b)=>a.level-b.level)[0];if(upcoming)content.append(el('p','crafting-summary',`Next recipe: ${upcoming.name} · Verdara level ${upcoming.level}${workshop.recipeUnlocked(upcoming.id)?' \u00b7 Ingredients locked':' \u00b7 Research required'}.`));
+  const upcoming=localRecipes.filter(r=>!workshop.accessible(r.id)).sort((a,b)=>a.level-b.level)[0];
+  if(upcoming){
+   const level=simulation.planets[selectedWorld].departments[planetById[selectedWorld].department].value;
+   const locked=upcoming.ingredients.filter(i=>!workshop.accessible(i.id)).map(i=>{
+    const material=MATERIALS[i.id];return `${material.name} (${planetById[material.planetId??C.planet].name})`;
+   });
+   const requirements=[level<upcoming.level?`${planetById[selectedWorld].name} Level ${upcoming.level}`:'',!workshop.recipeUnlocked(upcoming.id)?'Research required':'',locked.length?locked.join(', '):''].filter(Boolean);
+   content.append(el('p','crafting-summary',`Next recipe: ${upcoming.name} \u00b7 ${requirements.join(' \u00b7 ')}`));
+  }
  }
  const structure=()=>JSON.stringify([state().unlocked,state().researched,tab,craftPage,simulation.discoveries.length,CRAFTING_RECIPES.filter(r=>workshop.accessible(r.id)).length,tab==='manufacturing'&&craftPage==='queue'?state().queue.map(j=>[j.id,j.status]):null,workshop.band(simulation.planets[selectedWorld].departments[planetById[selectedWorld].department].value+1,selectedWorld)?.from,workshop.canSplit(selectedWorld)]);
- function render(){const top=host.scrollTop;hooks=[];content.replaceChildren();signature=structure();if(tab==='exports')exports();else if(!state().unlocked){content.append(createFeatureLock(`Verdara \u00b7 Level ${C.unlockLevel}`));}else if(tab==='inventory'){const inventory=createInventoryUI(content,simulation,{onChange});hooks.push(inventory.refresh);}else manufacturing();host.scrollTop=top;refresh();}
+ function render(){const top=host.scrollTop;hooks=[];content.replaceChildren();signature=structure();if(tab==='retail'){const view=createRetailUI(content,simulation,{onChange,onManufacturing:world=>{selectedWorld=world;tab='manufacturing';craftPage='craft';render();},onExports:world=>{selectedWorld=world;tab='exports';render();}});hooks.push(view.refresh);}else if(tab==='exports')exports();else if(!state().unlocked){content.append(createFeatureLock(`Verdara \u00b7 Level ${C.unlockLevel}`));}else if(tab==='inventory'){const inventory=createInventoryUI(content,simulation,{onChange});hooks.push(inventory.refresh);}else manufacturing();host.scrollTop=top;refresh();}
  function refresh(){const editing=content.contains(document.activeElement)&&['INPUT','SELECT'].includes(document.activeElement?.tagName);if(signature!==structure()&&!editing){render();return;}hooks.forEach(fn=>fn());}
  render();return {refresh,destroy:()=>root.remove()};
 }

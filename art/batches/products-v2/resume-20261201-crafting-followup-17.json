@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "tool": "built-in image_gen",
+  "assets": [
+    {
+      "id": "kitchen-celestial-banquet-set",
+      "name": "Celestial Banquet Set",
+      "department": "kitchen",
+      "departmentName": "Kitchen Kingdom",
+      "index": 48,
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved APPLE STYLE REFERENCE only, not the subject. Create a matching collectible KITCHEN PRODUCT, no apple or leaf unless explicitly specified. Match navy outlines, broad cel-shading, dimensional rounded forms and upper-left light.\nSubject: Celestial Banquet Set. One coherent collectible bundle: a large indigo plate, small gold bowl and mint goblet nested on a gold serving tray, three large star insets.\nAn isolated single product or coherent named bundle, centered square framing, largest extent 76%, true transparent RGBA. No background, ground plane or drop shadow. No text, numbers, logos, people, humanoids, faces, photorealism, texture noise, microdetail, external glow, particles or pixel art. Readable at 64px.",
+      "source": "art/source/products-v2/kitchen-celestial-banquet-set.png",
+      "runtime": "public/assets/products-v2/kitchen-celestial-banquet-set.png",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-60e628d1-15c4-49b3-8d73-e643d2954c94.png"
+    },
+    {
+      "id": "kitchen-genesis-kitchen-core",
+      "name": "Genesis Kitchen Core",
+      "department": "kitchen",
+      "departmentName": "Kitchen Kingdom",
+      "index": 49,
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved APPLE STYLE REFERENCE only, not the subject. Create a matching collectible KITCHEN PRODUCT, no apple or leaf unless explicitly specified. Match navy outlines, broad cel-shading, dimensional rounded forms and upper-left light.\nSubject: Genesis Kitchen Core. One compact sculptural navy kitchen core, broad gold housing, large cyan central crystal window, two violet side cooking modules, one cohesive appliance, no room.\nAn isolated single product or coherent named bundle, centered square framing, largest extent 76%, true transparent RGBA. No background, ground plane or drop shadow. No text, numbers, logos, people, humanoids, faces, photorealism, texture noise, microdetail, external glow, particles or pixel art. Readable at 64px.",
+      "source": "art/source/products-v2/kitchen-genesis-kitchen-core.png",
+      "runtime": "public/assets/products-v2/kitchen-genesis-kitchen-core.png",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-4f7f550c-0c87-4c0c-92d1-796047428583.png"
+    }
+  ]
+}

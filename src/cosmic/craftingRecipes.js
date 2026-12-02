@@ -1,4 +1,5 @@
 import {departments,homePlanetByDepartment} from './data.js';
+import {INDUSTRY_RECIPES} from './industryCrafting.js';
 export const rawId=(department,id)=>`product:${department}:${id}`;
 export const RAW_MATERIALS=Object.fromEntries(departments.flatMap(d=>d.catalog.map(p=>{
     const id=rawId(d.type,p.id);return [id,{...p,id,productId:p.id,department:d.type,planetId:homePlanetByDepartment[d.type].id,kind:'raw'}];
@@ -19,8 +20,14 @@ export const CRAFTING_RECIPES=[
     recipe('mixed-fruit-juice','Mixed Fruit Juice',2000,40,[made('pressed-apple-juice',2),made('tropical-juice',2)],'A recurring upgrade material and a key ingredient in Corporate Fruit Crates.'),
     recipe('rainbow-smoothie','Rainbow Smoothie',2500,50,[made('orchard-smoothie',2),made('berry-compote-pilot',2),made('tropical-juice',1)],'Supports advanced upgrades and Corporate Fruit Crates.'),
     recipe('glazed-fruit-mix','Glazed Fruit Mix',2250,45,[made('fruit-preserve',2),raw('peach',2)],'Supports advanced upgrades and remains useful in every Corporate Fruit Crate.'),
-    recipe('corporate-fruit-crate','Corporate Fruit Crate',3000,60,[made('mixed-fruit-juice',2),made('rainbow-smoothie',2),made('glazed-fruit-mix',2),raw('apple',4)],'A long-term upgrade material that brings older fruit crafts together.')
+    recipe('corporate-fruit-crate','Corporate Fruit Crate',3000,60,[made('mixed-fruit-juice',2),made('rainbow-smoothie',2),made('glazed-fruit-mix',2),raw('apple',4)],'A long-term upgrade material that brings older fruit crafts together.'),
+    ...INDUSTRY_RECIPES
 ];
 export const CRAFTING_RECIPE_BY_ID=Object.fromEntries(CRAFTING_RECIPES.map(r=>[r.id,r]));
 export const MATERIALS={...RAW_MATERIALS,...CRAFTING_RECIPE_BY_ID};
 for(const r of CRAFTING_RECIPES)for(const i of r.ingredients)if(!MATERIALS[i.id])throw Error(`Unknown material ${i.id}`);
+const depth=(id,trail=new Set())=>{
+    if(trail.has(id))throw Error(`Crafting recipe cycle: ${id}`);
+    const r=CRAFTING_RECIPE_BY_ID[id];return !r?0:1+Math.max(...r.ingredients.map(i=>depth(i.id,new Set(trail).add(id))));
+};
+export const CRAFTING_RECIPE_DEPTH=Object.fromEntries(CRAFTING_RECIPES.map(r=>[r.id,depth(r.id)]));

@@ -54,6 +54,7 @@ export function showOfflineEarnings(report, document = globalThis.document) {
     if (report.capped) content.append(element('p', 'panel-note', `Offline earnings cover the first ${formatIdleTime(report.seconds)} away (the offline limit).`));
     if(report.delivered!==undefined)content.append(element('p','panel-note',`${report.delivered.toLocaleString('en-US',{maximumFractionDigits:1})} units delivered. Production and ship round trips used the same formulas as live play.`));
     if(report.crafted>0)content.append(element('p','panel-note',`${report.crafted.toLocaleString('en-US')} crafting materials completed. Queues continued using your storage and autosell settings.`));
+    if(report.retailEarned>0)content.append(element('p','panel-note',`Retail sales: ${formatMoney(report.retailEarned)} including ${formatMoney(report.retailPremium)} above wholesale. Already included in offline earnings.`));
     if(report.expiredBoosts?.length)content.append(element('p','panel-note',`Boosts finished while away: ${[...new Set(report.expiredBoosts)].map(type=>BOOSTS[type].name).join(', ')}.`));
     if(report.clockAdjusted)content.append(element('p','panel-note','The device clock moved backwards. Progress was preserved; no extra offline time was credited.'));
     if (report.saved === false) content.append(element('p', 'panel-note', 'Browser saving failed. Export a backup from Settings before closing the game.'));

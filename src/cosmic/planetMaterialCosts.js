@@ -1,5 +1,6 @@
 import {planetById,departmentById} from './data.js';
 import {CRAFTING as C} from './craftingConfig.js';
+import {INDUSTRY_RECIPES_BY_PLANET,INDUSTRY_UPGRADE_MATERIALS} from './industryCrafting.js';
 
 // Resolve once, keeping the same bands for simulation, quotes and their UI.
 const bandsByPlanet=new Map();
@@ -9,10 +10,13 @@ export function materialBandsForPlanet(world){
     if(!planet)return [];
     if(!bandsByPlanet.has(world)){
         const catalog=departmentById[planet.department].catalog;
-        bandsByPlanet.set(world,C.otherPlanetBands.map(({from,to,products})=>({from,to,
-            materials:products.map(({index,quantity})=>({
-                id:`product:${planet.department}:${catalog[index].id}`,quantity
-            }))
+        const recipes=INDUSTRY_RECIPES_BY_PLANET[world];
+        bandsByPlanet.set(world,C.otherPlanetBands.map(({from,to,products},index)=>({from,to,
+            materials:recipes&&INDUSTRY_UPGRADE_MATERIALS[index]
+                ?INDUSTRY_UPGRADE_MATERIALS[index].map(({tier,raw,quantity})=>({
+                    id:tier===undefined?`product:${planet.department}:${catalog[raw].id}`:recipes[tier].id,quantity
+                }))
+                :products.map(({index,quantity})=>({id:`product:${planet.department}:${catalog[index].id}`,quantity}))
         })));
     }
     return bandsByPlanet.get(world);

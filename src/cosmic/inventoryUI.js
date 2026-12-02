@@ -1,4 +1,4 @@
-﻿import {planetById,planets} from './data.js';
+import {planetById,planets} from './data.js';
 import {RAW_MATERIALS} from './craftingRecipes.js';
 import {materialIcon} from './materialArt.js';
 import {inventoryAmount as held} from './craftingInventory.js';
@@ -12,7 +12,7 @@ export function createInventoryUI(host,simulation,{onChange=()=>{}}={}){
  const workshop=simulation.workshop,state=()=>simulation.crafting,root=el('section','corporate-inventory');host.append(root);
  const heading=el('div','inventory-heading'),status=el('small','crafting-summary'),masterLabel=el('label','inventory-master'),master=el('input');
  master.type='checkbox';master.setAttribute('aria-label','Autosell all products and crafted materials');
- masterLabel.title='Applies to all current and future items. Enabling sells stored stock and future arrivals.';
+ masterLabel.title='Applies to all current and future items. Enabling sells excess stock and future arrivals. Protected materials and active retail buffers are kept.';
  masterLabel.append(master,el('strong','','Autosell everything'));heading.append(el('h3','','Inventory'),status,masterLabel);root.append(heading);
  const controls=el('div','crafting-toolbar inventory-filters'),search=el('input'),supplier=el('select'),stockLabel=el('label','inventory-switch'),stockOnly=el('input');
  search.type='search';search.placeholder='Search items';search.setAttribute('aria-label','Search inventory');supplier.setAttribute('aria-label','Inventory supplier');stockOnly.type='checkbox';stockLabel.append(stockOnly,el('span','','In stock only'));
@@ -38,7 +38,7 @@ export function createInventoryUI(host,simulation,{onChange=()=>{}}={}){
     const row=el('article','inventory-row'),identity=el('div','inventory-identity'),quantity=el('strong','inventory-quantity'),detail=el('small','inventory-row-detail'),actions=el('div','inventory-row-actions'),label=el('label','inventory-switch'),toggle=el('input');
     row.dataset.inventoryProduct=r.id;row.setAttribute('role','listitem');toggle.type='checkbox';toggle.setAttribute('aria-label',`${r.name} autosell toggle`);
     identity.append(el('strong','',r.name),el('small','',RAW_MATERIALS[r.id]?planetById[r.planetId].name:'Crafted at Earth'));label.append(toggle,el('span','','Autosell'));
-    const sell=button('Sell',()=>{const policy=workshop.policy(r.id),amount=held(state().inventory,r.id)-(policy.mode==='excess'?policy.target:0);if(workshop.sell(r.id,amount))changed();});sell.setAttribute('aria-label',`Sell stored ${r.name}`);
+    const sell=button('Sell',()=>{const amount=workshop.sellable(r.id);if(workshop.sell(r.id,amount))changed();});sell.setAttribute('aria-label',`Sell stored ${r.name}`);
     toggle.addEventListener('change',()=>{if(workshop.toggleAutosell(r.id,toggle.checked))changed();});actions.append(label,sell);row.append(materialIcon(r.id),identity,quantity,detail,actions);group.list.append(row);views.push({r,quantity,detail,toggle,sell});
    }
    if(!entries.length)group.list.append(el('p','inventory-empty','No matching discovered items.'));
@@ -53,7 +53,8 @@ export function createInventoryUI(host,simulation,{onChange=()=>{}}={}){
    const amount=held(state().inventory,r.id),policy=workshop.policy(r.id),incoming=RAW_MATERIALS[r.id]?workshop.pipeline(r.id)-amount:0;
    quantity.textContent=count(amount);quantity.title=`${count(amount)} stored`;
    detail.textContent=`${economyMoney(state().inventory[r.id]?.value??0)} stored${incoming>0?` · ${count(incoming)} incoming`:''}${policy.mode==='excess'?` · Keep ${count(policy.target)}`:''}`;
-   toggle.checked=policy.mode!=='store';sell.disabled=amount<=(policy.mode==='excess'?policy.target:0);
+   const protectedAmount=simulation.retailNetwork.protectedFloor(r.id);if(protectedAmount>0)detail.textContent+=` \u00b7 ${count(protectedAmount)} protected`;
+   toggle.checked=policy.mode!=='store';sell.disabled=workshop.sellable(r.id)<=0;
   }
  }
  render();return {refresh,destroy:()=>root.remove()};

@@ -1,0 +1,951 @@
+{
+  "assumptions": "Paired income simulations (one hour unless stated; four hours for grocery expansion tests) with real production, round-trip shipping, inventory, crafting and paid retail investments. Early five-world corporations have previous worlds at Level 1050 and their fifth world at Level 500, with Packaging 2; established later corporations at Level 2500/Packaging 5 with appropriate Verdara recipe research, two crafting stations and Quick-Cycle Tools. Both branches receive the same opening cash budget; no inventory is granted in the paired income probes. Retail plans supply every minute, using 5% split production when available and single-product changes otherwise. Wholesale baseline leaves all newest products autoselling. Cash-goal timings measure purchasing power, not a full fresh-save campaign or material-gated level milestones. Margin-only payback excludes diverted wholesale income; paired break-even includes investment and opportunity costs. Capacity expansions are paid only when affordable. The older-world scenario develops Verdara to Level 4800 in both branches before comparing retail, illustrating how the preferred retailer can change; that earlier planetary investment is not priced in this throughput test. The separate prepared-upgrade race states its own stockpile assumptions. The supplied-network case gives both branches the same previously established Packaging 10 fleet and production; the cost of those common prior planetary investments is excluded.",
+  "results": [
+    {
+      "ids": [
+        "outfit-boutique"
+      ],
+      "frontier": "Stridion",
+      "seconds": 3600,
+      "mode": "normal",
+      "targetCapacityLevel": 1,
+      "openedAt": 0,
+      "configurationChanges": 0,
+      "baselineRevenue": 2.7847326713634843e+23,
+      "totalRevenue": 2.7923357810519267e+23,
+      "retailRevenue": 2.3162962074147944e+21,
+      "retailIncomePercent": 0.829519222986213,
+      "grossIncomeFactor": 1.0027302835085854,
+      "netFundsFactor": 1.0016700899777218,
+      "firstCrossingSeconds": 1400,
+      "breakEvenSeconds": 1428,
+      "cashGoal": {
+        "baseline": null,
+        "retail": null,
+        "meaning": "Time to fund the same fixed 100-level cash quote, including the retail investment. Material availability and actual level purchases are not included."
+      },
+      "perShop": {
+        "outfit-boutique": {
+          "revenue": 2.3162962074147944e+21,
+          "basis": 1.5441974716098407e+21,
+          "premium": 772098735804920400000,
+          "baskets": 524,
+          "spent": 294694173971344560000,
+          "capacityLevel": 1,
+          "revenuePerSecond": 643415613170776200,
+          "extraProfitPerSecond": 214471871056922340,
+          "marginOnlyPaybackSeconds": 1374.0458015267218
+        }
+      },
+      "bottleneckSeconds": {
+        "Supply": 1068,
+        "Sales capacity": 2532
+      },
+      "offlineMatches": true
+    },
+    {
+      "ids": [
+        "lunch-counter"
+      ],
+      "frontier": "Stridion",
+      "seconds": 3600,
+      "mode": "normal",
+      "targetCapacityLevel": 1,
+      "openedAt": 0,
+      "configurationChanges": 0,
+      "baselineRevenue": 2.7847326713634843e+23,
+      "totalRevenue": 2.8446717969584477e+23,
+      "retailRevenue": 1.6164170514219215e+22,
+      "retailIncomePercent": 5.6822620210535755,
+      "grossIncomeFactor": 1.021524193762418,
+      "netFundsFactor": 1.0141228702305536,
+      "firstCrossingSeconds": 1235,
+      "breakEvenSeconds": 1282,
+      "cashGoal": {
+        "baseline": null,
+        "retail": null,
+        "meaning": "Time to fund the same fixed 100-level cash quote, including the retail investment. Material availability and actual level purchases are not included."
+      },
+      "perShop": {
+        "lunch-counter": {
+          "revenue": 1.6164170514219215e+22,
+          "basis": 1.0102606571387176e+22,
+          "premium": 6.061563942832254e+21,
+          "baskets": 448,
+          "spent": 2.0295414987161595e+21,
+          "capacityLevel": 1,
+          "revenuePerSecond": 4490047365060893000,
+          "extraProfitPerSecond": 1683767761897848300,
+          "marginOnlyPaybackSeconds": 1205.3571428571447
+        }
+      },
+      "bottleneckSeconds": {
+        "Supply": 20,
+        "Sales capacity": 3580
+      },
+      "offlineMatches": true
+    },
+    {
+      "ids": [
+        "produce-market"
+      ],
+      "frontier": "Stridion",
+      "seconds": 3600,
+      "mode": "normal",
+      "targetCapacityLevel": 1,
+      "openedAt": 0,
+      "configurationChanges": 60,
+      "baselineRevenue": 2.7847326713634843e+23,
+      "totalRevenue": 2.7847327293684923e+23,
+      "retailRevenue": 12678824316131526,
+      "retailIncomePercent": 0.000004552977089117908,
+      "grossIncomeFactor": 1.0000000208296504,
+      "netFundsFactor": 1.0000000120567414,
+      "firstCrossingSeconds": 1580,
+      "breakEvenSeconds": 1599,
+      "cashGoal": {
+        "baseline": null,
+        "retail": null,
+        "meaning": "Time to fund the same fixed 100-level cash quote, including the retail investment. Material availability and actual level purchases are not included."
+      },
+      "perShop": {
+        "produce-market": {
+          "revenue": 12678824316131526,
+          "basis": 6673065429542843,
+          "premium": 6005758886588585,
+          "baskets": 295,
+          "spent": 2443020564036036,
+          "capacityLevel": 1,
+          "revenuePerSecond": 3521895643369.868,
+          "extraProfitPerSecond": 1668266357385.718,
+          "marginOnlyPaybackSeconds": 1464.406779661018
+        }
+      },
+      "bottleneckSeconds": {
+        "Supply": 1335,
+        "Sales capacity": 2265
+      },
+      "offlineMatches": true
+    },
+    {
+      "ids": [
+        "convenience-store"
+      ],
+      "frontier": "Siporia",
+      "seconds": 3600,
+      "mode": "normal",
+      "targetCapacityLevel": 1,
+      "openedAt": 0,
+      "configurationChanges": 0,
+      "baselineRevenue": 3.3385089732308346e+38,
+      "totalRevenue": 3.415212387678387e+38,
+      "retailRevenue": 1.811304092982014e+37,
+      "retailIncomePercent": 5.303635286393749,
+      "grossIncomeFactor": 1.0229753506917558,
+      "netFundsFactor": 1.0150610715477097,
+      "firstCrossingSeconds": 1224,
+      "breakEvenSeconds": 1255,
+      "cashGoal": {
+        "baseline": null,
+        "retail": null,
+        "meaning": "Time to fund the same fixed 100-level cash quote, including the retail investment. Material availability and actual level purchases are not included."
+      },
+      "perShop": {
+        "convenience-store": {
+          "revenue": 1.811304092982014e+37,
+          "basis": 1.0350309102754358e+37,
+          "premium": 7.76273182706582e+36,
+          "baskets": 448,
+          "spent": 2.5991289599550773e+36,
+          "capacityLevel": 1,
+          "revenuePerSecond": 5.0314002582833725e+33,
+          "extraProfitPerSecond": 2.1563143964071722e+33,
+          "marginOnlyPaybackSeconds": 1205.3571428571445
+        }
+      },
+      "bottleneckSeconds": {
+        "Supply": 241,
+        "Sales capacity": 3359
+      },
+      "offlineMatches": true
+    },
+    {
+      "ids": [
+        "family-grocery"
+      ],
+      "frontier": "Rootara",
+      "seconds": 3600,
+      "mode": "normal",
+      "targetCapacityLevel": 1,
+      "openedAt": 0,
+      "configurationChanges": 0,
+      "baselineRevenue": 2.567297640270092e+47,
+      "totalRevenue": 2.6403139833996613e+47,
+      "retailRevenue": 1.956339212503909e+46,
+      "retailIncomePercent": 7.4094945707363635,
+      "grossIncomeFactor": 1.0284409341496872,
+      "netFundsFactor": 1.0120362909743943,
+      "firstCrossingSeconds": 2070,
+      "breakEvenSeconds": 2118,
+      "cashGoal": {
+        "baseline": null,
+        "retail": null,
+        "meaning": "Time to fund the same fixed 100-level cash quote, including the retail investment. Material availability and actual level purchases are not included."
+      },
+      "perShop": {
+        "family-grocery": {
+          "revenue": 1.956339212503909e+46,
+          "basis": 1.2227120078149458e+46,
+          "premium": 7.336272046889656e+45,
+          "baskets": 353,
+          "spent": 4.156528071892176e+45,
+          "capacityLevel": 1,
+          "revenuePerSecond": 5.434275590288636e+42,
+          "extraProfitPerSecond": 2.0378533463582376e+42,
+          "marginOnlyPaybackSeconds": 2039.6600566572338
+        }
+      },
+      "bottleneckSeconds": {
+        "Supply": 1890,
+        "Sales capacity": 1710
+      },
+      "offlineMatches": true
+    },
+    {
+      "ids": [
+        "dessert-cafe"
+      ],
+      "frontier": "Siporia",
+      "seconds": 3600,
+      "mode": "normal",
+      "targetCapacityLevel": 1,
+      "openedAt": 51,
+      "configurationChanges": 76,
+      "baselineRevenue": 3.3385089732308346e+38,
+      "totalRevenue": 3.3706296984974902e+38,
+      "retailRevenue": 5.994637152573366e+36,
+      "retailIncomePercent": 1.7784917623094483,
+      "grossIncomeFactor": 1.0096212786978287,
+      "netFundsFactor": 1.0062782825289545,
+      "firstCrossingSeconds": 1297,
+      "breakEvenSeconds": 1326,
+      "cashGoal": {
+        "baseline": null,
+        "retail": null,
+        "meaning": "Time to fund the same fixed 100-level cash quote, including the retail investment. Material availability and actual level purchases are not included."
+      },
+      "perShop": {
+        "dessert-cafe": {
+          "revenue": 5.994637152573366e+36,
+          "basis": 2.724835069351535e+36,
+          "premium": 3.269802083221839e+36,
+          "baskets": 236,
+          "spent": 1.1084074858379135e+36,
+          "capacityLevel": 1,
+          "revenuePerSecond": 1.665176986825935e+33,
+          "extraProfitPerSecond": 9.08278356450511e+32,
+          "marginOnlyPaybackSeconds": 1220.3389830508495
+        }
+      },
+      "bottleneckSeconds": {
+        "Supply": 17,
+        "Sales capacity": 3532
+      },
+      "offlineMatches": true
+    },
+    {
+      "ids": [
+        "gourmet-restaurant"
+      ],
+      "frontier": "Rootara",
+      "seconds": 3600,
+      "mode": "normal",
+      "targetCapacityLevel": 1,
+      "openedAt": 90,
+      "configurationChanges": 78,
+      "baselineRevenue": 2.567297640270092e+47,
+      "totalRevenue": 2.596624254999547e+47,
+      "retailRevenue": 4.964741863648985e+45,
+      "retailIncomePercent": 1.911998570486222,
+      "grossIncomeFactor": 1.0114231455945908,
+      "netFundsFactor": 1.0073428814015064,
+      "firstCrossingSeconds": 1350,
+      "breakEvenSeconds": 1349,
+      "cashGoal": {
+        "baseline": null,
+        "retail": null,
+        "meaning": "Time to fund the same fixed 100-level cash quote, including the retail investment. Material availability and actual level purchases are not included."
+      },
+      "perShop": {
+        "gourmet-restaurant": {
+          "revenue": 4.964741863648985e+45,
+          "basis": 1.985896745459599e+45,
+          "premium": 2.978845118189403e+45,
+          "baskets": 172,
+          "spent": 1.0391320179730437e+45,
+          "capacityLevel": 1,
+          "revenuePerSecond": 1.3790949621247181e+42,
+          "extraProfitPerSecond": 8.274569772748342e+41,
+          "marginOnlyPaybackSeconds": 1255.8139534883674
+        }
+      },
+      "bottleneckSeconds": {
+        "Supply": 8,
+        "Sales capacity": 3270,
+        "Manufacturing": 232
+      },
+      "offlineMatches": true
+    },
+    {
+      "ids": [
+        "home-market"
+      ],
+      "frontier": "Coppera",
+      "seconds": 3600,
+      "mode": "normal",
+      "targetCapacityLevel": 1,
+      "openedAt": 0,
+      "configurationChanges": 0,
+      "baselineRevenue": 1.8172424232720205e+59,
+      "totalRevenue": 1.8467449630664088e+59,
+      "retailRevenue": 7.547870503481728e+57,
+      "retailIncomePercent": 4.087121207548304,
+      "grossIncomeFactor": 1.0162347848677602,
+      "netFundsFactor": 1.010661029114209,
+      "firstCrossingSeconds": 1233,
+      "breakEvenSeconds": 1340,
+      "cashGoal": {
+        "baseline": null,
+        "retail": null,
+        "meaning": "Time to fund the same fixed 100-level cash quote, including the retail investment. Material availability and actual level purchases are not included."
+      },
+      "perShop": {
+        "home-market": {
+          "revenue": 7.547870503481728e+57,
+          "basis": 4.574466971807106e+57,
+          "premium": 2.9734035316746135e+57,
+          "baskets": 198,
+          "spent": 1.0011459702607963e+57,
+          "capacityLevel": 1,
+          "revenuePerSecond": 2.0966306954115912e+54,
+          "extraProfitPerSecond": 8.259454254651705e+53,
+          "marginOnlyPaybackSeconds": 1212.1212121211922
+        }
+      },
+      "bottleneckSeconds": {
+        "Supply": 129,
+        "Sales capacity": 3471
+      },
+      "offlineMatches": true
+    },
+    {
+      "ids": [
+        "tech-outlet"
+      ],
+      "frontier": "Voltaris",
+      "seconds": 3600,
+      "mode": "normal",
+      "targetCapacityLevel": 1,
+      "openedAt": 163,
+      "configurationChanges": 34,
+      "baselineRevenue": 1.5524898091762795e+68,
+      "totalRevenue": 1.6101441915955398e+68,
+      "retailRevenue": 1.8182673166345228e+67,
+      "retailIncomePercent": 11.292574454668856,
+      "grossIncomeFactor": 1.0371367219794188,
+      "netFundsFactor": 1.0067858578797995,
+      "firstCrossingSeconds": 2828,
+      "breakEvenSeconds": 3111,
+      "cashGoal": {
+        "baseline": null,
+        "retail": null,
+        "meaning": "Time to fund the same fixed 100-level cash quote, including the retail investment. Material availability and actual level purchases are not included."
+      },
+      "perShop": {
+        "tech-outlet": {
+          "revenue": 1.8182673166345228e+67,
+          "basis": 7.737307730359657e+66,
+          "premium": 1.0445365435985568e+67,
+          "baskets": 134,
+          "spent": 4.677029299695102e+66,
+          "capacityLevel": 1,
+          "revenuePerSecond": 5.050742546207008e+63,
+          "extraProfitPerSecond": 2.9014903988848802e+63,
+          "marginOnlyPaybackSeconds": 1611.9402985074871
+        }
+      },
+      "bottleneckSeconds": {
+        "Supply": 332,
+        "Sales capacity": 2093,
+        "Manufacturing": 1012
+      },
+      "offlineMatches": true
+    },
+    {
+      "ids": [
+        "luxury-dining"
+      ],
+      "frontier": "Rootara",
+      "seconds": 3600,
+      "mode": "normal",
+      "targetCapacityLevel": 1,
+      "openedAt": 91,
+      "configurationChanges": 129,
+      "baselineRevenue": 2.567297640270092e+47,
+      "totalRevenue": 2.590828207462754e+47,
+      "retailRevenue": 3.750111993751605e+45,
+      "retailIncomePercent": 1.4474568336679332,
+      "grossIncomeFactor": 1.0091655002612734,
+      "netFundsFactor": 1.005906405436993,
+      "firstCrossingSeconds": 1351,
+      "breakEvenSeconds": 1380,
+      "cashGoal": {
+        "baseline": null,
+        "retail": null,
+        "meaning": "Time to fund the same fixed 100-level cash quote, including the retail investment. Material availability and actual level purchases are not included."
+      },
+      "perShop": {
+        "luxury-dining": {
+          "revenue": 3.750111993751605e+45,
+          "basis": 1.3393257120541432e+45,
+          "premium": 2.410786281697469e+45,
+          "baskets": 116,
+          "spent": 8.313056143784349e+44,
+          "capacityLevel": 1,
+          "revenuePerSecond": 1.0416977760421125e+42,
+          "extraProfitPerSecond": 6.696628560270747e+41,
+          "marginOnlyPaybackSeconds": 1241.3793103448236
+        }
+      },
+      "bottleneckSeconds": {
+        "Supply": 7,
+        "Sales capacity": 3502
+      },
+      "offlineMatches": true
+    },
+    {
+      "ids": [
+        "explorer-outfitters"
+      ],
+      "frontier": "Veloce",
+      "seconds": 3600,
+      "mode": "normal",
+      "targetCapacityLevel": 1,
+      "openedAt": 248,
+      "configurationChanges": 47,
+      "baselineRevenue": 1.111301734406538e+86,
+      "totalRevenue": 1.126295160136486e+86,
+      "retailRevenue": 2.4501809310899288e+84,
+      "retailIncomePercent": 2.175434129356476,
+      "grossIncomeFactor": 1.0134917684961184,
+      "netFundsFactor": 1.0082968215806214,
+      "firstCrossingSeconds": 1568,
+      "breakEvenSeconds": 1717,
+      "cashGoal": {
+        "baseline": null,
+        "retail": null,
+        "meaning": "Time to fund the same fixed 100-level cash quote, including the retail investment. Material availability and actual level purchases are not included."
+      },
+      "perShop": {
+        "explorer-outfitters": {
+          "revenue": 2.4501809310899288e+84,
+          "basis": 9.245965777697841e+83,
+          "premium": 1.5255843533201434e+84,
+          "baskets": 80,
+          "spent": 5.72094132495061e+83,
+          "capacityLevel": 1,
+          "revenuePerSecond": 6.806058141916469e+80,
+          "extraProfitPerSecond": 4.237734314778176e+80,
+          "marginOnlyPaybackSeconds": 1350.000000000017
+        }
+      },
+      "bottleneckSeconds": {
+        "Supply": 98,
+        "Sales capacity": 2995,
+        "Manufacturing": 259
+      },
+      "offlineMatches": true
+    },
+    {
+      "ids": [
+        "interstellar-luxury"
+      ],
+      "frontier": "Xenora",
+      "seconds": 3600,
+      "mode": "normal",
+      "targetCapacityLevel": 1,
+      "openedAt": 445,
+      "configurationChanges": 88,
+      "baselineRevenue": 9.348440767360451e+100,
+      "totalRevenue": 9.617365974750384e+100,
+      "retailRevenue": 5.299573291662606e+99,
+      "retailIncomePercent": 5.510420738460205,
+      "grossIncomeFactor": 1.0287668515084216,
+      "netFundsFactor": 1.0137223843779883,
+      "firstCrossingSeconds": 2080,
+      "breakEvenSeconds": 2079,
+      "cashGoal": {
+        "baseline": null,
+        "retail": null,
+        "meaning": "Time to fund the same fixed 100-level cash quote, including the retail investment. Material availability and actual level purchases are not included."
+      },
+      "perShop": {
+        "interstellar-luxury": {
+          "revenue": 5.299573291662606e+99,
+          "basis": 1.7665244305542004e+99,
+          "premium": 3.5330488611084057e+99,
+          "baskets": 51,
+          "spent": 1.3855093572974034e+99,
+          "capacityLevel": 1,
+          "revenuePerSecond": 1.4721036921285017e+96,
+          "extraProfitPerSecond": 9.814024614190016e+95,
+          "marginOnlyPaybackSeconds": 1411.7647058823422
+        }
+      },
+      "bottleneckSeconds": {
+        "Supply": 136,
+        "Sales capacity": 3001,
+        "Manufacturing": 18
+      },
+      "offlineMatches": true
+    },
+    {
+      "ids": [
+        "curiosity-gallery"
+      ],
+      "frontier": "Paradoxia",
+      "seconds": 3600,
+      "mode": "normal",
+      "targetCapacityLevel": 1,
+      "openedAt": 445,
+      "configurationChanges": 78,
+      "baselineRevenue": 8.466153140944131e+106,
+      "totalRevenue": 8.816616103029931e+106,
+      "retailRevenue": 6.5313892505958e+105,
+      "retailIncomePercent": 7.408045415917806,
+      "grossIncomeFactor": 1.0413957740016404,
+      "netFundsFactor": 1.0201987822644725,
+      "firstCrossingSeconds": 2001,
+      "breakEvenSeconds": 2256,
+      "cashGoal": {
+        "baseline": null,
+        "retail": null,
+        "meaning": "Time to fund the same fixed 100-level cash quote, including the retail investment. Material availability and actual level purchases are not included."
+      },
+      "perShop": {
+        "curiosity-gallery": {
+          "revenue": 6.5313892505958e+105,
+          "basis": 2.252203189858833e+105,
+          "premium": 4.2791860607369675e+105,
+          "baskets": 65,
+          "spent": 1.7555635120964466e+105,
+          "capacityLevel": 1,
+          "revenuePerSecond": 1.8142747918321665e+102,
+          "extraProfitPerSecond": 1.1886627946491576e+102,
+          "marginOnlyPaybackSeconds": 1476.9230769224284
+        }
+      },
+      "bottleneckSeconds": {
+        "Supply": 157,
+        "Sales capacity": 2641,
+        "Manufacturing": 357
+      },
+      "offlineMatches": true
+    },
+    {
+      "ids": [
+        "lunch-counter",
+        "produce-market"
+      ],
+      "frontier": "Stridion",
+      "seconds": 3600,
+      "mode": "normal",
+      "targetCapacityLevel": 1,
+      "openedAt": 0,
+      "configurationChanges": 60,
+      "baselineRevenue": 2.7847326713634843e+23,
+      "totalRevenue": 2.836824293687648e+23,
+      "retailRevenue": 1.4071500231339992e+22,
+      "retailIncomePercent": 4.960300242299516,
+      "grossIncomeFactor": 1.018706148299204,
+      "netFundsFactor": 1.0113272283001753,
+      "firstCrossingSeconds": 1434,
+      "breakEvenSeconds": 1473,
+      "cashGoal": {
+        "baseline": null,
+        "retail": null,
+        "meaning": "Time to fund the same fixed 100-level cash quote, including the retail investment. Material availability and actual level purchases are not included."
+      },
+      "perShop": {
+        "lunch-counter": {
+          "revenue": 1.407148772443194e+22,
+          "basis": 8.794679827770099e+21,
+          "premium": 5.276807896662025e+21,
+          "baskets": 390,
+          "spent": 2.0295414987161595e+21,
+          "capacityLevel": 1,
+          "revenuePerSecond": 3908746590119983000,
+          "extraProfitPerSecond": 1465779971295007000,
+          "marginOnlyPaybackSeconds": 1384.6153846153818
+        },
+        "produce-market": {
+          "revenue": 12506908054217878,
+          "basis": 6582583186430399,
+          "premium": 5924324867787385,
+          "baskets": 291,
+          "spent": 2443020564036036,
+          "capacityLevel": 1,
+          "revenuePerSecond": 3474141126171.633,
+          "extraProfitPerSecond": 1645645796607.607,
+          "marginOnlyPaybackSeconds": 1484.5360824742274
+        }
+      },
+      "bottleneckSeconds": {
+        "Supply": 1984,
+        "Sales capacity": 5216
+      },
+      "offlineMatches": true
+    },
+    {
+      "ids": [
+        "family-grocery",
+        "gourmet-restaurant",
+        "luxury-dining"
+      ],
+      "frontier": "Rootara",
+      "seconds": 3600,
+      "mode": "normal",
+      "targetCapacityLevel": 1,
+      "openedAt": 0,
+      "configurationChanges": 167,
+      "baselineRevenue": 2.567297640270092e+47,
+      "totalRevenue": 2.7173252117840053e+47,
+      "retailRevenue": 3.46538982082698e+46,
+      "retailIncomePercent": 12.752944718574366,
+      "grossIncomeFactor": 1.0584379345661414,
+      "netFundsFactor": 1.0340819068950498,
+      "firstCrossingSeconds": 1478,
+      "breakEvenSeconds": 1514,
+      "cashGoal": {
+        "baseline": null,
+        "retail": null,
+        "meaning": "Time to fund the same fixed 100-level cash quote, including the retail investment. Material availability and actual level purchases are not included."
+      },
+      "perShop": {
+        "family-grocery": {
+          "revenue": 2.5881314794315147e+46,
+          "basis": 1.6175821746447141e+46,
+          "premium": 9.705493047868187e+45,
+          "baskets": 467,
+          "spent": 4.156528071892176e+45,
+          "capacityLevel": 1,
+          "revenuePerSecond": 7.189254109531986e+42,
+          "extraProfitPerSecond": 2.6959702910744964e+42,
+          "marginOnlyPaybackSeconds": 1541.7558886509707
+        },
+        "gourmet-restaurant": {
+          "revenue": 5.0224714202030446e+45,
+          "basis": 2.0089885680812225e+45,
+          "premium": 3.013482852121839e+45,
+          "baskets": 174,
+          "spent": 1.0391320179730437e+45,
+          "capacityLevel": 1,
+          "revenuePerSecond": 1.3951309500564014e+42,
+          "extraProfitPerSecond": 8.370785700338442e+41,
+          "marginOnlyPaybackSeconds": 1241.3793103448227
+        },
+        "luxury-dining": {
+          "revenue": 3.750111993751605e+45,
+          "basis": 1.3393257120541439e+45,
+          "premium": 2.410786281697469e+45,
+          "baskets": 116,
+          "spent": 8.313056143784349e+44,
+          "capacityLevel": 1,
+          "revenuePerSecond": 1.0416977760421125e+42,
+          "extraProfitPerSecond": 6.696628560270747e+41,
+          "marginOnlyPaybackSeconds": 1241.3793103448236
+        }
+      },
+      "bottleneckSeconds": {
+        "Supply": 2445,
+        "Sales capacity": 8168,
+        "Manufacturing": 6
+      },
+      "offlineMatches": true
+    },
+    {
+      "ids": [
+        "lunch-counter"
+      ],
+      "frontier": "Stridion",
+      "seconds": 3600,
+      "mode": "shortage",
+      "targetCapacityLevel": 1,
+      "openedAt": 0,
+      "configurationChanges": 0,
+      "baselineRevenue": 2.7847326713634843e+23,
+      "totalRevenue": 2.813777665257342e+23,
+      "retailRevenue": 8.046004519354744e+21,
+      "retailIncomePercent": 2.859502589242023,
+      "grossIncomeFactor": 1.010430083358643,
+      "netFundsFactor": 1.0031169929750963,
+      "firstCrossingSeconds": 1235,
+      "breakEvenSeconds": 1282,
+      "cashGoal": {
+        "baseline": null,
+        "retail": null,
+        "meaning": "Time to fund the same fixed 100-level cash quote, including the retail investment. Material availability and actual level purchases are not included."
+      },
+      "perShop": {
+        "lunch-counter": {
+          "revenue": 8.046004519354744e+21,
+          "basis": 5.028752824596702e+21,
+          "premium": 3.0172516947580263e+21,
+          "baskets": 223,
+          "spent": 2.0295414987161595e+21,
+          "capacityLevel": 1,
+          "revenuePerSecond": 2235001255376318000,
+          "extraProfitPerSecond": 838125470766118400,
+          "marginOnlyPaybackSeconds": 2421.524663677128
+        }
+      },
+      "bottleneckSeconds": {
+        "Supply": 20,
+        "Sales capacity": 1780,
+        "Assign every basket item": 1800
+      },
+      "offlineMatches": true
+    },
+    {
+      "ids": [
+        "dessert-cafe"
+      ],
+      "frontier": "Siporia",
+      "seconds": 3600,
+      "mode": "manufacturing-shortage",
+      "targetCapacityLevel": 1,
+      "openedAt": 51,
+      "configurationChanges": 38,
+      "baselineRevenue": 3.3385089732308346e+38,
+      "totalRevenue": 3.354557789952862e+38,
+      "retailRevenue": 3.0481205860542605e+36,
+      "retailIncomePercent": 0.9086504919317824,
+      "grossIncomeFactor": 1.0048071809453596,
+      "netFundsFactor": 1.0014817022433886,
+      "firstCrossingSeconds": 1297,
+      "breakEvenSeconds": 1326,
+      "cashGoal": {
+        "baseline": null,
+        "retail": null,
+        "meaning": "Time to fund the same fixed 100-level cash quote, including the retail investment. Material availability and actual level purchases are not included."
+      },
+      "perShop": {
+        "dessert-cafe": {
+          "revenue": 3.0481205860542605e+36,
+          "basis": 1.3855093572973906e+36,
+          "premium": 1.6626112287568728e+36,
+          "baskets": 120,
+          "spent": 1.1084074858379135e+36,
+          "capacityLevel": 1,
+          "revenuePerSecond": 8.467001627928502e+32,
+          "extraProfitPerSecond": 4.618364524324647e+32,
+          "marginOnlyPaybackSeconds": 2399.999999999996
+        }
+      },
+      "bottleneckSeconds": {
+        "Supply": 17,
+        "Sales capacity": 1784,
+        "Manufacturing": 1748
+      },
+      "offlineMatches": true
+    },
+    {
+      "ids": [
+        "outfit-boutique"
+      ],
+      "frontier": "Stridion",
+      "seconds": 3600,
+      "mode": "normal",
+      "targetCapacityLevel": 4,
+      "openedAt": 0,
+      "configurationChanges": 0,
+      "baselineRevenue": 2.7847326713634843e+23,
+      "totalRevenue": 2.794973293908968e+23,
+      "retailRevenue": 3.072186763651308e+21,
+      "retailIncomePercent": 1.0991828688833865,
+      "grossIncomeFactor": 1.0036774167412161,
+      "netFundsFactor": 0.9621851462321295,
+      "firstCrossingSeconds": null,
+      "breakEvenSeconds": null,
+      "cashGoal": {
+        "baseline": null,
+        "retail": null,
+        "meaning": "Time to fund the same fixed 100-level cash quote, including the retail investment. Material availability and actual level purchases are not included."
+      },
+      "perShop": {
+        "outfit-boutique": {
+          "revenue": 3.072186763651308e+21,
+          "basis": 2.048124509100842e+21,
+          "premium": 1.024062254550421e+21,
+          "baskets": 695,
+          "spent": 1.1566746328375272e+22,
+          "capacityLevel": 4,
+          "revenuePerSecond": 853385212125363300,
+          "extraProfitPerSecond": 284461737375116930,
+          "marginOnlyPaybackSeconds": 40661.87050359717
+        }
+      },
+      "bottleneckSeconds": {
+        "Supply": 3180,
+        "Sales capacity": 420
+      },
+      "offlineMatches": true
+    },
+    {
+      "ids": [
+        "produce-market"
+      ],
+      "frontier": "Stridion",
+      "seconds": 3600,
+      "mode": "older-world",
+      "targetCapacityLevel": 1,
+      "openedAt": 0,
+      "configurationChanges": 34,
+      "baselineRevenue": 1.8404430949456572e+27,
+      "totalRevenue": 1.9343745148828012e+27,
+      "retailRevenue": 2.9037748504606713e+26,
+      "retailIncomePercent": 15.011440794527855,
+      "grossIncomeFactor": 1.0510373943074385,
+      "netFundsFactor": 1.0241185499533787,
+      "firstCrossingSeconds": 1897,
+      "breakEvenSeconds": 1926,
+      "cashGoal": {
+        "baseline": 9,
+        "retail": 102,
+        "meaning": "Time to fund the same fixed 100-level cash quote, including the retail investment. Material availability and actual level purchases are not included."
+      },
+      "perShop": {
+        "produce-market": {
+          "revenue": 2.9037748504606713e+26,
+          "basis": 1.5283025528740214e+26,
+          "premium": 1.3754722975866167e+26,
+          "baskets": 342,
+          "spent": 4.826218588023251e+25,
+          "capacityLevel": 1,
+          "revenuePerSecond": 8.066041251279642e+22,
+          "extraProfitPerSecond": 3.820756382185046e+22,
+          "marginOnlyPaybackSeconds": 1263.1578947368512
+        }
+      },
+      "bottleneckSeconds": {
+        "Supply": 550,
+        "Sales capacity": 3050
+      },
+      "offlineMatches": true
+    },
+    {
+      "ids": [
+        "family-grocery"
+      ],
+      "frontier": "Rootara",
+      "seconds": 14400,
+      "mode": "normal",
+      "targetCapacityLevel": 4,
+      "openedAt": 0,
+      "configurationChanges": 0,
+      "baselineRevenue": 1.0376429085090267e+48,
+      "totalRevenue": 1.0879576808192934e+48,
+      "retailRevenue": 1.3417272616068203e+47,
+      "retailIncomePercent": 12.332531726752682,
+      "grossIncomeFactor": 1.0484894869879304,
+      "netFundsFactor": 0.8917412003909868,
+      "firstCrossingSeconds": null,
+      "breakEvenSeconds": null,
+      "cashGoal": {
+        "baseline": null,
+        "retail": null,
+        "meaning": "Time to fund the same fixed 100-level cash quote, including the retail investment. Material availability and actual level purchases are not included."
+      },
+      "perShop": {
+        "family-grocery": {
+          "revenue": 1.3417272616068203e+47,
+          "basis": 8.385795385042709e+46,
+          "premium": 5.031477231025663e+46,
+          "baskets": 2421,
+          "spent": 1.631437268217679e+47,
+          "capacityLevel": 4,
+          "revenuePerSecond": 9.317550427825141e+42,
+          "extraProfitPerSecond": 3.494081410434488e+42,
+          "marginOnlyPaybackSeconds": 46691.449814124695
+        }
+      },
+      "bottleneckSeconds": {
+        "Supply": 12613,
+        "Sales capacity": 1787
+      },
+      "offlineMatches": true
+    },
+    {
+      "ids": [
+        "family-grocery"
+      ],
+      "frontier": "Rootara",
+      "seconds": 14400,
+      "mode": "supplied-network",
+      "targetCapacityLevel": 4,
+      "openedAt": 0,
+      "configurationChanges": 0,
+      "baselineRevenue": 3.3898799740568624e+48,
+      "totalRevenue": 3.597671739918077e+48,
+      "retailRevenue": 5.544808447904743e+47,
+      "retailIncomePercent": 15.412213366723126,
+      "grossIncomeFactor": 1.0612976764521072,
+      "netFundsFactor": 1.0131532385792,
+      "firstCrossingSeconds": 11382,
+      "breakEvenSeconds": 11381,
+      "cashGoal": {
+        "baseline": null,
+        "retail": null,
+        "meaning": "Time to fund the same fixed 100-level cash quote, including the retail investment. Material availability and actual level purchases are not included."
+      },
+      "perShop": {
+        "family-grocery": {
+          "revenue": 5.544808447904743e+47,
+          "basis": 3.465505279939986e+47,
+          "premium": 2.079303167964173e+47,
+          "baskets": 10005,
+          "spent": 1.631437268217679e+47,
+          "capacityLevel": 4,
+          "revenuePerSecond": 3.8505614221560717e+43,
+          "extraProfitPerSecond": 1.4439605333084534e+43,
+          "marginOnlyPaybackSeconds": 11298.350824587098
+        }
+      },
+      "bottleneckSeconds": {
+        "Supply": 5992,
+        "Sales capacity": 8408
+      },
+      "offlineMatches": true
+    }
+  ],
+  "upgradeRace": {
+    "assumptions": "Real Product Level purchases from 500 to 600 on the fifth planet. Identical prepared 300-unit upgrade stockpiles; zero initial cash. Wholesale buys levels immediately; retail deliberately saves for an Outfit Boutique before buying levels, and updates its raw assortment once per minute. Other planets stay at established levels. This compares two strategies rather than guaranteeing retail is always the better immediate purchase.",
+    "seconds": 7200,
+    "retailerOpenedAt": 21,
+    "reached600": {
+      "wholesale": 4278,
+      "retail": 4244
+    },
+    "finalLevels": {
+      "wholesale": 600,
+      "retail": 600
+    },
+    "retailStats": {
+      "revenue": 1.3904590137144927e+22,
+      "basis": 9.269726758096612e+21,
+      "premium": 4.634863379048306e+21,
+      "baskets": 582,
+      "spent": 294694173971344560000
+    }
+  }
+}

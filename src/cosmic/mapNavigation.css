@@ -1,0 +1,17 @@
+.map-destinations{position:absolute;z-index:4;bottom:12px;left:18px;right:18px;display:flex;align-items:center;justify-content:center;gap:8px;pointer-events:none}
+.map-destinations select,.map-destinations button{pointer-events:auto;background:#102b3aeb;border:1px solid #496977;color:#e1f9f0;border-radius:5px;font:600 13px/1.2 Bahnschrift,sans-serif;padding:9px 12px;min-height:36px;max-width:100%}
+.map-destinations select{max-width:190px}.map-planet-shortcuts{display:flex;gap:6px;min-width:0}
+.map-destinations[hidden]{display:none}
+.map-planet-shortcuts button{cursor:pointer;white-space:nowrap}.map-planet-shortcuts button[data-owned=false]:before{content:'\25c7';color:#8fa9b8;margin-right:7px}
+.map-planet-shortcuts button[aria-pressed=true]{border-color:#a2efd0;background:#214c48;color:#c5ffe3}
+.cosmic-app .planet-panel[data-view=locked]{align-items:stretch}
+.cosmic-app .planet-panel[data-view=locked] .planet-overview{flex-basis:176px;justify-content:center}
+.locked-planet-state{color:#aac7d2;font-size:20px;letter-spacing:.09em}
+.locked-planet-requirement{font-size:12px;line-height:1.35;color:#aac7d2;margin:8px 0;overflow-wrap:anywhere}
+.cosmic-app .planet-panel[data-view=locked] .planet-unlock{width:100%;flex:none;margin:8px 0 0;padding:10px 6px;min-height:40px;font-size:12px;white-space:normal}
+.cosmic-app .locked-planet-product{background:transparent;border:0}.cosmic-app .locked-planet-product:before{display:none}
+.locked-product-mark{display:grid;place-items:center;width:130px;height:130px;border-radius:50%;border:2px dashed #537585;background:#12303d;color:#6f9b9f;font-size:65px;justify-self:center}
+.locked-product-copy{display:flex;flex-direction:column;gap:16px}.locked-placeholder{display:block;height:12px;background:#35536370;border-radius:4px;max-width:100%;width:80%}
+.locked-product-copy .locked-placeholder:first-child{width:65%;height:25px}.locked-product-copy .locked-placeholder:nth-child(2){width:42%;height:18px}.locked-product-copy .locked-placeholder:last-child{width:90%;height:10px}
+.locked-upgrade{opacity:.6}.locked-upgrade>.locked-placeholder{margin:24px 0;flex:none}.locked-upgrade .buy-button{margin-top:auto!important}
+@media(max-width:700px){.map-destinations{left:10px;right:10px;bottom:8px;flex-wrap:wrap;gap:5px}.map-destinations select{max-width:100%;min-height:30px;padding:5px 8px}.map-planet-shortcuts{width:100%;justify-content:center;gap:4px}.map-planet-shortcuts button{font-size:11px;padding:7px;min-width:0}.locked-product-mark{width:100px;height:100px;font-size:50px}.cosmic-app .planet-panel[data-view=locked] .planet-overview{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:10px}.cosmic-app .planet-panel[data-view=locked] .planet-unlock{width:auto}.locked-planet-requirement{margin:0}}

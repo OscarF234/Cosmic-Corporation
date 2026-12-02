@@ -1,0 +1,702 @@
+[
+  {
+    "id": "kitchen-wooden-spoon",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      66,
+      51,
+      446,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-spatula",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      96,
+      51,
+      415,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-mixing-bowl",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      101,
+      461,
+      411
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-frying-pan",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      58,
+      461,
+      453
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-chefs-knife",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      63,
+      461,
+      448
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-cutting-board",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      83,
+      51,
+      429,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-saucepan",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      112,
+      461,
+      399
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-whisk",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      81,
+      51,
+      431,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-rolling-pin",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      79,
+      461,
+      433
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-toaster",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      60,
+      51,
+      452,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-blender",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      119,
+      51,
+      392,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-coffee-maker",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      92,
+      51,
+      419,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-waffle-iron",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      110,
+      51,
+      401,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-cast-iron-skillet",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      54,
+      461,
+      457
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-electric-kettle",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      70,
+      51,
+      442,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-stand-mixer",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      89,
+      51,
+      423,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-air-fryer",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      66,
+      51,
+      445,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-rice-cooker",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      62,
+      51,
+      450,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-pressure-cooker",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      79,
+      461,
+      433
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-pizza-oven",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      63,
+      51,
+      448,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-copper-cookware-set",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      85,
+      461,
+      426
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-japanese-tea-set",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      56,
+      51,
+      456,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-marble-mortar-and-pestle",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      87,
+      51,
+      424,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-smart-oven",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      85,
+      461,
+      426
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-self-stirring-pot",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      75,
+      461,
+      437
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-precision-sous-vide",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      71,
+      51,
+      441,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-holographic-recipe-book",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      110,
+      461,
+      401
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-magnetic-spice-rack",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      128,
+      461,
+      384
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-self-chilling-pitcher",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      66,
+      51,
+      446,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-floating-serving-tray",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      98,
+      461,
+      414
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-dragonfire-grill",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      81,
+      461,
+      430
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-alchemists-cauldron",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      57,
+      51,
+      455,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-moonstone-mortar",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      92,
+      51,
+      420,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-phoenix-flame-oven",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      55,
+      51,
+      456,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-enchanted-teapot",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      78,
+      461,
+      433
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-titans-cooking-pot",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      90,
+      461,
+      422
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-elven-feast-platter",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      126,
+      461,
+      386
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-frostforge-ice-maker",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      70,
+      51,
+      441,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-everfull-goblet",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      92,
+      51,
+      419,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-stardust-spice-mill",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      141,
+      51,
+      371,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-nebula-brewer",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      119,
+      51,
+      393,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-quantum-pressure-cooker",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      73,
+      461,
+      438
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-cometfire-stove",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      70,
+      461,
+      441
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-gravity-free-blender",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      133,
+      51,
+      378,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-aurora-tea-kettle",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      62,
+      51,
+      449,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-pulsar-induction-plate",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      90,
+      461,
+      422
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-black-hole-food-processor",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      86,
+      51,
+      426,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-time-saving-oven",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      67,
+      51,
+      445,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-celestial-banquet-set",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      75,
+      461,
+      437
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "kitchen-genesis-kitchen-core",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      85,
+      461,
+      426
+    ],
+    "mode": "RGBA"
+  }
+]

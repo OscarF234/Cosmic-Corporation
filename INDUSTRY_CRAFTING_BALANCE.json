@@ -1,0 +1,391 @@
+{
+  "findings": [
+    "All tested ingredient chains and 100-level runs completed within the observation limit.",
+    "Ingredient production and deliveries, rather than recipe durations alone, drive later-world waiting. Low packaging and single-product selection explain the longer Level 600/1050 runs.",
+    "Level 2050 runs benefit from split production; earlier materials remain required directly and through assemblies.",
+    "Preparation and longer stockpile runs reduce configuration churn. These probes do not measure cash waiting, fresh-save expansion times or human decision time.",
+    "Keep existing money and Packaging & Shipping formulas; tune recipe output, ingredient quantities and industry upgrade-band quantities here after playtesting."
+  ],
+  "assumptions": "Material-throughput tests for 100 upgrades in an established corporation; earlier planets at Level 4800, Packaging 6, all Verdara recipe research, two stations and Quick-Cycle Tools. Target planet Packaging 2 below Level 1000, otherwise 4. Cash seeded from the actual 100-level quote; no inventory grants or boosts. Earlier planets split 50% to ingredients; single-product selection below local Level 2000. Real online shipping and crafting engine, two-hour observation limit. These are preparation/throughput measurements, not total campaign unlock times or human playtest claims.",
+  "results": [
+    {
+      "world": "Hearthwyn",
+      "start": 600,
+      "goal": 700,
+      "reached": 700,
+      "seconds": 155,
+      "checkSeconds": 30,
+      "stations": 2,
+      "purchases": 100,
+      "waitMaterials": 154,
+      "configurationChanges": 8,
+      "ingredientPlanets": [
+        "Hearthwyn",
+        "Verdara"
+      ],
+      "materialsSpent": {
+        "crafted:apple-toast-pack": 200
+      },
+      "stuck": false
+    },
+    {
+      "world": "Hearthwyn",
+      "start": 1050,
+      "goal": 1150,
+      "reached": 1150,
+      "seconds": 327,
+      "checkSeconds": 30,
+      "stations": 2,
+      "purchases": 100,
+      "waitMaterials": 326,
+      "configurationChanges": 10,
+      "ingredientPlanets": [
+        "Hearthwyn",
+        "Verdara"
+      ],
+      "materialsSpent": {
+        "crafted:berry-breakfast-box": 200,
+        "crafted:apple-toast-pack": 100
+      },
+      "stuck": false
+    },
+    {
+      "world": "Hearthwyn",
+      "start": 2050,
+      "goal": 2150,
+      "reached": 2150,
+      "seconds": 485,
+      "checkSeconds": 30,
+      "stations": 2,
+      "purchases": 100,
+      "waitMaterials": 484,
+      "configurationChanges": 13,
+      "ingredientPlanets": [
+        "Hearthwyn",
+        "Verdara"
+      ],
+      "materialsSpent": {
+        "crafted:orchard-pastry-hamper": 200,
+        "crafted:apple-toast-pack": 100
+      },
+      "stuck": false
+    },
+    {
+      "world": "Glacielle",
+      "start": 600,
+      "goal": 700,
+      "reached": 700,
+      "seconds": 171,
+      "checkSeconds": 30,
+      "stations": 2,
+      "purchases": 100,
+      "waitMaterials": 170,
+      "configurationChanges": 8,
+      "ingredientPlanets": [
+        "Glacielle",
+        "Verdara"
+      ],
+      "materialsSpent": {
+        "crafted:berry-ice-pops": 200
+      },
+      "stuck": false
+    },
+    {
+      "world": "Glacielle",
+      "start": 1050,
+      "goal": 1150,
+      "reached": 1150,
+      "seconds": 367,
+      "checkSeconds": 30,
+      "stations": 2,
+      "purchases": 100,
+      "waitMaterials": 366,
+      "configurationChanges": 19,
+      "ingredientPlanets": [
+        "Glacielle",
+        "Verdara",
+        "Hearthwyn"
+      ],
+      "materialsSpent": {
+        "crafted:cookie-sundae-kit": 200,
+        "crafted:berry-ice-pops": 100
+      },
+      "stuck": false
+    },
+    {
+      "world": "Glacielle",
+      "start": 2050,
+      "goal": 2150,
+      "reached": 2150,
+      "seconds": 531,
+      "checkSeconds": 30,
+      "stations": 2,
+      "purchases": 100,
+      "waitMaterials": 530,
+      "configurationChanges": 26,
+      "ingredientPlanets": [
+        "Glacielle",
+        "Crispora",
+        "Verdara",
+        "Hearthwyn"
+      ],
+      "materialsSpent": {
+        "crafted:frozen-party-buffet": 200,
+        "crafted:berry-ice-pops": 100
+      },
+      "stuck": false
+    },
+    {
+      "world": "Voltaris",
+      "start": 600,
+      "goal": 700,
+      "reached": 700,
+      "seconds": 864,
+      "checkSeconds": 30,
+      "stations": 2,
+      "purchases": 100,
+      "waitMaterials": 863,
+      "configurationChanges": 8,
+      "ingredientPlanets": [
+        "Voltaris"
+      ],
+      "materialsSpent": {
+        "crafted:connected-desk-kit": 200
+      },
+      "stuck": false
+    },
+    {
+      "world": "Voltaris",
+      "start": 1050,
+      "goal": 1150,
+      "reached": 1150,
+      "seconds": 1382,
+      "checkSeconds": 30,
+      "stations": 2,
+      "purchases": 100,
+      "waitMaterials": 1381,
+      "configurationChanges": 14,
+      "ingredientPlanets": [
+        "Voltaris"
+      ],
+      "materialsSpent": {
+        "crafted:portable-media-station": 200,
+        "crafted:connected-desk-kit": 100
+      },
+      "stuck": false
+    },
+    {
+      "world": "Voltaris",
+      "start": 2050,
+      "goal": 2150,
+      "reached": 2150,
+      "seconds": 598,
+      "checkSeconds": 30,
+      "stations": 2,
+      "purchases": 100,
+      "waitMaterials": 597,
+      "configurationChanges": 14,
+      "ingredientPlanets": [
+        "Voltaris",
+        "Playrion",
+        "Crispora",
+        "Verdara"
+      ],
+      "materialsSpent": {
+        "crafted:home-entertainment-hub": 200,
+        "crafted:connected-desk-kit": 100
+      },
+      "stuck": false
+    },
+    {
+      "world": "Gearion",
+      "start": 600,
+      "goal": 700,
+      "reached": 700,
+      "seconds": 836,
+      "checkSeconds": 30,
+      "stations": 2,
+      "purchases": 100,
+      "waitMaterials": 835,
+      "configurationChanges": 6,
+      "ingredientPlanets": [
+        "Gearion"
+      ],
+      "materialsSpent": {
+        "crafted:warehouse-service-kit": 200
+      },
+      "stuck": false
+    },
+    {
+      "world": "Gearion",
+      "start": 1050,
+      "goal": 1150,
+      "reached": 1150,
+      "seconds": 1014,
+      "checkSeconds": 30,
+      "stations": 2,
+      "purchases": 100,
+      "waitMaterials": 1013,
+      "configurationChanges": 13,
+      "ingredientPlanets": [
+        "Gearion",
+        "Veloce",
+        "Trailora",
+        "Voltaris"
+      ],
+      "materialsSpent": {
+        "crafted:autonomous-cargo-team": 200,
+        "crafted:warehouse-service-kit": 100
+      },
+      "stuck": false
+    },
+    {
+      "world": "Gearion",
+      "start": 2050,
+      "goal": 2150,
+      "reached": 2150,
+      "seconds": 618,
+      "checkSeconds": 30,
+      "stations": 2,
+      "purchases": 100,
+      "waitMaterials": 617,
+      "configurationChanges": 29,
+      "ingredientPlanets": [
+        "Gearion",
+        "Trailora",
+        "Lorehaven",
+        "Veloce",
+        "Rootara",
+        "Voltaris",
+        "Emberfall",
+        "Hearthwyn"
+      ],
+      "materialsSpent": {
+        "crafted:exploration-robot-network": 200,
+        "crafted:warehouse-service-kit": 100
+      },
+      "stuck": false
+    },
+    {
+      "world": "Paradoxia",
+      "start": 600,
+      "goal": 700,
+      "reached": 700,
+      "seconds": 1034,
+      "checkSeconds": 30,
+      "stations": 2,
+      "purchases": 100,
+      "waitMaterials": 1033,
+      "configurationChanges": 6,
+      "ingredientPlanets": [
+        "Paradoxia"
+      ],
+      "materialsSpent": {
+        "crafted:anomalous-tableware": 200
+      },
+      "stuck": false
+    },
+    {
+      "world": "Paradoxia",
+      "start": 1050,
+      "goal": 1150,
+      "reached": 1150,
+      "seconds": 1636,
+      "checkSeconds": 30,
+      "stations": 2,
+      "purchases": 100,
+      "waitMaterials": 1635,
+      "configurationChanges": 14,
+      "ingredientPlanets": [
+        "Paradoxia",
+        "Aeonara",
+        "Geodara"
+      ],
+      "materialsSpent": {
+        "crafted:pocket-weather-collection": 200,
+        "crafted:anomalous-tableware": 100
+      },
+      "stuck": false
+    },
+    {
+      "world": "Paradoxia",
+      "start": 2050,
+      "goal": 2150,
+      "reached": 2150,
+      "seconds": 655,
+      "checkSeconds": 30,
+      "stations": 2,
+      "purchases": 100,
+      "waitMaterials": 654,
+      "configurationChanges": 38,
+      "ingredientPlanets": [
+        "Xenora",
+        "Skylantis",
+        "Gearion",
+        "Trailora",
+        "Relicara",
+        "Lorehaven",
+        "Paradoxia",
+        "Geodara",
+        "Oakmere",
+        "Veloce",
+        "Rootara",
+        "Voltaris",
+        "Aeonara",
+        "Emberfall",
+        "Hearthwyn"
+      ],
+      "materialsSpent": {
+        "crafted:anomaly-research-exhibit": 200,
+        "crafted:anomalous-tableware": 100
+      },
+      "stuck": false
+    },
+    {
+      "world": "Glacielle",
+      "start": 2050,
+      "goal": 2150,
+      "reached": 2150,
+      "seconds": 705,
+      "checkSeconds": 300,
+      "stations": 2,
+      "purchases": 100,
+      "waitMaterials": 704,
+      "configurationChanges": 12,
+      "ingredientPlanets": [
+        "Glacielle",
+        "Crispora",
+        "Verdara",
+        "Hearthwyn"
+      ],
+      "materialsSpent": {
+        "crafted:frozen-party-buffet": 200,
+        "crafted:berry-ice-pops": 100
+      },
+      "stuck": false
+    },
+    {
+      "world": "Glacielle",
+      "start": 2050,
+      "goal": 2150,
+      "reached": 2150,
+      "seconds": 640,
+      "checkSeconds": 900,
+      "stations": 2,
+      "purchases": 100,
+      "waitMaterials": 639,
+      "configurationChanges": 4,
+      "ingredientPlanets": [
+        "Glacielle",
+        "Crispora",
+        "Verdara",
+        "Hearthwyn"
+      ],
+      "materialsSpent": {
+        "crafted:frozen-party-buffet": 200,
+        "crafted:berry-ice-pops": 100
+      },
+      "stuck": false
+    }
+  ]
+}

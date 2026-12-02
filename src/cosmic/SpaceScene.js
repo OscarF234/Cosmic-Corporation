@@ -163,9 +163,15 @@ export class CosmicScene extends Scene {
         this.cameras.main.setSize(width, height);
         const density = width / Math.max(1, this.game.canvas.getBoundingClientRect().width);
         this.mapSystem??=relevantMapSystem(this.simulation,this.ui.selectedPlanet);
-        const view = discoveryMapView(this.simulation, this.orbits, width, height, density,{system:this.mapSystem,seconds:this.motionSeconds,selectedId:this.ui.selectedPlanet});
+        const mode=this.ui.settings.mapView==='all'?'all':'system';
+        if(mode!==this.mapMode&&mode==='system')this.mapSystem=relevantMapSystem(this.simulation,this.ui.selectedPlanet);
+        if(mode!==this.mapMode)for(const ship of this.ships.values())ship.trail?.clear();
+        this.mapMode=mode;
+        const view = discoveryMapView(this.simulation, this.orbits, width, height, density,{mode,system:this.mapSystem,seconds:this.motionSeconds,selectedId:this.ui.selectedPlanet});
+        this.displayOrbits=view.orbits;
         this.mapVisibleKey=view.visible.map(p=>p.id).join(',');
         this.labelTopInset=view.topInset;
+        this.labelBottomInset=view.bottomInset;
         this.smallMap = view.small;
         this.orbitalBounds = view.bounds;
         this.baseZoom = view.minZoom;
@@ -182,12 +188,13 @@ export class CosmicScene extends Scene {
         this.target.zoom = PhaserMath.Clamp(this.target.zoom * factor, this.baseZoom, this.maxZoom);
     }
     syncMapProgression() {
+        if((this.ui.settings.mapView==='all'?'all':'system')!==this.mapMode){this.fit();return;}
         const key = discoveryMapKey(this.simulation);
         if (key === this.mapKey) return;
         const { width, height } = this.scale;
         const density = width / Math.max(1, this.game.canvas.getBoundingClientRect().width);
         const selectedSystem=relevantMapSystem(this.simulation,this.ui.selectedPlanet);
-        const view = discoveryMapView(this.simulation, this.orbits, width, height, density,{system:selectedSystem,seconds:this.motionSeconds,selectedId:this.ui.selectedPlanet});
+        const view = discoveryMapView(this.simulation, this.orbits, width, height, density,{mode:this.mapMode,system:selectedSystem,seconds:this.motionSeconds,selectedId:this.ui.selectedPlanet});
         if (!this.orbitalBounds || selectedSystem!==this.mapSystem || view.visible.map(p=>p.id).join(',')!==this.mapVisibleKey) {
             this.mapSystem=selectedSystem;
             this.fit();
@@ -204,6 +211,7 @@ export class CosmicScene extends Scene {
         this.syncMapProgression();
         const node = this.nodes.get(id ?? "earth");
         if (node) {
+            if(this.mapMode==='all'){this.pop(node,.04);return;}
             const system=id?relevantMapSystem(this.simulation,id):planets[0].system;
             if (system!==this.mapSystem||id==null) {this.mapSystem=system;this.fit();}
             else {
@@ -337,21 +345,21 @@ export class CosmicScene extends Scene {
             g.fillStyle(i % 9 ? 7902128 : 12708069, (i % 9 ? .28 : .65)*twinkle).fillCircle(x, y, i % 9 ? 1 : 1.7);
         }
         for (const config of planets) {
-            const node = this.nodes.get(config.id), visible = config.system===this.mapSystem&&mapPlanetRevealed(this.simulation, config.id), owned = this.simulation.planets[config.id].owned;
+            const node = this.nodes.get(config.id), visible = (this.mapMode==='all'||config.system===this.mapSystem)&&mapPlanetRevealed(this.simulation, config.id), owned = this.simulation.planets[config.id].owned;
             node.image.setVisible(visible);
             node.badge?.setVisible(visible && !!this.ui.attention?.planets[config.id]?.any);
             if (node.image.input) node.image.input.enabled = visible;
             node.text.setVisible(visible);
             node.status.setVisible(false);
             if (!visible) continue;
-            const orbit = this.orbits.get(config.id);
+            const orbit = this.displayOrbits.get(config.id);
             const position = orbitPosition(orbit, this.motionSeconds, headquarters);
             node.position = position;
             node.image.setPosition(position.x, position.y);
             node.badge?.setPosition(position.x + config.radius * .85, position.y - config.radius * .85);
             node.badge?.setScale(1.25 / c.zoom);
-            g.lineStyle(1, 0x638899, .09);
-            g.strokeEllipse(headquarters.x, headquarters.y, orbit.radius * 2, orbit.radius * orbit.flattening * 2);
+            g.lineStyle(this.mapMode==='all'?1/c.zoom:1, 0x638899, this.mapMode==='all'?.18:.09);
+            g.strokeEllipse(headquarters.x, headquarters.y, orbit.radius * 2, orbit.radius * orbit.flattening * 2,this.mapMode==='all'?128:32);
             node.image.setAlpha(owned ? 1 : .3);
             node.text.setAlpha(owned ? 1 : .65);
             if (owned) {
@@ -426,7 +434,7 @@ export class CosmicScene extends Scene {
         for(const [id,node] of this.nodes) {
             node.text.setVisible(false);
             if(!node.image.visible)continue;
-            const selected=id===this.ui.selectedPlanet,fontSize=selected||id==='earth'?15:14;
+            const selected=id===this.ui.selectedPlanet,fontSize=this.mapMode==='all'?(width<1400?12:14):selected||id==='earth'?15:14;
             node.text.setScale(fontSize/19*density/camera.zoom);
             items.push({id,priority:selected?100:id==='earth'?90:this.simulation.planets[id]?.owned?60:30,
                 x:(node.position.x-camera.midPoint.x)*camera.zoom/density+width/2,
@@ -434,7 +442,7 @@ export class CosmicScene extends Scene {
                 radius:node.config.radius*1.4*camera.zoom/density,
                 width:(node.text.width??node.config.name.length*11)*fontSize/19,height:fontSize*1.25});
         }
-        const labels=layoutPlanetLabels(items,{width,height,topInset:this.labelTopInset});
+        const labels=layoutPlanetLabels(items,{width,height:height-(this.labelBottomInset??64),topInset:this.labelTopInset});
         for(const [id,box] of labels) {
             const text=this.nodes.get(id).text;
             text.setPosition(camera.midPoint.x+(box.x+box.width/2-width/2)*density/camera.zoom,

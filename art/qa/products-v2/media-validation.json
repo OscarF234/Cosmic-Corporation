@@ -1,0 +1,702 @@
+[
+  {
+    "id": "media-paperback-novel",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      65,
+      51,
+      446,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-comic-book",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      77,
+      51,
+      434,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-magazine",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      73,
+      51,
+      438,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-picture-book",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      116,
+      461,
+      395
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-poetry-collection",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      67,
+      51,
+      445,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-travel-guide",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      90,
+      51,
+      422,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-mystery-novel",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      80,
+      51,
+      431,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-encyclopedia",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      80,
+      51,
+      431,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-vinyl-record",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      91,
+      51,
+      421,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-movie-dvd",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      69,
+      51,
+      443,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-manga-volume",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      99,
+      51,
+      413,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-graphic-novel",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      55,
+      461,
+      456
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-art-book",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      120,
+      461,
+      392
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-pop-up-book",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      67,
+      461,
+      445
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-audiobook-player",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      99,
+      51,
+      412,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-hardcover-trilogy",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      90,
+      51,
+      421,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-collectors-comic",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      95,
+      51,
+      417,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-leather-journal",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      71,
+      51,
+      440,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-film-reel",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      53,
+      51,
+      458,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-illustrated-atlas",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      98,
+      461,
+      414
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-deluxe-box-set",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      53,
+      461,
+      459
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-illuminated-manuscript",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      92,
+      461,
+      419
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-moving-picture-book",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      99,
+      461,
+      412
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-interactive-story-tablet",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      62,
+      51,
+      449,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-holographic-comic",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      110,
+      51,
+      401,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-memory-film-crystal",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      84,
+      51,
+      427,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-endless-notebook",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      67,
+      51,
+      445,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-whispering-journal",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      72,
+      51,
+      440,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-living-map-atlas",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      111,
+      461,
+      400
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-silver-screen-capsule",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      94,
+      461,
+      418
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-wizards-spellbook",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      63,
+      51,
+      449,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-dragon-chronicle",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      69,
+      51,
+      443,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-lost-kingdom-codex",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      77,
+      51,
+      434,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-oracles-diary",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      85,
+      51,
+      426,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-library-of-forgotten-tales",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      85,
+      51,
+      426,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-phoenix-songbook",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      72,
+      51,
+      439,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-dreamweaver-novel",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      68,
+      51,
+      443,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-elven-star-atlas",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      101,
+      461,
+      411
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-book-of-living-legends",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      92,
+      51,
+      419,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-timeless-story-scroll",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      86,
+      51,
+      426,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-stardust-symphony-record",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      84,
+      461,
+      427
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-nebula-chronicle",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      87,
+      51,
+      424,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-comet-archive-crystal",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      127,
+      51,
+      384,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-quantum-storybook",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      91,
+      461,
+      421
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-galactic-memory-theater",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      73,
+      51,
+      438,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-pulsar-poetry-orb",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      80,
+      51,
+      431,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-black-hole-library-key",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      78,
+      51,
+      434,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-multiverse-anthology",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      126,
+      461,
+      385
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-chronicle-of-creation",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      73,
+      51,
+      438,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "media-the-last-unwritten-page",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      57,
+      461,
+      454
+    ],
+    "mode": "RGBA"
+  }
+]

@@ -34,7 +34,7 @@ test('material stages change more frequently while every older craft supports la
   for(const material of band.materials)if(recipes[material.id])assert.ok(recipes[material.id].level<band.from);
  }
  const late=new Set();function ancestors(id){if(late.has(id)||!recipes[id])return;late.add(id);recipes[id].ingredients.forEach(i=>ancestors(i.id));}
- C.bands.at(-1).materials.forEach(i=>ancestors(i.id));assert.deepEqual(late,new Set(CRAFTING_RECIPES.map(r=>r.id)));
+ C.bands.at(-1).materials.forEach(i=>ancestors(i.id));assert.deepEqual(late,new Set(CRAFTING_RECIPES.filter(r=>!r.planetId).map(r=>r.id)));
  assert.ok(C.bands.filter(b=>b.materials.some(i=>i.id===juice)).length>=4);
  const milestones=new Set(CRAFTING_RESEARCH.map(t=>t.level));assert.ok(Math.max(...milestones)>=3500);assert.ok(CRAFTING_RESEARCH.filter(t=>t.level<=1000).length<=3);
 });
@@ -62,7 +62,7 @@ test('automatic stock targets cannot fill the queue with duplicate waiting jobs 
 
 
 test('recipe research arrives regularly and each new upgrade material has advance preparation time',()=>{
- const ordered=[...CRAFTING_RECIPES].sort((a,b)=>a.level-b.level);
+ const ordered=CRAFTING_RECIPES.filter(r=>!r.planetId).sort((a,b)=>a.level-b.level);
  assert.equal(ordered[0].level,C.unlockLevel);assert.equal(ordered.at(-1).level,3000);
  for(let i=1;i<ordered.length;i++){
   const r=ordered[i],tech=CRAFTING_RESEARCH.find(t=>t.recipe===r.id);

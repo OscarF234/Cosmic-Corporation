@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "tool": "built-in image_gen",
+  "assets": [
+    {
+      "id": "kitchen-waffle-iron",
+      "name": "Waffle Iron",
+      "department": "kitchen",
+      "departmentName": "Kitchen Kingdom",
+      "index": 12,
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved APPLE STYLE REFERENCE only, not the subject. Create a matching collectible KITCHEN PRODUCT, no apple or leaf unless explicitly specified. Match navy outlines, broad cel-shading, dimensional rounded forms and upper-left light.\nSubject: Waffle Iron. One compact open coral waffle iron, golden cooking plates with a few broad grid cells, teal hinge and chunky handle.\nAn isolated single product or coherent named bundle, centered square framing, largest extent 76%, true transparent RGBA. No background, ground plane or drop shadow. No text, numbers, logos, people, humanoids, faces, photorealism, texture noise, microdetail, external glow, particles or pixel art. Readable at 64px.",
+      "source": "art/source/products-v2/kitchen-waffle-iron.png",
+      "runtime": "public/assets/products-v2/kitchen-waffle-iron.png",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-ca381052-b8fb-4dd0-ae87-0951f6e0bb9b.png"
+    },
+    {
+      "id": "kitchen-cast-iron-skillet",
+      "name": "Cast-Iron Skillet",
+      "department": "kitchen",
+      "departmentName": "Kitchen Kingdom",
+      "index": 13,
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved APPLE STYLE REFERENCE only, not the subject. Create a matching collectible KITCHEN PRODUCT, no apple or leaf unless explicitly specified. Match navy outlines, broad cel-shading, dimensional rounded forms and upper-left light.\nSubject: Cast-Iron Skillet. One broad dark-indigo cast iron skillet, thick raised lip, short handle and subtle blue-gray upper-left plane, no realistic texture.\nAn isolated single product or coherent named bundle, centered square framing, largest extent 76%, true transparent RGBA. No background, ground plane or drop shadow. No text, numbers, logos, people, humanoids, faces, photorealism, texture noise, microdetail, external glow, particles or pixel art. Readable at 64px.",
+      "source": "art/source/products-v2/kitchen-cast-iron-skillet.png",
+      "runtime": "public/assets/products-v2/kitchen-cast-iron-skillet.png",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-cfd2b9f3-ce3d-4430-bf1c-993fb5e418b2.png"
+    }
+  ]
+}

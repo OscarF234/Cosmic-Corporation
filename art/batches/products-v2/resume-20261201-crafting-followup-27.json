@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "tool": "built-in image_gen",
+  "assets": [
+    {
+      "id": "media-chronicle-of-creation",
+      "name": "Chronicle of Creation",
+      "department": "media",
+      "departmentName": "Storyverse",
+      "index": 48,
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved APPLE STYLE REFERENCE only, not the subject. Create a matching collectible MEDIA PRODUCT, no apple or leaf unless specified. Match the dimensional rounded forms, navy contours, broad cel shading and upper-left lighting.\nSubject: Chronicle of Creation. One large pearl-and-gold book with a raised cyan spiral sun emblem, broad luminous-looking cel tones kept within silhouette.\nSingle isolated item or coherent named bundle. Centered square, largest extent 76%, transparent RGBA. No background, ground plane, drop shadow, text, logos, humans, humanoids, faces, photorealism, texture noise, excessive tiny detail, external glow or particles, pixel art. Recognizable at 64px.",
+      "source": "art/source/products-v2/media-chronicle-of-creation.png",
+      "runtime": "public/assets/products-v2/media-chronicle-of-creation.png",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-3a7d55b6-ef6a-4466-ab8d-0300723818f1.png"
+    },
+    {
+      "id": "media-the-last-unwritten-page",
+      "name": "The Last Unwritten Page",
+      "department": "media",
+      "departmentName": "Storyverse",
+      "index": 49,
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved APPLE STYLE REFERENCE only, not the subject. Create a matching collectible MEDIA PRODUCT, no apple or leaf unless specified. Match the dimensional rounded forms, navy contours, broad cel shading and upper-left lighting.\nSubject: The Last Unwritten Page. One single curled ivory page framed by deep navy binding edge, small gold corner, one large turquoise quill resting diagonally; no writing.\nSingle isolated item or coherent named bundle. Centered square, largest extent 76%, transparent RGBA. No background, ground plane, drop shadow, text, logos, humans, humanoids, faces, photorealism, texture noise, excessive tiny detail, external glow or particles, pixel art. Recognizable at 64px.",
+      "source": "art/source/products-v2/media-the-last-unwritten-page.png",
+      "runtime": "public/assets/products-v2/media-the-last-unwritten-page.png",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-f0fee9cc-87d9-4777-9229-0e8be67e2a18.png"
+    }
+  ]
+}

@@ -37,9 +37,9 @@ test('research chains unlock every recipe without requiring their own output',()
         for(const i of tech.materials)assert.equal(s.workshop.accessible(i.id),true,`${tech.id}: ${i.id} must be obtainable first`);
         purchase(s,tech.id);
     }
-    assert.ok(CRAFTING_RECIPES.every(r=>s.workshop.accessible(r.id)));
+    assert.ok(CRAFTING_RECIPES.filter(r=>!r.planetId).every(r=>s.workshop.accessible(r.id)));
     assert.equal(s.workshop.slots,4);assert.equal(s.workshop.seconds(juice),5);
-    for(const r of CRAFTING_RECIPES){assert.ok(r.seconds<r.legacySeconds);assert.ok(s.workshop.seconds(r.id)>=5&&s.workshop.seconds(r.id)<=300);}
+    for(const r of CRAFTING_RECIPES.filter(r=>!r.planetId)){assert.ok(r.seconds<r.legacySeconds);assert.ok(s.workshop.seconds(r.id)>=5&&s.workshop.seconds(r.id)<=300);}
     assert.equal(craftingSeconds({seconds:1000}),300);
     validateCosmicSave(captureCosmicSave(s));
 });

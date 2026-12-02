@@ -55,8 +55,8 @@ test('delivery storage, autosell and stock targets are mutually exclusive accoun
  const s=fixture();stock(s,apple,5,50);s.workshop.setPolicy(apple,'excess',4);assert.equal(s.workshop.sell(apple,2),false);assert.equal(s.workshop.sell(apple,1),true);assert.equal(held(s.crafting.inventory,apple),4);
 });
 test('all ten recipes use real reachable materials and a cycle-free dependency chain',()=>{
- assert.equal(recipes.length,10);assert.equal(new Set(recipes.map(r=>r.id)).size,10);const s=fixture(4800);
- for(const r of recipes){assert.equal(s.workshop.accessible(r.id),true);assert.ok(r.output>0&&r.seconds>0&&r.purpose);for(const i of r.ingredients){assert.ok(RAW_MATERIALS[i.id]||byId[i.id]);if(RAW_MATERIALS[i.id])assert.ok(RAW_MATERIALS[i.id].unlockLevel<=r.level);else assert.ok(byId[i.id].level<=r.level);}}
+ const fruitRecipes=recipes.filter(r=>!r.planetId);assert.equal(fruitRecipes.length,10);assert.equal(new Set(recipes.map(r=>r.id)).size,recipes.length);const s=fixture(4800);
+ for(const r of fruitRecipes){assert.equal(s.workshop.accessible(r.id),true);assert.ok(r.output>0&&r.seconds>0&&r.purpose);for(const i of r.ingredients){assert.ok(RAW_MATERIALS[i.id]||byId[i.id]);if(RAW_MATERIALS[i.id])assert.ok(RAW_MATERIALS[i.id].unlockLevel<=r.level);else assert.ok(byId[i.id].level<=r.level);}}
  const fresh=fixture();assert.equal(recipes.filter(r=>fresh.workshop.accessible(r.id)).length,1);for(const band of C.bands)for(const i of band.materials){const a=fixture(band.from-1);assert.equal(a.workshop.accessible(i.id),true);}
 });
 test('queues consume ingredients when starting, complete once, skip waiting shortages and conserve book value',()=>{
@@ -98,7 +98,7 @@ test('all thirty planets have reachable local material bands, preserving cash co
    s.planets[p.id].departments[p.department].value=band.from-1;
    baseline.planets[p.id].departments[p.department].value=band.from-1;
    const q=s.quote(p.id,p.department,'level');assert.deepEqual(q.materials,band.materials);assert.equal(q.cost,baseline.quote(p.id,p.department,'level').cost);
-   for(const need of q.requirements){assert.equal(need.accessible,true,`${p.name}: ${need.id}`);assert.ok(need.quantity>=1);if(p.id!==C.planet)assert.equal(RAW_MATERIALS[need.id].planetId,p.id);}
+   for(const need of q.requirements){assert.equal(need.accessible,true,`${p.name}: ${need.id}`);assert.ok(need.quantity>=1);if(p.id!==C.planet)assert.equal((RAW_MATERIALS[need.id]??byId[need.id]).planetId,p.id);}
   }
   for(const level of [1,499,10000]){s.planets[p.id].departments[p.department].value=level;assert.deepEqual(s.quote(p.id,p.department,'level').materials,[]);}
   assert.deepEqual(s.quote(p.id,p.department,'packaging').materials??[],[]);
@@ -107,7 +107,7 @@ test('all thirty planets have reachable local material bands, preserving cash co
 });
 
 test('other planets spend multiple local materials and cash atomically, including bulk band transitions',()=>{
- const s=fixture();ownWorld(s,'aurora');const bands=materialBandsForPlanet('aurora');s.planets.aurora.departments.bakery.value=bands[6].to-1;
+ const s=fixture(3000);ownWorld(s,'aurora');const bands=materialBandsForPlanet('aurora');s.planets.aurora.departments.bakery.value=bands[6].to-1;
  const q=s.quote('aurora','bakery','level',10),need=new Map();for(const i of [...bands[6].materials,...Array.from({length:9},()=>bands[7].materials).flat()])need.set(i.id,(need.get(i.id)??0)+i.quantity);
  assert.deepEqual(new Map(q.materials.map(i=>[i.id,i.quantity])),need);
  for(const i of q.materials)stock(s,i.id,i.quantity);s.money=q.cost;const short=q.materials.at(-1);s.crafting.inventory[short.id].quantity--;

@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "tool": "built-in image_gen",
+  "assets": [
+    {
+      "id": "media-stardust-symphony-record",
+      "name": "Stardust Symphony Record",
+      "department": "media",
+      "departmentName": "Storyverse",
+      "index": 40,
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved APPLE STYLE REFERENCE only, not the subject. Create a matching collectible MEDIA PRODUCT, no apple or leaf unless specified. Match the dimensional rounded forms, navy contours, broad cel shading and upper-left lighting.\nSubject: Stardust Symphony Record. One violet vinyl record with broad cyan grooves and gold star center, navy-and-gold partial sleeve; no floating particles.\nSingle isolated item or coherent named bundle. Centered square, largest extent 76%, transparent RGBA. No background, ground plane, drop shadow, text, logos, humans, humanoids, faces, photorealism, texture noise, excessive tiny detail, external glow or particles, pixel art. Recognizable at 64px.",
+      "source": "art/source/products-v2/media-stardust-symphony-record.png",
+      "runtime": "public/assets/products-v2/media-stardust-symphony-record.png",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-fc3496d5-8eb9-4b26-927e-d1ed8e2b60b2.png"
+    },
+    {
+      "id": "media-nebula-chronicle",
+      "name": "Nebula Chronicle",
+      "department": "media",
+      "departmentName": "Storyverse",
+      "index": 41,
+      "prompt": "Use case: stylized-concept. Asset type: a collectible item illustration for Cosmic Corporation, an original polished 2D space incremental game.\nSTYLE LOCK v2: polished SEMI-FLAT cartoon art, halfway between a simple outlined vector icon and a heavily rendered glossy mobile-game illustration, leaning slightly toward the dimensional illustration. Clean carefully designed rounded silhouette, crisp smooth edges, a moderately thick consistent DARK NAVY outer contour (about 10px at 1024px canvas / 5px at 512), thinner interior contours. Each material uses 2–4 deliberate color tones: primary fill, one large curved cel-shadow shape on lower-right, a smaller upper-left light region, at most one small controlled highlight. Clearly defined broad shading shapes; no continuous multi-stop gradients, no shiny plastic rendering, no grain, no realistic texture, no tiny detail. Upper-left light shared across the collection. Bright appealing colors against dark navy UI, restrained contrast. A gentle three-quarter side view; fully visible isolated single product centered on square canvas, largest dimension about 76% of canvas, balanced transparent padding. Actual transparent RGBA background, no ground plane, no baked shadow around the item, no border/card/frame, no words or logo, no humans or face. Remains recognizable at 64px. This is a reusable product collection: matching visual weight, perspective, contour thickness, cel shading and saturation.\nInput image is the approved APPLE STYLE REFERENCE only, not the subject. Create a matching collectible MEDIA PRODUCT, no apple or leaf unless specified. Match the dimensional rounded forms, navy contours, broad cel shading and upper-left lighting.\nSubject: Nebula Chronicle. One chunky indigo book with broad magenta/cyan cloud inlays and silver planetary clasp, readable cel shading.\nSingle isolated item or coherent named bundle. Centered square, largest extent 76%, transparent RGBA. No background, ground plane, drop shadow, text, logos, humans, humanoids, faces, photorealism, texture noise, excessive tiny detail, external glow or particles, pixel art. Recognizable at 64px.",
+      "source": "art/source/products-v2/media-nebula-chronicle.png",
+      "runtime": "public/assets/products-v2/media-nebula-chronicle.png",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-f45424a0-af81-436d-b76a-3c693ec5d0e5.png"
+    }
+  ]
+}

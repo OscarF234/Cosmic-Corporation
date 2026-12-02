@@ -88,22 +88,15 @@ test('map renders only the selected system and selecting another system reframes
         }
         assert.deepEqual(simulation.capture(), before, 'Map changes cannot affect production or ownership');
     };
-    check(['venus', 'aurora']);
-    const before = { ...scene.target };
-    scene.focus('elysium');
-    assert.deepEqual({ ...scene.target }, before, 'Hidden planets cannot move the camera');
-    simulation.planets.aurora.owned = true;
-    check(['venus', 'aurora', 'cinder']);
-    simulation.planets.cinder.owned = true;
-    check(planets.slice(0,3).map(planet => planet.id));
-    scene.ui.selectedPlanet='elysium';
-    scene.focus('elysium');
-    assert.equal(scene.mapSystem,'asterion');
-    assert.ok(scene.target.zoom>=scene.baseZoom);
+    check(['venus','aurora','cinder']);
+    const before=simulation.capture();
+    scene.ui.selectedPlanet='elysium';scene.focus('elysium');
+    assert.equal(scene.mapSystem,'asterion');assert.ok(scene.target.zoom>=scene.baseZoom);
     check(planets.slice(3,6).map(planet=>planet.id));
-    simulation.restore(new CosmicSimulation().capture());
-    scene.ui.selectedPlanet='venus';
-    check(['venus', 'aurora']);
+    scene.ui.selectedPlanet=planets.at(-1).id;scene.focus(planets.at(-1).id);
+    check(planets.slice(-3).map(planet=>planet.id));
+    assert.deepEqual(simulation.capture(),before);
+    scene.ui.selectedPlanet='venus';scene.focus('venus');check(['venus','aurora','cinder']);
 });
 
 test('planet exclamation marks follow real affordable purchases and stay attached to the moving planet', () => {
@@ -120,4 +113,19 @@ test('planet exclamation marks follow real affordable purchases and stay attache
     assert.ok(node.badge.x > node.position.x && node.badge.y < node.position.y);
     assert.equal(scene.nodes.get('mars').badge.visible, false);
     assert.equal(scene.nodes.get('aurora').badge.visible, false);
+});
+
+test('switching map modes preserves selection, simulation and the active world when returning to system view',()=>{
+    const {scene,simulation}=sceneAdapter(),before=simulation.capture();
+    scene.ui.settings.mapView='all';scene.syncMapProgression();scene.update(16);
+    assert.equal([...scene.nodes.values()].filter(n=>n.image.visible).length,31);
+    const initial={...scene.nodes.get('venus').position};scene.motionSeconds=60;scene.update(32);
+    assert.ok(Math.hypot(scene.nodes.get('venus').position.x-initial.x,scene.nodes.get('venus').position.y-initial.y)>10);
+    assert.deepEqual({...scene.nodes.get('venus').position},orbitPosition(scene.displayOrbits.get('venus'),60,headquarters));
+    scene.ui.selectedPlanet=planets.at(-1).id;const target={...scene.target};scene.focus(planets.at(-1).id);
+    assert.deepEqual({...scene.target},target);
+    scene.ui.settings.mapView='system';scene.syncMapProgression();scene.update(32);
+    assert.equal(scene.mapSystem,planets.at(-1).system);
+    assert.equal([...scene.nodes.values()].filter(n=>n.image.visible).length,4);
+    assert.deepEqual(simulation.capture(),before);
 });

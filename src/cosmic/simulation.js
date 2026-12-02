@@ -9,6 +9,7 @@ import { BOOSTS, BOOST_CONFIG, createBoostState, boostModifiers,deliveryRevenue 
 import { economyMoney } from './economyFormat.js';
 import {Crafting,createCraftingState} from './crafting.js';
 import {CRAFTING} from './craftingConfig.js';
+import {RetailNetwork,createRetailState} from './retail.js';
 
 const clone = value => JSON.parse(JSON.stringify(value));
 const canonicalKind = kind => ({ level: 'value', efficiency: 'speed', fleet: 'transport' }[kind] ?? kind);
@@ -25,7 +26,7 @@ export const freshPlanet = (config, owned = false) => ({
 // All legs use integral seconds so live ticks and offline replay are identical.
 export class CosmicSimulation {
     constructor({materialUpgrades=true}={}) {
-        this.materialUpgrades=materialUpgrades;this.crafting=createCraftingState();this.workshop=new Crafting(this);this.legacyFeatures=null;
+        this.materialUpgrades=materialUpgrades;this.crafting=createCraftingState();this.workshop=new Crafting(this);this.retail=createRetailState();this.retailNetwork=new RetailNetwork(this);this.legacyFeatures=null;
         this.money = RULES.startingCash;
         this.elapsed = 0; this.fraction = 0; this.galaxy = 0; this.charters = 0;
         this.researched = []; this.discoveries = []; this.runDiscoveries = [];
@@ -449,7 +450,9 @@ export class CosmicSimulation {
             planet.ships=planet.ships.filter(s=>!s.retire||s.state!=='loading');
         }
         this.recent.push(activity);if(this.recent.length>60)this.recent.shift();
+        if(this.retail.priority==='retail')this.retailNetwork.tick(activity);
         this.workshop.tick();
+        if(this.retail.priority!=='retail')this.retailNetwork.tick(activity);
     }
     dispatch(planetId,transport=this.transport(planetId),ship) {
         const p=this.planets[planetId];
@@ -479,10 +482,11 @@ export class CosmicSimulation {
         return clone({version:1,progressionVersion:4,worldLayoutVersion:3,money:this.money,elapsed:this.elapsed,fraction:this.fraction,
             galaxy:this.galaxy,charters:this.charters,researched:this.researched,discoveries:this.discoveries,runDiscoveries:this.runDiscoveries,
             questClaims:this.questClaims,researchPoints:this.researchPoints,permanentIncome:this.permanentIncome,boosts:this.boosts,
-            crafting:this.crafting,legacyFeatures:this.legacyFeatures,planets:this.planets,nextCargoId:this.nextCargoId,recent:this.recent,stats:this.stats});
+            crafting:this.crafting,retail:this.retail,legacyFeatures:this.legacyFeatures,planets:this.planets,nextCargoId:this.nextCargoId,recent:this.recent,stats:this.stats});
     }
     restore(data) {
-        for(const key of Object.keys(this.capture()))if(!['version','progressionVersion','worldLayoutVersion','boosts','crafting','legacyFeatures'].includes(key))this[key]=clone(data[key]);
+        for(const key of Object.keys(this.capture()))if(!['version','progressionVersion','worldLayoutVersion','boosts','crafting','retail','legacyFeatures'].includes(key))this[key]=clone(data[key]);
+        this.retail=data.retail?clone(data.retail):createRetailState();this.retailNetwork.invalidate();
         this.crafting=data.crafting?clone(data.crafting):createCraftingState();this.legacyFeatures=data.legacyFeatures?clone(data.legacyFeatures):null;this.workshop.migrateResearch();this.workshop.unlock(false);
         this.boosts=data.boosts?clone(data.boosts):createBoostState();
         if(!data.boosts) {

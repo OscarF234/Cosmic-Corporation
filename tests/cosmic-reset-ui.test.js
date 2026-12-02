@@ -159,13 +159,13 @@ test('the horizontal dock exposes two upgrade choices, inventory values and no b
 test('planet controls require the preceding industry milestone instead of cash alone',t=>{
     const env=environment(),simulation=new CosmicSimulation();let ui;t.after(()=>{ui?.destroy();env.restore();});simulation.money=1e30;
     ui=createCosmicUI(simulation,createCosmicStore());ui.selectPlanet('aurora');
-    const unlock=env.document.getElementById('planet-panel').querySelector('.planet-unlock');assert.equal(unlock.disabled,true);assert.ok(unlock.textContent.includes(`Fresh Picks Lv ${ECONOMY.expansion.firstPlanetLevel}`));
+    const unlock=env.document.getElementById('planet-panel').querySelector('.planet-unlock');assert.equal(unlock.disabled,true);assert.ok(env.document.getElementById('planet-panel').querySelector('.locked-planet-requirement').textContent.includes(`Fresh Picks Lv ${ECONOMY.expansion.firstPlanetLevel}`));
     unlock.click();assert.equal(simulation.planets.aurora.owned,false);
 });
-test('new systems reveal gradually and previewing one does not bypass research',t=>{
+test('all systems can be previewed while locked planets hide their product and economic details',t=>{
     const env=environment(),simulation=new CosmicSimulation();let ui;t.after(()=>{ui?.destroy();env.restore();});ui=createCosmicUI(simulation,createCosmicStore());
-    ui.selectPlanet('mars');assert.equal(ui.selectedPlanet,'venus');assert.match(env.document.getElementById('notice').textContent,/preceding planets/);
-    simulation.planets.cinder.owned=true;ui.selectPlanet('mars');assert.equal(ui.selectedPlanet,'mars');
+    const before=simulation.capture();ui.selectPlanet('mars');assert.equal(ui.selectedPlanet,'mars');assert.deepEqual(simulation.capture(),before);
+    const panel=env.document.getElementById('planet-panel');assert.ok(panel.querySelector('.locked-planet-product'));assert.equal(panel.querySelector('.product-value'),null);assert.equal(panel.querySelector('.inventory-values'),null);assert.equal(panel.querySelector('.locked-departments'),null);assert.equal(panel.querySelector('.production-product-icon'),null);
     const unlock=env.document.getElementById('planet-panel').querySelector('.planet-unlock');assert.equal(unlock.disabled,true);assert.match(unlock.textContent,/Establish/);assert.ok(!unlock.textContent.includes('CURVATURE'));
 });
 test('upgrade and research controls show the same affordability as actual quotes',t=>{
@@ -328,4 +328,29 @@ test('Exports stays locked until the selected planet reaches level 2000', t => {
  assert.equal(env.nodes().some(n=>n.className==='crafting-exports'),false);
  assert.equal(env.nodes().some(n=>n.tagName==='button'&&n.textContent==='Apply production allocation'),false);
  s.planets.aurora.departments.bakery.value=2000;ui.update();assert.ok(env.nodes().some(n=>n.className==='crafting-exports'));
+});
+
+
+test('map navigation exposes every system and selects locked worlds without unlocking them', t => {
+ const env=environment(),s=new CosmicSimulation();let ui;t.after(()=>{ui?.destroy();env.restore();});ui=createCosmicUI(s,createCosmicStore());
+ const picker=env.nodes().find(n=>n.attributes['aria-label']==='Star system'),before=s.capture();
+ assert.equal(picker.children.length,10);assert.equal(env.nodes().filter(n=>n.dataset.mapPlanet).length,3);
+ for(const option of picker.children){
+  picker.value=option.value;picker.dispatchEvent(new Event('change'));
+  const shortcuts=env.nodes().filter(n=>n.dataset.mapPlanet);assert.equal(shortcuts.length,3);
+  for(const shortcut of shortcuts){shortcut.click();assert.equal(ui.selectedPlanet,shortcut.dataset.mapPlanet);}
+ }
+ assert.deepEqual(s.capture(),before);
+});
+
+test('Planet view setting switches and persists without changing gameplay or selection',t=>{
+ const env=environment(),s=new CosmicSimulation();let ui;t.after(()=>{ui?.destroy();env.restore();});
+ ui=createCosmicUI(s,createCosmicStore());let fits=0;ui.bindScene({fit(){fits++;},focus(){}});ui.selectPlanet('mars');
+ const before=s.capture();env.click('Settings');const select=env.document.getElementById('map-view');
+ assert.equal(select.value,'system');select.value='all';select.dispatchEvent(new Event('change'));
+ assert.equal(ui.settings.mapView,'all');assert.equal(JSON.parse(localStorage.getItem('cosmic-presentation')).mapView,'all');assert.equal(fits,1);
+ assert.equal(env.nodes().find(n=>n.className==='map-destinations').hidden,true);assert.equal(ui.selectedPlanet,'mars');assert.deepEqual(s.capture(),before);
+ ui.destroy();ui=createCosmicUI(s,createCosmicStore());assert.equal(ui.settings.mapView,'all');
+ env.click('Settings');const restored=env.document.getElementById('map-view');restored.value='system';restored.dispatchEvent(new Event('change'));
+ assert.equal(ui.settings.mapView,'system');assert.equal(env.nodes().find(n=>n.className==='map-destinations').hidden,false);assert.deepEqual(s.capture(),before);
 });

@@ -4,7 +4,7 @@ import {createProductionPicker} from './productionPicker.js';
 import {createCraftingUI} from './craftingUI.js';
 import {createCraftingResearchUI} from './craftingResearchUI.js';
 import {CRAFTING as CRAFTING} from './craftingConfig.js';
-import { planets, planetById, departmentById, research, galaxyThemes } from "./data.js";
+import { planets, planetById, departmentById, research, galaxyThemes, systems } from "./data.js";
 
 import { productArt, productArtLabel, isProductArtPending } from "./productArt.js";
 
@@ -66,10 +66,11 @@ const symbol = id => ({
 export function createCosmicUI(simulation, store, {save: save, onImport: onImport, onReset: onReset} = {}) {
     const app = document.getElementById("app");
     app.className = "cosmic-app";
-    app.innerHTML = `\n    <main class="space-stage"><div id="space-container" role="img" aria-label="Planetary corporation. Select a planet to manage departments. Drag to pan and scroll to zoom."></div><div class="compact-hud"><div class="hud-readouts"><div class="balance" title="Corporate funds"><strong id="cash" aria-label="Corporate funds">$25</strong></div><div class="income" title="Actual delivered income per second"><strong id="income" aria-label="Delivered income">$0/s</strong></div></div><div id="next-goal" class="goal-hud"><div class="goal-copy"><span id="goal-label"></span><span id="goal-percent"></span></div><div id="goal-track" class="goal-track" role="progressbar" aria-label="Current goal progress" aria-valuemin="0" aria-valuemax="100"><i id="goal-fill"></i></div></div><nav class="hud-actions"><button id="data-open">Settings</button><button id="research-open">Research</button><button id="inventory-open">Inventory</button><button id="craft-open">Craft</button></nav></div></main>\n    <aside id="planet-panel" class="planet-panel" aria-label="Planet management"></aside>\n    <div id="notice" class="game-notice" role="status" aria-live="polite" hidden></div><div id="discovery" class="discovery" role="status" aria-live="polite" hidden></div>\n    <div id="modal" class="modal-backdrop" hidden><section class="modal-window" role="dialog" aria-modal="true" aria-labelledby="modal-title"><header><div><small>CORPORATE COMMAND</small><h2 id="modal-title"></h2></div><button id="modal-close" aria-label="Close panel">×</button></header><div id="modal-body"></div></section></div>`;
+    app.innerHTML = `\n    <main class="space-stage"><div id="space-container" role="img" aria-label="Planetary corporation. Select a planet to manage departments. Drag to pan and scroll to zoom."></div><div class="compact-hud"><div class="hud-readouts"><div class="balance" title="Corporate funds"><strong id="cash" aria-label="Corporate funds">$25</strong></div><div class="income" title="Actual wholesale and retail income per second"><strong id="income" aria-label="Corporate income">$0/s</strong></div></div><div id="next-goal" class="goal-hud"><div class="goal-copy"><span id="goal-label"></span><span id="goal-percent"></span></div><div id="goal-track" class="goal-track" role="progressbar" aria-label="Current goal progress" aria-valuemin="0" aria-valuemax="100"><i id="goal-fill"></i></div></div><nav class="hud-actions"><button id="data-open">Settings</button><button id="research-open">Research</button><button id="inventory-open">Inventory</button><button id="craft-open">Craft</button></nav></div></main>\n    <aside id="planet-panel" class="planet-panel" aria-label="Planet management"></aside>\n    <div id="notice" class="game-notice" role="status" aria-live="polite" hidden></div><div id="discovery" class="discovery" role="status" aria-live="polite" hidden></div>\n    <div id="modal" class="modal-backdrop" hidden><section class="modal-window" role="dialog" aria-modal="true" aria-labelledby="modal-title"><header><div><small>CORPORATE COMMAND</small><h2 id="modal-title"></h2></div><button id="modal-close" aria-label="Close panel">×</button></header><div id="modal-body"></div></section></div>`;
     const get = id => document.getElementById(id), panel = get("planet-panel"), modal = get("modal"), body = get("modal-body");
     const settings = defaultFeelSettings(globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false);
     settings.intensity='system';
+    settings.mapView='system';
     Object.assign(settings,feelPreferences({},motionReduced(settings)));
     try {
         const old = JSON.parse(localStorage.getItem("cosmic-presentation"));
@@ -78,6 +79,7 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
             Object.assign(settings,feelPreferences(old,motionReduced(settings)));
             if (Number.isFinite(old.volume)) settings.volume = Math.max(0, Math.min(1, old.volume));
             settings.muted = old.muted === true;
+            if(['system','all'].includes(old.mapView))settings.mapView=old.mapView;
         }
     } catch {}
     app.dataset.effects = motionReduced(settings)?'reduced':settings.intensity;
@@ -104,6 +106,18 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
     let lastGoal = null;
     let holds = [], productionFrame = () => {}, refreshPanel = () => {}, refreshModal = () => {}, noticeTimer, revealTimer, modalFocus, revealAnimation, disposeModal = () => {};
     let lastLevelFeedback=-Infinity;
+    const destinations=el('nav','map-destinations'),systemPicker=el('select'),worldShortcuts=el('div','map-planet-shortcuts');
+    destinations.setAttribute('aria-label','Planet navigation');systemPicker.setAttribute('aria-label','Star system');
+    for(const system of systems.filter(s=>planets.some(p=>p.system===s.id))){const option=el('option','',system.name);option.value=system.id;systemPicker.append(option);}
+    systemPicker.addEventListener('change',()=>selectPlanet(planets.find(p=>p.system===systemPicker.value).id));
+    destinations.append(systemPicker,worldShortcuts);get('space-container').parentElement.append(destinations);
+    let shortcutSystem='',shortcuts=[];
+    function refreshDestinations(){
+        destinations.hidden=settings.mapView==='all';
+        const system=planetById[ui.selectedPlanet]?.system??planets[0].system;systemPicker.value=system;
+        if(shortcutSystem!==system){shortcutSystem=system;worldShortcuts.replaceChildren();shortcuts=planets.filter(p=>p.system===system).map(p=>{const control=button(p.name,()=>selectPlanet(p.id));control.dataset.mapPlanet=p.id;worldShortcuts.append(control);return {planet:p,control};});}
+        for(const {planet,control} of shortcuts){control.dataset.owned=String(simulation.planets[planet.id].owned);control.setAttribute('aria-pressed',String(ui.selectedPlanet===planet.id));control.setAttribute('aria-label',`${planet.name}${simulation.planets[planet.id].owned?'':', locked'}`);}
+    }
     const unlockAudio = () => { sounds.unlock(); music.unlock(); };
     document.addEventListener("pointerdown", unlockAudio, {
         capture: true
@@ -130,7 +144,7 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
     }
     function selectPlanet(id) {
         if (id && !mapPlanetRevealed(simulation, id)) {
-            notify("Develop the preceding planets to reveal this destination.");
+            notify("Unknown destination.");
             return;
         }
         ui.selectedPlanet = id;
@@ -226,27 +240,25 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         overview.append(title);
         panel.append(overview);
         if (!planet.owned) {
-            const preview = el("div", "locked-departments");
-            for (const type of config.departments) {
-                const d = departmentById[type], row = el("div"), img = el("img");
-                if (!isProductArtPending(d.catalog[0])) img.src = productArt(d.catalog[0]);
-                if (isProductArtPending(d.catalog[0])) img.style.visibility = 'hidden';
-                img.alt = d.catalog[0].name;
-                row.append(img, el("span", "", d.name));
-                preview.append(row);
-            }
-            panel.append(preview);
-            panel.append(el("p", "panel-note", `World value \u00d7${config.factor}.`));
+            overview.append(el('strong','locked-planet-state','LOCKED'));
+            const controls=el('div','department-controls'),product=el('section','dock-product'),hero=el('article','product-hero locked-planet-product'),unknown=el('div','locked-product-mark','?'),copy=el('div','locked-product-copy'),upgrades=el('section','dock-upgrades'),pair=el('div','upgrade-pair');
+            unknown.setAttribute('aria-hidden','true');copy.setAttribute('aria-hidden','true');
+            for(let i=0;i<4;i++)copy.append(el('i','locked-placeholder'));
+            hero.append(unknown,copy);hero.setAttribute('aria-label','Undiscovered products');product.append(hero);
+            for(const label of ['Product Level','Packaging & Shipping']){const card=el('article','upgrade-unit locked-upgrade'),heading=el('div','upgrade-heading'),placeholder=el('div','locked-placeholder');heading.append(el('strong','',label));placeholder.setAttribute('aria-hidden','true');const buy=button('LOCKED',()=>{},'buy-button');buy.disabled=true;card.append(heading,placeholder,buy);pair.append(card);}
+            upgrades.append(pair);controls.append(product,upgrades);panel.append(controls);
             const unlock = button("", (() => {
                 if (simulation.buyPlanet(id)) {
                     changed();
                     renderPanel();
                 }
             }), "buy-button planet-unlock");
-            panel.append(unlock);
+            const requirement=el('p','locked-planet-requirement');overview.append(requirement,unlock);
             refreshPanel = () => {
                 const offer = simulation.planetOffer(id);
-                unlock.textContent = offer.requirement ? `Next: ${offer.requirement}` : `Establish ${config.name} / ${formatMoney(offer.cost)}`;
+                requirement.textContent=offer.requirement;
+                requirement.hidden=!offer.requirement;
+                unlock.textContent = `Establish / ${formatMoney(offer.cost)}`;
                 unlock.disabled = !offer.canBuy;
                 markAffordable(unlock, offer.canBuy);
             };
@@ -384,14 +396,14 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         const stats = el("div", "planet-summary");
         panel.append(stats);
         const craftingActions=el('div','crafting-hq-actions');
-        craftingActions.append(button('Inventory',()=>openCrafting('inventory')),button('Exports',()=>openCrafting('exports')),button('Manufacturing',()=>openCrafting('manufacturing')));
+        craftingActions.append(button('Inventory',()=>openCrafting('inventory')),button('Exports',()=>openCrafting('exports')),button('Manufacturing',()=>openCrafting('manufacturing')),button('Retail',()=>openCrafting('retail')));
         panel.append(craftingActions);
         for (const config of planets) {
             const b = button(`${config.name}  ›`, (() => selectPlanet(config.id)), "headquarters-planet");
             panel.append(b);
         }
         refreshPanel = () => {
-            stats.replaceChildren(stat("DELIVERED INCOME", moneyRate(simulation.deliveredRate())), stat("WORLDS", `${Object.values(simulation.planets).filter((p => p.owned)).length}/${planets.length}`), stat("ALL-TIME DELIVERED", formatMoney(simulation.stats.earned)));
+            stats.replaceChildren(stat("CORPORATE INCOME", moneyRate(simulation.deliveredRate())), stat("WORLDS", `${Object.values(simulation.planets).filter((p => p.owned)).length}/${planets.length}`), stat("ALL-TIME EARNED", formatMoney(simulation.stats.earned)));
         };
         refreshPanel();
     }
@@ -401,7 +413,7 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         refreshModal=picker.refresh;disposeModal=picker.destroy;
     }
     function openCrafting(tab='manufacturing',planetId=ui.selectedPlanet??CRAFTING.planet) {
-        showModal('Earth HQ / Materials & crafting');body.scrollTop=0;
+        showModal('Earth HQ / Distribution & crafting');body.scrollTop=0;
         const view=createCraftingUI(body,simulation,{tab,planetId,onChange:changed,onResearch:openResearch});
         refreshModal=view.refresh;disposeModal=view.destroy;
     }
@@ -489,6 +501,10 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         showModal("Data, sound & effects");
         const section = el("section", "settings-section");
         body.append(section);
+        const mapView=el('select');mapView.id='map-view';mapView.setAttribute('aria-label','Planet view');
+        mapView.add(new Option('System view','system'));mapView.add(new Option('All planets','all'));mapView.value=settings.mapView;
+        const mapLabel=el('label','','Planet view');mapLabel.append(mapView);section.append(mapLabel);
+        mapView.addEventListener('change',()=>{settings.mapView=mapView.value;ui.scene?.fit();refreshDestinations();savePrefs();});
         const intensity = el("select");
         for (const mode of [ "system", "reduced", "normal", "high" ]) intensity.add(new Option(mode==='system'?'Follow system':mode[0].toUpperCase() + mode.slice(1), mode));
         intensity.value = settings.intensity;
@@ -765,6 +781,7 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         feel.clear();
     }
     function update() {
+        refreshDestinations();
         ui.attention = purchaseAlerts(simulation);
         feel.number(get('income'),[simulation.deliveredRate()],([rate])=>moneyRate(rate));
         get('income').title='Actual corporate revenue delivered to Earth, averaged over the last 60 seconds.';

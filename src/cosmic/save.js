@@ -124,6 +124,7 @@ export function restoreCosmicSave(simulation, input, now = Date.now()) {
     simulation.clockAnchor=Math.max(now,save.savedAt);
     const awaySeconds = Math.max(0, (now - save.savedAt) / 1e3);
     const seconds = Math.min(RULES.offlineSeconds, awaySeconds);
+    const retailBefore=Object.values(simulation.retail.businesses).reduce((n,b)=>n+b.stats.revenue,0),premiumBefore=Object.values(simulation.retail.businesses).reduce((n,b)=>n+b.stats.premium,0);
     const craftedBefore=simulation.crafting.crafted,inventoryBefore=Object.values(simulation.crafting.inventory).reduce((n,i)=>n+i.quantity,0);
     const before = simulation.money,stats={...simulation.stats},active=simulation.boosts.active.map(b=>b.type);
     simulation.advance(seconds,{emitEvents:false});
@@ -133,6 +134,8 @@ export function restoreCosmicSave(simulation, input, now = Date.now()) {
         seconds: seconds,
         awaySeconds: awaySeconds,
         earned: simulation.money - before,
+        retailEarned:Object.values(simulation.retail.businesses).reduce((n,b)=>n+b.stats.revenue,0)-retailBefore,
+        retailPremium:Object.values(simulation.retail.businesses).reduce((n,b)=>n+b.stats.premium,0)-premiumBefore,
         crafted:simulation.crafting.crafted-craftedBefore,inventoryChange:Object.values(simulation.crafting.inventory).reduce((n,i)=>n+i.quantity,0)-inventoryBefore,
         produced:simulation.stats.produced-stats.produced,delivered:simulation.stats.delivered-stats.delivered,
         expiredBoosts:active.filter(type=>!simulation.boosts.active.some(b=>b.type===type)),

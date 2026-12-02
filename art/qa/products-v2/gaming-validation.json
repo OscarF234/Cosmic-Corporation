@@ -1,0 +1,422 @@
+[
+  {
+    "id": "gaming-playing-cards",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      98,
+      461,
+      414
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "gaming-chess-set",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      53,
+      51,
+      459,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "gaming-checkers-board",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      96,
+      461,
+      416
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "gaming-dice-set",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      59,
+      461,
+      453
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "gaming-puzzle-game",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      96,
+      51,
+      415,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "gaming-handheld-console",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      78,
+      51,
+      434,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "gaming-arcade-joystick",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      53,
+      461,
+      458
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "gaming-board-game-box",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      83,
+      461,
+      429
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "gaming-game-controller",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      114,
+      461,
+      398
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "gaming-retro-console",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      52,
+      51,
+      460,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "gaming-strategy-board-game",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      54,
+      461,
+      457
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "gaming-racing-wheel",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      88,
+      51,
+      423,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "gaming-vr-headset",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      96,
+      461,
+      416
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "gaming-arcade-cabinet",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      101,
+      51,
+      410,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "gaming-gaming-keyboard",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      134,
+      461,
+      378
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "gaming-collectors-game-cartridge",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      61,
+      51,
+      450,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "gaming-portable-gaming-pc",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      126,
+      461,
+      386
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "gaming-motion-controller",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      61,
+      461,
+      451
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "gaming-gaming-simulator-seat",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      53,
+      461,
+      458
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "gaming-premium-game-console",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      93,
+      51,
+      419,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "gaming-holographic-game-board",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      74,
+      461,
+      438
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "gaming-adaptive-vr-visor",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      101,
+      461,
+      410
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "gaming-pocket-arcade-cube",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      69,
+      51,
+      443,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "gaming-augmented-reality-arena",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      76,
+      461,
+      436
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "gaming-tactile-puzzle-sphere",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      57,
+      51,
+      454,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "gaming-mind-control-gamepad",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      58,
+      461,
+      453
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "gaming-zero-gravity-racing-rig",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      86,
+      51,
+      426,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "gaming-self-playing-chess-board",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      95,
+      461,
+      417
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "gaming-holo-creature-battle-set",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      62,
+      51,
+      449,
+      461
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "id": "gaming-immersive-dream-console",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      51,
+      58,
+      461,
+      453
+    ],
+    "mode": "RGBA"
+  }
+]
