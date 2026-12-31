@@ -1,0 +1,53 @@
+{
+  "version": 2,
+  "assets": [
+    {
+      "id": "crafted:basecamp-meal-kit",
+      "name": "Basecamp Meal Kit",
+      "source": "art/source/crafted-industry-v2/basecamp-meal-kit.png",
+      "runtime": "public/assets/crafted-industry-v2/basecamp-meal-kit.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE collectible item illustration PNG for Cosmic Corporation. STYLE LOCK v2: polished SEMI-FLAT 2D cartoon art; moderate smooth dark navy outer outlines, thinner internal separations, vibrant restrained colors, 2–4 broad cel-shaded tones per material, upper-left light, lower-right shadows, one or two controlled small highlights, rounded chunky recognizable silhouettes. Medium detail with clean smooth edges. Gentle three-quarter side view. Recognizable at 64 pixels; more dimensional than a flat vector icon but less glossy than rendered 3D art.\nSubject: BASECAMP MEAL KIT. One compact orange camping cook pot with a teal lid propped behind it, a cream divided food tin and a short purple travel flask fitted together inside a broad navy carry frame.\nOne cohesive isolated product, centered on a square canvas with balanced transparent padding, longest visible extent about 76%. Genuine transparent RGBA background. No lettering, readable text, numbers, logos, frames, watermarks, ground plane, cast shadows, scenery, humans, humanoids, decorative particles, surrounding glow, photorealism, noisy texture, painterly rendering, pixel art or excessive glossy gradients. Products may have pictograms without lettering. No random extra props. Containers and included objects must form one readable silhouette.",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-b7d19b30-3250-4d10-aa45-2dad96b9cd59.png"
+    },
+    {
+      "id": "crafted:expedition-motor-pool",
+      "name": "Expedition Motor Pool",
+      "source": "art/source/crafted-industry-v2/expedition-motor-pool.png",
+      "runtime": "public/assets/crafted-industry-v2/expedition-motor-pool.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE collectible item illustration PNG for Cosmic Corporation. STYLE LOCK v2: polished SEMI-FLAT 2D cartoon art; moderate smooth dark navy outer outlines, thinner internal separations, vibrant restrained colors, 2–4 broad cel-shaded tones per material, upper-left light, lower-right shadows, one or two controlled small highlights, rounded chunky recognizable silhouettes. Medium detail with clean smooth edges. Gentle three-quarter side view. Recognizable at 64 pixels; more dimensional than a flat vector icon but less glossy than rendered 3D art.\nSubject: EXPEDITION MOTOR POOL. One robust plum expedition pickup with broad navy tires, a mint cargo rack and a rolled orange tent plus cream equipment case secured in its bed; single vehicle, no person or landscape.\nOne cohesive isolated product, centered on a square canvas with balanced transparent padding, longest visible extent about 76%. Genuine transparent RGBA background. No lettering, readable text, numbers, logos, frames, watermarks, ground plane, cast shadows, scenery, humans, humanoids, decorative particles, surrounding glow, photorealism, noisy texture, painterly rendering, pixel art or excessive glossy gradients. Products may have pictograms without lettering. No random extra props. Containers and included objects must form one readable silhouette.",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-e498f282-9930-49ab-8a1a-7c5bd05f3846.png"
+    },
+    {
+      "id": "crafted:expedition-camp-bundle",
+      "name": "Expedition Camp Bundle",
+      "source": "art/source/crafted-industry-v2/expedition-camp-bundle.png",
+      "runtime": "public/assets/crafted-industry-v2/expedition-camp-bundle.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE collectible item illustration PNG for Cosmic Corporation. STYLE LOCK v2: polished SEMI-FLAT 2D cartoon art; moderate smooth dark navy outer outlines, thinner internal separations, vibrant restrained colors, 2–4 broad cel-shaded tones per material, upper-left light, lower-right shadows, one or two controlled small highlights, rounded chunky recognizable silhouettes. Medium detail with clean smooth edges. Gentle three-quarter side view. Recognizable at 64 pixels; more dimensional than a flat vector icon but less glossy than rendered 3D art.\nSubject: EXPEDITION CAMP BUNDLE. One rolled teal tent strapped to a chunky purple expedition backpack, with a small warm amber camping lantern clipped to its side and a cream folded map peeking from one pocket; no landscape.\nOne cohesive isolated product, centered on a square canvas with balanced transparent padding, longest visible extent about 76%. Genuine transparent RGBA background. No lettering, readable text, numbers, logos, frames, watermarks, ground plane, cast shadows, scenery, humans, humanoids, decorative particles, surrounding glow, photorealism, noisy texture, painterly rendering, pixel art or excessive glossy gradients. Products may have pictograms without lettering. No random extra props. Containers and included objects must form one readable silhouette.",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-fcb10c13-8b85-4932-8a22-0e946f8e5f35.png"
+    },
+    {
+      "id": "crafted:delivery-fleet-kit",
+      "name": "Delivery Fleet Kit",
+      "source": "art/source/crafted-industry-v2/delivery-fleet-kit.png",
+      "runtime": "public/assets/crafted-industry-v2/delivery-fleet-kit.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE collectible item illustration PNG for Cosmic Corporation. STYLE LOCK v2: polished SEMI-FLAT 2D cartoon art; moderate smooth dark navy outer outlines, thinner internal separations, vibrant restrained colors, 2–4 broad cel-shaded tones per material, upper-left light, lower-right shadows, one or two controlled small highlights, rounded chunky recognizable silhouettes. Medium detail with clean smooth edges. Gentle three-quarter side view. Recognizable at 64 pixels; more dimensional than a flat vector icon but less glossy than rendered 3D art.\nSubject: DELIVERY FLEET KIT. One chunky mint-and-navy delivery van with a coral cargo panel and two broad amber parcels seated in its open rear cargo bay; one coherent vehicle icon, no driver, branding or road.\nOne cohesive isolated product, centered on a square canvas with balanced transparent padding, longest visible extent about 76%. Genuine transparent RGBA background. No lettering, readable text, numbers, logos, frames, watermarks, ground plane, cast shadows, scenery, humans, humanoids, decorative particles, surrounding glow, photorealism, noisy texture, painterly rendering, pixel art or excessive glossy gradients. Products may have pictograms without lettering. No random extra props. Containers and included objects must form one readable silhouette.",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-d9c31e16-4ab3-465b-a8df-cd8d65bc22f9.png"
+    },
+    {
+      "id": "crafted:warehouse-service-kit",
+      "name": "Warehouse Service Kit",
+      "source": "art/source/crafted-industry-v2/warehouse-service-kit.png",
+      "runtime": "public/assets/crafted-industry-v2/warehouse-service-kit.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE collectible item illustration PNG for Cosmic Corporation. STYLE LOCK v2: polished SEMI-FLAT 2D cartoon art; moderate smooth dark navy outer outlines, thinner internal separations, vibrant restrained colors, 2–4 broad cel-shaded tones per material, upper-left light, lower-right shadows, one or two controlled small highlights, rounded chunky recognizable silhouettes. Medium detail with clean smooth edges. Gentle three-quarter side view. Recognizable at 64 pixels; more dimensional than a flat vector icon but less glossy than rendered 3D art.\nSubject: WAREHOUSE SERVICE KIT. One squat teal automated sorting trolley with four chunky navy wheels, a compact coral rectangular cargo bin and a round purple vacuum unit docked on its lower shelf; no arms, face or humanoid form.\nOne cohesive isolated product, centered on a square canvas with balanced transparent padding, longest visible extent about 76%. Genuine transparent RGBA background. No lettering, readable text, numbers, logos, frames, watermarks, ground plane, cast shadows, scenery, humans, humanoids, decorative particles, surrounding glow, photorealism, noisy texture, painterly rendering, pixel art or excessive glossy gradients. Products may have pictograms without lettering. No random extra props. Containers and included objects must form one readable silhouette.",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-e11a668c-43e8-402e-b464-d722b00081ff.png"
+    },
+    {
+      "id": "crafted:cargo-bicycle-kit",
+      "name": "Cargo Bicycle Kit",
+      "source": "art/source/crafted-industry-v2/cargo-bicycle-kit.png",
+      "runtime": "public/assets/crafted-industry-v2/cargo-bicycle-kit.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE collectible item illustration PNG for Cosmic Corporation. STYLE LOCK v2: polished SEMI-FLAT 2D cartoon art; moderate smooth dark navy outer outlines, thinner internal separations, vibrant restrained colors, 2–4 broad cel-shaded tones per material, upper-left light, lower-right shadows, one or two controlled small highlights, rounded chunky recognizable silhouettes. Medium detail with clean smooth edges. Gentle three-quarter side view. Recognizable at 64 pixels; more dimensional than a flat vector icon but less glossy than rendered 3D art.\nSubject: CARGO BICYCLE KIT. One compact stylized teal cargo bicycle with two thick navy wheels, an amber front carrying crate and a coral helmet resting in the crate; three-quarter side view, no rider or surrounding scene.\nOne cohesive isolated product, centered on a square canvas with balanced transparent padding, longest visible extent about 76%. Genuine transparent RGBA background. No lettering, readable text, numbers, logos, frames, watermarks, ground plane, cast shadows, scenery, humans, humanoids, decorative particles, surrounding glow, photorealism, noisy texture, painterly rendering, pixel art or excessive glossy gradients. Products may have pictograms without lettering. No random extra props. Containers and included objects must form one readable silhouette.",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-3c1bc162-0ea9-4cc0-ad83-1edcee71b1c7.png"
+    }
+  ]
+}

@@ -1,8 +1,10 @@
+import {migrateFleetCompatibility} from './fleetSaveCompatibility.js';
+import {migrateResearchTree} from './researchTreeMigration.js';
 import {planets, departmentById} from './data.js';
 import {freshPlanet} from './simulation.js';
 import {CRAFTING_RECIPE_BY_ID as RECIPES, RAW_MATERIALS} from './craftingRecipes.js';
-import {CRAFTING_RESEARCH, RECIPE_RESEARCH} from './craftingResearch.js';
-import {recipeProgressAccessible} from './craftingAccess.js';
+import {CRAFTING_RESEARCH, RECIPE_RESEARCH, PREVIOUSLY_AUTOMATIC_RECIPES} from './craftingResearch.js';
+import {recipeProgressAccessible,recipeLevelReached} from './craftingAccess.js';
 import {SAVE_FORMAT, saveFingerprint, sealCosmicSave} from './saveFormat.js';
 
 const clone = value => JSON.parse(JSON.stringify(value));
@@ -22,8 +24,24 @@ function accessible(game, id, seen = new Set()) {
         || game.discoveries?.includes(`${raw.department}:${raw.productId}`));
     const recipe = RECIPES[id], state = game.crafting;
     return !!recipe && !!state?.unlocked &&
-        recipeProgressAccessible(game,state,recipe,RECIPE_RESEARCH[id],{legacy:state.researchVersion===undefined}) &&
-        (state.legacyRecipes?.includes(id)||recipe.ingredients.every(i=>accessible(game,i.id,new Set(seen).add(id))));
+        recipeProgressAccessible(game,state,recipe,RECIPE_RESEARCH[id],{legacy:state.researchVersion===undefined});
+}
+
+function retainAutomaticRecipes(game){
+    const state=game?.crafting;
+    if(!state||state.recipeUnlockVersion!==undefined)return;
+    if(state.researchVersion===1&&Array.isArray(state.researched)&&Array.isArray(state.legacyRecipes)){
+        const automatic=new Set(PREVIOUSLY_AUTOMATIC_RECIPES);
+        const previouslyAccessible=(id,trail=new Set())=>{
+            if(trail.has(id))return false;
+            const raw=RAW_MATERIALS[id];if(raw)return !!game.planets[raw.planetId]?.owned&&(game.planets[raw.planetId].departments[raw.department].value>=raw.unlockLevel||game.discoveries?.includes(`${raw.department}:${raw.productId}`));
+            const recipe=RECIPES[id];if(!recipe||!game.planets[recipe.planetId??'venus']?.owned)return false;
+            const acquired=state.legacyRecipes.includes(id)||state.researched.includes(RECIPE_RESEARCH[id]);
+            return (acquired||automatic.has(id)&&recipeLevelReached(game,recipe))&&(state.legacyRecipes.includes(id)||recipe.ingredients.every(i=>previouslyAccessible(i.id,new Set(trail).add(id))));
+        };
+        if(state.unlocked)for(const id of automatic)if(previouslyAccessible(id)&&!state.legacyRecipes.includes(id))state.legacyRecipes.push(id);
+    }
+    state.recipeUnlockVersion=1;
 }
 
 export function withSaveHeader(save) {
@@ -48,6 +66,8 @@ export function migrateSaveCompatibility(input) {
         revision = migration.to;
     }
     const header = save.header, state = save.state;
+    retainAutomaticRecipes(state);
+    migrateResearchTree(state?.crafting);
     if (header && header.content!==SAVE_CONTENT && state?.worldLayoutVersion===3) {
         if (!Array.isArray(header.worlds) || !Array.isArray(header.recipes))
             throw new Error('The save compatibility manifest is missing. The original is preserved.');
@@ -64,7 +84,7 @@ export function migrateSaveCompatibility(input) {
     }
     // The validator sees the game data, never a stale checksum after conversion.
     delete save.header;
-    return save;
+    return migrateFleetCompatibility(save);
 }
 
 export function finishSaveMigration(save, original) {

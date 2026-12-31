@@ -9,26 +9,20 @@ import {economyRate} from './economyFormat.js';
 import {formatIdleTime} from './offlineEarnings.js';
 import {createWorkshopStats} from './workshopStats.js';
 import {createFeatureLock} from './featureLock.js';
+import {createCraftQueueCard} from './craftQueueCard.js';
 const el=(tag,cls='',text='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=text;return n;};
 const button=(text,fn)=>{const b=el('button','',text);b.type='button';b.addEventListener('click',fn);return b;};
 const number=(value,label,max=C.maximumInventory)=>{const i=el('input');i.type='number';i.min=0;i.max=max;i.step=1;i.value=value;i.setAttribute('aria-label',label);return i;};
 const count=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
-export function createCraftingUI(host,simulation,{tab='manufacturing',planetId='venus',onChange=()=>{},onResearch=()=>{}}={}){
- const workshop=simulation.workshop,state=()=>simulation.crafting,root=el('div','crafting-panel'),nav=el('nav','crafting-nav'),status=el('p','crafting-status'),content=el('div');host.append(root);root.append(nav,status,content);
- status.setAttribute('role','status');let selectedWorld=planetById[planetId]&&simulation.planets[planetId].owned?planetId:C.planet,query='',page=0,craftPage='craft',hooks=[],signature='';
- const act=(fn,message='Saved.')=>{if(fn()===false){status.textContent='Insufficient resources or production capacity.';return;}status.textContent=message;onChange();render();};
- nav.append(button('Inventory',()=>{tab='inventory';page=0;host.scrollTop=0;render();}),button('Exports',()=>{tab='exports';page=0;host.scrollTop=0;render();}),button('Manufacturing',()=>{tab='manufacturing';host.scrollTop=0;render();}),button('Retail',()=>{tab='retail';host.scrollTop=0;render();}));
+export function createCraftingUI(host,simulation,{tab='manufacturing',planetId='venus',onChange=()=>{},onResearch=()=>{},onPageChange=()=>{},focusMaterial=null,focusRecipe=null,suggestedBatches=1,craftPage:initialPage='craft'}={}){
+ const workshop=simulation.workshop,state=()=>simulation.crafting,root=el('div','crafting-panel'),status=el('p','crafting-status'),content=el('div');host.append(root);root.append(status,content);
+ status.setAttribute('role','status');status.hidden=true;let selectedWorld=planetById[planetId]&&simulation.planets[planetId].owned?planetId:C.planet,recipeQuery=RECIPES[focusRecipe]?.name??'',query='',page=0,craftPage=initialPage,hooks=[],signature='';
+ const act=(fn,message='Saved.')=>{status.hidden=false;if(fn()===false){status.textContent='Insufficient resources or production capacity.';return;}status.textContent=message;onChange();render();};
  function policyControls(id){const p=workshop.policy(id),row=el('div','crafting-policy'),mode=el('select'),target=number(p.target,`${MATERIALS[id].name} stock target`);
   for(const [value,label] of [['sell','Autosell'],['store','Reserve in inventory'],['excess','Keep target, sell excess']]){const o=el('option','',label);o.value=value;mode.append(o);}mode.value=p.mode;mode.setAttribute('aria-label',`${MATERIALS[id].name} autosell`);
   mode.addEventListener('change',()=>act(()=>workshop.setPolicy(id,mode.value,Number(target.value))));target.addEventListener('change',()=>act(()=>workshop.setPolicy(id,mode.value,Number(target.value))));
   const sell=button('Sell stored excess',()=>{act(()=>workshop.sell(id,workshop.sellable(id)),'Inventory sold.');});
   hooks.push(()=>sell.disabled=workshop.sellable(id)<=0);row.append(mode,el('label','','Stock target'),target,sell);return row;
- }
- function bands(){const section=el('section','crafting-bands'),level=simulation.planets[selectedWorld].departments[planetById[selectedWorld].department].value,current=workshop.band(level+1,selectedWorld),next=workshop.upcoming(level,selectedWorld),worlds=el('select');
-  for(const p of planets.filter(p=>simulation.planets[p.id].owned)){const o=el('option','',p.name);o.value=p.id;worlds.append(o);}worlds.value=selectedWorld;worlds.setAttribute('aria-label','Material requirements planet');worlds.addEventListener('change',()=>{selectedWorld=worlds.value;render();});
-  const heading=el('div','crafting-toolbar');heading.append(el('h3','','Product Level materials'),worlds);section.append(heading);
-  for(const [label,band] of [['Current',current],['Upcoming',next]]){if(!band){section.append(el('p','',label==='Current'?`Cash only \u00b7 through Level ${C.unlockLevel}`:'Final material stage'));continue;}
-   const row=el('div','crafting-band');row.append(el('strong','',`${label}: levels ${band.from}-${band.to}`));for(const i of band.materials){const line=el('div','material-row');line.append(art(i.id),el('span','',`${MATERIALS[i.id].name} - ${i.quantity} per level`));row.append(line);}section.append(row);}content.append(section);
  }
  function exports(){const canSplit=workshop.canSplit(selectedWorld),controls=el('div','crafting-toolbar'),worlds=el('select'),search=el('input');
   for(const p of planets.filter(p=>simulation.planets[p.id].owned)){const o=el('option','',p.name);o.value=p.id;worlds.append(o);}worlds.value=selectedWorld;worlds.setAttribute('aria-label','Production planet');worlds.addEventListener('change',()=>{selectedWorld=worlds.value;page=0;render();});
@@ -56,33 +50,24 @@ export function createCraftingUI(host,simulation,{tab='manufacturing',planetId='
   content.append(pages);
   const stats=createWorkshopStats([['Stations',()=>`${workshop.slots} / 4`],['Crafting speed',()=>`${workshop.bonuses.speed.toFixed(2)}\u00d7`]]);hooks.push(stats.refresh);content.append(stats.element);
   if(craftPage==='queue'){craftQueue();return;}
-  content.append(button('Research',onResearch));bands();craftRecipes();
+  craftRecipes();
  }
  function craftQueue(){
-  const queue=el('section','crafting-queue');queue.append(el('h3','','Craft Queue'));
+  const queue=el('section','crafting-queue crafting-recipes');
   for(const job of state().queue){
-   const row=el('article','crafting-job'),r=RECIPES[job.recipe],detail=el('p'),bar=el('progress'),heading=el('div','crafting-job-heading'),title=el('strong'),running=job.status==='running';
-   bar.max=1;bar.setAttribute('aria-label',`${r.name} next batch progress`);row.dataset.craftJob=job.id;row.dataset.status=job.status;heading.append(title);row.append(heading,bar,detail);
-   hooks.push(()=>{
-    const output=job.recipeSnapshot?.output??r.output;
-    title.textContent=`${r.name} \u00b7 ${job.batches} ${job.batches===1?'batch':'batches'} left / ${job.batches*output} materials`;
-    const seconds=job.secondsPerBatch;
-    bar.value=running?Math.max(0,Math.min(1,(simulation.elapsed+simulation.fraction-job.startedAt)/seconds)):0;
-    detail.textContent=running?`Next ${output} in ${formatIdleTime(Math.max(0,job.startedAt+seconds-simulation.elapsed))} \u00b7 ${formatIdleTime(Math.max(0,job.endsAt-simulation.elapsed))} total remaining`
-     :`Waiting: ${workshop.requirements(job.recipe,job.batches).filter(i=>i.missing>0).map(i=>`${count(i.missing)} ${i.name}`).join(', ')||'workshop busy'}`;
-   });
-   const cancel=button(running?'Cancel active craft':'Cancel queued craft',()=>act(()=>workshop.cancel(job.id),'Cancelled. Unused ingredients returned.'));
-   cancel.title='Cancel unfinished batches and return their ingredients. Finished items are kept. Stops automatic repeat for this recipe.';
-   cancel.setAttribute('aria-label',`Cancel ${running?'active':'queued'} craft: ${r.name}`);heading.append(cancel);queue.append(row);
+   const card=createCraftQueueCard(simulation,job,{onCancel:id=>act(()=>workshop.cancel(id),'Cancelled. Unused ingredients returned.')});
+   hooks.push(card.refresh);queue.append(card.element);
   }
   if(!state().queue.length){queue.append(el('p','','No crafts queued.'),button('Choose a recipe',()=>{craftPage='craft';host.scrollTop=0;render();}));}content.append(queue);
  }
  function craftRecipes(){
-  const grid=el('div','crafting-recipes');content.append(grid);
-  const localRecipes=CRAFTING_RECIPES.filter(r=>(r.planetId??C.planet)===selectedWorld);
-  for(const r of localRecipes.filter(r=>workshop.accessible(r.id))){
+  const controls=el('div','crafting-toolbar recipe-search-bar'),search=el('input','crafting-recipe-search');search.type='search';search.placeholder='Search recipes';search.setAttribute('aria-label','Search recipes');search.value=recipeQuery;
+  search.addEventListener('input',()=>{const cursor=search.selectionStart;recipeQuery=search.value;render();const input=content.querySelector('.crafting-recipe-search');input?.focus();if(cursor!==null)input?.setSelectionRange?.(cursor,cursor);});controls.append(search);
+  const grid=el('div','crafting-recipes');content.append(controls,grid);
+  const recipes=CRAFTING_RECIPES.filter(r=>workshop.accessible(r.id)&&r.name.toLowerCase().includes(recipeQuery.trim().toLowerCase()));
+  for(const r of recipes){
    const card=el('article','crafting-recipe');card.dataset.recipe=r.id;
-   const title=el('header','recipe-heading'),identity=el('div'),stock=el('small','recipe-stock'),batch=number(10,`${r.name} batches`,C.maxBatch),ingredients=el('ul','recipe-ingredients'),time=el('div','recipe-timing'),batchTime=el('strong'),total=el('small'),actions=el('div','recipe-actions');batch.min=1;
+   const title=el('header','recipe-heading'),identity=el('div'),stock=el('small','recipe-stock'),batch=number(r.id===focusRecipe?Math.max(1,suggestedBatches):1,`${r.name} quantity`,C.maxBatch),ingredients=el('ul','recipe-ingredients'),time=el('div','recipe-timing'),batchTime=el('strong'),total=el('small'),actions=el('div','recipe-actions'),craft=button('Craft',()=>act(()=>workshop.enqueue(r.id,Number(batch.value)),'Craft queued.'));batch.min=1;
    identity.append(el('h3','',r.name),stock);title.append(art(r.id),identity);title.title=r.purpose;
    const ingredientHeading=el('div','recipe-ingredient-heading'),ingredientLabel=el('strong','','Ingredients');ingredientHeading.append(ingredientLabel,el('small','','Have / Need'));
    card.append(title,ingredientHeading,ingredients,time);
@@ -90,28 +75,19 @@ export function createCraftingUI(host,simulation,{tab='manufacturing',planetId='
    time.append(batchTime,total);
    const refresh=()=>{
     const n=Math.min(C.maxBatch,Math.max(1,Math.floor(Number(batch.value)||1)));
-    stock.textContent=`${count(held(state().inventory,r.id))} owned · ${r.output} / batch`;ingredientLabel.textContent=`Ingredients · ${n} ${n===1?'batch':'batches'}`;
+    stock.textContent=`${count(held(state().inventory,r.id))} stored · ${r.output} per craft`;ingredientLabel.textContent='Ingredients';
     workshop.requirements(r.id,n).forEach((i,index)=>{views[index].row.classList.toggle('material-missing',!!i.missing);views[index].row.classList.toggle('material-ready',!i.missing);views[index].amount.textContent=`${count(i.held)} / ${count(i.quantity)}`;});
-    batchTime.textContent=`${workshop.seconds(r.id)}s / batch`;total.textContent=`${formatIdleTime(workshop.seconds(r.id)*n)} total → ${count(n*r.output)} items`;
+    batchTime.textContent=`${formatIdleTime(workshop.seconds(r.id)*n)}`;total.textContent=`${count(n*r.output)} items`;
+    const valid=Number.isSafeInteger(Number(batch.value))&&Number(batch.value)>=1&&Number(batch.value)<=C.maxBatch;
+    craft.disabled=!valid||!workshop.canConsume(r.ingredients.map(i=>({...i,quantity:i.quantity*n})),'crafting');
+    craft.title=!valid?`Enter 1–${C.maxBatch} crafts`:craft.disabled?'Collect the required ingredients first':'';
    };hooks.push(refresh);batch.addEventListener('input',refresh);
-   const batchLabel=el('label','','Batches');batchLabel.append(batch);actions.append(batchLabel,button('Queue craft',()=>act(()=>workshop.enqueue(r.id,Number(batch.value)),'Craft queued.')));card.append(actions);
-   const quick=el('div','recipe-quick');for(const n of [1,10,100]){const craft=button(`Craft ${n}`,()=>act(()=>workshop.enqueue(r.id,n),`${n} batches queued.`));craft.setAttribute('aria-label',`Craft ${n} ${r.name} ${n===1?'batch':'batches'}`);quick.append(craft);}card.append(quick);
-   const advanced=el('details','recipe-advanced'),repeat=el('div','crafting-toolbar'),target=number(state().targets[r.id]??80,`${r.name} repeat stock target`);
-   advanced.append(el('summary','','Repeat & selling'));
-   repeat.append(el('label','','Keep stock'),target,button('Maintain target',()=>act(()=>workshop.setTarget(r.id,Number(target.value)),'Stock target saved.')),button('Stop repeat',()=>act(()=>workshop.setTarget(r.id,0))));advanced.append(repeat,policyControls(r.id));card.append(advanced);grid.append(card);
+   const batchLabel=el('label','','Crafts');batchLabel.append(batch);actions.append(batchLabel,craft);card.append(actions);grid.append(card);
   }
-  const upcoming=localRecipes.filter(r=>!workshop.accessible(r.id)).sort((a,b)=>a.level-b.level)[0];
-  if(upcoming){
-   const level=simulation.planets[selectedWorld].departments[planetById[selectedWorld].department].value;
-   const locked=upcoming.ingredients.filter(i=>!workshop.accessible(i.id)).map(i=>{
-    const material=MATERIALS[i.id];return `${material.name} (${planetById[material.planetId??C.planet].name})`;
-   });
-   const requirements=[level<upcoming.level?`${planetById[selectedWorld].name} Level ${upcoming.level}`:'',!workshop.recipeUnlocked(upcoming.id)?'Research required':'',locked.length?locked.join(', '):''].filter(Boolean);
-   content.append(el('p','crafting-summary',`Next recipe: ${upcoming.name} \u00b7 ${requirements.join(' \u00b7 ')}`));
-  }
+  if(!recipes.length)grid.append(el('p','recipe-empty',recipeQuery?'No matching recipes.':'Unlock recipes in Research.'));
  }
- const structure=()=>JSON.stringify([state().unlocked,state().researched,tab,craftPage,simulation.discoveries.length,CRAFTING_RECIPES.filter(r=>workshop.accessible(r.id)).length,tab==='manufacturing'&&craftPage==='queue'?state().queue.map(j=>[j.id,j.status]):null,workshop.band(simulation.planets[selectedWorld].departments[planetById[selectedWorld].department].value+1,selectedWorld)?.from,workshop.canSplit(selectedWorld)]);
- function render(){const top=host.scrollTop;hooks=[];content.replaceChildren();signature=structure();if(tab==='retail'){const view=createRetailUI(content,simulation,{onChange,onManufacturing:world=>{selectedWorld=world;tab='manufacturing';craftPage='craft';render();},onExports:world=>{selectedWorld=world;tab='exports';render();}});hooks.push(view.refresh);}else if(tab==='exports')exports();else if(!state().unlocked){content.append(createFeatureLock(`Verdara \u00b7 Level ${C.unlockLevel}`));}else if(tab==='inventory'){const inventory=createInventoryUI(content,simulation,{onChange});hooks.push(inventory.refresh);}else manufacturing();host.scrollTop=top;refresh();}
+ const structure=()=>JSON.stringify([state().unlocked,state().researched,tab,craftPage,planets.filter(p=>simulation.planets[p.id].owned).map(p=>p.id),simulation.discoveries.length,CRAFTING_RECIPES.filter(r=>workshop.accessible(r.id)).length,tab==='manufacturing'&&craftPage==='queue'?state().queue.map(j=>[j.id,j.status]):null,workshop.band(simulation.planets[selectedWorld].departments[planetById[selectedWorld].department].value+1,selectedWorld)?.from,workshop.canSplit(selectedWorld)]);
+ function render(){const top=host.scrollTop;hooks=[];content.replaceChildren();signature=structure();onPageChange(tab);if(tab==='retail'){const view=createRetailUI(content,simulation,{onChange,onManufacturing:world=>{selectedWorld=world;recipeQuery='';tab='manufacturing';craftPage='craft';render();},onExports:world=>{selectedWorld=world;tab='exports';render();}});hooks.push(view.refresh);}else if(tab==='exports')exports();else if(!state().unlocked){content.append(createFeatureLock(`Verdara \u00b7 Level ${C.unlockLevel}`));}else if(tab==='inventory'){const inventory=createInventoryUI(content,simulation,{onChange,focusMaterial,showTitle:false});hooks.push(inventory.refresh);}else manufacturing();host.scrollTop=top;refresh();}
  function refresh(){const editing=content.contains(document.activeElement)&&['INPUT','SELECT'].includes(document.activeElement?.tagName);if(signature!==structure()&&!editing){render();return;}hooks.forEach(fn=>fn());}
  render();return {refresh,destroy:()=>root.remove()};
 }

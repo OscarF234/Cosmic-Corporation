@@ -23,7 +23,7 @@ function sceneAdapter() {
     const simulation = new CosmicSimulation(), scene = new CosmicScene(simulation, { selectedPlanet:'venus',settings: {}, update() {} }, () => {});
     const drawing = () => {
         const object = { visible: true, input: { enabled: true } };
-        for (const method of ['fillStyle', 'fillRect', 'fillCircle', 'lineStyle', 'strokeEllipse', 'beginPath', 'moveTo', 'lineTo', 'strokePath', 'clear', 'setTexture', 'setScale', 'setColor', 'setText']) object[method] = () => object;
+        for (const method of ['fillStyle', 'fillRect', 'fillCircle', 'lineStyle', 'strokeEllipse', 'beginPath', 'moveTo', 'lineTo', 'strokePath', 'clear', 'setTexture', 'setScale', 'setColor', 'setText','setOrigin','setDepth','setDisplaySize']) object[method] = () => object;
         object.setPosition = (x, y) => { object.x = x; object.y = y; return object; };
         object.setAlpha = alpha => { object.alpha = alpha; return object; };
         object.setVisible = visible => { object.visible = visible; return object; };
@@ -31,6 +31,11 @@ function sceneAdapter() {
     };
     const camera = { zoom: 1, midPoint: { x: 0, y: 0 }, worldView: { contains: () => false }, shakeEffect: { reset() {} },
         setSize() {}, setZoom(value) { this.zoom = value; }, centerOn(x, y) { this.midPoint = { x, y }; } };
+    const textureCache=new Map();
+    const textures={exists:key=>key.startsWith('cached-space')||textureCache.has(key),get:key=>textureCache.get(key),createCanvas(key,width,height){
+        const context={};for(const method of ['clearRect','save','scale','translate','beginPath','ellipse','stroke','restore'])context[method]=()=>{};
+        const texture={key,width,height,context,setSize(w,h){this.width=w;this.height=h;},refresh(){}};textureCache.set(key,texture);return texture;
+    }};
     Object.assign(scene, {
         scale: { width: 1800, height: 1200 }, game: { canvas: { getBoundingClientRect: () => ({ width: 900 }) } },
         cameras: { main: camera }, orbits: createDiscoveryOrbits(), mapKey: '', target: { x: 0, y: 0, zoom: 1 },
@@ -38,7 +43,7 @@ function sceneAdapter() {
             config, position: { x: config.x, y: config.y }, image: drawing(), text: drawing(), status: drawing(), badge: drawing()
         }])),
         motionSeconds: 0, lastFrame: 0, lastLabels: 0, wasReduced: true, step() {}, pop() {},
-        world: drawing(), backdrop: drawing(), textures: { exists: () => true },
+        world: drawing(), backdrop: drawing(), textures,add:{image:()=>drawing()},
         feel: { beginFrame() {}, update() {}, shipLimit: 0 }, deliveries: { update() {} }, ships: new Map(), shipPool: []
     });
     scene.fit();

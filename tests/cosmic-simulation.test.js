@@ -137,7 +137,7 @@ test('offline production is identical to live simulation, capped at a full day, 
     a.advance(3600.5);const receipt=restoreCosmicSave(b,file,3700500);assert.deepEqual(b.capture(),a.capture());near(receipt.earned,b.stats.earned);assert.deepEqual(b.drainEvents(),[]);
     const fresh=captureCosmicSave(new CosmicSimulation(),100000),c=new CosmicSimulation();assert.equal(restoreCosmicSave(c,fresh,0).seconds,0);assert.equal(c.money,25);
     const report=restoreCosmicSave(c,fresh,100000+2*86400000);assert.equal(report.seconds,86400);assert.equal(report.capped,true);
-    const d=new CosmicSimulation();d.advance(86400);assert.deepEqual(c.capture(),d.capture());
+    const d=new CosmicSimulation();d.advance(86400);d.network.skipTime(86400);assert.deepEqual(c.capture(),d.capture());
 });
 test('current save validator rejects corruption, duplicate ship IDs and cargo on returning ships',()=>{
     const s=new CosmicSimulation();s.advance(4);const file=captureCosmicSave(s);

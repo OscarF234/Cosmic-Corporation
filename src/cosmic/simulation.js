@@ -1,15 +1,19 @@
+import {createTutorialProgress,availableTutorials} from './tutorialProgress.js';
 import { planets, planetById, departmentById, research, researchById, RULES } from './data.js';
 import { unitValueAtLevel } from './progression.js';
 import { ECONOMY, efficiencyRate, levelProduction, milestoneMultiplier, milestoneThresholds,industryInvestmentFactor } from './economyConfig.js';
 import { levelInvestmentCost } from './discoveryPacing.js';
 import { planetPreparations } from './campaign.js';
 import { quests, questMet } from './quests.js';
-import { PACKAGING, packagingMax, packagingBenefits } from './packaging.js';
+import {shortTermGoal} from './shortGoals.js';
+import { PACKAGING, packagingMax, packagingBenefits, packagingInvestmentProfit } from './packaging.js';
 import { BOOSTS, BOOST_CONFIG, createBoostState, boostModifiers,deliveryRevenue } from './boosts.js';
 import { economyMoney } from './economyFormat.js';
 import {Crafting,createCraftingState} from './crafting.js';
 import {CRAFTING} from './craftingConfig.js';
 import {RetailNetwork,createRetailState} from './retail.js';
+import {InterplanetaryNetwork,createLogisticsState} from './interplanetary.js';
+import {LOGISTICS} from './interplanetaryConfig.js';
 
 const clone = value => JSON.parse(JSON.stringify(value));
 const canonicalKind = kind => ({ level: 'value', efficiency: 'speed', fleet: 'transport' }[kind] ?? kind);
@@ -27,6 +31,7 @@ export const freshPlanet = (config, owned = false) => ({
 export class CosmicSimulation {
     constructor({materialUpgrades=true}={}) {
         this.materialUpgrades=materialUpgrades;this.crafting=createCraftingState();this.workshop=new Crafting(this);this.retail=createRetailState();this.retailNetwork=new RetailNetwork(this);this.legacyFeatures=null;
+        this.tutorial=createTutorialProgress();
         this.money = RULES.startingCash;
         this.elapsed = 0; this.fraction = 0; this.galaxy = 0; this.charters = 0;
         this.researched = []; this.discoveries = []; this.runDiscoveries = [];
@@ -37,7 +42,7 @@ export class CosmicSimulation {
         this.productionUnits = new Map(); this.recent = []; this.events = [];
         this.stats = { produced: 0, shipped: 0, delivered: 0, earned: 0, runEarned: 0 };
         this.remember(planets[0].department, departmentById[planets[0].department].catalog[0].id);
-        this.ensureShips(planets[0].id);
+        this.logistics=createLogisticsState();this.network=new InterplanetaryNetwork(this);this.network.addStarter();
     }
     get cargo() {
         return Object.values(this.planets).flatMap(p => p.ships.filter(ship => ship.state === 'outbound'));
@@ -129,16 +134,22 @@ export class CosmicSimulation {
         // explicitly an estimate, never a substitute for delivered receipts.
         const unitsPerSecond=Math.min(this.rate(planetId,department,undefined,fromLevel),
             this.transport(planetId,undefined,undefined,fromLevel).throughput);
+        const crossed=catalog.filter(product=>product.unlockLevel>Math.min(fromLevel,toLevel)&&product.unlockLevel<=Math.max(fromLevel,toLevel));
+        const profitGain=crossed.reduce((gain,product)=>gain*product.profitMultiplier,1);
         return {fromLevel,toLevel,before,after,
-            profitGain:after.discoveryProfitMultiplier/before.discoveryProfitMultiplier,
+            profitGain:toLevel>=fromLevel?profitGain:1/profitGain,
             milestoneGain:after.milestoneMultiplier/before.milestoneMultiplier,
             totalSaleGain:after.price/before.price,unitsPerSecond,
             beforeRevenue:unitsPerSecond*this.deliveryUnitValue(planetId,before),afterRevenue:unitsPerSecond*this.deliveryUnitValue(planetId,after)};
     }
-    rate(planetId, department, efficiency = this.planets[planetId].departments[department].speed, level = this.planets[planetId].departments[department].value, packaging=this.planets[planetId].packaging??0) {
-        return efficiencyRate(efficiency) * levelProduction(level) * this.bonuses().production * packagingBenefits(packaging).production*this.boostBonuses(planetId).production;
+    rate(planetId, department, efficiency = this.planets[planetId].departments[department].speed, level = this.planets[planetId].departments[department].value, packaging=this.planets[planetId].packaging??0,includeDemandBonus=true) {
+        return efficiencyRate(efficiency) * levelProduction(level) * this.bonuses().production * packagingBenefits(packaging).production*this.boostBonuses(planetId).production*(includeDemandBonus?(this.network?.bonus(planetId,'production')??1):1);
     }
     transport(planetId, fleet = this.planets[planetId].transport, _retiredEngine, productLevel, packaging = this.planets[planetId].packaging ?? 0) {
+        const base=this.baseTransport(planetId,fleet,_retiredEngine,productLevel,packaging);
+        return this.network ? this.network.transportSummary(planetId,base,Math.max(0,fleet-this.planets[planetId].transport)) : base;
+    }
+    baseTransport(planetId, fleet = this.planets[planetId].transport, _retiredEngine, productLevel, packaging = this.planets[planetId].packaging ?? 0) {
         const p = this.planets[planetId], config = planetById[planetId], id = config.department;
         const level = productLevel ?? p.departments[id].value;
         const tier = departmentById[id].catalog.findLastIndex(product => product.unlockLevel <= level);
@@ -166,14 +177,14 @@ export class CosmicSimulation {
         return Math.min(rate, route.throughput) * this.workshop.saleValue(planetId,level) * rewardRatio;
     }
     report(planetId) {
-        const p = this.planets[planetId], stock = Object.values(p.departments).flatMap(d => d.stock);
+        const p = this.planets[planetId], stock = Object.values(p.departments).flatMap(d => d.stock),ships=p.ships.filter(s=>s.mode!=='supply');
         return { waiting: stock.reduce((n, s) => n + s.quantity, 0), waitingValue: stock.reduce((n, s) => n + s.value, 0),
-            inTransit: p.ships.reduce((n, s) => n + s.quantity, 0),
-            inTransitValue:p.ships.filter(s=>s.state==='outbound').reduce((n,s)=>n+s.value,0),
+            inTransit: ships.reduce((n, s) => n + s.quantity, 0),
+            inTransitValue:ships.filter(s=>s.state==='outbound').reduce((n,s)=>n+s.value,0),
             deliveredRate: this.recent.reduce((n, r) => n + (r.planets[planetId] ?? 0), 0) / Math.max(1, this.recent.length),
             projected: this.projected(planetId), transport: this.transport(planetId),
-            outbound: p.ships.filter(s => s.state === 'outbound').length,
-            returning: p.ships.filter(s => s.state === 'returning').length };
+            outbound: ships.filter(s => s.state === 'outbound').length,
+            returning: ships.filter(s => s.state === 'returning').length };
     }
     deliveredRate() { return this.recent.reduce((n, r) => n + r.earned, 0) / Math.max(1, this.recent.length); }
     canAccess(planetId) { return !!planetById[planetId]; }
@@ -182,7 +193,7 @@ export class CosmicSimulation {
         return requirements.flatMap(r => {
             const p = this.planets[r.planet];
             if (!p.owned) return [{...r, kind: 'planet', label: `Establish ${planetById[r.planet].name}`}];
-            if (r.fleet) return p.transport >= r.fleet ? [] : [{...r, kind: 'transport', label: `${planetById[r.planet].name}: ${r.fleet} ships`}];
+            if (r.fleet) return (this.network?this.network.assigned(r.planet).length:p.transport) >= r.fleet ? [] : [{...r, kind: this.network?'fleet':'transport', label: `${planetById[r.planet].name}: ${r.fleet} ships`}];
             const product=departmentById[r.department].catalog.find(entry=>entry.id===r.product);
             const label=r.return?`Return to ${planetById[r.planet].name}: ${product.name} (Lv ${r.level})`
                 :`${planetById[r.planet].name} / ${departmentById[r.department].name} Lv ${r.level}`;
@@ -232,7 +243,7 @@ export class CosmicSimulation {
         const id=config.department,d=p.departments[id],level=p.packaging??0,max=level>=packagingMax;
         const nextLevel=max?level:level+1;
         const efficiency=Math.max(d.speed,PACKAGING.efficiencyTargets[nextLevel]);
-        const fleet=Math.max(p.transport,PACKAGING.fleetTargets[nextLevel]);
+        const fleet=this.network?p.transport:Math.max(p.transport,PACKAGING.fleetTargets[nextLevel]);
         let cost=max?0:Math.ceil(PACKAGING.baseCost*PACKAGING.costGrowth**level*config.factor);
         // Charge only the efficiency and ships actually added by this milestone.
         if(!max) {
@@ -241,7 +252,8 @@ export class CosmicSimulation {
             if(investment===undefined) {
                 const anchorLevel=PACKAGING.investmentLevels[level];
                 const anchor=unitValueAtLevel(anchorLevel,departmentById[id].catalog);
-                investment=Math.ceil(anchor.price*anchor.discoveryProfitMultiplier
+                const anchorTier=departmentById[id].catalog.findLastIndex(product=>product.unlockLevel<=anchorLevel);
+                investment=Math.ceil(anchor.price*packagingInvestmentProfit(anchorTier)
                     *milestoneMultiplier(anchorLevel,config.milestoneOffset)*config.factor*PACKAGING.investmentUnits[level]);
                 this.costCache.set(investmentKey,investment);
             }
@@ -261,7 +273,7 @@ export class CosmicSimulation {
         if(!offer.canBuy)return false;
         const p=this.planets[planetId],department=planetById[planetId].department;
         this.money-=offer.cost;p.packaging=offer.nextLevel;
-        p.departments[department].speed=offer.after.efficiency;p.transport=offer.after.ships;
+        p.departments[department].speed=offer.after.efficiency;if(!this.network)p.transport=offer.after.ships;
         this.ensureShips(planetId);
         this.emit({kind:'upgrade',planetId,department,upgrade:'packaging',count:1});
         this.evaluateQuests();return true;
@@ -314,12 +326,13 @@ export class CosmicSimulation {
         if(kind==='packaging')return this.buyPackaging(planetId);
         const q = this.quote(planetId, department, kind, amount);
         if (!q.canBuy) return false;
+        if(kind==='transport'&&this.network&&(this.logistics.ships.length+q.count>LOGISTICS.maxShips||this.network.compatibility({type:'courier',equipment:[]},planetId,'earth','export',null)))return false;
         const previous = kind === 'value' ? this.product(planetId, department) : null;
         const discoveryReward=kind==='value'?this.discoveryReward(planetId,department,q.nextLevel,q.level):null;
         const oldMastery = kind === 'value' ? this.productMastery(planetId, department) : 0;
         if(!this.workshop.consume(q.materials??[]))return false;
         this.money -= q.cost;
-        if (kind === 'transport') { this.planets[planetId].transport += q.count; this.ensureShips(planetId); }
+        if (kind === 'transport') { this.planets[planetId].transport += q.count; if(this.network)for(let n=0;n<q.count;n++){const id=this.nextCargoId++;this.logistics.ships.push({id,planetId,source:planetId,destination:'earth',mode:'export',materialId:null,type:'courier',level:1,equipment:[],availableAt:0,state:'loading',departedAt:this.elapsed,arrivesAt:this.elapsed,readyAt:this.elapsed+1,quantity:0,value:0,items:[]});} this.ensureShips(planetId); }
         else this.planets[planetId].departments[department][kind] += q.count;
         this.emit({kind:'upgrade', planetId, department, upgrade:kind, count:q.count});
         if (kind === 'value') {
@@ -381,7 +394,7 @@ export class CosmicSimulation {
         this.recent=[];this.events=[];this.productionUnits.clear();this.runDiscoveries=[];
         this.planets=Object.fromEntries(planets.map((p,i)=>[p.id,freshPlanet(p,i===0)]));
         this.planets[planets[0].id].nextDispatch=this.elapsed+ECONOMY.fleet.departureDelay;
-        this.ensureShips(planets[0].id);
+        this.logistics=createLogisticsState();this.network=new InterplanetaryNetwork(this);this.network.addStarter();
         this.stats.runEarned=0;
         const {profiles,researched,legacyRecipes}=this.crafting;this.crafting={...createCraftingState(),profiles,researched,legacyRecipes};
         this.boosts.active=[];
@@ -391,6 +404,7 @@ export class CosmicSimulation {
     }
     ensureShips(planetId) {
         const p=this.planets[planetId];
+        if(this.network){this.network.syncPlanetViews();return;}
         if (!p.owned) return;
         while (p.ships.filter(s=>!s.retire).length<p.transport) p.ships.push({id:this.nextCargoId++,planetId,state:'loading',
             departedAt:this.elapsed,arrivesAt:this.elapsed,readyAt:Math.max(this.elapsed,p.nextDispatch),quantity:0,value:0,items:[]});
@@ -404,30 +418,41 @@ export class CosmicSimulation {
             const boundaries=this.boosts.active.flatMap(b=>[b.startsAt,b.endsAt]).filter(time=>time>this.elapsed);
             const count=Math.min(Math.floor(this.fraction+1e-9),boundaries.length?Math.min(...boundaries)-this.elapsed:Infinity);
             const plan=this.productionPlan();
-            for(let n=0;n<count;n++){this.tick(plan,emitEvents);this.fraction-=1;}
+            const claims=this.questClaims.length;
+            for(let n=0;n<count;n++){
+                this.tick(plan,emitEvents);this.fraction-=1;
+                // A queued route can complete a rewarded fleet milestone during
+                // catch-up. Refresh prices for the remaining seconds just as
+                // live play does, rather than delaying that income bonus.
+                if(this.questClaims.length!==claims)break;
+            }
         }
         this.expireBoosts();
         this.fraction=Math.max(0,this.fraction);
     }
     productionPlan() {
+        if(this.network)this.network.syncPlanetViews();
         return planets.filter(config=>this.planets[config.id].owned).map(config=>{
-            this.ensureShips(config.id);
+            if(!this.network)this.ensureShips(config.id);
             const planet=this.planets[config.id];
-            return {config,planet,transport:this.transport(config.id),outputs:Object.entries(planet.departments).filter(([,d])=>d.owned)
-                .flatMap(([id,d])=>this.workshop.outputs(config.id,{id,d,product:this.product(config.id,id),quantity:this.rate(config.id,id)}))};
+            return {config,planet,baseTransport:this.baseTransport(config.id),transport:this.transport(config.id),outputs:Object.entries(planet.departments).filter(([,d])=>d.owned)
+                .flatMap(([id,d])=>this.workshop.outputs(config.id,{id,d,product:this.product(config.id,id),quantity:this.rate(config.id,id,undefined,undefined,undefined,false)}))};
         });
     }
     tick(plan=this.productionPlan(),emitEvents=true) {
         this.elapsed++;
         const activity={earned:0,planets:{}};
         for(const {config,planet,transport,outputs} of plan) {
-            for(const {id,d,product,quantity} of outputs) {
+            for(const output of outputs) {
+                const {id,d,product}=output;
+                const quantity=output.quantity*(this.network?.bonus(config.id,'production')??1);
                 let lot=d.stock.find(s=>s.productId===product.id);
                 if(!lot){lot={productId:product.id,quantity:0,value:0,unboostedValue:0};d.stock.push(lot);}
                 lot.unboostedValue??=lot.value;
                 lot.quantity+=quantity;lot.value+=quantity*product.price;lot.unboostedValue+=quantity*product.unboostedPrice;this.stats.produced+=quantity;
                 const key=`${config.id}:${id}`;this.productionUnits.set(key,(this.productionUnits.get(key)??0)+quantity);
             }
+            if(this.network)continue;
             let hasGoods=outputs.some(({d})=>d.stock.some(lot=>lot.quantity>1e-9));
             for(const ship of planet.ships) {
                 if(ship.state==='outbound'&&ship.arrivesAt<=this.elapsed) {
@@ -449,12 +474,13 @@ export class CosmicSimulation {
             }
             planet.ships=planet.ships.filter(s=>!s.retire||s.state!=='loading');
         }
+        this.network?.tick(activity,emitEvents,new Map(plan.map(entry=>[entry.config.id,entry.baseTransport])));
         this.recent.push(activity);if(this.recent.length>60)this.recent.shift();
         if(this.retail.priority==='retail')this.retailNetwork.tick(activity);
         this.workshop.tick();
         if(this.retail.priority!=='retail')this.retailNetwork.tick(activity);
     }
-    dispatch(planetId,transport=this.transport(planetId),ship) {
+    dispatch(planetId,transport=this.transport(planetId),ship,emitEvents=true) {
         const p=this.planets[planetId];
         ship??=p.ships.find(s=>s.state==='loading'&&!s.retire&&s.readyAt<=this.elapsed);
         if(!ship||ship.state!=='loading'||ship.readyAt>this.elapsed||ship.retire)return false;
@@ -476,16 +502,16 @@ export class CosmicSimulation {
         ship.items=items;ship.quantity=items.reduce((n,i)=>n+i.quantity,0);ship.value=items.reduce((n,i)=>n+i.value,0);
         ship.state='outbound';ship.departedAt=this.elapsed;ship.arrivesAt=this.elapsed+transport.seconds;
         this.stats.shipped+=ship.quantity;
-        this.emit({kind:'departure',planetId,quantity:ship.quantity});return true;
+        if(emitEvents)this.emit({kind:'departure',planetId,quantity:ship.quantity});return true;
     }
     capture() {
         return clone({version:1,progressionVersion:4,worldLayoutVersion:3,money:this.money,elapsed:this.elapsed,fraction:this.fraction,
             galaxy:this.galaxy,charters:this.charters,researched:this.researched,discoveries:this.discoveries,runDiscoveries:this.runDiscoveries,
             questClaims:this.questClaims,researchPoints:this.researchPoints,permanentIncome:this.permanentIncome,boosts:this.boosts,
-            crafting:this.crafting,retail:this.retail,legacyFeatures:this.legacyFeatures,planets:this.planets,nextCargoId:this.nextCargoId,recent:this.recent,stats:this.stats});
+            tutorial:this.tutorial,crafting:this.crafting,retail:this.retail,logistics:this.logistics,legacyFeatures:this.legacyFeatures,planets:this.planets,nextCargoId:this.nextCargoId,recent:this.recent,stats:this.stats});
     }
     restore(data) {
-        for(const key of Object.keys(this.capture()))if(!['version','progressionVersion','worldLayoutVersion','boosts','crafting','retail','legacyFeatures'].includes(key))this[key]=clone(data[key]);
+        for(const key of Object.keys(this.capture()))if(!['version','progressionVersion','worldLayoutVersion','boosts','crafting','retail','logistics','tutorial','legacyFeatures'].includes(key))this[key]=clone(data[key]);
         this.retail=data.retail?clone(data.retail):createRetailState();this.retailNetwork.invalidate();
         this.crafting=data.crafting?clone(data.crafting):createCraftingState();this.legacyFeatures=data.legacyFeatures?clone(data.legacyFeatures):null;this.workshop.migrateResearch();this.workshop.unlock(false);
         this.boosts=data.boosts?clone(data.boosts):createBoostState();
@@ -494,6 +520,8 @@ export class CosmicSimulation {
             for(const p of planets)for(const m of milestoneThresholds(p.milestoneOffset))if(this.planets[p.id].departments[p.department].value>=m.level)
                 this.boosts.claims.push(`milestone:${p.id}:${m.level}`);
         }
+        this.logistics=data.logistics?clone(data.logistics):null;this.network??=new InterplanetaryNetwork(this);this.network.migrate();
+        this.tutorial=data.tutorial?clone(data.tutorial):createTutorialProgress(availableTutorials(this).map(t=>t.id));
         this.events=[];this.productionUnits.clear();this.costCache.clear();
     }
     frontierGoal(id) {
@@ -506,6 +534,9 @@ export class CosmicSimulation {
         return {planetId:id,kind:'planet',text:`Establish ${planetById[id].name} / ${economyMoney(offer.cost)}`};
     }
     nextGoal() {
+        return shortTermGoal(this,this.expansionGoal());
+    }
+    expansionGoal() {
         const first=planets[0],d=this.planets[first.id].departments[first.department];
         const target=(world,level,text)=>({planetId:world.id,department:world.department,targetLevel:level,kind:'value',text});
         if(d.value<25)return target(first,25,`${first.name} / ${first.title}: discover ${this.product(first.id,first.department,25).name} at Lv 25`);
@@ -513,8 +544,8 @@ export class CosmicSimulation {
         if(world) {
             if(this.planetOffer(world.id).needs.some(need=>need.return))return this.frontierGoal(world.id);
             const previous=planets[world.order-1];
-            if(this.planets[previous.id].owned&&this.planets[previous.id].departments[previous.department].value>=100&&this.planets[previous.id].transport<2)
-                return {planetId:previous.id,kind:'transport',targetLevel:2,text:`Expand ${previous.name} to two ships`};
+            if(this.planets[previous.id].owned&&this.planets[previous.id].departments[previous.department].value>=100&&(this.network?this.network.assigned(previous.id).length:this.planets[previous.id].transport)<2)
+                return {planetId:previous.id,kind:'fleet',targetLevel:2,text:`Fleet: assign two export ships to ${previous.name}`};
             return this.frontierGoal(world.id);
         }
         const workshopTech=this.workshop.researchOffers().find(t=>t.available);

@@ -7,7 +7,15 @@ export function ownWorld(simulation, id) {
     if (!simulation.planets[id].owned) {
         simulation.planets[id] = freshPlanet(planetById[id], true);
         simulation.planets[id].nextDispatch = simulation.elapsed + 4;
-        simulation.ensureShips(id);
+        // These shipping/research fixtures explicitly include one allocated
+        // freighter. Real buyPlanet is separately tested to grant no free ship.
+        const money=simulation.money;
+        simulation.money=Math.max(money,1e100);
+        simulation.network.purchase('courier');
+        const ship=simulation.logistics.ships.at(-1);
+        ship.legacyPermit=true;ship.legacySource=id;ship.equipment=['resistance'];
+        simulation.network.assign(ship.id,{source:id,destination:'earth'});
+        ship.readyAt=simulation.elapsed+4;simulation.money=money;
         const first = planetById[id].departments[0];
         simulation.remember(first, simulation.product(id, first).id);
     }

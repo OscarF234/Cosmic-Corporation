@@ -1,0 +1,136 @@
+[
+  {
+    "stage": "TEST MODE 1/9 / New corporation",
+    "steps": [
+      {
+        "title": "Your corporation",
+        "cardFits": true,
+        "targetVisible": true
+      },
+      {
+        "title": "Actual deliveries",
+        "cardFits": true,
+        "targetVisible": true
+      }
+    ],
+    "normalSaveUnchanged": true
+  },
+  {
+    "stage": "TEST MODE 2/9 / First discovery & delivery",
+    "steps": [
+      {
+        "title": "Product levels",
+        "cardFits": true,
+        "targetVisible": true
+      },
+      {
+        "title": "New products",
+        "cardFits": true,
+        "targetVisible": true
+      },
+      {
+        "title": "Actual deliveries",
+        "cardFits": true,
+        "targetVisible": true
+      }
+    ],
+    "normalSaveUnchanged": true
+  },
+  {
+    "stage": "TEST MODE 3/9 / Global fleet",
+    "steps": [
+      {
+        "title": "Your global fleet",
+        "cardFits": true,
+        "targetVisible": true
+      }
+    ],
+    "normalSaveUnchanged": true
+  },
+  {
+    "stage": "TEST MODE 4/9 / First expansion",
+    "steps": [
+      {
+        "title": "Another production world",
+        "cardFits": true,
+        "targetVisible": true
+      }
+    ],
+    "normalSaveUnchanged": true
+  },
+  {
+    "stage": "TEST MODE 5/9 / Inventory, crafting & research",
+    "steps": [
+      {
+        "title": "Store or sell",
+        "cardFits": true,
+        "targetVisible": true
+      },
+      {
+        "title": "Craft useful products",
+        "cardFits": true,
+        "targetVisible": true
+      },
+      {
+        "title": "Research branches",
+        "cardFits": true,
+        "targetVisible": true
+      },
+      {
+        "title": "Optional planetary demands",
+        "cardFits": true,
+        "targetVisible": true
+      }
+    ],
+    "normalSaveUnchanged": true
+  },
+  {
+    "stage": "TEST MODE 6/9 / Split production",
+    "steps": [
+      {
+        "title": "Split production",
+        "cardFits": true,
+        "targetVisible": true
+      }
+    ],
+    "normalSaveUnchanged": true
+  },
+  {
+    "stage": "TEST MODE 7/9 / Retail distribution",
+    "steps": [
+      {
+        "title": "Retail destinations",
+        "cardFits": true,
+        "targetVisible": true
+      }
+    ],
+    "normalSaveUnchanged": true
+  },
+  {
+    "stage": "TEST MODE 8/9 / Specialized logistics",
+    "steps": [
+      {
+        "title": "Optional planetary demands",
+        "cardFits": true,
+        "targetVisible": true
+      },
+      {
+        "title": "Specialized shipping",
+        "cardFits": true,
+        "targetVisible": true
+      }
+    ],
+    "normalSaveUnchanged": true
+  },
+  {
+    "stage": "TEST MODE 9/9 / Curvature freight",
+    "steps": [
+      {
+        "title": "CURVATURE PROPULSION",
+        "cardFits": true,
+        "targetVisible": true
+      }
+    ],
+    "normalSaveUnchanged": true
+  }
+]

@@ -32,7 +32,8 @@ export function questMet(simulation, quest, upgrade) {
     if (quest.kind === 'planet') return true;
     const level=upgrade?.planetId===quest.planet&&upgrade.kind==='value'?upgrade.level
         :planet.departments[Object.keys(planet.departments)[0]].value;
-    const fleet=upgrade?.planetId===quest.planet&&upgrade.kind==='transport'?upgrade.level:planet.transport;
+    const fleet=upgrade?.planetId===quest.planet&&upgrade.kind==='transport'?upgrade.level:
+        simulation.network?simulation.network.assigned(quest.planet).length:planet.transport;
     if (quest.kind === 'transport') return fleet >= quest.target;
     return level >= quest.target;
 }

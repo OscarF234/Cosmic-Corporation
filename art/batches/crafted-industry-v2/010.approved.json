@@ -1,0 +1,53 @@
+{
+  "version": 2,
+  "assets": [
+    {
+      "id": "crafted:berry-bath-set",
+      "name": "Berry Bath Set",
+      "source": "art/source/crafted-industry-v2/berry-bath-set.png",
+      "runtime": "public/assets/crafted-industry-v2/berry-bath-set.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE collectible item illustration PNG for Cosmic Corporation. STYLE LOCK v2: polished SEMI-FLAT 2D cartoon art; moderate smooth dark navy outer outlines, thinner internal separations, vibrant restrained colors, 2–4 broad cel-shaded tones per material, upper-left light, lower-right shadows, one or two controlled small highlights, rounded chunky recognizable silhouettes. Medium detail with clean smooth edges. Gentle three-quarter side view. Recognizable at 64 pixels; more dimensional than a flat vector icon but less glossy than rendered 3D art.\nSubject: BERRY BATH SET. One open cream oval bath gift tray holding a round coral bath bomb, a plum berry bath bottle and a small mint soap bar, with a broad lavender ribbon around the tray.\nOne cohesive isolated product, centered on a square canvas with balanced transparent padding, longest visible extent about 76%. Genuine transparent RGBA background. No lettering, readable text, numbers, logos, frames, watermarks, ground plane, cast shadows, scenery, humans, humanoids, decorative particles, surrounding glow, photorealism, noisy texture, painterly rendering, pixel art or excessive glossy gradients. Products may have pictograms without lettering. No random extra props. Containers and included objects must form one readable silhouette.",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-8dbca11e-d1cb-4eb1-88c3-71d07eb6fe9e.png"
+    },
+    {
+      "id": "crafted:reading-nook-set",
+      "name": "Reading Nook Set",
+      "source": "art/source/crafted-industry-v2/reading-nook-set.png",
+      "runtime": "public/assets/crafted-industry-v2/reading-nook-set.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE collectible item illustration PNG for Cosmic Corporation. STYLE LOCK v2: polished SEMI-FLAT 2D cartoon art; moderate smooth dark navy outer outlines, thinner internal separations, vibrant restrained colors, 2–4 broad cel-shaded tones per material, upper-left light, lower-right shadows, one or two controlled small highlights, rounded chunky recognizable silhouettes. Medium detail with clean smooth edges. Gentle three-quarter side view. Recognizable at 64 pixels; more dimensional than a flat vector icon but less glossy than rendered 3D art.\nSubject: READING NOOK SET. One chunky teal reading armchair with a cream cushion, a small amber side shelf attached to one side supporting two closed plum books and a short curved cream desk lamp; isolated miniature furniture set without a room.\nOne cohesive isolated product, centered on a square canvas with balanced transparent padding, longest visible extent about 76%. Genuine transparent RGBA background. No lettering, readable text, numbers, logos, frames, watermarks, ground plane, cast shadows, scenery, humans, humanoids, decorative particles, surrounding glow, photorealism, noisy texture, painterly rendering, pixel art or excessive glossy gradients. Products may have pictograms without lettering. No random extra props. Containers and included objects must form one readable silhouette.",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-f127f13e-4137-498d-8b7e-35b375f592a2.png"
+    },
+    {
+      "id": "crafted:meal-prep-kit",
+      "name": "Meal Prep Kit",
+      "source": "art/source/crafted-industry-v2/meal-prep-kit.png",
+      "runtime": "public/assets/crafted-industry-v2/meal-prep-kit.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE collectible item illustration PNG for Cosmic Corporation. STYLE LOCK v2: polished SEMI-FLAT 2D cartoon art; moderate smooth dark navy outer outlines, thinner internal separations, vibrant restrained colors, 2–4 broad cel-shaded tones per material, upper-left light, lower-right shadows, one or two controlled small highlights, rounded chunky recognizable silhouettes. Medium detail with clean smooth edges. Gentle three-quarter side view. Recognizable at 64 pixels; more dimensional than a flat vector icon but less glossy than rendered 3D art.\nSubject: MEAL PREP KIT. One thick rounded honey wooden chopping board supporting a large teal mixing bowl and one broad navy chef knife with a coral handle laid diagonally along its lower edge; simple readable kitchen kit.\nOne cohesive isolated product, centered on a square canvas with balanced transparent padding, longest visible extent about 76%. Genuine transparent RGBA background. No lettering, readable text, numbers, logos, frames, watermarks, ground plane, cast shadows, scenery, humans, humanoids, decorative particles, surrounding glow, photorealism, noisy texture, painterly rendering, pixel art or excessive glossy gradients. Products may have pictograms without lettering. No random extra props. Containers and included objects must form one readable silhouette.",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-4b00bba9-84f5-4063-aaff-19e4aa1b793b.png"
+    },
+    {
+      "id": "crafted:furnished-studio-kit",
+      "name": "Furnished Studio Kit",
+      "source": "art/source/crafted-industry-v2/furnished-studio-kit.png",
+      "runtime": "public/assets/crafted-industry-v2/furnished-studio-kit.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE collectible item illustration PNG for Cosmic Corporation. STYLE LOCK v2: polished SEMI-FLAT 2D cartoon art; moderate smooth dark navy outer outlines, thinner internal separations, vibrant restrained colors, 2–4 broad cel-shaded tones per material, upper-left light, lower-right shadows, one or two controlled small highlights, rounded chunky recognizable silhouettes. Medium detail with clean smooth edges. Gentle three-quarter side view. Recognizable at 64 pixels; more dimensional than a flat vector icon but less glossy than rendered 3D art.\nSubject: FURNISHED STUDIO KIT. One cohesive miniature furniture cluster: a teal two-seat sofa with a coral cushion, a small honey-colored book cabinet behind one arm and an attached cream lamp, all sharing a compact unified silhouette without scenery.\nOne cohesive isolated product, centered on a square canvas with balanced transparent padding, longest visible extent about 76%. Genuine transparent RGBA background. No lettering, readable text, numbers, logos, frames, watermarks, ground plane, cast shadows, scenery, humans, humanoids, decorative particles, surrounding glow, photorealism, noisy texture, painterly rendering, pixel art or excessive glossy gradients. Products may have pictograms without lettering. No random extra props. Containers and included objects must form one readable silhouette.",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-6bb8fdda-291b-4c47-bafe-7ca7d3aff1a9.png"
+    },
+    {
+      "id": "crafted:floral-vanity-set",
+      "name": "Floral Vanity Set",
+      "source": "art/source/crafted-industry-v2/floral-vanity-set.png",
+      "runtime": "public/assets/crafted-industry-v2/floral-vanity-set.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE collectible item illustration PNG for Cosmic Corporation. STYLE LOCK v2: polished SEMI-FLAT 2D cartoon art; moderate smooth dark navy outer outlines, thinner internal separations, vibrant restrained colors, 2–4 broad cel-shaded tones per material, upper-left light, lower-right shadows, one or two controlled small highlights, rounded chunky recognizable silhouettes. Medium detail with clean smooth edges. Gentle three-quarter side view. Recognizable at 64 pixels; more dimensional than a flat vector icon but less glossy than rendered 3D art.\nSubject: FLORAL VANITY SET. One compact plum vanity table with two chunky amber drawers, an oval mint-framed mirror and a small coral flower vase on its surface; no person, no room floor.\nOne cohesive isolated product, centered on a square canvas with balanced transparent padding, longest visible extent about 76%. Genuine transparent RGBA background. No lettering, readable text, numbers, logos, frames, watermarks, ground plane, cast shadows, scenery, humans, humanoids, decorative particles, surrounding glow, photorealism, noisy texture, painterly rendering, pixel art or excessive glossy gradients. Products may have pictograms without lettering. No random extra props. Containers and included objects must form one readable silhouette.",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-ff9fe175-daf5-4ce6-a3de-8d285c2de46d.png"
+    },
+    {
+      "id": "crafted:botanical-spa-hamper",
+      "name": "Botanical Spa Hamper",
+      "source": "art/source/crafted-industry-v2/botanical-spa-hamper.png",
+      "runtime": "public/assets/crafted-industry-v2/botanical-spa-hamper.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE collectible item illustration PNG for Cosmic Corporation. STYLE LOCK v2: polished SEMI-FLAT 2D cartoon art; moderate smooth dark navy outer outlines, thinner internal separations, vibrant restrained colors, 2–4 broad cel-shaded tones per material, upper-left light, lower-right shadows, one or two controlled small highlights, rounded chunky recognizable silhouettes. Medium detail with clean smooth edges. Gentle three-quarter side view. Recognizable at 64 pixels; more dimensional than a flat vector icon but less glossy than rendered 3D art.\nSubject: BOTANICAL SPA HAMPER. One low lavender spa caddy holding a pale mint rolled towel, a coral hand-cream tube, a purple sachet and one rounded pink bath bomb, balanced as a single compact gift set.\nOne cohesive isolated product, centered on a square canvas with balanced transparent padding, longest visible extent about 76%. Genuine transparent RGBA background. No lettering, readable text, numbers, logos, frames, watermarks, ground plane, cast shadows, scenery, humans, humanoids, decorative particles, surrounding glow, photorealism, noisy texture, painterly rendering, pixel art or excessive glossy gradients. Products may have pictograms without lettering. No random extra props. Containers and included objects must form one readable silhouette.",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-dd34e8fa-2263-4f14-99d0-459fdd51c6b2.png"
+    }
+  ]
+}

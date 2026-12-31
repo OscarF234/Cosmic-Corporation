@@ -1,6 +1,7 @@
 // Lightweight presentation effects. All sprites/particles are bounded and reused.
 // No economy or save data lives here.
 import {FEEL, motionReduced, particleLimit} from './feelTuning.js';
+import {CargoTrails} from './cargoTrails.js';
 const PARTICLE_ORANGE = FEEL.colors.exhaust;
 export class TrailHistory {
     constructor(capacity = 24) {
@@ -29,7 +30,7 @@ export class SpaceEffects {
         this.scene = scene;
         this.settings = settings;
         this.atmospheres = scene.add.graphics().setDepth(-1);
-        this.trails = scene.add.graphics().setDepth(8);
+        this.trails = new CargoTrails(scene);
         this.sparks = scene.add.graphics().setDepth(15);
         this.particles = [];
         this.pool = [];
@@ -83,7 +84,7 @@ export class SpaceEffects {
         this.atmospheres.clear();this.trails.clear();this.sparks.clear();
     }
     beginFrame(nodes, seconds, zoom) {
-        this.trails.clear();
+        this.trails.beginFrame();
         const g=this.atmospheres;
         g.clear();
         if (this.reduced) return;
@@ -113,30 +114,22 @@ export class SpaceEffects {
         const x=ship.x-Math.cos(ship.rotation)*17*size;
         const y=ship.y-Math.sin(ship.rotation)*17*size;
         ship.trail.add(x,y,seconds);
-        const g=this.trails, history=ship.trail;
+        const history=ship.trail;
         const life=this.settings.intensity==='high'?1.1:.95;
-        for(let i=1;i<history.count;i++) {
-            const a=history.at(i-1),b=history.at(i);
+        const stride=this.settings.intensity==='high'?2:3;
+        for(let i=1;i<history.count;i+=stride) {
+            const a=history.at(i-1),b=history.at(Math.min(history.count-1,i+stride-1));
             const opacity=Math.max(0,1-(seconds-b.time)/life);
             if(!opacity) continue;
-            g.lineStyle(14/zoom,0xff6517,.12*opacity);
-            g.beginPath().moveTo(a.x,a.y).lineTo(b.x,b.y).strokePath();
-            g.lineStyle(5/zoom,0xff8a24,.65*opacity);
-            g.beginPath().moveTo(a.x,a.y).lineTo(b.x,b.y).strokePath();
-            g.lineStyle(1.8/zoom,0xffc16b,.85*opacity);
-            g.beginPath().moveTo(a.x,a.y).lineTo(b.x,b.y).strokePath();
+            this.trails.segment(a.x,a.y,b.x,b.y,opacity*.8,zoom);
         }
         // A short live exhaust stays readable even when a ship is accelerating.
         const length=(38+4*Math.sin(seconds*22))/zoom;
         const tailX=x-Math.cos(ship.rotation)*length,tailY=y-Math.sin(ship.rotation)*length;
-        g.lineStyle(14/zoom,0xff6517,.25);
-        g.beginPath().moveTo(x,y).lineTo(tailX,tailY).strokePath();
-        g.lineStyle(5/zoom,0xff8a24,.9);
-        g.beginPath().moveTo(x,y).lineTo(tailX,tailY).strokePath();
-        g.fillStyle(0xff6517,.25).fillCircle(x,y,8/zoom);
-        g.fillStyle(0xffc16b,1).fillCircle(x,y,3/zoom);
+        this.trails.segment(x,y,tailX,tailY,1,zoom);
     }
     update(dt, zoom) {
+        this.trails.endFrame();
         const g=this.sparks;
         g.clear();
         this.clock+=dt;

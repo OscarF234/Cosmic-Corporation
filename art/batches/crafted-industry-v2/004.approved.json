@@ -1,0 +1,37 @@
+{
+  "version": 2,
+  "assets": [
+    {
+      "id": "crafted:frontier-meal-box",
+      "name": "Frontier Meal Box",
+      "source": "art/source/crafted-industry-v2/frontier-meal-box.png",
+      "runtime": "public/assets/crafted-industry-v2/frontier-meal-box.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE collectible item illustration PNG for Cosmic Corporation. STYLE LOCK v2: polished SEMI-FLAT 2D cartoon art; moderate smooth dark navy outer outlines, thinner internal separations, vibrant restrained colors, 2–4 broad cel-shaded tones per material, upper-left light, lower-right shadows, one or two controlled small highlights, rounded chunky recognizable silhouettes. Medium detail with clean smooth edges. Gentle three-quarter side view. Recognizable at 64 pixels; more dimensional than a flat vector icon but less glossy than rendered 3D art.\nSubject: FRONTIER MEAL BOX. One sturdy amber-and-teal divided meal tin containing a thick brown grilled meat cut, golden potato wedges and a mint-lidded juice bottle seated in a fitted corner; no loose surrounding objects.\nOne cohesive isolated product, centered on a square canvas with balanced transparent padding, longest visible extent about 76%. Genuine transparent RGBA background. No lettering, readable text, numbers, logos, frames, watermarks, ground plane, cast shadows, scenery, humans, humanoids, decorative particles, surrounding glow, photorealism, noisy texture, painterly rendering, pixel art or excessive glossy gradients. Products may have pictograms without lettering. No random extra props. Containers and included objects must form one readable silhouette.",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-77051710-c091-456b-8d37-32dbe43836e9.png"
+    },
+    {
+      "id": "crafted:hiking-wardrobe",
+      "name": "Hiking Wardrobe",
+      "source": "art/source/crafted-industry-v2/hiking-wardrobe.png",
+      "runtime": "public/assets/crafted-industry-v2/hiking-wardrobe.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE collectible item illustration PNG for Cosmic Corporation. STYLE LOCK v2: polished SEMI-FLAT 2D cartoon art; moderate smooth dark navy outer outlines, thinner internal separations, vibrant restrained colors, 2–4 broad cel-shaded tones per material, upper-left light, lower-right shadows, one or two controlled small highlights, rounded chunky recognizable silhouettes. Medium detail with clean smooth edges. Gentle three-quarter side view. Recognizable at 64 pixels; more dimensional than a flat vector icon but less glossy than rendered 3D art.\nSubject: HIKING WARDROBE. One rolled forest-teal hiking jacket and warm orange cargo shorts strapped together, with a sturdy plum hiking boot nestled against the bundle; a compact unified gear set, no mannequin.\nOne cohesive isolated product, centered on a square canvas with balanced transparent padding, longest visible extent about 76%. Genuine transparent RGBA background. No lettering, readable text, numbers, logos, frames, watermarks, ground plane, cast shadows, scenery, humans, humanoids, decorative particles, surrounding glow, photorealism, noisy texture, painterly rendering, pixel art or excessive glossy gradients. Products may have pictograms without lettering. No random extra props. Containers and included objects must form one readable silhouette.",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-d7561359-cd23-43eb-ba3a-3dc4d19640f5.png"
+    },
+    {
+      "id": "crafted:barbecue-slider-box",
+      "name": "Barbecue Slider Box",
+      "source": "art/source/crafted-industry-v2/barbecue-slider-box.png",
+      "runtime": "public/assets/crafted-industry-v2/barbecue-slider-box.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE collectible item illustration PNG for Cosmic Corporation. STYLE LOCK v2: polished SEMI-FLAT 2D cartoon art; moderate smooth dark navy outer outlines, thinner internal separations, vibrant restrained colors, 2–4 broad cel-shaded tones per material, upper-left light, lower-right shadows, one or two controlled small highlights, rounded chunky recognizable silhouettes. Medium detail with clean smooth edges. Gentle three-quarter side view. Recognizable at 64 pixels; more dimensional than a flat vector icon but less glossy than rendered 3D art.\nSubject: BARBECUE SLIDER BOX. One low coral food carton holding two chunky golden dinner-roll sliders, each with a broad brown barbecue patty, cream onion layer and a simple red sauce stripe; one compact appetizing takeaway box.\nOne cohesive isolated product, centered on a square canvas with balanced transparent padding, longest visible extent about 76%. Genuine transparent RGBA background. No lettering, readable text, numbers, logos, frames, watermarks, ground plane, cast shadows, scenery, humans, humanoids, decorative particles, surrounding glow, photorealism, noisy texture, painterly rendering, pixel art or excessive glossy gradients. Products may have pictograms without lettering. No random extra props. Containers and included objects must form one readable silhouette.",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-31b691da-e512-451e-9130-06380d1432a0.png"
+    },
+    {
+      "id": "crafted:weekend-travel-kit",
+      "name": "Weekend Travel Kit",
+      "source": "art/source/crafted-industry-v2/weekend-travel-kit.png",
+      "runtime": "public/assets/crafted-industry-v2/weekend-travel-kit.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE collectible item illustration PNG for Cosmic Corporation. STYLE LOCK v2: polished SEMI-FLAT 2D cartoon art; moderate smooth dark navy outer outlines, thinner internal separations, vibrant restrained colors, 2–4 broad cel-shaded tones per material, upper-left light, lower-right shadows, one or two controlled small highlights, rounded chunky recognizable silhouettes. Medium detail with clean smooth edges. Gentle three-quarter side view. Recognizable at 64 pixels; more dimensional than a flat vector icon but less glossy than rendered 3D art.\nSubject: WEEKEND TRAVEL KIT. One chunky cobalt weekend duffel with an open top showing a rolled coral shirt and a cream canvas sneaker, bold mint handles and one simple buckled pocket.\nOne cohesive isolated product, centered on a square canvas with balanced transparent padding, longest visible extent about 76%. Genuine transparent RGBA background. No lettering, readable text, numbers, logos, frames, watermarks, ground plane, cast shadows, scenery, humans, humanoids, decorative particles, surrounding glow, photorealism, noisy texture, painterly rendering, pixel art or excessive glossy gradients. Products may have pictograms without lettering. No random extra props. Containers and included objects must form one readable silhouette.",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-6bcc058f-7ad2-44a4-9500-16a9d0e6db88.png"
+    }
+  ]
+}

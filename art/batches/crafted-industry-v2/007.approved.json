@@ -1,0 +1,37 @@
+{
+  "version": 2,
+  "assets": [
+    {
+      "id": "crafted:playtime-starter-set",
+      "name": "Playtime Starter Set",
+      "source": "art/source/crafted-industry-v2/playtime-starter-set.png",
+      "runtime": "public/assets/crafted-industry-v2/playtime-starter-set.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE collectible item illustration PNG for Cosmic Corporation. STYLE LOCK v2: polished SEMI-FLAT 2D cartoon art; moderate smooth dark navy outer outlines, thinner internal separations, vibrant restrained colors, 2–4 broad cel-shaded tones per material, upper-left light, lower-right shadows, one or two controlled small highlights, rounded chunky recognizable silhouettes. Medium detail with clean smooth edges. Gentle three-quarter side view. Recognizable at 64 pixels; more dimensional than a flat vector icon but less glossy than rendered 3D art.\nSubject: PLAYTIME STARTER SET. One open mint toy box with a chunky golden rubber duck and a small rounded brown teddy bear seated neatly inside; toy objects with simple dot features, no human or humanoid figure.\nOne cohesive isolated product, centered on a square canvas with balanced transparent padding, longest visible extent about 76%. Genuine transparent RGBA background. No lettering, readable text, numbers, logos, frames, watermarks, ground plane, cast shadows, scenery, humans, humanoids, decorative particles, surrounding glow, photorealism, noisy texture, painterly rendering, pixel art or excessive glossy gradients. Products may have pictograms without lettering. No random extra props. Containers and included objects must form one readable silhouette.",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-92df47df-37a2-487f-ac45-41fb63902193.png"
+    },
+    {
+      "id": "crafted:cookie-sundae-kit",
+      "name": "Cookie Sundae Kit",
+      "source": "art/source/crafted-industry-v2/cookie-sundae-kit.png",
+      "runtime": "public/assets/crafted-industry-v2/cookie-sundae-kit.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE collectible item illustration PNG for Cosmic Corporation. STYLE LOCK v2: polished SEMI-FLAT 2D cartoon art; moderate smooth dark navy outer outlines, thinner internal separations, vibrant restrained colors, 2–4 broad cel-shaded tones per material, upper-left light, lower-right shadows, one or two controlled small highlights, rounded chunky recognizable silhouettes. Medium detail with clean smooth edges. Gentle three-quarter side view. Recognizable at 64 pixels; more dimensional than a flat vector icon but less glossy than rendered 3D art.\nSubject: COOKIE SUNDAE KIT. One cream dessert bowl containing two generous vanilla scoops, broad chocolate sauce and a round chocolate-chip cookie, seated in a mint takeaway holder with a small purple spoon tucked inside.\nOne cohesive isolated product, centered on a square canvas with balanced transparent padding, longest visible extent about 76%. Genuine transparent RGBA background. No lettering, readable text, numbers, logos, frames, watermarks, ground plane, cast shadows, scenery, humans, humanoids, decorative particles, surrounding glow, photorealism, noisy texture, painterly rendering, pixel art or excessive glossy gradients. Products may have pictograms without lettering. No random extra props. Containers and included objects must form one readable silhouette.",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-2755e143-18e7-4950-a5d0-860354dcfe85.png"
+    },
+    {
+      "id": "crafted:frozen-party-buffet",
+      "name": "Frozen Party Buffet",
+      "source": "art/source/crafted-industry-v2/frozen-party-buffet.png",
+      "runtime": "public/assets/crafted-industry-v2/frozen-party-buffet.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE collectible item illustration PNG for Cosmic Corporation. STYLE LOCK v2: polished SEMI-FLAT 2D cartoon art; moderate smooth dark navy outer outlines, thinner internal separations, vibrant restrained colors, 2–4 broad cel-shaded tones per material, upper-left light, lower-right shadows, one or two controlled small highlights, rounded chunky recognizable silhouettes. Medium detail with clean smooth edges. Gentle three-quarter side view. Recognizable at 64 pixels; more dimensional than a flat vector icon but less glossy than rendered 3D art.\nSubject: FROZEN PARTY BUFFET. One compact navy insulated catering tray with turquoise trim holding a triangular golden pizza slice, a small pink ice-pop pair and a cream cookie sundae in three distinct chilled compartments.\nOne cohesive isolated product, centered on a square canvas with balanced transparent padding, longest visible extent about 76%. Genuine transparent RGBA background. No lettering, readable text, numbers, logos, frames, watermarks, ground plane, cast shadows, scenery, humans, humanoids, decorative particles, surrounding glow, photorealism, noisy texture, painterly rendering, pixel art or excessive glossy gradients. Products may have pictograms without lettering. No random extra props. Containers and included objects must form one readable silhouette.",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-3a46fad5-1be6-4ab7-8c6a-9d22d4886e84.png"
+    },
+    {
+      "id": "crafted:build-race-set",
+      "name": "Build and Race Set",
+      "source": "art/source/crafted-industry-v2/build-race-set.png",
+      "runtime": "public/assets/crafted-industry-v2/build-race-set.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE collectible item illustration PNG for Cosmic Corporation. STYLE LOCK v2: polished SEMI-FLAT 2D cartoon art; moderate smooth dark navy outer outlines, thinner internal separations, vibrant restrained colors, 2–4 broad cel-shaded tones per material, upper-left light, lower-right shadows, one or two controlled small highlights, rounded chunky recognizable silhouettes. Medium detail with clean smooth edges. Gentle three-quarter side view. Recognizable at 64 pixels; more dimensional than a flat vector icon but less glossy than rendered 3D art.\nSubject: BUILD AND RACE SET. One bright cobalt toy-car track segment forming a compact U-shaped base, one chunky coral toy race car on top and three large interlocking yellow and mint building blocks at the rear.\nOne cohesive isolated product, centered on a square canvas with balanced transparent padding, longest visible extent about 76%. Genuine transparent RGBA background. No lettering, readable text, numbers, logos, frames, watermarks, ground plane, cast shadows, scenery, humans, humanoids, decorative particles, surrounding glow, photorealism, noisy texture, painterly rendering, pixel art or excessive glossy gradients. Products may have pictograms without lettering. No random extra props. Containers and included objects must form one readable silhouette.",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-c68600e5-3da1-4876-b6fb-8b47561c422b.png"
+    }
+  ]
+}

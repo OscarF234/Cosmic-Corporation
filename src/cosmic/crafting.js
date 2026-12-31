@@ -7,16 +7,18 @@ import {RAW_MATERIALS,MATERIALS,CRAFTING_RECIPE_BY_ID as RECIPES,CRAFTING_RECIPE
 import {inventoryAmount as held,addMaterial,canConsumeMaterials,consumeMaterials} from './craftingInventory.js';
 import {deliveryRevenue} from './boosts.js';
 import {CRAFTING_RESEARCH,CRAFTING_RESEARCH_BY_ID,RECIPE_RESEARCH,craftingBonuses,craftingSeconds} from './craftingResearch.js';
-export const createCraftingState=()=>({version:1,researchVersion:1,researched:[],legacyRecipes:[],unlocked:false,autosellDefault:null,allocations:{},profiles:{},policies:{},inventory:{},queue:[],targets:{},nextJob:1,crafted:0});
+import {migrateResearchTree} from './researchTreeMigration.js';
+export const createCraftingState=()=>({version:1,researchVersion:1,researchTreeVersion:2,retainedResearch:[],recipeUnlockVersion:1,researched:[],legacyRecipes:[],unlocked:false,autosellDefault:null,allocations:{},profiles:{},policies:{},inventory:{},queue:[],targets:{},nextJob:1,crafted:0});
 export class Crafting {
     constructor(simulation){this.sim=simulation;}
     get state(){return this.sim.crafting;}
     get bonuses(){return craftingBonuses(this.state.researched);}
     get slots(){return this.bonuses.stations;}
     seconds(id){return craftingSeconds(RECIPES[id],this.state.researched);}
-    researchComplete(id){const tech=CRAFTING_RESEARCH_BY_ID[id];return this.state.researched?.includes(id)||!!tech?.recipe&&this.state.legacyRecipes?.includes(tech.recipe);}
-    recipeUnlocked(id){const tech=RECIPE_RESEARCH[id];return !tech||this.state.legacyRecipes?.includes(id)||this.state.researched?.includes(tech);}
+    researchComplete(id){if(id==='network-curvature'&&this.sim.researched.includes('curvature'))return true;const tech=CRAFTING_RESEARCH_BY_ID[id];return this.state.researched?.includes(id)||!!tech?.recipe&&this.state.legacyRecipes?.includes(tech.recipe);}
+    recipeUnlocked(id){const tech=RECIPE_RESEARCH[id];return this.state.legacyRecipes?.includes(id)||!!tech&&this.state.researched?.includes(tech);}
     migrateResearch(){
+        migrateResearchTree(this.state);
         if(this.state.researchVersion===undefined){
             const known=(id,seen=new Set())=>{if(seen.has(id))return false;if(RAW_MATERIALS[id])return this.known(id);const r=RECIPES[id];return !!r&&recipeLevelReached(this.sim,r,{legacy:true})&&r.ingredients.every(i=>known(i.id,new Set(seen).add(id)));};
             this.state.legacyRecipes=Object.keys(RECIPES).filter(id=>known(id));
@@ -36,7 +38,11 @@ export class Crafting {
         const done=!!this.researchComplete(id);
         const missing=tech.requires.find(parent=>!this.researchComplete(parent));
         const level=this.sim.planets[C.planet].departments[C.department].value;
-        const requirement=!this.state.unlocked?'Open crafting at Verdara level 500':missing?`Research ${CRAFTING_RESEARCH_BY_ID[missing].name}`:level<tech.level?`Verdara level ${tech.level}`:'';
+        const world=tech.recipe?(RECIPES[tech.recipe].planetId??C.planet):C.planet;
+        const ingredient=tech.recipe?RECIPES[tech.recipe].ingredients.find(i=>RAW_MATERIALS[i.id]&&!this.known(i.id)):null;
+        const raw=ingredient&&RAW_MATERIALS[ingredient.id];
+        const parent=missing&&CRAFTING_RESEARCH_BY_ID[missing],parentName=parent?.recipe?RECIPES[parent.recipe].name:parent?.name;
+        const requirement=!this.state.unlocked?'Open crafting at Verdara level 500':missing?`Research ${parentName}`:!this.sim.planets[world].owned?`Establish ${planetById[world].name}`:raw?`Discover ${raw.name} on ${planetById[raw.planetId].name} (Level ${raw.unlockLevel})`:!tech.recipe&&level<tech.level?`Verdara level ${tech.level}`:'';
         const requirements=this.describe(tech.materials,'crafting'),points=Math.min(this.sim.researchPoints,Math.floor(tech.cost*ECONOMY.quests.researchDiscountCap/ECONOMY.quests.researchPointValue)),cost=tech.cost-points*ECONOMY.quests.researchPointValue;
         return {...tech,cost,points,baseCost:tech.cost,done,requirement,requirements,available:!done&&!requirement,
             canBuy:!done&&!requirement&&this.sim.money>=cost&&requirements.every(i=>!i.missing)&&this.canConsume(tech.materials,'crafting')};
@@ -51,7 +57,7 @@ export class Crafting {
     known(id){const r=Object.hasOwn(RAW_MATERIALS,id)?RAW_MATERIALS[id]:null;return !!r&&this.sim.planets[r.planetId]?.owned&&(this.sim.planets[r.planetId].departments[r.department].value>=r.unlockLevel||this.sim.discoveries.includes(`${r.department}:${r.productId}`));}
     accessible(id,seen=new Set()){
         if(!this.state.unlocked||seen.has(id)||!Object.hasOwn(MATERIALS,id))return false;if(RAW_MATERIALS[id])return this.known(id);
-        const r=RECIPES[id];return recipeProgressAccessible(this.sim,this.state,r,RECIPE_RESEARCH[id])&&(this.state.legacyRecipes.includes(id)||r.ingredients.every(i=>this.accessible(i.id,new Set(seen).add(id))));
+        const r=RECIPES[id];return recipeProgressAccessible(this.sim,this.state,r,RECIPE_RESEARCH[id]);
     }
     product(id,levelOverride){const r=RAW_MATERIALS[id],level=levelOverride??this.sim.planets[r.planetId].departments[r.department].value;
         const current=this.sim.product(r.planetId,r.department,level);if(current.id===r.productId)return current;
@@ -155,6 +161,7 @@ export class Crafting {
         const targets=Object.entries(this.state.targets).sort(([a],[b])=>CRAFTING_RECIPE_DEPTH[a]-CRAFTING_RECIPE_DEPTH[b]);
         for(const [id,target] of targets){
             const r=RECIPES[id],pending=this.state.queue.filter(j=>j.recipe===id).reduce((n,j)=>n+j.batches*(j.recipeSnapshot?.output??r.output),0),missing=target-held(this.state.inventory,id)-pending;
+            if(!r.ingredients.every(i=>this.accessible(i.id)))continue;
             if(missing<=0||this.state.queue.some(j=>j.recipe===id&&j.status==='waiting'))continue;
             if(this.state.queue.length>=C.maxQueue){
                 // A player can add an ingredient target after assemblies have

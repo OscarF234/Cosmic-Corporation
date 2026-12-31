@@ -1,7 +1,9 @@
+import {ProgressionTester} from '../src/cosmic/progressionTesting.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
+import {createSaveScheduler,performanceMode,renderDimensions} from '../src/cosmic/performance.js';
 import {CosmicSimulation, freshPlanet} from '../src/cosmic/simulation.js';
 import {planets, departmentById} from '../src/cosmic/data.js';
 import {captureCosmicSave, validateCosmicSave, restoreCosmicSave, createCosmicStore,
@@ -27,7 +29,7 @@ function advanced() {
         for (const product of departmentById[planet.department].catalog)
             if(product.unlockLevel<=2000)sim.remember(planet.department,product.id);
     }
-    sim.workshop.unlock(false);
+    sim.workshop.unlock(false);sim.crafting.researched.push('recipe-pressed-apple-juice');
     sim.workshop.setPolicy(apple,'store');sim.workshop.setPolicy(juice,'store');
     addMaterial(sim.crafting.inventory,apple,40,400);
     sim.workshop.enqueue(juice,3);
@@ -143,7 +145,7 @@ test('recipe gate updates retain learned recipes and stocked crafted goods',t=>{
     restoreCosmicSave(copy,migrated,migrated.savedAt);
     assert.equal(copy.workshop.accessible(juice),true);
     assert.equal(copy.crafting.inventory[juice].quantity,8);
-    assert.ok(copy.crafting.legacyRecipes.includes(juice));
+    assert.ok(copy.workshop.recipeUnlocked(juice));
     assert.equal(copy.planets.venus.departments.fruit.value,2000);
     assert.deepEqual(copy.discoveries,sim.discoveries);
 });
@@ -217,10 +219,11 @@ test('the real import handler commits only after persistence succeeds and retain
     const source=readFileSync(new URL('../src/cosmic/main.js',import.meta.url),'utf8')
         .replace(/^import .*;[\r\n]*/gm,'').replace('export default function','function');
     const target=storage();target.setItem(SAVE_KEY,'{unreadable original');
-    let full=true,simulation,callbacks;
+    let full=true,simulation,callbacks,pending;
     const store=createCosmicStore({...target,setItem(key,value){if(full)throw Error('Storage full');target.setItem(key,value);}});
     const boot=runInNewContext(`${source}\nstartCosmicCorporation;`,{
-        CosmicSimulation,createCosmicStore:()=>store,restoreCosmicSave,
+        CosmicSimulation,ProgressionTester,createCosmicStore:()=>store,restoreCosmicSave,performanceMode,renderDimensions,
+        createSaveScheduler:write=>createSaveScheduler(write,{setTimer(fn){pending=fn;return 1;},clearTimer(){pending=null;}}),
         createCosmicUI(state,_store,handlers){simulation=state;callbacks=handlers;return {notify(){}};},
         CosmicScene:class{},Game:class{constructor(){this.events={once(){}};}},AUTO:0,Scale:{NONE:0},
         ResizeObserver:class{},document:{getElementById:()=>({clientWidth:800,clientHeight:600})}
@@ -232,5 +235,12 @@ test('the real import handler commits only after persistence succeeds and retain
     full=false;callbacks.onImport(file);
     assert.equal(simulation.planets.venus.departments.fruit.value,2000);
     assert.equal(target.getItem(RECOVERY_KEY),'{unreadable original');
-    assert.equal(callbacks.save(),true);
+    callbacks.save();pending?.();assert.equal(store.load().state.planets.venus.departments.fruit.value,2000);
+    callbacks.tester.start();const protectedSave=target.getItem(SAVE_KEY);
+    callbacks.tester.move(8);assert.equal(callbacks.save(),false);
+    assert.equal(target.getItem(SAVE_KEY),protectedSave,'Temporary tests cannot overwrite the normal save');
+    assert.throws(()=>callbacks.onImport(file),/Return to your save/);
+    assert.throws(()=>callbacks.onReset(),/Return to your save/);
+    callbacks.tester.finish();assert.equal(simulation.planets.venus.departments.fruit.value,2000);
+    callbacks.save();pending?.();assert.equal(store.load().state.planets.venus.departments.fruit.value,2000);
 });

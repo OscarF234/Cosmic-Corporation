@@ -1,3 +1,5 @@
+import {ProgressionTester} from '../src/cosmic/progressionTesting.js';
+import {createSaveScheduler,performanceMode,renderDimensions} from '../src/cosmic/performance.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -130,9 +132,10 @@ test('game startup recovers progress and its autosave callback persists purchase
     target.setItem(SAVE_KEY, '{broken');
     const start = () => {
         const notices = [];
-        let simulation, callbacks;
+        let simulation, callbacks, pending;
         const boot = runInNewContext(`${source}\nstartCosmicCorporation;`, {
-            CosmicSimulation, createCosmicStore: () => createCosmicStore(target), restoreCosmicSave, resetCosmicProgress,
+            CosmicSimulation, ProgressionTester, createCosmicStore: () => createCosmicStore(target), restoreCosmicSave, resetCosmicProgress,performanceMode,renderDimensions,
+            createSaveScheduler:write=>createSaveScheduler(write,{setTimer(fn){pending=fn;return 1;},clearTimer(){pending=null;}}),
             createCosmicUI(state, _store, handlers) { simulation = state; callbacks = handlers; return { notify: message => notices.push(message) }; },
             CosmicScene: class { constructor() { this.lastClock = Date.now(); } },
             Game: class { constructor() { this.events = { once() {} }; } },
@@ -140,15 +143,16 @@ test('game startup recovers progress and its autosave callback persists purchase
             document: { getElementById: () => ({ clientWidth: 800, clientHeight: 600 }) }
         });
         boot();
-        return { simulation, callbacks, notices };
+        return { simulation, callbacks, notices,flush(){pending?.();} };
     };
     const game = start();
     assert.equal(game.simulation.planets.venus.departments.fruit.value, 2);
     assert.match(game.notices[0], /Recovered.*Autosave is active/);
     assert.equal(game.simulation.buyUpgrade('venus', 'fruit', 'value'), true);
-    assert.equal(game.callbacks.save(), true);
+    game.callbacks.save();game.flush();
     const reloaded = start();
     assert.equal(reloaded.simulation.planets.venus.departments.fruit.value, 3);
     assert.ok(reloaded.simulation.money >= game.simulation.money);
-    assert.equal(reloaded.callbacks.save(), true, 'Recovery must not leave autosave paused');
+    reloaded.callbacks.save();reloaded.flush();
+    assert.equal(createCosmicStore(target).load().state.planets.venus.departments.fruit.value,3,'Recovery must not leave autosave paused');
 });

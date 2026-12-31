@@ -1,3 +1,7 @@
+import './tutorial.css';
+import {ProgressionTester} from './progressionTesting.js';
+import {createSaveScheduler,performanceMode,renderDimensions} from './performance.js';
+import './fleet.css';
 import { AUTO, Game, Scale } from "phaser";
 
 import { CosmicSimulation } from "./simulation.js";
@@ -19,7 +23,7 @@ import "./uiClarity.css";
 
 export default function startCosmicCorporation() {
     const simulation = new CosmicSimulation(), store = createCosmicStore();
-    let writable = true, warning = "", recovered = false, migrated = false, offline, ui, scene;
+    let writable = true, warning = "", recovered = false, migrated = false, offline, ui, scene, tester;
     try {
         const saved = store.load();
         if (saved) offline = restoreCosmicSave(simulation, saved);
@@ -31,6 +35,7 @@ export default function startCosmicCorporation() {
     }
     let storageError = false;
     const save = () => {
+        if(tester?.active)return false; // Test fixtures never reach normal storage.
         if (!writable) return false;
         try {
             store.write(simulation);
@@ -42,9 +47,13 @@ export default function startCosmicCorporation() {
             return false;
         }
     };
+    const saves=createSaveScheduler(save);
+    tester=new ProgressionTester(simulation,{checkpoint:()=>{if(!saves.flush())throw Error('Your current save must be writable before starting a temporary test.');}});
     ui = createCosmicUI(simulation, store, {
-        save: save,
+        tester,onboardingReady:()=>writable,
+        save: () => tester?.active || !writable ? false : saves.request(),
         onImport(data) {
+            if(tester.active)throw Error('Return to your save before importing progress.');
             // Persist a validated candidate first; a failed import must not
             // replace the current run or overwrite an unreadable original.
             const candidate = new CosmicSimulation();
@@ -57,19 +66,17 @@ export default function startCosmicCorporation() {
             storageError = false;
         },
         onReset() {
+            if(tester.active)throw Error('Return to your save before resetting progress.');
             resetCosmicProgress(simulation, store);
             if (scene) scene.lastClock = Date.now();
             writable = true;
             storageError = false;
         }
     });
-    scene = new CosmicScene(simulation, ui, save);
+    scene = new CosmicScene(simulation, ui, () => saves.flush());
     const container = document.getElementById("space-container");
-    // Phaser 4: render at 2x CSS density, retaining smooth PNGs and typography.
-    const dimensions = () => ({
-        width: Math.max(2, Math.round(container.clientWidth * 2)),
-        height: Math.max(2, Math.round(container.clientHeight * 2))
-    });
+    const dimensions = () => renderDimensions(container.clientWidth,container.clientHeight,ui.settings);
+    const initial=dimensions();
     const game = new Game({
         type: AUTO,
         parent: container,
@@ -77,22 +84,30 @@ export default function startCosmicCorporation() {
         antialias: true,
         pixelArt: false,
         roundPixels: false,
+        fps:{target:60,limit:performanceMode(ui.settings).fps},
         input: {
             activePointers: 2
         },
         scale: {
             mode: Scale.NONE,
-            zoom: .5,
-            ...dimensions()
+            zoom: 1/initial.density,
+            width:initial.width,height:initial.height
         },
         scene: [ scene ]
     });
-    const resize = new ResizeObserver((() => {
-        const {width: width, height: height} = dimensions();
+    const applyPerformance=()=>{
+        const {width,height,density}=dimensions();
+        // Phaser 4 starts in its limited-FPS loop; changing this threshold keeps
+        // its existing requestAnimationFrame loop and wall-clock simulation.
+        game.loop.fpsLimit=performanceMode(ui.settings).fps;
+        game.loop._limitRate=1000/game.loop.fpsLimit;
+        if(game.scale.zoom!==1/density)game.scale.setZoom(1/density);
         if (game.scale.width !== width || game.scale.height !== height) game.scale.resize(width, height);
-    }));
+    };
+    ui.applyPerformance=applyPerformance;
+    const resize = new ResizeObserver(applyPerformance);
     game.events.once("ready", (() => resize.observe(container)));
-    game.events.once("destroy", (() => resize.disconnect()));
+    game.events.once("destroy", (() => {resize.disconnect();saves.flush();saves.cancel();}));
     if (migrated && !warning && offline?.seconds<5) save();
     if (warning) ui.notify(warning, true); else if (recovered) ui.notify("Recovered your last good save. Autosave is active.");
     else if (migrated) ui.notify('Save updated for this version. Your original save is available in Settings.');
@@ -115,3 +130,5 @@ import './crafting.css';
 
 import './craftingResearch.css';
 import './mapNavigation.css';
+import './planetDock.css';
+import './shortGoals.css';

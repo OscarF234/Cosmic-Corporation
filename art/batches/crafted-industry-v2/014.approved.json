@@ -1,0 +1,53 @@
+{
+  "version": 2,
+  "assets": [
+    {
+      "id": "crafted:museum-display-set",
+      "name": "Museum Display Set",
+      "source": "art/source/crafted-industry-v2/museum-display-set.png",
+      "runtime": "public/assets/crafted-industry-v2/museum-display-set.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE collectible item illustration PNG for Cosmic Corporation. STYLE LOCK v2: polished SEMI-FLAT 2D cartoon art; moderate smooth dark navy outer outlines, thinner internal separations, vibrant restrained colors, 2–4 broad cel-shaded tones per material, upper-left light, lower-right shadows, one or two controlled small highlights, rounded chunky recognizable silhouettes. Medium detail with clean smooth edges. Gentle three-quarter side view. Recognizable at 64 pixels; more dimensional than a flat vector icon but less glossy than rendered 3D art.\nSubject: MUSEUM DISPLAY SET. One small navy display plinth inside a rounded rectangular clear glass case, holding a cream decorative ceramic vase and a violet crystal, with one warm amber base strip; no people or figurines.\nOne cohesive isolated product, centered on a square canvas with balanced transparent padding, longest visible extent about 76%. Genuine transparent RGBA background. No lettering, readable text, numbers, logos, frames, watermarks, ground plane, cast shadows, scenery, humans, humanoids, decorative particles, surrounding glow, photorealism, noisy texture, painterly rendering, pixel art or excessive glossy gradients. Products may have pictograms without lettering. No random extra props. Containers and included objects must form one readable silhouette.",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-cdde8277-1dc0-47bd-a5ff-c8e5ba6dfad1.png"
+    },
+    {
+      "id": "crafted:curator-archive-suite",
+      "name": "Curator Archive Suite",
+      "source": "art/source/crafted-industry-v2/curator-archive-suite.png",
+      "runtime": "public/assets/crafted-industry-v2/curator-archive-suite.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE collectible item illustration PNG for Cosmic Corporation. STYLE LOCK v2: polished SEMI-FLAT 2D cartoon art; moderate smooth dark navy outer outlines, thinner internal separations, vibrant restrained colors, 2–4 broad cel-shaded tones per material, upper-left light, lower-right shadows, one or two controlled small highlights, rounded chunky recognizable silhouettes. Medium detail with clean smooth edges. Gentle three-quarter side view. Recognizable at 64 pixels; more dimensional than a flat vector icon but less glossy than rendered 3D art.\nSubject: CURATOR ARCHIVE SUITE. One compact honey archival cabinet with two broad drawers, a purple book, a cream specimen card and one gold coin nested behind a small clear-front mint display panel.\nOne cohesive isolated product, centered on a square canvas with balanced transparent padding, longest visible extent about 76%. Genuine transparent RGBA background. No lettering, readable text, numbers, logos, frames, watermarks, ground plane, cast shadows, scenery, humans, humanoids, decorative particles, surrounding glow, photorealism, noisy texture, painterly rendering, pixel art or excessive glossy gradients. Products may have pictograms without lettering. No random extra props. Containers and included objects must form one readable silhouette.",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-f6987571-1b48-408b-a31b-ce1944a77417.png"
+    },
+    {
+      "id": "crafted:hikers-supply-pack",
+      "name": "Hikers Supply Pack",
+      "source": "art/source/crafted-industry-v2/hikers-supply-pack.png",
+      "runtime": "public/assets/crafted-industry-v2/hikers-supply-pack.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE collectible item illustration PNG for Cosmic Corporation. STYLE LOCK v2: polished SEMI-FLAT 2D cartoon art; moderate smooth dark navy outer outlines, thinner internal separations, vibrant restrained colors, 2–4 broad cel-shaded tones per material, upper-left light, lower-right shadows, one or two controlled small highlights, rounded chunky recognizable silhouettes. Medium detail with clean smooth edges. Gentle three-quarter side view. Recognizable at 64 pixels; more dimensional than a flat vector icon but less glossy than rendered 3D art.\nSubject: HIKERS SUPPLY PACK. One chunky forest-teal hiking backpack with amber buckles, a cream water bottle in its side pocket and a rolled coral blanket strapped on top, clean broad fabric panels.\nOne cohesive isolated product, centered on a square canvas with balanced transparent padding, longest visible extent about 76%. Genuine transparent RGBA background. No lettering, readable text, numbers, logos, frames, watermarks, ground plane, cast shadows, scenery, humans, humanoids, decorative particles, surrounding glow, photorealism, noisy texture, painterly rendering, pixel art or excessive glossy gradients. Products may have pictograms without lettering. No random extra props. Containers and included objects must form one readable silhouette.",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-52c339cc-fffc-402a-8683-aafce42ab01c.png"
+    },
+    {
+      "id": "crafted:pet-lounge-habitat",
+      "name": "Pet Lounge Habitat",
+      "source": "art/source/crafted-industry-v2/pet-lounge-habitat.png",
+      "runtime": "public/assets/crafted-industry-v2/pet-lounge-habitat.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE collectible item illustration PNG for Cosmic Corporation. STYLE LOCK v2: polished SEMI-FLAT 2D cartoon art; moderate smooth dark navy outer outlines, thinner internal separations, vibrant restrained colors, 2–4 broad cel-shaded tones per material, upper-left light, lower-right shadows, one or two controlled small highlights, rounded chunky recognizable silhouettes. Medium detail with clean smooth edges. Gentle three-quarter side view. Recognizable at 64 pixels; more dimensional than a flat vector icon but less glossy than rendered 3D art.\nSubject: PET LOUNGE HABITAT. One compact plum cushioned pet bed integrated with a short cream scratching post and one teal platform, with a small coral chew toy resting within the bed; no living animal or room.\nOne cohesive isolated product, centered on a square canvas with balanced transparent padding, longest visible extent about 76%. Genuine transparent RGBA background. No lettering, readable text, numbers, logos, frames, watermarks, ground plane, cast shadows, scenery, humans, humanoids, decorative particles, surrounding glow, photorealism, noisy texture, painterly rendering, pixel art or excessive glossy gradients. Products may have pictograms without lettering. No random extra props. Containers and included objects must form one readable silhouette.",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-497fcc55-74aa-4a37-91a5-a05e4420ec28.png"
+    },
+    {
+      "id": "crafted:pet-enrichment-pack",
+      "name": "Pet Enrichment Pack",
+      "source": "art/source/crafted-industry-v2/pet-enrichment-pack.png",
+      "runtime": "public/assets/crafted-industry-v2/pet-enrichment-pack.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE collectible item illustration PNG for Cosmic Corporation. STYLE LOCK v2: polished SEMI-FLAT 2D cartoon art; moderate smooth dark navy outer outlines, thinner internal separations, vibrant restrained colors, 2–4 broad cel-shaded tones per material, upper-left light, lower-right shadows, one or two controlled small highlights, rounded chunky recognizable silhouettes. Medium detail with clean smooth edges. Gentle three-quarter side view. Recognizable at 64 pixels; more dimensional than a flat vector icon but less glossy than rendered 3D art.\nSubject: PET ENRICHMENT PACK. One open coral pet supply bin containing a mint pet-food bowl, a chunky purple chew bone and a small cream fabric mouse toy with rounded pink ears; no living animal, person or face on the packaging.\nOne cohesive isolated product, centered on a square canvas with balanced transparent padding, longest visible extent about 76%. Genuine transparent RGBA background. No lettering, readable text, numbers, logos, frames, watermarks, ground plane, cast shadows, scenery, humans, humanoids, decorative particles, surrounding glow, photorealism, noisy texture, painterly rendering, pixel art or excessive glossy gradients. Products may have pictograms without lettering. No random extra props. Containers and included objects must form one readable silhouette.",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-b414717f-28ff-4d91-ab1c-2b4c2a727cff.png"
+    },
+    {
+      "id": "crafted:travel-companion-kit",
+      "name": "Travel Companion Kit",
+      "source": "art/source/crafted-industry-v2/travel-companion-kit.png",
+      "runtime": "public/assets/crafted-industry-v2/travel-companion-kit.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE collectible item illustration PNG for Cosmic Corporation. STYLE LOCK v2: polished SEMI-FLAT 2D cartoon art; moderate smooth dark navy outer outlines, thinner internal separations, vibrant restrained colors, 2–4 broad cel-shaded tones per material, upper-left light, lower-right shadows, one or two controlled small highlights, rounded chunky recognizable silhouettes. Medium detail with clean smooth edges. Gentle three-quarter side view. Recognizable at 64 pixels; more dimensional than a flat vector icon but less glossy than rendered 3D art.\nSubject: TRAVEL COMPANION KIT. One chunky teal pet carrier with a rounded vented purple door, a coral leash loop clipped to its handle and a small cream travel bowl fitted into its side pocket; no animal inside.\nOne cohesive isolated product, centered on a square canvas with balanced transparent padding, longest visible extent about 76%. Genuine transparent RGBA background. No lettering, readable text, numbers, logos, frames, watermarks, ground plane, cast shadows, scenery, humans, humanoids, decorative particles, surrounding glow, photorealism, noisy texture, painterly rendering, pixel art or excessive glossy gradients. Products may have pictograms without lettering. No random extra props. Containers and included objects must form one readable silhouette.",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-c522bd97-72f3-4675-858e-1d4bf0d517c8.png"
+    }
+  ]
+}

@@ -2,22 +2,27 @@ import {CRAFTING as C} from './craftingConfig.js';
 import {recipeProgressAccessible} from './craftingAccess.js';
 import {MATERIALS,RAW_MATERIALS,CRAFTING_RECIPE_BY_ID as RECIPES} from './craftingRecipes.js';
 import {CRAFTING_RESEARCH,CRAFTING_RESEARCH_BY_ID,RECIPE_RESEARCH,craftingBonuses} from './craftingResearch.js';
+import {PREVIOUS_RESEARCH_REQUIREMENTS} from './craftingResearch.js';
 const record=o=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.getPrototypeOf(o)===Object.prototype;
 const number=(n,max=C.maximumValue)=>Number.isFinite(n)&&n>=0&&n<=max;
 const integer=(n,min=0,max=1e12)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
 export function validateCrafting(s,game){
     if(s===undefined)return true;
     if(!record(s))return false;
+    if(s.recipeUnlockVersion!==undefined&&s.recipeUnlockVersion!==1)return false;
     if(s.autosellDefault!==undefined&&s.autosellDefault!==null&&typeof s.autosellDefault!=='boolean')return false;
     if(!record(s)||s.version!==1||typeof s.unlocked!=='boolean'||!integer(s.nextJob,1)||!number(s.crafted)||s.unlocked&&game.planets[C.planet].departments[C.department].value<C.unlockLevel)return false;
     const legacy=s.researchVersion===undefined,researched=s.researched??[],legacyRecipes=s.legacyRecipes??[];
     const unique=(list,max,known)=>Array.isArray(list)&&list.length<=max&&new Set(list).size===list.length&&list.every(known);
     if(!legacy&&(s.researchVersion!==1||!Array.isArray(s.researched)||!Array.isArray(s.legacyRecipes)))return false;
+    const retained=s.retainedResearch??[];
+    if(s.researchTreeVersion!==undefined&&s.researchTreeVersion!==2||!unique(retained,CRAFTING_RESEARCH.length,id=>researched.includes(id)))return false;
+    const prerequisites=s.researchTreeVersion===2?id=>CRAFTING_RESEARCH_BY_ID[id].requires:id=>PREVIOUS_RESEARCH_REQUIREMENTS[id];
     if(!unique(researched,CRAFTING_RESEARCH.length,id=>Object.hasOwn(CRAFTING_RESEARCH_BY_ID,id))
-        ||!researched.every(id=>CRAFTING_RESEARCH_BY_ID[id].requires.every(parent=>researched.includes(parent)||legacyRecipes.includes(CRAFTING_RESEARCH_BY_ID[parent]?.recipe)))
+        ||!researched.every(id=>retained.includes(id)||prerequisites(id).every(parent=>researched.includes(parent)||legacyRecipes.includes(CRAFTING_RESEARCH_BY_ID[parent]?.recipe)))
         ||!unique(legacyRecipes,Object.keys(RECIPES).length,id=>Object.hasOwn(RECIPES,id)))return false;
     const known=id=>Object.hasOwn(RAW_MATERIALS,id)&&game.planets[RAW_MATERIALS[id].planetId]?.owned&&(game.planets[RAW_MATERIALS[id].planetId].departments[RAW_MATERIALS[id].department].value>=RAW_MATERIALS[id].unlockLevel||game.discoveries.includes(`${RAW_MATERIALS[id].department}:${RAW_MATERIALS[id].productId}`));
-    const accessible=(id,seen=new Set())=>{if(!Object.hasOwn(MATERIALS,id)||seen.has(id))return false;if(RAW_MATERIALS[id])return known(id);const r=RECIPES[id];return recipeProgressAccessible(game,s,r,RECIPE_RESEARCH[id],{legacy})&&(legacyRecipes.includes(id)||r.ingredients.every(i=>accessible(i.id,new Set(seen).add(id))));};
+    const accessible=(id,seen=new Set())=>{if(!Object.hasOwn(MATERIALS,id)||seen.has(id))return false;if(RAW_MATERIALS[id])return known(id);const r=RECIPES[id];return recipeProgressAccessible(game,s,r,RECIPE_RESEARCH[id],{legacy});};
     for(const key of ['allocations','profiles']){
         if(!record(s[key])||Object.keys(s[key]).length>Object.keys(game.planets).length)return false;
         for(const [world,shares] of Object.entries(s[key]))if(!game.planets[world]||!record(shares)||Object.keys(shares).length>50||!Object.entries(shares).every(([id,n])=>Object.hasOwn(RAW_MATERIALS,id)&&RAW_MATERIALS[id].planetId===world&&number(n,100)&&(key==='profiles'||known(id)))||Object.values(shares).reduce((a,b)=>a+b,0)>100)return false;

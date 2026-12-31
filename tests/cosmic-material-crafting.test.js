@@ -13,7 +13,7 @@ const apple='product:fruit:apple',berry='product:fruit:strawberry',juice='crafte
 const near=(a,b)=>assert.ok(Math.abs(a-b)<=Math.max(1e-7,Math.abs(b)*1e-10),`${a} != ${b}`);
 // These inventory/transport fixtures have already learned their level's recipes.
 // Purchase gates and research payments are exercised in cosmic-workshop-research.
-function fixture(level=500){const s=new CosmicSimulation();s.planets.venus.departments.fruit.value=level;for(const p of departmentById.fruit.catalog)if(p.unlockLevel<=level)s.remember('fruit',p.id);s.workshop.unlock(false);s.crafting.researched=CRAFTING_RESEARCH.filter(t=>t.recipe&&t.level<=level).map(t=>t.id);s.money=1e100;return s;}
+function fixture(level=500){const s=new CosmicSimulation();s.planets.venus.departments.fruit.value=level;for(const p of departmentById.fruit.catalog)if(p.unlockLevel<=level)s.remember('fruit',p.id);s.workshop.unlock(false);s.crafting.researched=CRAFTING_RESEARCH.filter(t=>t.recipe&&!byId[t.recipe].planetId&&t.level<=level).map(t=>t.id);s.money=1e100;return s;}
 function stock(s,id,n,value=n){s.workshop.setPolicy(id,'store');assert.equal(addMaterial(s.crafting.inventory,id,n,value),true);}
 test('cash-only introduction ends precisely at level 500; ordinary cash costs are unchanged',()=>{
  const a=fixture(499),b=new CosmicSimulation({materialUpgrades:false});b.planets.venus.departments.fruit.value=499;
@@ -92,6 +92,7 @@ test('reserved cargo preserves the existing additive boost basis without paying 
 });
 test('all thirty planets have reachable local material bands, preserving cash costs and the money-only ranges',()=>{
  const s=fixture(10000),baseline=new CosmicSimulation({materialUpgrades:false});
+ s.crafting.researched=CRAFTING_RESEARCH.filter(t=>t.recipe).map(t=>t.id);
  for(const p of planets){
   ownWorld(s,p.id);ownWorld(baseline,p.id);const bands=materialBandsForPlanet(p.id);assert.equal(bands.length,C.bands.length);
   for(const band of bands){
@@ -108,6 +109,7 @@ test('all thirty planets have reachable local material bands, preserving cash co
 
 test('other planets spend multiple local materials and cash atomically, including bulk band transitions',()=>{
  const s=fixture(3000);ownWorld(s,'aurora');const bands=materialBandsForPlanet('aurora');s.planets.aurora.departments.bakery.value=bands[6].to-1;
+ s.crafting.researched=CRAFTING_RESEARCH.filter(t=>t.recipe).map(t=>t.id);
  const q=s.quote('aurora','bakery','level',10),need=new Map();for(const i of [...bands[6].materials,...Array.from({length:9},()=>bands[7].materials).flat()])need.set(i.id,(need.get(i.id)??0)+i.quantity);
  assert.deepEqual(new Map(q.materials.map(i=>[i.id,i.quantity])),need);
  for(const i of q.materials)stock(s,i.id,i.quantity);s.money=q.cost;const short=q.materials.at(-1);s.crafting.inventory[short.id].quantity--;

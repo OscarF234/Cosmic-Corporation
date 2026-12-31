@@ -1,0 +1,37 @@
+{
+  "version": 2,
+  "assets": [
+    {
+      "id": "crafted:expedition-wardrobe",
+      "name": "Expedition Wardrobe",
+      "source": "art/source/crafted-industry-v2/expedition-wardrobe.png",
+      "runtime": "public/assets/crafted-industry-v2/expedition-wardrobe.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE collectible item illustration PNG for Cosmic Corporation. STYLE LOCK v2: polished SEMI-FLAT 2D cartoon art; moderate smooth dark navy outer outlines, thinner internal separations, vibrant restrained colors, 2–4 broad cel-shaded tones per material, upper-left light, lower-right shadows, one or two controlled small highlights, rounded chunky recognizable silhouettes. Medium detail with clean smooth edges. Gentle three-quarter side view. Recognizable at 64 pixels; more dimensional than a flat vector icon but less glossy than rendered 3D art.\nSubject: EXPEDITION WARDROBE. One compact open purple expedition case containing a folded mustard coat, a teal rolled shirt and a single chunky burgundy boot, held neatly by cream dividers.\nOne cohesive isolated product, centered on a square canvas with balanced transparent padding, longest visible extent about 76%. Genuine transparent RGBA background. No lettering, readable text, numbers, logos, frames, watermarks, ground plane, cast shadows, scenery, humans, humanoids, decorative particles, surrounding glow, photorealism, noisy texture, painterly rendering, pixel art or excessive glossy gradients. Products may have pictograms without lettering. No random extra props. Containers and included objects must form one readable silhouette.",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-341ffc88-deb7-423a-aa49-ae570cee3585.png"
+    },
+    {
+      "id": "crafted:sweet-salty-box",
+      "name": "Sweet and Salty Snack Box",
+      "source": "art/source/crafted-industry-v2/sweet-salty-box.png",
+      "runtime": "public/assets/crafted-industry-v2/sweet-salty-box.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE collectible item illustration PNG for Cosmic Corporation. STYLE LOCK v2: polished SEMI-FLAT 2D cartoon art; moderate smooth dark navy outer outlines, thinner internal separations, vibrant restrained colors, 2–4 broad cel-shaded tones per material, upper-left light, lower-right shadows, one or two controlled small highlights, rounded chunky recognizable silhouettes. Medium detail with clean smooth edges. Gentle three-quarter side view. Recognizable at 64 pixels; more dimensional than a flat vector icon but less glossy than rendered 3D art.\nSubject: SWEET AND SALTY SNACK BOX. One bright coral snack carton with a cream interior and a folded mint handle, showing a broad golden pretzel, three wavy potato chips and a yellow banana tucked together.\nOne cohesive isolated product, centered on a square canvas with balanced transparent padding, longest visible extent about 76%. Genuine transparent RGBA background. No lettering, readable text, numbers, logos, frames, watermarks, ground plane, cast shadows, scenery, humans, humanoids, decorative particles, surrounding glow, photorealism, noisy texture, painterly rendering, pixel art or excessive glossy gradients. Products may have pictograms without lettering. No random extra props. Containers and included objects must form one readable silhouette.",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-8d350a71-3b2c-45c0-82e4-198e887cc8a7.png"
+    },
+    {
+      "id": "crafted:movie-night-hamper",
+      "name": "Movie Night Hamper",
+      "source": "art/source/crafted-industry-v2/movie-night-hamper.png",
+      "runtime": "public/assets/crafted-industry-v2/movie-night-hamper.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE collectible item illustration PNG for Cosmic Corporation. STYLE LOCK v2: polished SEMI-FLAT 2D cartoon art; moderate smooth dark navy outer outlines, thinner internal separations, vibrant restrained colors, 2–4 broad cel-shaded tones per material, upper-left light, lower-right shadows, one or two controlled small highlights, rounded chunky recognizable silhouettes. Medium detail with clean smooth edges. Gentle three-quarter side view. Recognizable at 64 pixels; more dimensional than a flat vector icon but less glossy than rendered 3D art.\nSubject: MOVIE NIGHT HAMPER. One broad striped amber-and-coral popcorn tub integrated into a small navy snack caddy, with chunky cream popcorn, a partly unwrapped chocolate bar and a small teal snack pouch.\nOne cohesive isolated product, centered on a square canvas with balanced transparent padding, longest visible extent about 76%. Genuine transparent RGBA background. No lettering, readable text, numbers, logos, frames, watermarks, ground plane, cast shadows, scenery, humans, humanoids, decorative particles, surrounding glow, photorealism, noisy texture, painterly rendering, pixel art or excessive glossy gradients. Products may have pictograms without lettering. No random extra props. Containers and included objects must form one readable silhouette.",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-f808893f-f1e0-4e9b-a5cd-bd6c40be2f81.png"
+    },
+    {
+      "id": "crafted:orchard-trail-mix",
+      "name": "Orchard Trail Mix",
+      "source": "art/source/crafted-industry-v2/orchard-trail-mix.png",
+      "runtime": "public/assets/crafted-industry-v2/orchard-trail-mix.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE collectible item illustration PNG for Cosmic Corporation. STYLE LOCK v2: polished SEMI-FLAT 2D cartoon art; moderate smooth dark navy outer outlines, thinner internal separations, vibrant restrained colors, 2–4 broad cel-shaded tones per material, upper-left light, lower-right shadows, one or two controlled small highlights, rounded chunky recognizable silhouettes. Medium detail with clean smooth edges. Gentle three-quarter side view. Recognizable at 64 pixels; more dimensional than a flat vector icon but less glossy than rendered 3D art.\nSubject: ORCHARD TRAIL MIX. One squat clear snack jar with an amber lid, containing a few oversized golden nuts, dark blue berries and banana chips, with an abstract leaf pictogram on a mint paper band.\nOne cohesive isolated product, centered on a square canvas with balanced transparent padding, longest visible extent about 76%. Genuine transparent RGBA background. No lettering, readable text, numbers, logos, frames, watermarks, ground plane, cast shadows, scenery, humans, humanoids, decorative particles, surrounding glow, photorealism, noisy texture, painterly rendering, pixel art or excessive glossy gradients. Products may have pictograms without lettering. No random extra props. Containers and included objects must form one readable silhouette.",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-ba9780b8-8373-4351-bc89-ed226a6d867f.png"
+    }
+  ]
+}

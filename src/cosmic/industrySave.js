@@ -1,3 +1,5 @@
+import {validateTutorialProgress} from './tutorialProgress.js';
+import {validateLogistics} from './interplanetarySave.js';
 import { planets, legacyPlanets, homePlanetByDepartment, departmentById, researchById, RULES } from './data.js';
 import { ECONOMY, milestoneMultiplier, milestoneThresholds } from './economyConfig.js';
 import { breakthroughValue } from './progression.js';
@@ -39,6 +41,8 @@ export function validateIndustrySave(input) {
     check(s.boosts===undefined||validateBoostState(s.boosts,s.planets,s.elapsed));
     check(validateCrafting(s.crafting,s));
     check(validateRetail(s.retail,s));
+    check(validateLogistics(s.logistics,s));
+    check(validateTutorialProgress(s.tutorial));
     const shipIds = new Set();
     const validItem = (item, department) => item && departmentById[department].catalog.some(p=>p.id===item.productId)
         && finite(item.quantity,1e30) && finite(item.value)
@@ -56,6 +60,7 @@ export function validateIndustrySave(input) {
             && d.stock.every(l=>validItem(l,id)) && (p.owned || d.stock.length === 0));
         // Migrated worlds remain owned even if the new research gate moved.
         check(Array.isArray(p.ships) && p.ships.length <= 3000 && (p.owned || p.ships.length === 0));
+        if(s.logistics)continue;
         check(!p.owned || p.ships.filter(ship=>!ship.retire).length === p.transport);
         for (const ship of p.ships) {
             check(integer(ship.id,1,s.nextCargoId-1) && !shipIds.has(ship.id)); shipIds.add(ship.id);

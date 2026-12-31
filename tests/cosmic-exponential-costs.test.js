@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {CosmicSimulation} from '../src/cosmic/simulation.js';
 import {planets} from '../src/cosmic/data.js';
-import {DISCOVERY_PACING,levelInvestmentCost} from '../src/cosmic/discoveryPacing.js';
+import {DISCOVERY_PACING,levelInvestmentCost,pacingPremium} from '../src/cosmic/discoveryPacing.js';
 import {ECONOMY} from '../src/cosmic/economyConfig.js';
 import {captureCosmicSave,restoreCosmicSave} from '../src/cosmic/save.js';
 
@@ -23,8 +23,8 @@ test('each price segment compounds exponentially with continuous endpoints and n
         const [start,a]=anchors[i-1],[end,b]=anchors[i],ratio=(b/a)**(1/(end-start));
         assert.ok(b>a&&end>start&&ratio<1.2);
         for(let level=start;level<end;level++)
-            assert.ok(Math.abs(levelInvestmentCost(level+1)/levelInvestmentCost(level)-ratio)<1e-12);
-        assert.equal(levelInvestmentCost(end),b);
+            assert.ok(Math.abs((levelInvestmentCost(level+1)/pacingPremium(level+1))/(levelInvestmentCost(level)/pacingPremium(level))-ratio)<1e-12);
+        assert.equal(levelInvestmentCost(end),b*pacingPremium(end));
     }
     const last=anchors.at(-1)[0];
     assert.ok(Math.abs(levelInvestmentCost(last+1)/levelInvestmentCost(last)-DISCOVERY_PACING.postCollectionGrowth)<1e-12);

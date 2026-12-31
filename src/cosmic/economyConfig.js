@@ -1,7 +1,7 @@
 // Candidate tuning, not a final balance claim. All gameplay knobs live here;
 // scripts/idle-economy.mjs exercises these same rules without rendering.
 export const ECONOMY = Object.freeze({
-    version: 11,
+    version: 12,
     maxProductLevel: 10000,
     maxEfficiency: 50,
     maxFleet: 24,
@@ -10,12 +10,12 @@ export const ECONOMY = Object.freeze({
         baseValue: .75, valuePerLevel: .035, productGrowth: 1.7 },
     discoveryValue: { firstFactor: 1.55, factorStep: .02 },
     // Extra revenue reward, independent of regular product value growth.
-    // Each discovery adds (factor - 1) to one shared multiplier. For example,
-    // rewards 2 and 3 give 1 + 1 + 2 = x4, never 2 * 3 = x6.
-    discoveryProfit: { factor: 2, growthPerTier: 1, stacking: 'additive' },
+    // Real whole-number boosts: x3 for the first ten discoveries, then x4,
+    // x5, etc. Tiered steps avoid increasing the factor on every single item.
+    discoveryProfit: { factor: 3, growthPerTier: 1, tiersPerIncrease:10, stacking: 'multiplicative' },
     discoveries: { openingLevels: [1,10,25,50,75,100,150,200,250,300], middleGap:75, advancedGap:100, cosmicGap:150 },
     efficiency: { baseRate: .8, gain: .055, cost: 60, costGrowth: 1.65 },
-    production: { levelGain: .22, levelScale: 25 },
+    production: { levelGain: .18, levelScale: 25 },
     earlyGame: { planets:['venus','aurora'],packagingCostFactors:[.65,.8], unlockCosts:{} },
     fleet: { startingShips: 1, cost: 300, costGrowth: 3, capacity: 16, capacityPerProduct: .045,
         departureDelay: 4, minimumLegSeconds: 1, distancePerSecond: 40, loadingSeconds: 1 },
@@ -53,7 +53,6 @@ export const levelProduction = level => 1 + ECONOMY.production.levelGain * Math.
 export const industryInvestmentFactor=order=>ECONOMY.level.openingIndustryCostGrowth**Math.min(order,ECONOMY.level.openingIndustryCount)
     *ECONOMY.level.planetCostGrowth**Math.max(0,order-ECONOMY.level.openingIndustryCount);
 
-// Each new product contributes a larger whole-number bonus to the shared pool.
 // Index zero is the starting product, not a discovery reward. No hard cap.
 export const discoveryProfitFactor=index=>index<=0?1:ECONOMY.discoveryProfit.factor
-    +ECONOMY.discoveryProfit.growthPerTier*(index-1);
+    +ECONOMY.discoveryProfit.growthPerTier*Math.floor((index-1)/ECONOMY.discoveryProfit.tiersPerIncrease);

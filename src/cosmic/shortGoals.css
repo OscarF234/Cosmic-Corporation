@@ -1,0 +1,4 @@
+.cosmic-app .goal-detail { display:block; color:#b3d6df; font-size:11px; line-height:1.35; margin:-2px 0 7px; }
+.cosmic-app #goal-percent { min-width:42px; text-align:right; }
+.task-target { outline:2px solid #8dffd4; outline-offset:2px; box-shadow:inset 0 0 12px #8dffd418; }
+@media(max-width:700px){.cosmic-app .goal-detail { font-size:10px; line-height:1.25; margin:2px 0 6px; }}

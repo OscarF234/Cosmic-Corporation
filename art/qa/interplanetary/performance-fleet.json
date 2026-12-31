@@ -1,0 +1,67 @@
+{
+  "scenario": "optimized-sixteen-planets",
+  "taskSeconds": 2.1264089999999998,
+  "scriptSeconds": 1.398605,
+  "top": [
+    {
+      "fn": "(idle)",
+      "url": "",
+      "samples": 2381
+    },
+    {
+      "fn": "(program)",
+      "url": "",
+      "samples": 379
+    },
+    {
+      "fn": "GraphicsWebGLRenderer",
+      "url": "deps/phaser.js?v=81deb82c",
+      "samples": 159
+    },
+    {
+      "fn": "getProgramParameter",
+      "url": "",
+      "samples": 109
+    },
+    {
+      "fn": "(garbage collector)",
+      "url": "",
+      "samples": 33
+    },
+    {
+      "fn": "earcut",
+      "url": "deps/phaser.js?v=81deb82c",
+      "samples": 26
+    },
+    {
+      "fn": "batch",
+      "url": "deps/phaser.js?v=81deb82c",
+      "samples": 26
+    },
+    {
+      "fn": "earcutLinked",
+      "url": "deps/phaser.js?v=81deb82c",
+      "samples": 23
+    },
+    {
+      "fn": "batch",
+      "url": "deps/phaser.js?v=81deb82c",
+      "samples": 20
+    },
+    {
+      "fn": "update",
+      "url": "cosmic/SpaceScene.js?t=1798637500049",
+      "samples": 15
+    },
+    {
+      "fn": "renderWebGLStep",
+      "url": "deps/phaser.js?v=81deb82c",
+      "samples": 15
+    },
+    {
+      "fn": "bufferSubData",
+      "url": "",
+      "samples": 15
+    }
+  ]
+}

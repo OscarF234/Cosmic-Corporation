@@ -74,6 +74,14 @@ export function discoveryProbe({profile='balanced',seconds=86400,campaign=false,
             const need=s.planetOffer(frontier.id).needs[0],world=need&&planets.find(p=>p.id===need.planet);
             if(need?.kind==='value'&&world&&buyLevels(world))return true;
         }
+        // The global-fleet milestone no longer grants ships on packaging.
+        // This probe explicitly pays for and allocates the old target fleet.
+        for(const world of worlds){
+            if(s.network.assigned(world.id).length<PACKAGING.fleetTargets[s.planets[world.id].packaging??0]&&s.network.purchase('courier')){
+                const ship=s.logistics.ships.at(-1);
+                if(s.network.assign(ship.id,{source:world.id,destination:'earth'}).ok)return true;
+            }
+        }
         const candidates=[];
         for(const world of worlds) {
             const p=s.planets[world.id],d=p.departments[world.department],current=s.product(world.id,world.department);

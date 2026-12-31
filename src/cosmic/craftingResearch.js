@@ -1,4 +1,9 @@
+import {LOGISTICS_RESEARCH} from './logisticsRecipes.js';
 import {researchInvestment} from './researchBalance.js';
+import {CRAFTING_RECIPES} from './craftingRecipes.js';
+import {planetById} from './data.js';
+import {CRAFTING} from './craftingConfig.js';
+import {RESEARCH_BRANCHES,RESEARCH_PREREQUISITES,RESEARCH_PACING} from './researchProgression.js';
 
 // Workshop research is independent of the existing space/corporate technologies.
 // Costs are fixed, data-driven investments; materials are consumed on purchase.
@@ -10,6 +15,7 @@ const tech = (id, name, branch, level, requires, materials, benefit, description
 });
 
 export const CRAFTING_RESEARCH = [
+    ...LOGISTICS_RESEARCH,
     tech('recipe-puree', 'Fruit Pureeing', 'Recipes', 750, [], [item('pressed-apple-juice', 16)],
         {recipe: 'crafted:strawberry-puree'}, 'Unlock Strawberry Puree.'),
     tech('recipe-compote', 'Berry Reduction', 'Recipes', 1000, ['recipe-puree'], [item('strawberry-puree', 16)],
@@ -42,6 +48,50 @@ export const CRAFTING_RESEARCH = [
     tech('craft-station-4', 'Fourth Crafting Station', 'Stations', 3500, ['craft-station-3', 'recipe-glaze'], [item('glazed-fruit-mix', 32)],
         {stations: 1}, 'Run four crafting jobs at the same time.')
 ];
+
+// Give the formerly automatic recipes explicit, stable research entries.
+// Ingredient recipe prerequisites form the same acyclic graph as crafting.
+const existingRecipes=new Map(CRAFTING_RESEARCH.filter(t=>t.recipe).map(t=>[t.recipe,t.id]));
+const missingRecipes=CRAFTING_RECIPES.filter(recipe=>!existingRecipes.has(recipe.id));
+export const PREVIOUSLY_AUTOMATIC_RECIPES=missingRecipes.map(recipe=>recipe.id);
+const researchId=id=>existingRecipes.get(id)??`recipe-${id.slice('crafted:'.length)}`;
+export const ADDED_RECIPE_RESEARCH=missingRecipes.map(recipe=>{
+    const planet=planetById[recipe.planetId??CRAFTING.planet];
+    const siblings=missingRecipes.filter(r=>(r.planetId??CRAFTING.planet)===planet.id);
+    const crafted=recipe.ingredients.filter(item=>item.id.startsWith('crafted:'));
+    return {id:researchId(recipe.id),name:planet.order===0?'Juice Pressing':`${planet.title} recipe ${siblings.indexOf(recipe)+1}`,
+        branch:planet.order===0?'Recipes':planet.title,level:recipe.level,recipe:recipe.id,
+        requires:[...new Set(crafted.map(item=>researchId(item.id)))],
+        materials:crafted.map(item=>({...item,quantity:Math.min(8,item.quantity)})),
+        cost:researchInvestment({world:planet.order,level:recipe.level,levels:3}),
+        description:`Unlock ${recipe.name}.`};
+});
+CRAFTING_RESEARCH.push(...ADDED_RECIPE_RESEARCH);
+// Keep the old purchase graph for validating and retaining already-paid research.
+export const PREVIOUS_RESEARCH_REQUIREMENTS=Object.fromEntries(CRAFTING_RESEARCH.map(t=>[t.id,[...t.requires]]));
+const allResearchRecipes=new Map(CRAFTING_RESEARCH.filter(t=>t.recipe).map(t=>[t.recipe,t.id]));
+const recipeById=new Map(CRAFTING_RECIPES.map(r=>[r.id,r]));
+const industryChains=new Map();
+for(const tech of ADDED_RECIPE_RESEARCH){
+    const r=recipeById.get(tech.recipe);if(!r.planetId)continue;
+    const department=planetById[r.planetId].department;
+    if(!industryChains.has(department))industryChains.set(department,[]);
+    industryChains.get(department).push(tech);
+}
+for(const branch of RESEARCH_BRANCHES){
+    let anchor=branch.anchor;
+    for(const department of branch.departments){
+        const chain=industryChains.get(department)??[];
+        chain.forEach((tech,index)=>tech.requires=[...new Set([...tech.requires,index?chain[index-1].id:anchor])]);
+        if(chain.length)anchor=chain[0].id;
+    }
+}
+for(const tech of CRAFTING_RESEARCH){
+    const ingredients=recipeById.get(tech.recipe)?.ingredients??[];
+    tech.requires=[...new Set([...tech.requires,...(RESEARCH_PREREQUISITES[tech.id]??[]),
+        ...ingredients.filter(i=>allResearchRecipes.has(i.id)).map(i=>allResearchRecipes.get(i.id))])];
+    tech.cost=Math.ceil(tech.cost*RESEARCH_PACING.costFactor);
+}
 export const CRAFTING_RESEARCH_BY_ID = Object.fromEntries(CRAFTING_RESEARCH.map(tech => [tech.id, tech]));
 export const RECIPE_RESEARCH = Object.fromEntries(CRAFTING_RESEARCH.filter(tech => tech.recipe).map(tech => [tech.recipe, tech.id]));
 
@@ -53,6 +103,6 @@ export function craftingBonuses(researched = []) {
 }
 
 export function craftingSeconds(recipe, researched = []) {
-    const seconds = Math.min(CRAFTING_TIMING.maximumSeconds, recipe.seconds);
+    const seconds = Math.min(CRAFTING_TIMING.maximumSeconds, recipe.seconds*(recipe.seconds>=15?RESEARCH_PACING.craftDurationFactor:1));
     return Math.max(CRAFTING_TIMING.minimumSeconds, Math.ceil(seconds / craftingBonuses(researched).speed));
 }

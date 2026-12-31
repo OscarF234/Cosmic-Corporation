@@ -11,6 +11,21 @@ export function economyMoney(value) {
     return `$${scaled.toLocaleString('en-US',{maximumFractionDigits:4})}${suffixes[group]}`;
 }
 export const economyRate=value=>`${economyMoney(value)}/s`;
+// Fixed precision for the two primary HUD counters. Purchase prices keep their
+// existing precision; large balances retain the game's normal abbreviations.
+export function hudMoney(value) {
+    if(!Number.isFinite(value))return '\u2014';
+    const decimals={minimumFractionDigits:2,maximumFractionDigits:2};
+    let group=Math.abs(value)<1000?0:Math.floor(Math.log10(Math.abs(value))/3);
+    const scientific=()=>`$${value.toExponential(2).replace('e+','e')}`;
+    if(group>=suffixes.length)return scientific();
+    let scaled=value/1000**group;
+    if(Math.abs(Number(scaled.toLocaleString('en-US',{...decimals,useGrouping:false})))>=1000){
+        group++;if(group>=suffixes.length)return scientific();scaled=value/1000**group;
+    }
+    return `$${scaled.toLocaleString('en-US',decimals)}${suffixes[group]}`;
+}
+export const hudRate=value=>`${hudMoney(value)}/s`;
 export const profitFactor=value=>!Number.isFinite(value)?'—':Math.abs(value)>=1e6
     ?`×${value.toExponential(3).replace('e+','e')}`
     :`×${Number(value.toPrecision(4)).toLocaleString('en-US',{maximumFractionDigits:3})}`;

@@ -1,0 +1,37 @@
+{
+  "version": 2,
+  "assets": [
+    {
+      "id": "crafted:refreshment-crate",
+      "name": "Refreshment Crate",
+      "source": "art/source/crafted-industry-v2/refreshment-crate.png",
+      "runtime": "public/assets/crafted-industry-v2/refreshment-crate.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE collectible item illustration PNG for Cosmic Corporation. STYLE LOCK v2: polished SEMI-FLAT 2D cartoon art; moderate smooth dark navy outer outlines, thinner internal separations, vibrant restrained colors, 2–4 broad cel-shaded tones per material, upper-left light, lower-right shadows, one or two controlled small highlights, rounded chunky recognizable silhouettes. Medium detail with clean smooth edges. Gentle three-quarter side view. Recognizable at 64 pixels; more dimensional than a flat vector icon but less glossy than rendered 3D art.\nSubject: REFRESHMENT CRATE. One low turquoise handled drinks carrier with three broad fitted slots holding a coral fruit-punch bottle, a cream milk bottle and a dark cocoa drink bottle, distinct cap colors and no text.\nOne cohesive isolated product, centered on a square canvas with balanced transparent padding, longest visible extent about 76%. Genuine transparent RGBA background. No lettering, readable text, numbers, logos, frames, watermarks, ground plane, cast shadows, scenery, humans, humanoids, decorative particles, surrounding glow, photorealism, noisy texture, painterly rendering, pixel art or excessive glossy gradients. Products may have pictograms without lettering. No random extra props. Containers and included objects must form one readable silhouette.",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-ee2cd0e1-a97d-476b-a5cc-10e0b7875d73.png"
+    },
+    {
+      "id": "crafted:orchard-fruit-punch",
+      "name": "Orchard Fruit Punch",
+      "source": "art/source/crafted-industry-v2/orchard-fruit-punch.png",
+      "runtime": "public/assets/crafted-industry-v2/orchard-fruit-punch.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE collectible item illustration PNG for Cosmic Corporation. STYLE LOCK v2: polished SEMI-FLAT 2D cartoon art; moderate smooth dark navy outer outlines, thinner internal separations, vibrant restrained colors, 2–4 broad cel-shaded tones per material, upper-left light, lower-right shadows, one or two controlled small highlights, rounded chunky recognizable silhouettes. Medium detail with clean smooth edges. Gentle three-quarter side view. Recognizable at 64 pixels; more dimensional than a flat vector icon but less glossy than rendered 3D art.\nSubject: ORCHARD FRUIT PUNCH. One short round clear drink jug filled with bright coral-orange fruit punch, a mint screw cap, curved handle and one cream badge showing orange and apple silhouettes without lettering.\nOne cohesive isolated product, centered on a square canvas with balanced transparent padding, longest visible extent about 76%. Genuine transparent RGBA background. No lettering, readable text, numbers, logos, frames, watermarks, ground plane, cast shadows, scenery, humans, humanoids, decorative particles, surrounding glow, photorealism, noisy texture, painterly rendering, pixel art or excessive glossy gradients. Products may have pictograms without lettering. No random extra props. Containers and included objects must form one readable silhouette.",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-9a1861f3-e417-4b30-b3d0-bcafb7319531.png"
+    },
+    {
+      "id": "crafted:berry-ice-pops",
+      "name": "Berry Ice Pops",
+      "source": "art/source/crafted-industry-v2/berry-ice-pops.png",
+      "runtime": "public/assets/crafted-industry-v2/berry-ice-pops.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE collectible item illustration PNG for Cosmic Corporation. STYLE LOCK v2: polished SEMI-FLAT 2D cartoon art; moderate smooth dark navy outer outlines, thinner internal separations, vibrant restrained colors, 2–4 broad cel-shaded tones per material, upper-left light, lower-right shadows, one or two controlled small highlights, rounded chunky recognizable silhouettes. Medium detail with clean smooth edges. Gentle three-quarter side view. Recognizable at 64 pixels; more dimensional than a flat vector icon but less glossy than rendered 3D art.\nSubject: BERRY ICE POPS. Three chunky rounded rectangular berry ice pops in a small open lavender tray: strawberry red, blueberry violet and pale coral, short wooden sticks and one simple frosty highlight each.\nOne cohesive isolated product, centered on a square canvas with balanced transparent padding, longest visible extent about 76%. Genuine transparent RGBA background. No lettering, readable text, numbers, logos, frames, watermarks, ground plane, cast shadows, scenery, humans, humanoids, decorative particles, surrounding glow, photorealism, noisy texture, painterly rendering, pixel art or excessive glossy gradients. Products may have pictograms without lettering. No random extra props. Containers and included objects must form one readable silhouette.",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-71acbb40-ff65-4a7c-bd19-68e75b72ff07.png"
+    },
+    {
+      "id": "crafted:picnic-drinks-hamper",
+      "name": "Picnic Drinks Hamper",
+      "source": "art/source/crafted-industry-v2/picnic-drinks-hamper.png",
+      "runtime": "public/assets/crafted-industry-v2/picnic-drinks-hamper.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE collectible item illustration PNG for Cosmic Corporation. STYLE LOCK v2: polished SEMI-FLAT 2D cartoon art; moderate smooth dark navy outer outlines, thinner internal separations, vibrant restrained colors, 2–4 broad cel-shaded tones per material, upper-left light, lower-right shadows, one or two controlled small highlights, rounded chunky recognizable silhouettes. Medium detail with clean smooth edges. Gentle three-quarter side view. Recognizable at 64 pixels; more dimensional than a flat vector icon but less glossy than rendered 3D art.\nSubject: PICNIC DRINKS HAMPER. One compact warm wicker drinks basket lined in mint fabric, containing a tall amber iced-tea bottle, a coral punch flask and one small cream snack pouch, all fitted within the basket silhouette.\nOne cohesive isolated product, centered on a square canvas with balanced transparent padding, longest visible extent about 76%. Genuine transparent RGBA background. No lettering, readable text, numbers, logos, frames, watermarks, ground plane, cast shadows, scenery, humans, humanoids, decorative particles, surrounding glow, photorealism, noisy texture, painterly rendering, pixel art or excessive glossy gradients. Products may have pictograms without lettering. No random extra props. Containers and included objects must form one readable silhouette.",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-4dbad600-1a9a-4783-ae11-21c27c534815.png"
+    }
+  ]
+}

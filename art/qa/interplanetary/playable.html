@@ -1,0 +1,23 @@
+<!doctype html><html><head><base href="/"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cosmic Corporation ? Isolated Fleet QA</title></head><body><div id="app"></div><script type="module">
+// Disposable test origin only. Production boot and saves are untouched.
+import {CosmicSimulation} from '/src/cosmic/simulation.js';
+import {planets} from '/src/cosmic/data.js';
+import {CRAFTING_RESEARCH} from '/src/cosmic/craftingResearch.js';
+import {LOGISTICS_RECIPES} from '/src/cosmic/logisticsRecipes.js';
+import {addMaterial} from '/src/cosmic/craftingInventory.js';
+import {captureCosmicSave,SAVE_KEY,validateCosmicSave} from '/src/cosmic/save.js';
+import start from '/src/cosmic/main.js';
+const errors=[];addEventListener('error',e=>errors.push(e.message));addEventListener('unhandledrejection',e=>errors.push(String(e.reason)));
+if(location.port==='5587'){
+ const s=new CosmicSimulation();s.money=1e9;
+ for(const p of planets.slice(0,9)){s.planets[p.id].owned=true;s.planets[p.id].departments[p.department].owned=true;s.planets[p.id].departments[p.department].value=2000;s.remember(p.department,s.product(p.id,p.department).id);}
+ s.workshop.unlock(false);s.crafting.researched=CRAFTING_RESEARCH.map(t=>t.id);
+ for(const r of LOGISTICS_RECIPES)addMaterial(s.crafting.inventory,r.id,1000,100);
+ for(const p of planets.slice(0,9)){
+  if(p.id==='venus')continue;s.network.purchase(p.id==='europa'?'tanker':p.id==='mars'?'reefer':'courier');s.network.assign(s.logistics.ships.at(-1).id,{source:p.id,destination:'earth'});
+ }
+ s.network.purchase('hauler');const ship=s.logistics.ships.at(-1),d=s.network.demand('venus');s.network.assign(ship.id,{source:'earth',destination:'venus',mode:'supply',materialId:d.materialId});
+ s.network.purchase('courier');s.advance(10);const file=captureCosmicSave(s);validateCosmicSave(file);localStorage.setItem(SAVE_KEY,JSON.stringify(file));
+ const game=start();window.fleetQA={game,errors};
+}else document.getElementById('app').textContent='This fixture is restricted to disposable QA port 5587.';
+</script></body></html>

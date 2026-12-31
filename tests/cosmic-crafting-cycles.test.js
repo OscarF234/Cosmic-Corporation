@@ -30,7 +30,7 @@ test('bulk orders deliver one batch every recipe cycle and conserve value',()=>{
 test('partial cancellation refunds only unfinished inputs and keeps completed output',()=>{
  const s=fixture(),recipe=recipes['crafted:berry-compote-pilot'];
  for(const [index,i]of recipe.ingredients.entries())addMaterial(s.crafting.inventory,i.id,i.quantity*3,(index+1)*13);
- s.workshop.enqueue(recipe.id,3);s.advance(recipe.seconds);
+ s.workshop.enqueue(recipe.id,3);s.advance(s.workshop.seconds(recipe.id));
  const job=s.crafting.queue[0];assert.equal(job.batches,2);validateCosmicSave(captureCosmicSave(s));
  assert.equal(s.workshop.cancel(job.id),true);assert.equal(held(s.crafting.inventory,recipe.id),recipe.output);
  for(const [index,i]of recipe.ingredients.entries()){
@@ -57,7 +57,7 @@ test('outputs can supply another station and autosell pays only completed batche
  const s=fixture();s.crafting.researched.push('craft-station-2');addMaterial(s.crafting.inventory,apple,12,120);
  addMaterial(s.crafting.inventory,'product:fruit:banana',2,20);s.workshop.enqueue('crafted:orchard-smoothie');s.workshop.enqueue(juice,3);
  s.advance(8);assert.equal(s.crafting.queue.find(j=>j.recipe==='crafted:orchard-smoothie').status,'running');
- assert.equal(held(s.crafting.inventory,juice),6);s.advance(15);assert.equal(held(s.crafting.inventory,'crafted:orchard-smoothie'),8);
+ assert.equal(held(s.crafting.inventory,juice),6);s.advance(s.workshop.seconds('crafted:orchard-smoothie'));assert.equal(held(s.crafting.inventory,'crafted:orchard-smoothie'),8);
  const selling=fixture();addMaterial(selling.crafting.inventory,apple,12,120);selling.workshop.setPolicy(juice,'sell');selling.workshop.enqueue(juice,3);
  const cash=selling.money;selling.advance(7);assert.equal(selling.money,cash);
  selling.advance(1);assert.equal(selling.money,cash+40);assert.equal(held(selling.crafting.inventory,juice),0);

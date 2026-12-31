@@ -140,6 +140,7 @@ export function restoreCosmicSave(simulation, input, now = Date.now()) {
     const before = simulation.money,stats={...simulation.stats},active=simulation.boosts.active.map(b=>b.type);
     simulation.advance(seconds,{emitEvents:false});
     simulation.expireBoosts(Math.max(0,awaySeconds-seconds));
+    simulation.network?.skipTime(Math.max(0,awaySeconds-seconds));
     simulation.drainEvents();
     return {
         seconds: seconds,

@@ -12,7 +12,7 @@ const apple='product:fruit:apple',juice='crafted:pressed-apple-juice',puree='cra
 function setup(level=500){
     const s=new CosmicSimulation();s.planets.venus.departments.fruit.value=level;
     for(const p of departmentById.fruit.catalog)if(p.unlockLevel<=level)s.remember('fruit',p.id);
-    s.workshop.unlock(false);s.money=1e100;return s;
+    s.workshop.unlock(false);s.money=1e280;s.workshop.buyResearch('recipe-pressed-apple-juice');return s;
 }
 function stock(s,id,quantity){assert.equal(s.workshop.setPolicy(id,'store'),true);assert.equal(addMaterial(s.crafting.inventory,id,quantity,quantity*2),true);}
 function purchase(s,id){const offer=s.workshop.researchOffer(id);for(const i of offer.materials)stock(s,i.id,i.quantity);assert.equal(s.workshop.buyResearch(id),true,id);}
@@ -32,8 +32,9 @@ test('juice takes eight seconds; new recipes require research and charge both co
 });
 
 test('research chains unlock every recipe without requiring their own output',()=>{
-    const s=setup(4800);
-    for(const tech of CRAFTING_RESEARCH){
+    const s=setup(4800);for(const p of planets.slice(1)){ownWorld(s,p.id);s.planets[p.id].departments[p.department].value=4800;}
+    const pending=CRAFTING_RESEARCH.filter(t=>!s.workshop.researchComplete(t.id));
+    while(pending.length){const index=pending.findIndex(t=>t.requires.every(id=>s.workshop.researchComplete(id))&&t.materials.every(i=>s.workshop.accessible(i.id)));assert.ok(index>=0,'No circular research or ingredient dependency');const tech=pending.splice(index,1)[0];
         for(const i of tech.materials)assert.equal(s.workshop.accessible(i.id),true,`${tech.id}: ${i.id} must be obtainable first`);
         purchase(s,tech.id);
     }

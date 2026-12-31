@@ -51,6 +51,8 @@ export class CosmicScene extends Scene {
         };
         this.lastClock = Date.now();
         this.lastLabels = 0;
+        this.lastLabelPositions = 0;
+        this.lastMapCheck = -Infinity;
         this.lastFrame = 0;
         for (const config of [ headquarters, ...planets ]) {
             const image = this.add.image(config.x, config.y, `planet-${config.id}`).setDisplaySize(config.radius * 2.8, config.radius * 2.8).setInteractive({
@@ -127,12 +129,6 @@ export class CosmicScene extends Scene {
         this.input.on("wheel", ((pointer, over, dx, dy) => this.zoom(Math.exp(-dy * .001))));
         this.scale.on("resize", this.fit, this);
         this.fit();
-        this.backgroundTimer = setInterval((() => {
-            if (document.hidden) {
-                this.step();
-                this.save();
-            }
-        }), 3e3);
         this.visibility = () => {
             this.step();
             this.save();
@@ -146,10 +142,9 @@ export class CosmicScene extends Scene {
         this.autosave = setInterval((() => {
             this.step();
             this.save();
-        }), 3e3);
+        }), 10000);
         this.events.once("shutdown", (() => {
             clearInterval(this.autosave);
-            clearInterval(this.backgroundTimer);
             document.removeEventListener("visibilitychange", this.visibility);
             window.removeEventListener("pagehide", this.pagehide);
             this.scale.off("resize", this.fit, this);
@@ -162,6 +157,7 @@ export class CosmicScene extends Scene {
         const {width: width, height: height} = this.scale;
         this.cameras.main.setSize(width, height);
         const density = width / Math.max(1, this.game.canvas.getBoundingClientRect().width);
+        this.displayDensity=density;
         this.mapSystem??=relevantMapSystem(this.simulation,this.ui.selectedPlanet);
         const mode=this.ui.settings.mapView==='all'?'all':'system';
         if(mode!==this.mapMode&&mode==='system')this.mapSystem=relevantMapSystem(this.simulation,this.ui.selectedPlanet);
@@ -182,6 +178,7 @@ export class CosmicScene extends Scene {
         this.target.y = view.center.y;
         this.cameras.main.setZoom(this.target.zoom);
         this.cameras.main.centerOn(this.target.x, this.target.y);
+        this.cacheOrbitLines(view.visible);
     }
     zoom(factor) {
         this.syncMapProgression();
@@ -247,6 +244,43 @@ export class CosmicScene extends Scene {
             onComplete: () => node.image.setScale(node.scale)
         });
     }
+    cacheOrbitLines(visible) {
+        const tracks=visible.map(p=>this.displayOrbits.get(p.id)).filter(Boolean);
+        const rx=Math.max(1,...tracks.map(o=>o.radius))+10,ry=Math.max(1,...tracks.map(o=>o.radius*o.flattening))+10;
+        const width=rx*2,height=ry*2,density=Math.min(1,2048/width,1536/height);
+        const key='cached-orbits';
+        const texture=this.textures.get(key)?.key===key?this.textures.get(key):this.textures.createCanvas(key,2,2);
+        texture.setSize(Math.ceil(width*density),Math.ceil(height*density));
+        const ctx=texture.context;ctx.clearRect(0,0,texture.width,texture.height);
+        ctx.save();ctx.scale(density,density);ctx.translate(rx,ry);
+        ctx.strokeStyle=this.mapMode==='all'?'#6388992e':'#63889917';
+        ctx.lineWidth=this.mapMode==='all'?1/this.baseZoom:1;
+        for(const orbit of tracks){ctx.beginPath();ctx.ellipse(0,0,orbit.radius,orbit.radius*orbit.flattening,0,0,Math.PI*2);ctx.stroke();}
+        ctx.restore();texture.refresh();
+        if(!this.orbitLines)this.orbitLines=this.add.image(0,0,key).setOrigin(0).setDepth(-3);
+        this.orbitLines.setPosition(headquarters.x-rx,headquarters.y-ry).setDisplaySize(width,height);
+    }
+    ensureBackdrop() {
+        const index=this.simulation.galaxy%galaxyThemes.length;
+        if(this.backdropIndex===index)return;
+        const key=`cached-space-${index}`,theme=galaxyThemes[index];
+        if(!this.textures.exists(key)) {
+            const texture=this.textures.createCanvas(key,1600,1200),ctx=texture.context;
+            ctx.fillStyle='#091322';ctx.fillRect(0,0,1600,1200);
+            for(const [x,y,r,color] of [[590,620,480,theme.color],[1050,740,420,theme.secondary]]) {
+                const halo=ctx.createRadialGradient(x,y,0,x,y,r);halo.addColorStop(0,`${color}25`);halo.addColorStop(1,`${color}00`);
+                ctx.fillStyle=halo;ctx.fillRect(0,0,1600,1200);
+            }
+            for(let i=0;i<160;i++) {
+                ctx.fillStyle=i%9?'#7895b048':'#c1e8e5a6';ctx.beginPath();
+                ctx.arc((i*193+37)%1600,(i*113+71)%1200,i%9?1:1.7,0,Math.PI*2);ctx.fill();
+            }
+            texture.refresh();
+        }
+        if(!this.backdrop)this.backdrop=this.add.image(-250,-200,key).setOrigin(0).setDepth(-5);
+        else this.backdrop.setTexture(key);
+        this.backdropIndex=index;
+    }
     burst(x, y, color, count = 8) {
         this.feel.burst(x,y,color,count);
     }
@@ -295,6 +329,8 @@ export class CosmicScene extends Scene {
                 this.pop(node,event.kind==='upgrade'?.04:.1);
                 this.burst(node.position.x,node.position.y,parseInt(node.config.accent.slice(1),16),event.kind==='upgrade'?3:12);
             }
+            if(event.kind==='resourceDelivery')this.burst(node.position.x,node.position.y,0x70dcff,4);
+            if(event.kind==='planetDemand'){this.pop(node,.07);this.burst(node.position.x,node.position.y,0x8dffd4,8);}
             if (event.kind === "departure") this.burst(node.position.x, node.position.y, 7657681, 3);
         }
         if(celebration&&!(this.dragged&&this.drag))shakeCamera(this,this.ui.settings,celebration);
@@ -302,7 +338,7 @@ export class CosmicScene extends Scene {
     }
     update(time) {
         this.step();
-        this.syncMapProgression();
+        if(time-this.lastMapCheck>=250){this.lastMapCheck=time;this.syncMapProgression();}
         const now = this.simulation.elapsed + this.simulation.fraction;
         const frameSeconds = Math.max(0, (time - this.lastFrame) / 1e3);
         const dt = Math.min(.1, frameSeconds);
@@ -323,27 +359,7 @@ export class CosmicScene extends Scene {
         c.centerOn(PhaserMath.Linear(c.midPoint.x, this.target.x, mix), PhaserMath.Linear(c.midPoint.y, this.target.y, mix));
         const g = this.world;
         g.clear();
-        const theme = galaxyThemes[this.simulation.galaxy % galaxyThemes.length];
-        g.fillStyle(594722).fillRect(-1800, -1400, 4800, 3600);
-        // Restrained nebula bands and seeded stars: no enormous background artwork.
-                const backdropKey = `space-${this.simulation.galaxy % galaxyThemes.length}`;
-        if (!this.textures.exists(backdropKey)) {
-            const texture = this.textures.createCanvas(backdropKey, 1200, 1e3), ctx = texture.context;
-            for (const [x, y, r, color] of [ [ 340, 420, 480, theme.color ], [ 800, 540, 420, theme.secondary ] ]) {
-                const halo = ctx.createRadialGradient(x, y, 0, x, y, r);
-                halo.addColorStop(0, `${color}25`);
-                halo.addColorStop(1, `${color}00`);
-                ctx.fillStyle = halo;
-                ctx.fillRect(0, 0, 1200, 1e3);
-            }
-            texture.refresh();
-        }
-        if (!this.backdrop) this.backdrop = this.add.image(550, 390, backdropKey).setDepth(-4.5).setDisplaySize(1800, 1500); else this.backdrop.setTexture(backdropKey);
-        for (let i = 0; i < 160; i++) {
-            const x = (i * 193 + 37) % 1600 - 250, y = (i * 113 + 71) % 1200 - 200;
-            const twinkle=motionReduced(this.ui.settings)?1:.85+.15*Math.sin(this.motionSeconds*.4+i);
-            g.fillStyle(i % 9 ? 7902128 : 12708069, (i % 9 ? .28 : .65)*twinkle).fillCircle(x, y, i % 9 ? 1 : 1.7);
-        }
+        this.ensureBackdrop();
         for (const config of planets) {
             const node = this.nodes.get(config.id), visible = (this.mapMode==='all'||config.system===this.mapSystem)&&mapPlanetRevealed(this.simulation, config.id), owned = this.simulation.planets[config.id].owned;
             node.image.setVisible(visible);
@@ -358,8 +374,6 @@ export class CosmicScene extends Scene {
             node.image.setPosition(position.x, position.y);
             node.badge?.setPosition(position.x + config.radius * .85, position.y - config.radius * .85);
             node.badge?.setScale(1.25 / c.zoom);
-            g.lineStyle(this.mapMode==='all'?1/c.zoom:1, 0x638899, this.mapMode==='all'?.18:.09);
-            g.strokeEllipse(headquarters.x, headquarters.y, orbit.radius * 2, orbit.radius * orbit.flattening * 2,this.mapMode==='all'?128:32);
             node.image.setAlpha(owned ? 1 : .3);
             node.text.setAlpha(owned ? 1 : .65);
             if (owned) {
@@ -374,20 +388,25 @@ export class CosmicScene extends Scene {
                 g.strokeEllipse(position.x, position.y, config.radius * 2 + 22, config.radius * 2 + 22);
             }
             if (owned) {
-                const pulse = motionReduced(this.ui.settings) ? 1 : .6 + .4 * Math.sin(now * 2 + config.x);
+                const pulse = reduced ? 1 : .6 + .4 * Math.sin(now * 2 + config.x);
                 g.fillStyle(9102011, pulse).fillCircle(position.x + config.radius * .75, position.y - config.radius * .6, 4);
             }
         }
-        this.placeLabels(c);
+        if(time-this.lastLabelPositions>=100||this.dragged&&this.drag){this.lastLabelPositions=time;this.placeLabels(c);}
         this.nodes.get('earth').status.setVisible(false);
         this.feel.beginFrame(this.nodes,this.motionSeconds,c.zoom);
-        const alive = new Set;
-        for (const batch of Object.values(this.simulation.planets).flatMap(planet => planet.ships)) {
-            const node = this.nodes.get(batch.planetId);
-            if (!node?.image.visible) continue;
-            const p = cargoFlightPoint(node.position, headquarters, batch, now);
+        const alive = new Set,drawnRoutes=new Set;
+        for (const batch of this.simulation.logistics.ships) {
+            const node = this.nodes.get(batch.source),destination=this.nodes.get(batch.destination);
+            if(!node||!destination||(!node.image.visible&&!destination.image.visible))continue;
+            const sourcePoint=batch.source==='earth'?headquarters:node.position;
+            const targetPoint=batch.destination==='earth'?headquarters:destination.position;
+            const p = cargoFlightPoint(sourcePoint,targetPoint,batch,now);
+            const tint=batch.mode==='supply'?0x70dcff:0x8dffd4;
+            const routeKey=`${batch.source}:${batch.destination}:${batch.mode}`;
+            if(!drawnRoutes.has(routeKey)&&node.image.visible&&destination.image.visible){drawnRoutes.add(routeKey);g.lineStyle(1/c.zoom,tint,.2);g.beginPath();g.moveTo(sourcePoint.x,sourcePoint.y);g.lineTo(targetPoint.x,targetPoint.y);g.strokePath();}
             if (!p) continue;
-            if (alive.size >= this.feel.shipLimit) break;
+            if (alive.size >= this.feel.shipLimit) continue;
             alive.add(batch.id);
             let ship = this.ships.get(batch.id);
             if (!ship) {
@@ -401,6 +420,7 @@ export class CosmicScene extends Scene {
             if (ship.flightState !== batch.state) ship.trail.clear();
             ship.flightState = batch.state;
             ship.setPosition(p.x, p.y).setRotation(p.angle);
+            ship.setTint(batch.mode==='supply'?0x80dfff:0xffffff);
             const size=Math.max(43,22/c.zoom);
             ship.setDisplaySize(size,size*25/43);
             this.feel.drawShip(ship,this.motionSeconds,c.zoom);
@@ -412,23 +432,16 @@ export class CosmicScene extends Scene {
             this.ships.delete(id);
         }
         this.feel.update(dt,c.zoom);
-        const density=this.scale.width/Math.max(1,this.game.canvas.getBoundingClientRect().width);
+        const density=this.displayDensity;
         this.deliveries.update(dt,c,density);
         this.ui.updateProduction?.();
         if (time - this.lastLabels > 250) {
             this.lastLabels = time;
-            this.ui.update();
-            const rate = n => n < 1e3 ? `$${n.toFixed(1)}` : formatMoney(n);
-            this.nodes.get("earth").status.setText(`CORPORATE HEADQUARTERS\n${rate(this.simulation.deliveredRate())}/s delivered`);
-            for (const config of planets) {
-                const node = this.nodes.get(config.id), owned = this.simulation.planets[config.id].owned;
-                node.status.setColor(owned ? "#8bd9c0" : "#a1aec6");
-                node.status.setText(owned ? `${rate(this.simulation.report(config.id).deliveredRate)}/s delivered` : this.simulation.canAccess(config.id) ? `ESTABLISH / ${formatMoney(config.cost)}` : "CURVATURE REQUIRED");
-            }
+            this.ui.update(false);
         }
     }
     placeLabels(camera) {
-        const density=this.scale.width/Math.max(1,this.game.canvas.getBoundingClientRect().width);
+        const density=this.displayDensity;
         const width=this.scale.width/density,height=this.scale.height/density;
         const items=[];
         for(const [id,node] of this.nodes) {

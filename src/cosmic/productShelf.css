@@ -1,0 +1,75 @@
+/* The product stays above its collection. Upgrades and planet information keep
+   their existing columns; these rules apply only to an owned product panel. */
+#app.cosmic-app:has(.product-browser-layout) { --management-height: 320px; }
+#app .planet-panel .dock-product.product-browser-layout {
+    display: grid; grid-template-rows: minmax(0,1fr) auto; gap: 14px;
+    container-type: inline-size; align-content: stretch;
+}
+#app .planet-panel .product-browser-layout .product-hero { grid-template-columns: clamp(124px,13vw,196px) minmax(0,1fr); align-items: center; height: auto; padding-top: 12px; transform: translate(-16px,-8px); }
+#app .planet-panel .product-browser-layout .product-hero > img { height: 180px; align-self: center; }
+#app .planet-panel .product-browser-layout .product-hero::before { top: calc(50% + 6px); transform: translateY(-50%); }
+#app .planet-panel .product-browser-layout .product-copy { align-self: center; }
+#app .planet-panel .product-browser-layout .product-copy h3 { margin-top: 0; font-size: clamp(22px,1.8vw,28px); }
+#app .planet-panel .product-browser-layout .product-value { font-size: 22px; }
+#app .planet-panel .product-browser-layout .product-level { font-size: 18px; }
+#app .planet-panel .product-browser-layout .discovery-reward { font-size: 12px; }
+#app .planet-panel .product-browser-layout .product-copy .product-description {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+    overflow: hidden; margin: 8px 0 12px; color: #c0d4df; font-size: 14px; line-height: 1.35;
+}
+#app .planet-panel .product-browser-layout .product-description[hidden] { display: none; }
+#app .planet-panel .product-browser-layout .discovery-rail { grid-template-columns: minmax(0,1fr) auto; min-height: 12px; }
+
+#app .product-shelf { border-top: 1px solid #35545f; padding-top: 9px; min-width: 0; }
+#app .product-shelf-row { display: grid; grid-template-columns: 26px minmax(0,1fr) 26px; gap: 8px; align-items: center; }
+#app .product-shelf-grid { display: grid; grid-template-columns: repeat(10,minmax(0,1fr)); gap: 6px; min-width: 0; }
+#app .product-tile {
+    position: relative; display: grid; place-items: center; width: 100%; max-width: 58px; aspect-ratio: 1;
+    min-width: 0; min-height: 0; justify-self: center; padding: 5px; border: 1px solid #476775; border-radius: 8px;
+    background: #102632; box-shadow: inset 0 1px #8be4d00c; cursor: pointer; color: #e1fff2;
+}
+#app .product-tile img { position: static; width: 100%; height: 100%; min-height: 0; object-fit: contain; filter: none; pointer-events: none; }
+#app .product-tile:hover:not(:disabled) { border-color: #a3f6d1; background: #1b3c43; }
+#app .product-tile[data-selected=true] { border: 2px solid #9bf0c6; padding: 4px; background: #21493f; box-shadow: 0 0 0 1px #9bf0c62b; }
+#app .product-tile[data-locked=true] { opacity: 1; background: #0c1c29; border-color: #304955; cursor: default; }
+#app .product-tile[data-locked=true] img { filter: grayscale(1) brightness(.23); opacity: .65; }
+#app .product-tile-badge { position: absolute; bottom: 2px; right: 3px; padding: 1px 2px; border-radius: 3px; background: #0b1b29dd; color: #c6d8df; font: 600 9px/1.15 Bahnschrift,sans-serif; }
+#app .product-tile[data-selected=true] .product-tile-badge { color: #bcffdb; }
+#app .product-tile-badge:empty { display: none; }
+#app .product-tile-lock { position: absolute; width: 8px; height: 7px; left: 5px; top: 8px; border-radius: 2px; background: #9fb6c1; }
+#app .product-tile-lock::before { content: ''; position: absolute; width: 6px; height: 6px; left: 1px; top: -4px; border: 1.5px solid #9fb6c1; border-bottom: 0; border-radius: 5px 5px 0 0; }
+#app .product-tile-lock[hidden], #app .product-tile img[hidden] { display: none; }
+#app .product-page-arrow { min-width: 0; min-height: 36px; padding: 0; border-radius: 6px; border: 1px solid #4c7077; background: #1b3540; color: #beefdc; font: 26px/1 Bahnschrift,sans-serif; box-shadow: none; cursor: pointer; }
+#app .product-page-arrow:disabled { opacity: .3; cursor: default; }
+#app .product-page-arrow:hover:not(:disabled) { background: #2a4c51; border-color: #a1e7c9; }
+#app .product-tile:focus-visible, #app .product-page-arrow:focus-visible { outline: 2px solid #b6f4d6; outline-offset: 2px; }
+
+@container (max-width: 600px) {
+    #app .product-shelf-grid { grid-template-columns: repeat(5,minmax(0,1fr)); gap: 5px; }
+    #app .product-tile { width: 43px; max-width: 100%; }
+    #app .product-shelf { padding-top: 6px; }
+    #app .planet-panel .product-browser-layout .product-hero { grid-template-columns: 156px minmax(0,1fr); gap: 8px; }
+    #app .planet-panel .product-browser-layout .product-hero > img { height: 166px; }
+    #app .planet-panel .product-browser-layout .product-copy h3 { font-size: 22px; }
+    #app .planet-panel .product-browser-layout .product-value { font-size: 20px; }
+    #app .planet-panel .product-browser-layout .product-copy .product-description { font-size: 13px; margin: 6px 0 9px; }
+    #app .planet-panel .product-browser-layout .discovery-progress { gap: 3px; }
+}
+@media (min-width:701px) and (max-width:1100px) {
+    #app.cosmic-app:has(.product-browser-layout) { --management-height: 362px; }
+    #app .planet-panel .product-browser-layout .product-hero { grid-template-columns: 132px minmax(0,1fr); }
+    #app .planet-panel .product-browser-layout .product-hero > img { height: 150px; }
+}
+@media (max-width:700px) {
+    #app.cosmic-app:has(.product-browser-layout) { --management-height: 520px; }
+    #app .planet-panel:has(.product-browser-layout) .department-controls { grid-template-rows: minmax(230px,1fr) 158px; }
+    #app .planet-panel .product-browser-layout { gap: 5px; }
+    #app .planet-panel .product-browser-layout .product-hero { grid-template-columns: 104px minmax(0,1fr); gap: 6px; }
+    #app .planet-panel .product-browser-layout .product-hero > img { height: 132px; }
+    #app .planet-panel .product-browser-layout .product-copy h3 { font-size: 20px; }
+    #app .planet-panel .product-browser-layout .product-value { font-size: 18px; }
+    #app .planet-panel .product-browser-layout .product-level { font-size: 14px; }
+    #app .planet-panel .product-browser-layout .discovery-reward { font-size: 10px; }
+    #app .planet-panel .product-browser-layout .product-copy .product-description { font-size: 11px; margin: 4px 0 7px; }
+    #app .product-tile { width: 39px; }
+}

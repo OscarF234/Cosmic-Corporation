@@ -1,0 +1,470 @@
+[
+  {
+    "stage": 0,
+    "width": 1440,
+    "height": 900,
+    "name": "TEST MODE 1/9 / New corporation",
+    "scroll": [
+      1440,
+      1440,
+      275,
+      275
+    ],
+    "bad": []
+  },
+  {
+    "stage": 1,
+    "width": 1440,
+    "height": 900,
+    "name": "TEST MODE 2/9 / First discovery & delivery",
+    "scroll": [
+      1440,
+      1440,
+      275,
+      275
+    ],
+    "bad": []
+  },
+  {
+    "stage": 2,
+    "width": 1440,
+    "height": 900,
+    "name": "TEST MODE 3/9 / Global fleet",
+    "scroll": [
+      1440,
+      1440,
+      275,
+      275
+    ],
+    "bad": []
+  },
+  {
+    "stage": 3,
+    "width": 1440,
+    "height": 900,
+    "name": "TEST MODE 4/9 / First expansion",
+    "scroll": [
+      1440,
+      1440,
+      275,
+      275
+    ],
+    "bad": []
+  },
+  {
+    "stage": 4,
+    "width": 1440,
+    "height": 900,
+    "name": "TEST MODE 5/9 / Inventory, crafting & research",
+    "scroll": [
+      1440,
+      1440,
+      275,
+      275
+    ],
+    "bad": []
+  },
+  {
+    "stage": 5,
+    "width": 1440,
+    "height": 900,
+    "name": "TEST MODE 6/9 / Split production",
+    "scroll": [
+      1440,
+      1440,
+      275,
+      275
+    ],
+    "bad": []
+  },
+  {
+    "stage": 6,
+    "width": 1440,
+    "height": 900,
+    "name": "TEST MODE 7/9 / Retail distribution",
+    "scroll": [
+      1440,
+      1440,
+      275,
+      275
+    ],
+    "bad": []
+  },
+  {
+    "stage": 7,
+    "width": 1440,
+    "height": 900,
+    "name": "TEST MODE 8/9 / Specialized logistics",
+    "scroll": [
+      1440,
+      1440,
+      275,
+      275
+    ],
+    "bad": []
+  },
+  {
+    "stage": 8,
+    "width": 1440,
+    "height": 900,
+    "name": "TEST MODE 9/9 / Curvature freight",
+    "scroll": [
+      1440,
+      1440,
+      275,
+      275
+    ],
+    "bad": []
+  },
+  {
+    "stage": 0,
+    "width": 930,
+    "height": 700,
+    "name": "TEST MODE 1/9 / New corporation",
+    "scroll": [
+      930,
+      930,
+      275,
+      275
+    ],
+    "bad": []
+  },
+  {
+    "stage": 1,
+    "width": 930,
+    "height": 700,
+    "name": "TEST MODE 2/9 / First discovery & delivery",
+    "scroll": [
+      930,
+      930,
+      275,
+      275
+    ],
+    "bad": []
+  },
+  {
+    "stage": 2,
+    "width": 930,
+    "height": 700,
+    "name": "TEST MODE 3/9 / Global fleet",
+    "scroll": [
+      930,
+      930,
+      275,
+      275
+    ],
+    "bad": []
+  },
+  {
+    "stage": 3,
+    "width": 930,
+    "height": 700,
+    "name": "TEST MODE 4/9 / First expansion",
+    "scroll": [
+      930,
+      930,
+      275,
+      275
+    ],
+    "bad": []
+  },
+  {
+    "stage": 4,
+    "width": 930,
+    "height": 700,
+    "name": "TEST MODE 5/9 / Inventory, crafting & research",
+    "scroll": [
+      930,
+      930,
+      275,
+      275
+    ],
+    "bad": []
+  },
+  {
+    "stage": 5,
+    "width": 930,
+    "height": 700,
+    "name": "TEST MODE 6/9 / Split production",
+    "scroll": [
+      930,
+      930,
+      275,
+      275
+    ],
+    "bad": []
+  },
+  {
+    "stage": 6,
+    "width": 930,
+    "height": 700,
+    "name": "TEST MODE 7/9 / Retail distribution",
+    "scroll": [
+      930,
+      930,
+      275,
+      275
+    ],
+    "bad": []
+  },
+  {
+    "stage": 7,
+    "width": 930,
+    "height": 700,
+    "name": "TEST MODE 8/9 / Specialized logistics",
+    "scroll": [
+      930,
+      930,
+      275,
+      275
+    ],
+    "bad": []
+  },
+  {
+    "stage": 8,
+    "width": 930,
+    "height": 700,
+    "name": "TEST MODE 9/9 / Curvature freight",
+    "scroll": [
+      930,
+      930,
+      275,
+      275
+    ],
+    "bad": []
+  },
+  {
+    "stage": 0,
+    "width": 390,
+    "height": 844,
+    "name": "TEST MODE 1/9 / New corporation",
+    "scroll": [
+      390,
+      390,
+      403,
+      403
+    ],
+    "bad": []
+  },
+  {
+    "stage": 1,
+    "width": 390,
+    "height": 844,
+    "name": "TEST MODE 2/9 / First discovery & delivery",
+    "scroll": [
+      390,
+      390,
+      403,
+      403
+    ],
+    "bad": []
+  },
+  {
+    "stage": 2,
+    "width": 390,
+    "height": 844,
+    "name": "TEST MODE 3/9 / Global fleet",
+    "scroll": [
+      390,
+      390,
+      403,
+      403
+    ],
+    "bad": []
+  },
+  {
+    "stage": 3,
+    "width": 390,
+    "height": 844,
+    "name": "TEST MODE 4/9 / First expansion",
+    "scroll": [
+      390,
+      390,
+      403,
+      403
+    ],
+    "bad": []
+  },
+  {
+    "stage": 4,
+    "width": 390,
+    "height": 844,
+    "name": "TEST MODE 5/9 / Inventory, crafting & research",
+    "scroll": [
+      390,
+      390,
+      403,
+      403
+    ],
+    "bad": []
+  },
+  {
+    "stage": 5,
+    "width": 390,
+    "height": 844,
+    "name": "TEST MODE 6/9 / Split production",
+    "scroll": [
+      390,
+      390,
+      403,
+      403
+    ],
+    "bad": []
+  },
+  {
+    "stage": 6,
+    "width": 390,
+    "height": 844,
+    "name": "TEST MODE 7/9 / Retail distribution",
+    "scroll": [
+      390,
+      390,
+      403,
+      403
+    ],
+    "bad": []
+  },
+  {
+    "stage": 7,
+    "width": 390,
+    "height": 844,
+    "name": "TEST MODE 8/9 / Specialized logistics",
+    "scroll": [
+      390,
+      390,
+      403,
+      403
+    ],
+    "bad": []
+  },
+  {
+    "stage": 8,
+    "width": 390,
+    "height": 844,
+    "name": "TEST MODE 9/9 / Curvature freight",
+    "scroll": [
+      390,
+      390,
+      403,
+      403
+    ],
+    "bad": []
+  },
+  {
+    "stage": 0,
+    "width": 320,
+    "height": 568,
+    "name": "TEST MODE 1/9 / New corporation",
+    "scroll": [
+      320,
+      320,
+      389,
+      389
+    ],
+    "bad": []
+  },
+  {
+    "stage": 1,
+    "width": 320,
+    "height": 568,
+    "name": "TEST MODE 2/9 / First discovery & delivery",
+    "scroll": [
+      320,
+      320,
+      389,
+      389
+    ],
+    "bad": []
+  },
+  {
+    "stage": 2,
+    "width": 320,
+    "height": 568,
+    "name": "TEST MODE 3/9 / Global fleet",
+    "scroll": [
+      320,
+      320,
+      389,
+      389
+    ],
+    "bad": []
+  },
+  {
+    "stage": 3,
+    "width": 320,
+    "height": 568,
+    "name": "TEST MODE 4/9 / First expansion",
+    "scroll": [
+      320,
+      320,
+      389,
+      389
+    ],
+    "bad": []
+  },
+  {
+    "stage": 4,
+    "width": 320,
+    "height": 568,
+    "name": "TEST MODE 5/9 / Inventory, crafting & research",
+    "scroll": [
+      320,
+      320,
+      389,
+      389
+    ],
+    "bad": []
+  },
+  {
+    "stage": 5,
+    "width": 320,
+    "height": 568,
+    "name": "TEST MODE 6/9 / Split production",
+    "scroll": [
+      320,
+      320,
+      389,
+      389
+    ],
+    "bad": []
+  },
+  {
+    "stage": 6,
+    "width": 320,
+    "height": 568,
+    "name": "TEST MODE 7/9 / Retail distribution",
+    "scroll": [
+      320,
+      320,
+      389,
+      389
+    ],
+    "bad": []
+  },
+  {
+    "stage": 7,
+    "width": 320,
+    "height": 568,
+    "name": "TEST MODE 8/9 / Specialized logistics",
+    "scroll": [
+      320,
+      320,
+      389,
+      389
+    ],
+    "bad": []
+  },
+  {
+    "stage": 8,
+    "width": 320,
+    "height": 568,
+    "name": "TEST MODE 9/9 / Curvature freight",
+    "scroll": [
+      320,
+      320,
+      389,
+      389
+    ],
+    "bad": []
+  }
+]

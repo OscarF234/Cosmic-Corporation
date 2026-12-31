@@ -9,9 +9,18 @@ export const FEEL = {
     colors: {exhaust:0xff8a24, mint:0x9bffe6, value:'#8dffd4', speed:'#73dfff', transport:'#ffbf6c', engine:'#c6a1ff'}
 };
 
-export const motionReduced = settings => settings.intensity === 'reduced' ||
-    (!['normal','high'].includes(settings.intensity) &&
-        (globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false));
+let mediaFactory, reducedMotionMedia;
+export function motionReduced(settings) {
+    if(settings.intensity==='reduced')return true;
+    if(settings.intensity==='normal'||settings.intensity==='high')return false;
+    // MediaQueryList.matches stays live. Creating a new list for every star and
+    // trail segment caused thousands of browser/media checks per second.
+    if(mediaFactory!==globalThis.matchMedia){
+        mediaFactory=globalThis.matchMedia;
+        reducedMotionMedia=mediaFactory?.call(globalThis,'(prefers-reduced-motion: reduce)');
+    }
+    return reducedMotionMedia?.matches??false;
+}
 
 export function particleLimit(settings) {
     if(motionReduced(settings) || settings.particles === 'off')return 0;

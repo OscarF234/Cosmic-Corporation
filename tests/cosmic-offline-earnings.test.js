@@ -1,7 +1,9 @@
+import {ProgressionTester} from '../src/cosmic/progressionTesting.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
+import {createSaveScheduler,performanceMode,renderDimensions} from '../src/cosmic/performance.js';
 import { CosmicSimulation } from '../src/cosmic/simulation.js';
 import { captureCosmicSave, restoreCosmicSave, createCosmicStore, SAVE_KEY } from '../src/cosmic/save.js';
 import { formatIdleTime, showOfflineEarnings } from '../src/cosmic/offlineEarnings.js';
@@ -106,7 +108,7 @@ test('actual startup checkpoints the return earnings before opening the screen a
         .replace(/^import .*;[\r\n]*/gm, '').replace('export default function', 'function');
     let simulation;
     const boot = runInNewContext(`${source}\nstartCosmicCorporation;`, {
-        CosmicSimulation, createCosmicStore: () => store, restoreCosmicSave,
+        CosmicSimulation, ProgressionTester, createCosmicStore: () => store, restoreCosmicSave,createSaveScheduler,performanceMode,renderDimensions,
         createCosmicUI(state) { simulation = state; return { notify() {} }; },
         CosmicScene: class {}, Game: class { constructor() { this.events = { once() {} }; } },
         AUTO: 0, Scale: { NONE: 0 }, ResizeObserver: class {}, document: env.document,

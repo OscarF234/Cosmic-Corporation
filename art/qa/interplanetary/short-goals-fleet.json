@@ -1,0 +1,13 @@
+{
+  "buyGoal": "Buy a Courier for Verdara\nGO\nFleet → Shipyard → Purchase ($1K). Then assign its route; buying alone does not start shipping.",
+  "shipyard": "Shipyard",
+  "assignGoal": "Assign ship #2: Verdara → Earth\nGO\nFleet & Routes → review the prepared export route → Confirm assignment. Round trips repeat automatically.",
+  "preparedRoute": [
+    "venus",
+    "earth",
+    "export",
+    ""
+  ],
+  "fleet": "2 ships · 2 assigned · 0 carrying cargo",
+  "afterReload": "Fresh Picks: reach Lv 125\n0%\nOpen Inventory, Craft and Research at Lv 500. Use Product Level; hold LEVEL UP to buy faster."
+}

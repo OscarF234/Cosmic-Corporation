@@ -4,7 +4,11 @@ import {SpaceEffects,TrailHistory} from '../src/cosmic/spaceEffects.js';
 
 function sceneAdapter() {
     const objects=[];
-    return {objects,add:{graphics(){
+    return {objects,textures:{exists:()=>false,createCanvas:()=>({context:{createLinearGradient:()=>({addColorStop(){}}),fillRect(){}},refresh(){}})},add:{image(){
+        const sprite={destroy(){this.destroyed=true;}};
+        for(const name of ['setDepth','setVisible','setPosition','setRotation','setDisplaySize','setAlpha'])sprite[name]=()=>sprite;
+        objects.push(sprite);return sprite;
+    },graphics(){
         const g={calls:0,destroy(){this.destroyed=true;}};
         for(const name of ['setDepth','clear','lineStyle','strokeEllipse','fillStyle','fillCircle','beginPath','moveTo','lineTo','strokePath'])g[name]=()=>{g.calls++;return g;};
         objects.push(g);return g;
@@ -37,8 +41,8 @@ test('Reduced mode removes trails and atmosphere while retaining cargo sprites',
     const scene=sceneAdapter(),settings={intensity:'normal'},fx=new SpaceEffects(scene,settings);
     const ship={x:100,y:100,displayWidth:43,rotation:0,trail:new TrailHistory()};
     fx.drawShip(ship,1,1);fx.drawShip(ship,1.05,1);assert.equal(ship.trail.count,2);
-    settings.intensity='reduced';const calls=fx.trails.calls;
-    fx.drawShip(ship,1.1,1);assert.equal(ship.trail.count,0);assert.equal(fx.trails.calls,calls);
+    settings.intensity='reduced';const used=fx.trails.used;
+    fx.drawShip(ship,1.1,1);assert.equal(ship.trail.count,0);assert.equal(fx.trails.used,used);
     assert.equal(fx.shipLimit,12);
 });
 

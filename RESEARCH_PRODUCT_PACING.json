@@ -1,0 +1,508 @@
+[
+  {
+    "profile": "prepared",
+    "before": {
+      "profile": "prepared",
+      "expansionAffordable": 140,
+      "goal": 1500,
+      "level": 1500,
+      "elapsed": 3060,
+      "marks": {
+        "10": 10,
+        "25": 36,
+        "50": 62,
+        "75": 76,
+        "100": 101,
+        "300": 139,
+        "500": 161,
+        "600": 283,
+        "700": 419,
+        "750": 510,
+        "800": 594,
+        "900": 1096,
+        "1000": 1479,
+        "1100": 2047,
+        "1250": 2603,
+        "1500": 3059
+      },
+      "research": [
+        {
+          "id": "recipe-pressed-apple-juice",
+          "second": 162,
+          "level": 500
+        },
+        {
+          "id": "craft-speed-1",
+          "second": 342,
+          "level": 656
+        },
+        {
+          "id": "recipe-puree",
+          "second": 642,
+          "level": 800
+        },
+        {
+          "id": "recipe-compote",
+          "second": 1722,
+          "level": 1050
+        },
+        {
+          "id": "recipe-smoothie",
+          "second": 2262,
+          "level": 1154
+        },
+        {
+          "id": "craft-station-2",
+          "second": 2262,
+          "level": 1154
+        },
+        {
+          "id": "recipe-tropical",
+          "second": 2862,
+          "level": 1412
+        }
+      ],
+      "wait": {
+        "money": 150,
+        "materials": 2882,
+        "both": 0,
+        "away": 0
+      },
+      "purchases": 1499,
+      "productionChanges": 43,
+      "averagePlanSeconds": 68.57142857142857,
+      "stuck": false
+    },
+    "after": {
+      "profile": "prepared",
+      "expansionAffordable": 144,
+      "goal": 1500,
+      "level": 1500,
+      "elapsed": 3538,
+      "marks": {
+        "10": 10,
+        "25": 36,
+        "50": 62,
+        "75": 76,
+        "100": 101,
+        "300": 140,
+        "500": 162,
+        "600": 298,
+        "700": 420,
+        "750": 511,
+        "800": 595,
+        "900": 1097,
+        "1000": 1480,
+        "1100": 2074,
+        "1250": 2677,
+        "1500": 3537
+      },
+      "research": [
+        {
+          "id": "recipe-pressed-apple-juice",
+          "second": 163,
+          "level": 500
+        },
+        {
+          "id": "craft-speed-1",
+          "second": 343,
+          "level": 656
+        },
+        {
+          "id": "recipe-puree",
+          "second": 643,
+          "level": 800
+        },
+        {
+          "id": "recipe-compote",
+          "second": 1723,
+          "level": 1050
+        },
+        {
+          "id": "recipe-smoothie",
+          "second": 2323,
+          "level": 1162
+        },
+        {
+          "id": "craft-station-2",
+          "second": 2323,
+          "level": 1162
+        },
+        {
+          "id": "recipe-tropical",
+          "second": 2983,
+          "level": 1408
+        }
+      ],
+      "wait": {
+        "money": 155,
+        "materials": 3346,
+        "both": 7,
+        "away": 0
+      },
+      "purchases": 1499,
+      "productionChanges": 51,
+      "averagePlanSeconds": 67.2,
+      "stuck": false
+    }
+  },
+  {
+    "profile": "reactive",
+    "before": {
+      "profile": "reactive",
+      "expansionAffordable": 140,
+      "goal": 1500,
+      "level": 1500,
+      "elapsed": 3428,
+      "marks": {
+        "10": 10,
+        "25": 36,
+        "50": 62,
+        "75": 76,
+        "100": 101,
+        "300": 139,
+        "500": 161,
+        "600": 272,
+        "700": 541,
+        "750": 632,
+        "800": 720,
+        "900": 1219,
+        "1000": 1553,
+        "1100": 2101,
+        "1250": 2569,
+        "1500": 3427
+      },
+      "research": [
+        {
+          "id": "recipe-pressed-apple-juice",
+          "second": 282,
+          "level": 600
+        },
+        {
+          "id": "craft-speed-1",
+          "second": 462,
+          "level": 652
+        },
+        {
+          "id": "recipe-puree",
+          "second": 822,
+          "level": 800
+        },
+        {
+          "id": "recipe-compote",
+          "second": 1782,
+          "level": 1050
+        },
+        {
+          "id": "craft-station-2",
+          "second": 2322,
+          "level": 1154
+        },
+        {
+          "id": "recipe-smoothie",
+          "second": 2802,
+          "level": 1300
+        }
+      ],
+      "wait": {
+        "money": 140,
+        "materials": 3266,
+        "both": 0,
+        "away": 0
+      },
+      "purchases": 1499,
+      "productionChanges": 50,
+      "averagePlanSeconds": 66.12244897959184,
+      "stuck": false
+    },
+    "after": {
+      "profile": "reactive",
+      "expansionAffordable": 144,
+      "goal": 1500,
+      "level": 1500,
+      "elapsed": 3586,
+      "marks": {
+        "10": 10,
+        "25": 36,
+        "50": 62,
+        "75": 76,
+        "100": 101,
+        "300": 140,
+        "500": 162,
+        "600": 283,
+        "700": 603,
+        "750": 694,
+        "800": 781,
+        "900": 1280,
+        "1000": 1626,
+        "1100": 2135,
+        "1250": 2698,
+        "1500": 3585
+      },
+      "research": [
+        {
+          "id": "recipe-pressed-apple-juice",
+          "second": 343,
+          "level": 600
+        },
+        {
+          "id": "craft-speed-1",
+          "second": 523,
+          "level": 652
+        },
+        {
+          "id": "recipe-puree",
+          "second": 883,
+          "level": 800
+        },
+        {
+          "id": "recipe-compote",
+          "second": 1843,
+          "level": 1050
+        },
+        {
+          "id": "craft-station-2",
+          "second": 2503,
+          "level": 1174
+        },
+        {
+          "id": "recipe-smoothie",
+          "second": 2983,
+          "level": 1300
+        }
+      ],
+      "wait": {
+        "money": 140,
+        "materials": 3424,
+        "both": 0,
+        "away": 0
+      },
+      "purchases": 1499,
+      "productionChanges": 54,
+      "averagePlanSeconds": 64.52830188679245,
+      "stuck": false
+    }
+  },
+  {
+    "profile": "casual",
+    "before": {
+      "profile": "casual",
+      "expansionAffordable": 140,
+      "goal": 1500,
+      "level": 1500,
+      "elapsed": 10205,
+      "marks": {
+        "10": 10,
+        "25": 36,
+        "50": 62,
+        "75": 76,
+        "100": 101,
+        "300": 139,
+        "500": 161,
+        "600": 272,
+        "700": 1805,
+        "750": 3000,
+        "800": 3003,
+        "900": 4205,
+        "1000": 4804,
+        "1100": 6002,
+        "1250": 6604,
+        "1500": 10204
+      },
+      "research": [
+        {
+          "id": "recipe-pressed-apple-juice",
+          "second": 162,
+          "level": 500
+        },
+        {
+          "id": "craft-speed-1",
+          "second": 2400,
+          "level": 732
+        },
+        {
+          "id": "recipe-puree",
+          "second": 3000,
+          "level": 744
+        },
+        {
+          "id": "recipe-compote",
+          "second": 4800,
+          "level": 932
+        },
+        {
+          "id": "recipe-smoothie",
+          "second": 6600,
+          "level": 1178
+        },
+        {
+          "id": "craft-station-2",
+          "second": 6600,
+          "level": 1178
+        },
+        {
+          "id": "recipe-tropical",
+          "second": 9600,
+          "level": 1420
+        }
+      ],
+      "wait": {
+        "money": 140,
+        "materials": 878,
+        "both": 0,
+        "away": 9120
+      },
+      "purchases": 1499,
+      "productionChanges": 16,
+      "averagePlanSeconds": 669.2,
+      "stuck": false
+    },
+    "after": {
+      "profile": "casual",
+      "expansionAffordable": 144,
+      "goal": 1500,
+      "level": 1500,
+      "elapsed": 10205,
+      "marks": {
+        "10": 10,
+        "25": 36,
+        "50": 62,
+        "75": 76,
+        "100": 101,
+        "300": 140,
+        "500": 162,
+        "600": 283,
+        "700": 1805,
+        "750": 3000,
+        "800": 3003,
+        "900": 4205,
+        "1000": 4804,
+        "1100": 6002,
+        "1250": 6604,
+        "1500": 10204
+      },
+      "research": [
+        {
+          "id": "recipe-pressed-apple-juice",
+          "second": 163,
+          "level": 500
+        },
+        {
+          "id": "craft-speed-1",
+          "second": 2400,
+          "level": 732
+        },
+        {
+          "id": "recipe-puree",
+          "second": 3000,
+          "level": 744
+        },
+        {
+          "id": "recipe-compote",
+          "second": 4800,
+          "level": 932
+        },
+        {
+          "id": "recipe-smoothie",
+          "second": 6600,
+          "level": 1178
+        },
+        {
+          "id": "craft-station-2",
+          "second": 6600,
+          "level": 1178
+        },
+        {
+          "id": "recipe-tropical",
+          "second": 9600,
+          "level": 1420
+        }
+      ],
+      "wait": {
+        "money": 140,
+        "materials": 877,
+        "both": 0,
+        "away": 9120
+      },
+      "purchases": 1499,
+      "productionChanges": 16,
+      "averagePlanSeconds": 669.1333333333333,
+      "stuck": false
+    }
+  },
+  {
+    "profile": "money-only",
+    "before": {
+      "profile": "money-only",
+      "expansionAffordable": 140,
+      "goal": 1500,
+      "level": 1500,
+      "elapsed": 225,
+      "marks": {
+        "10": 10,
+        "25": 36,
+        "50": 62,
+        "75": 76,
+        "100": 101,
+        "300": 139,
+        "500": 161,
+        "600": 168,
+        "700": 174,
+        "750": 177,
+        "800": 180,
+        "900": 186,
+        "1000": 193,
+        "1100": 199,
+        "1250": 208,
+        "1500": 224
+      },
+      "research": [],
+      "wait": {
+        "money": 140,
+        "materials": 0,
+        "both": 0,
+        "away": 0
+      },
+      "purchases": 1499,
+      "productionChanges": 0,
+      "averagePlanSeconds": 0,
+      "stuck": false
+    },
+    "after": {
+      "profile": "money-only",
+      "expansionAffordable": 144,
+      "goal": 1500,
+      "level": 1500,
+      "elapsed": 226,
+      "marks": {
+        "10": 10,
+        "25": 36,
+        "50": 62,
+        "75": 76,
+        "100": 101,
+        "300": 140,
+        "500": 162,
+        "600": 168,
+        "700": 175,
+        "750": 178,
+        "800": 181,
+        "900": 187,
+        "1000": 193,
+        "1100": 200,
+        "1250": 209,
+        "1500": 225
+      },
+      "research": [],
+      "wait": {
+        "money": 140,
+        "materials": 0,
+        "both": 0,
+        "away": 0
+      },
+      "purchases": 1499,
+      "productionChanges": 0,
+      "averagePlanSeconds": 0,
+      "stuck": false
+    }
+  }
+]

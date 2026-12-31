@@ -11,5 +11,5 @@ export function recipeLevelReached(game,recipe,{legacy=false}={}){
 export function recipeProgressAccessible(game,state,recipe,tech,{legacy=false}={}){
     const acquired=state.legacyRecipes?.includes(recipe.id)||!!tech&&state.researched?.includes(tech);
     return !!game.planets[recipe.planetId??C.planet]?.owned
-        &&(legacy||!tech||acquired)&&(recipeLevelReached(game,recipe,{legacy})||acquired);
+        &&(acquired||legacy&&recipeLevelReached(game,recipe,{legacy:true}));
 }

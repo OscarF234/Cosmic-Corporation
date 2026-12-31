@@ -1,0 +1,209 @@
+[
+  {
+    "stage": "TEST MODE 1/9 / New corporation",
+    "steps": [],
+    "normalSaveUnchanged": true
+  },
+  {
+    "stage": "TEST MODE 2/9 / First discovery & delivery",
+    "steps": [
+      {
+        "title": "Product levels",
+        "cardFits": true,
+        "targetVisible": false,
+        "target": {
+          "x": 7,
+          "y": 989.921875,
+          "width": 182,
+          "height": 260
+        }
+      },
+      {
+        "title": "New products",
+        "cardFits": true,
+        "targetVisible": true,
+        "target": {
+          "x": 20,
+          "y": 718,
+          "width": 340,
+          "height": 252.921875
+        }
+      },
+      {
+        "title": "Actual deliveries",
+        "cardFits": true,
+        "targetVisible": true,
+        "target": {
+          "x": 18,
+          "y": 65.59375,
+          "width": 76.265625,
+          "height": 34
+        }
+      }
+    ],
+    "normalSaveUnchanged": true
+  },
+  {
+    "stage": "TEST MODE 3/9 / Global fleet",
+    "steps": [
+      {
+        "title": "Your global fleet",
+        "cardFits": true,
+        "targetVisible": true,
+        "target": {
+          "x": 269,
+          "y": 7,
+          "width": 114,
+          "height": 50
+        }
+      }
+    ],
+    "normalSaveUnchanged": true
+  },
+  {
+    "stage": "TEST MODE 4/9 / First expansion",
+    "steps": [
+      {
+        "title": "Another production world",
+        "cardFits": true,
+        "targetVisible": true,
+        "target": {
+          "x": 193.96875,
+          "y": 345.15625,
+          "width": 53.515625,
+          "height": 53.515625
+        }
+      }
+    ],
+    "normalSaveUnchanged": true
+  },
+  {
+    "stage": "TEST MODE 5/9 / Inventory, crafting & research",
+    "steps": [
+      {
+        "title": "Store or sell",
+        "cardFits": true,
+        "targetVisible": true,
+        "target": {
+          "x": 269,
+          "y": 151,
+          "width": 114,
+          "height": 50
+        }
+      },
+      {
+        "title": "Craft useful products",
+        "cardFits": true,
+        "targetVisible": true,
+        "target": {
+          "x": 269,
+          "y": 199,
+          "width": 114,
+          "height": 50
+        }
+      },
+      {
+        "title": "Research branches",
+        "cardFits": true,
+        "targetVisible": true,
+        "target": {
+          "x": 269,
+          "y": 103,
+          "width": 114,
+          "height": 50
+        }
+      },
+      {
+        "title": "Optional planetary demands",
+        "cardFits": true,
+        "targetVisible": true,
+        "target": {
+          "x": 137,
+          "y": 594,
+          "width": 236,
+          "height": 115
+        }
+      }
+    ],
+    "normalSaveUnchanged": true
+  },
+  {
+    "stage": "TEST MODE 6/9 / Split production",
+    "steps": [
+      {
+        "title": "Split production",
+        "cardFits": true,
+        "targetVisible": true,
+        "target": {
+          "x": 20,
+          "y": 718,
+          "width": 340,
+          "height": 276.671875
+        }
+      }
+    ],
+    "normalSaveUnchanged": true
+  },
+  {
+    "stage": "TEST MODE 7/9 / Retail distribution",
+    "steps": [
+      {
+        "title": "Retail destinations",
+        "cardFits": true,
+        "targetVisible": true,
+        "target": {
+          "x": 269,
+          "y": 151,
+          "width": 114,
+          "height": 50
+        }
+      }
+    ],
+    "normalSaveUnchanged": true
+  },
+  {
+    "stage": "TEST MODE 8/9 / Specialized logistics",
+    "steps": [
+      {
+        "title": "Optional planetary demands",
+        "cardFits": true,
+        "targetVisible": true,
+        "target": {
+          "x": 137,
+          "y": 594,
+          "width": 236,
+          "height": 115
+        }
+      },
+      {
+        "title": "Specialized shipping",
+        "cardFits": true,
+        "targetVisible": true,
+        "target": {
+          "x": 269,
+          "y": 7,
+          "width": 114,
+          "height": 50
+        }
+      }
+    ],
+    "normalSaveUnchanged": true
+  },
+  {
+    "stage": "TEST MODE 9/9 / Curvature freight",
+    "steps": [
+      {
+        "title": "CURVATURE PROPULSION",
+        "cardFits": true,
+        "targetVisible": true,
+        "target": {
+          "x": 269,
+          "y": 7,
+          "width": 114,
+          "height": 50
+        }
+      }
+    ],
+    "normalSaveUnchanged": true
+  }
+]

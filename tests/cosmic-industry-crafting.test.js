@@ -19,7 +19,7 @@ function setup(world='aurora',level=600){
 function stock(s,id,quantity){assert.equal(s.workshop.setPolicy(id,'store'),true,id);assert.equal(addMaterial(s.crafting.inventory,id,quantity,quantity*2),true);}
 
 test('every later planet has three valid cross-industry recipes, without future-planet dependencies or cycles',()=>{
- assert.equal(CRAFTING_RECIPES.length,97);assert.equal(INDUSTRY_RECIPES.length,87);assert.equal(new Set(CRAFTING_RECIPES.map(r=>r.id)).size,97);
+ assert.equal(CRAFTING_RECIPES.length,108);assert.equal(INDUSTRY_RECIPES.length,87);assert.equal(new Set(CRAFTING_RECIPES.map(r=>r.id)).size,108);
  function ancestors(id,trail=new Set()){
   assert.ok(!trail.has(id),`Cycle at ${id}`);const r=recipes[id];if(!r)return;
   assert.ok(r.ingredients.length>=1&&r.ingredients.length<=4);assert.ok(r.output>0&&r.seconds>=5);
@@ -41,13 +41,11 @@ test('every later planet has three valid cross-industry recipes, without future-
  assert.ok(INDUSTRY_RECIPES.filter(r=>r.ingredients.some(i=>(MATERIALS[i.id].planetId??C.planet)!==r.planetId)).length>60);
 });
 
-test('recipe unlocks use local levels, earlier discoveries and research, not Verdara level alone',()=>{
+test('researched local recipes remain unlocked independently of product levels',()=>{
  const s=setup('aurora',499),[basic,intermediate,advanced]=INDUSTRY_RECIPES_BY_PLANET.aurora;
- assert.equal(s.workshop.accessible(basic.id),false);s.planets.aurora.departments.bakery.value=500;
- assert.equal(s.workshop.accessible(basic.id),true);assert.equal(s.workshop.accessible(intermediate.id),false);
- s.planets.aurora.departments.bakery.value=1000;assert.equal(s.workshop.accessible(intermediate.id),true);assert.equal(s.workshop.accessible(advanced.id),false);
- s.crafting.researched=[];assert.equal(s.workshop.accessible(intermediate.id),false);assert.equal(s.workshop.accessible(basic.id),true);
- s.crafting.researched=['recipe-puree'];assert.equal(s.workshop.accessible(intermediate.id),true);
+ for(const recipe of [basic,intermediate,advanced])assert.equal(s.workshop.accessible(recipe.id),true);
+ s.crafting.researched=[];s.planets.aurora.departments.bakery.value=10000;
+ for(const recipe of [basic,intermediate,advanced])assert.equal(s.workshop.accessible(recipe.id),false);
  assert.equal(s.workshop.accessible(INDUSTRY_RECIPES_BY_PLANET.cinder[0].id),false);
  const invalid=captureCosmicSave(s);invalid.state.crafting.inventory[advanced.id]={quantity:8,value:0};assert.throws(()=>validateCosmicSave(invalid));
 });
@@ -58,7 +56,7 @@ test('every new recipe can actually craft and supply its planet upgrade bands',(
   assert.equal(s.workshop.accessible(r.id),true,r.id);
   for(const i of r.ingredients)stock(s,i.id,i.quantity);
   const previous=held(s.crafting.inventory,r.id);assert.equal(s.workshop.enqueue(r.id),true);
-  assert.equal(s.crafting.queue.at(-1).status,'running');s.advance(r.seconds,{emitEvents:false});
+  assert.equal(s.crafting.queue.at(-1).status,'running');s.advance(s.workshop.seconds(r.id),{emitEvents:false});
   assert.equal(held(s.crafting.inventory,r.id),previous+r.output,r.id);assert.equal(s.crafting.queue.length,0);
  }
  for(const p of planets.filter(p=>p.order>0))for(const band of materialBandsForPlanet(p.id)){
@@ -86,7 +84,7 @@ test('cross-planet raw ingredients must arrive at Earth; crafted upgrades spend 
 test('multi-planet crafts preserve active job inputs, cancellation refunds, and exact online/offline progress',()=>{
  const a=setup('glacia',2100),r=INDUSTRY_RECIPES_BY_PLANET.glacia[2];
  for(const i of r.ingredients)stock(a,i.id,i.quantity*3);
- assert.equal(a.workshop.enqueue(r.id,3),true);a.advance(r.seconds+3.25);
+ assert.equal(a.workshop.enqueue(r.id,3),true);a.advance(a.workshop.seconds(r.id)+3.25);
  assert.equal(held(a.crafting.inventory,r.id),8);const file=captureCosmicSave(a,100000);validateCosmicSave(file);
  const b=new CosmicSimulation();a.advance(75.5);restoreCosmicSave(b,file,175500);assert.deepEqual(a.capture(),b.capture());assert.equal(held(b.crafting.inventory,r.id),24);
  const c=new CosmicSimulation();restoreCosmicSave(c,file,100000);assert.equal(c.workshop.cancel(c.crafting.queue[0].id),true);

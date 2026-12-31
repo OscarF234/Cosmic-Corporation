@@ -42,7 +42,7 @@ export class DeliveryFeedback {
         this.lastShown=null;
         // Two reusable labels; new receipts queue and aggregate while both are busy.
         this.labels=Array.from({length:2},()=>{
-            const style={fontFamily:'Segoe UI, Arial, sans-serif',fontStyle:'bold',color:'#91ffda',
+            const style={fontFamily:'Bahnschrift, sans-serif',fontStyle:'bold',color:'#91ffda',
                 stroke:'#081625',strokeThickness:5,resolution:2};
             const amount=scene.add.text(0,0,'',{...style,fontSize:'24px'});
             const container=scene.add.container(0,0,[amount]).setDepth(30).setVisible(false);

@@ -1,0 +1,9 @@
+{
+  "scenario": "30 producing worlds, 400 exclusively allocated ships, 600 seconds of offline simulation",
+  "milliseconds": 434,
+  "ships": 400,
+  "simulatedSeconds": 600,
+  "finiteCash": true,
+  "finiteEarnings": true,
+  "events": 1
+}

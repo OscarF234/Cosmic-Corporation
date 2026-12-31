@@ -1,0 +1,9 @@
+{
+  "worlds": 2,
+  "ships": 7,
+  "homeLevel": 1150,
+  "testModeHidden": true,
+  "notice": "Returned to your saved corporation.",
+  "saveError": false,
+  "legacySourcesValid": true
+}

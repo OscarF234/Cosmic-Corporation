@@ -12,6 +12,9 @@ export const PACKAGING = Object.freeze({
     hold: {delay:300,interval:160,minInterval:70,rampDuration:1800}
 });
 export const packagingMax=PACKAGING.fleetTargets.length-1;
+// Fixed pre-v12 price reference. Discovery income tuning must not quietly
+// increase the price of already established packing milestones.
+export const packagingInvestmentProfit=tier=>1+tier*(tier+1)/2;
 export const packagingBenefits=level=>({
     production:1+level*PACKAGING.productionPerMilestone,
     capacity:1+level*PACKAGING.capacityPerMilestone,

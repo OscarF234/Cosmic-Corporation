@@ -1,0 +1,6 @@
+/* Use the product/upgrade typeface throughout menus, readouts and controls. */
+:root { font-family: 'Bahnschrift',sans-serif; }
+#app.cosmic-app,
+#app.cosmic-app :where(*),
+#app.cosmic-app :where(*)::before,
+#app.cosmic-app :where(*)::after { font-family: 'Bahnschrift',sans-serif; }

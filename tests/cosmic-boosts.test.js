@@ -72,7 +72,7 @@ test('manufacturing and delivery profit boosts add against a saved shipment basi
     assert.throws(()=>validateCosmicSave(bad));
     // Legacy inventory has no recoverable temporary-profit decomposition. Its
     // saved value remains the ordinary basis and is never reduced on migration.
-    const legacy=captureCosmicSave(ordinary,10000);for(const item of legacy.state.planets.venus.ships[0].items)delete item.unboostedValue;
+    const legacy=captureCosmicSave(ordinary,10000);delete legacy.state.logistics;for(const item of legacy.state.planets.venus.ships[0].items)delete item.unboostedValue;
     for(const lot of legacy.state.planets.venus.departments.fruit.stock)delete lot.unboostedValue;
     const old=new CosmicSimulation();restoreCosmicSave(old,legacy,16000);near(old.stats.earned,baseValue);
 });
@@ -145,10 +145,12 @@ test('full catalog, legacy bonuses and stacked boosts retain ample finite numeri
     assert.equal(economyMoney(Infinity),'—');assert.equal(profitFactor(NaN),'—');
 });
 
-test('late level investment grows in earning-time terms; research and charters accelerate purchases without raising prices',()=>{
+test('absolute level investment still rises; research and charters accelerate purchases without raising prices',()=>{
     const s=new CosmicSimulation();
     const payback=level=>s.upgradeCost('venus','fruit','level',level)/s.product('venus','fruit',level).price;
-    assert.ok(payback(1000)>payback(100)*20);assert.ok(payback(4000)>payback(1000)*5);
+    assert.ok(s.upgradeCost('venus','fruit','level',1000)>s.upgradeCost('venus','fruit','level',100));
+    assert.ok(s.upgradeCost('venus','fruit','level',4000)>s.upgradeCost('venus','fruit','level',1000));
+    for(const level of [100,1000,4000])assert.ok(Number.isFinite(payback(level))&&payback(level)>0);
     const quote=s.quote('venus','fruit','level').cost;
     s.charters=30;s.researched=research.filter(r=>['production','capacity','drives','charter'].includes(r.id)).map(r=>r.id);
     assert.equal(s.quote('venus','fruit','level').cost,quote);

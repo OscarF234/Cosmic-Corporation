@@ -1,0 +1,74 @@
+{
+  "scenario": "optimized-one-planet",
+  "rafFrames": 362,
+  "mutations": 726,
+  "canvas": [
+    1920,
+    669
+  ],
+  "heap": 93857498,
+  "taskSeconds": 0.650371,
+  "scriptSeconds": 0.309127,
+  "top": [
+    {
+      "fn": "(idle)",
+      "url": "",
+      "samples": 3280
+    },
+    {
+      "fn": "(program)",
+      "url": "",
+      "samples": 187
+    },
+    {
+      "fn": "GraphicsWebGLRenderer",
+      "url": "deps/phaser.js?v=81deb82c",
+      "samples": 32
+    },
+    {
+      "fn": "batch",
+      "url": "deps/phaser.js?v=81deb82c",
+      "samples": 8
+    },
+    {
+      "fn": "run",
+      "url": "deps/phaser.js?v=81deb82c",
+      "samples": 7
+    },
+    {
+      "fn": "update",
+      "url": "cosmic/SpaceScene.js?t=1798637500049",
+      "samples": 7
+    },
+    {
+      "fn": "productionFrame",
+      "url": "cosmic/ui.js?t=1798637493106",
+      "samples": 7
+    },
+    {
+      "fn": "earcutLinked",
+      "url": "deps/phaser.js?v=81deb82c",
+      "samples": 6
+    },
+    {
+      "fn": "bufferSubData",
+      "url": "",
+      "samples": 5
+    },
+    {
+      "fn": "earcut",
+      "url": "deps/phaser.js?v=81deb82c",
+      "samples": 4
+    },
+    {
+      "fn": "batch",
+      "url": "deps/phaser.js?v=81deb82c",
+      "samples": 4
+    },
+    {
+      "fn": "requestAnimationFrame",
+      "url": "",
+      "samples": 4
+    }
+  ]
+}

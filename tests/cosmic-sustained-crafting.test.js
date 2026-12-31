@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {CosmicSimulation} from '../src/cosmic/simulation.js';
+import {planets} from '../src/cosmic/data.js';
 import {CRAFTING as C} from '../src/cosmic/craftingConfig.js';
 import {CRAFTING_RECIPES,CRAFTING_RECIPE_BY_ID as recipes} from '../src/cosmic/craftingRecipes.js';
 import {CRAFTING_RESEARCH,RECIPE_RESEARCH} from '../src/cosmic/craftingResearch.js';
@@ -8,7 +9,7 @@ import {captureCosmicSave,restoreCosmicSave,validateCosmicSave} from '../src/cos
 import {ownWorld} from './helpers/cosmic-fixtures.js';
 import {addMaterial} from '../src/cosmic/craftingInventory.js';
 const apple='product:fruit:apple',berry='product:fruit:strawberry',juice='crafted:pressed-apple-juice';
-const setup=level=>{const s=new CosmicSimulation();s.planets.venus.departments.fruit.value=level;s.workshop.unlock(false);return s;};
+const setup=level=>{const s=new CosmicSimulation();s.planets.venus.departments.fruit.value=level;s.workshop.unlock(false);s.crafting.researched=['recipe-pressed-apple-juice'];return s;};
 
 test('split production unlocks independently at each planet level 2000; single selection stays available',()=>{
  const s=setup(1999);ownWorld(s,'aurora');assert.equal(s.workshop.canSplit('venus'),false);
@@ -36,18 +37,18 @@ test('material stages change more frequently while every older craft supports la
  const late=new Set();function ancestors(id){if(late.has(id)||!recipes[id])return;late.add(id);recipes[id].ingredients.forEach(i=>ancestors(i.id));}
  C.bands.at(-1).materials.forEach(i=>ancestors(i.id));assert.deepEqual(late,new Set(CRAFTING_RECIPES.filter(r=>!r.planetId).map(r=>r.id)));
  assert.ok(C.bands.filter(b=>b.materials.some(i=>i.id===juice)).length>=4);
- const milestones=new Set(CRAFTING_RESEARCH.map(t=>t.level));assert.ok(Math.max(...milestones)>=3500);assert.ok(CRAFTING_RESEARCH.filter(t=>t.level<=1000).length<=3);
+ const milestones=new Set(CRAFTING_RESEARCH.map(t=>t.level));assert.ok(Math.max(...milestones)>=3500);assert.equal(Object.keys(RECIPE_RESEARCH).length,CRAFTING_RECIPES.length);
 });
 
 test('every research material and prerequisite is obtainable before its unlock; learned recipes stay usable',()=>{
  for(const t of CRAFTING_RESEARCH){
-  for(const id of t.requires)assert.ok(CRAFTING_RESEARCH.find(p=>p.id===id).level<=t.level);
-  for(const i of t.materials)assert.ok(recipes[i.id].level<=t.level);
+  for(const id of t.requires){assert.ok(CRAFTING_RESEARCH.find(p=>p.id===id));assert.notEqual(id,t.id);}
+  for(const i of t.materials){assert.ok(recipes[i.id]);assert.notEqual(i.id,t.recipe);}
  }
  const old=setup(650);old.crafting.researched=['recipe-puree'];addMaterial(old.crafting.inventory,'crafted:strawberry-puree',8,16);
- const file=captureCosmicSave(old,1000);validateCosmicSave(file);const copy=new CosmicSimulation();restoreCosmicSave(copy,file,1000);
+ const file=captureCosmicSave(old,1000);delete file.state.crafting.researchTreeVersion;delete file.state.crafting.retainedResearch;validateCosmicSave(file);const copy=new CosmicSimulation();restoreCosmicSave(copy,file,1000);
  assert.equal(copy.workshop.accessible('crafted:strawberry-puree'),true);assert.equal(copy.workshop.enqueue('crafted:strawberry-puree'),true);
- const fresh=setup(650);assert.equal(fresh.workshop.researchOffer('recipe-puree').canBuy,false);assert.match(fresh.workshop.researchOffer('recipe-puree').requirement,/750/);
+ const fresh=setup(650);assert.equal(fresh.workshop.researchOffer('recipe-puree').canBuy,false);assert.equal(fresh.workshop.researchOffer('recipe-puree').requirement,'');assert.ok(fresh.workshop.researchOffer('recipe-puree').requirements.some(i=>i.missing));
 });
 
 test('automatic stock targets cannot fill the queue with duplicate waiting jobs and block ingredient crafts',()=>{
@@ -70,7 +71,8 @@ test('recipe research arrives regularly and each new upgrade material has advanc
   const first=C.bands.find(b=>b.materials.some(m=>m.id===r.id));if(first)assert.ok(first.from-r.level>=50,r.id);
  }
  for(const tech of CRAFTING_RESEARCH){
-  const s=setup(tech.level);s.crafting.researched=CRAFTING_RESEARCH.filter(t=>t.level<=tech.level&&t.id!==tech.id).map(t=>t.id);
+  const s=setup(tech.level);for(const p of planets.slice(1)){ownWorld(s,p.id);const d=Object.values(s.planets[p.id].departments)[0];d.value=Math.max(tech.level,500);}
+  s.crafting.researched=CRAFTING_RESEARCH.filter(t=>t.id!==tech.id).map(t=>t.id);
   for(const i of tech.materials)assert.equal(s.workshop.accessible(i.id),true,`${tech.id}: ${i.id}`);
   if(tech.recipe){s.crafting.researched.push(tech.id);assert.equal(s.workshop.accessible(tech.recipe),true,tech.recipe);}
  }

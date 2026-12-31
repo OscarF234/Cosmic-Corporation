@@ -1,0 +1,872 @@
+[
+  {
+    "id": "crafted:apple-toast-pack",
+    "name": "Apple Toast Pack",
+    "bounds": [
+      67,
+      51,
+      445,
+      461
+    ]
+  },
+  {
+    "id": "crafted:berry-breakfast-box",
+    "name": "Berry Breakfast Box",
+    "bounds": [
+      67,
+      51,
+      445,
+      461
+    ]
+  },
+  {
+    "id": "crafted:orchard-pastry-hamper",
+    "name": "Orchard Pastry Hamper",
+    "bounds": [
+      58,
+      51,
+      454,
+      461
+    ]
+  },
+  {
+    "id": "crafted:everyday-outfit",
+    "name": "Everyday Outfit",
+    "bounds": [
+      51,
+      84,
+      461,
+      427
+    ]
+  },
+  {
+    "id": "crafted:layered-workwear",
+    "name": "Layered Workwear",
+    "bounds": [
+      54,
+      51,
+      457,
+      461
+    ]
+  },
+  {
+    "id": "crafted:chicken-sandwich-pack",
+    "name": "Chicken Sandwich Pack",
+    "bounds": [
+      54,
+      51,
+      458,
+      461
+    ]
+  },
+  {
+    "id": "crafted:tailored-wardrobe",
+    "name": "Tailored Wardrobe Set",
+    "bounds": [
+      51,
+      83,
+      461,
+      429
+    ]
+  },
+  {
+    "id": "crafted:frontier-meal-box",
+    "name": "Frontier Meal Box",
+    "bounds": [
+      59,
+      51,
+      452,
+      461
+    ]
+  },
+  {
+    "id": "crafted:hiking-wardrobe",
+    "name": "Hiking Wardrobe",
+    "bounds": [
+      59,
+      51,
+      453,
+      461
+    ]
+  },
+  {
+    "id": "crafted:barbecue-slider-box",
+    "name": "Barbecue Slider Box",
+    "bounds": [
+      51,
+      112,
+      461,
+      400
+    ]
+  },
+  {
+    "id": "crafted:weekend-travel-kit",
+    "name": "Weekend Travel Kit",
+    "bounds": [
+      51,
+      95,
+      461,
+      416
+    ]
+  },
+  {
+    "id": "crafted:expedition-wardrobe",
+    "name": "Expedition Wardrobe",
+    "bounds": [
+      80,
+      51,
+      431,
+      461
+    ]
+  },
+  {
+    "id": "crafted:sweet-salty-box",
+    "name": "Sweet and Salty Snack Box",
+    "bounds": [
+      66,
+      51,
+      446,
+      461
+    ]
+  },
+  {
+    "id": "crafted:movie-night-hamper",
+    "name": "Movie Night Hamper",
+    "bounds": [
+      68,
+      51,
+      444,
+      461
+    ]
+  },
+  {
+    "id": "crafted:orchard-trail-mix",
+    "name": "Orchard Trail Mix",
+    "bounds": [
+      88,
+      51,
+      423,
+      461
+    ]
+  },
+  {
+    "id": "crafted:refreshment-crate",
+    "name": "Refreshment Crate",
+    "bounds": [
+      51,
+      75,
+      461,
+      437
+    ]
+  },
+  {
+    "id": "crafted:orchard-fruit-punch",
+    "name": "Orchard Fruit Punch",
+    "bounds": [
+      90,
+      51,
+      422,
+      461
+    ]
+  },
+  {
+    "id": "crafted:berry-ice-pops",
+    "name": "Berry Ice Pops",
+    "bounds": [
+      51,
+      60,
+      461,
+      451
+    ]
+  },
+  {
+    "id": "crafted:picnic-drinks-hamper",
+    "name": "Picnic Drinks Hamper",
+    "bounds": [
+      87,
+      51,
+      425,
+      461
+    ]
+  },
+  {
+    "id": "crafted:playtime-starter-set",
+    "name": "Playtime Starter Set",
+    "bounds": [
+      66,
+      51,
+      445,
+      461
+    ]
+  },
+  {
+    "id": "crafted:cookie-sundae-kit",
+    "name": "Cookie Sundae Kit",
+    "bounds": [
+      73,
+      51,
+      439,
+      461
+    ]
+  },
+  {
+    "id": "crafted:frozen-party-buffet",
+    "name": "Frozen Party Buffet",
+    "bounds": [
+      51,
+      125,
+      461,
+      387
+    ]
+  },
+  {
+    "id": "crafted:build-race-set",
+    "name": "Build and Race Set",
+    "bounds": [
+      51,
+      93,
+      461,
+      418
+    ]
+  },
+  {
+    "id": "crafted:birthday-party-kit",
+    "name": "Birthday Party Kit",
+    "bounds": [
+      51,
+      72,
+      461,
+      439
+    ]
+  },
+  {
+    "id": "crafted:harvest-lunch-box",
+    "name": "Harvest Lunch Box",
+    "bounds": [
+      61,
+      51,
+      451,
+      461
+    ]
+  },
+  {
+    "id": "crafted:garden-salad-box",
+    "name": "Garden Salad Box",
+    "bounds": [
+      64,
+      51,
+      447,
+      461
+    ]
+  },
+  {
+    "id": "crafted:harvest-feast-hamper",
+    "name": "Harvest Feast Hamper",
+    "bounds": [
+      51,
+      57,
+      461,
+      454
+    ]
+  },
+  {
+    "id": "crafted:lavender-sachet",
+    "name": "Lavender Sachet",
+    "bounds": [
+      105,
+      51,
+      407,
+      461
+    ]
+  },
+  {
+    "id": "crafted:mixed-flower-bouquet",
+    "name": "Mixed Flower Bouquet",
+    "bounds": [
+      68,
+      51,
+      443,
+      461
+    ]
+  },
+  {
+    "id": "crafted:botanical-hand-cream",
+    "name": "Botanical Hand Cream",
+    "bounds": [
+      140,
+      51,
+      372,
+      461
+    ]
+  },
+  {
+    "id": "crafted:botanical-gift-basket",
+    "name": "Botanical Gift Basket",
+    "bounds": [
+      54,
+      51,
+      458,
+      461
+    ]
+  },
+  {
+    "id": "crafted:berry-bath-set",
+    "name": "Berry Bath Set",
+    "bounds": [
+      51,
+      52,
+      461,
+      460
+    ]
+  },
+  {
+    "id": "crafted:reading-nook-set",
+    "name": "Reading Nook Set",
+    "bounds": [
+      51,
+      75,
+      461,
+      437
+    ]
+  },
+  {
+    "id": "crafted:meal-prep-kit",
+    "name": "Meal Prep Kit",
+    "bounds": [
+      51,
+      92,
+      461,
+      419
+    ]
+  },
+  {
+    "id": "crafted:furnished-studio-kit",
+    "name": "Furnished Studio Kit",
+    "bounds": [
+      51,
+      89,
+      461,
+      422
+    ]
+  },
+  {
+    "id": "crafted:floral-vanity-set",
+    "name": "Floral Vanity Set",
+    "bounds": [
+      113,
+      51,
+      398,
+      461
+    ]
+  },
+  {
+    "id": "crafted:botanical-spa-hamper",
+    "name": "Botanical Spa Hamper",
+    "bounds": [
+      51,
+      51,
+      461,
+      460
+    ]
+  },
+  {
+    "id": "crafted:tabletop-game-set",
+    "name": "Tabletop Game Set",
+    "bounds": [
+      59,
+      51,
+      452,
+      461
+    ]
+  },
+  {
+    "id": "crafted:reading-lounge-bundle",
+    "name": "Reading Lounge Bundle",
+    "bounds": [
+      82,
+      51,
+      430,
+      461
+    ]
+  },
+  {
+    "id": "crafted:home-chef-workstation",
+    "name": "Home Chef Workstation",
+    "bounds": [
+      51,
+      51,
+      460,
+      461
+    ]
+  },
+  {
+    "id": "crafted:illustrated-story-chest",
+    "name": "Illustrated Story Chest",
+    "bounds": [
+      77,
+      51,
+      434,
+      461
+    ]
+  },
+  {
+    "id": "crafted:garden-cooking-set",
+    "name": "Garden Cooking Set",
+    "bounds": [
+      51,
+      62,
+      461,
+      449
+    ]
+  },
+  {
+    "id": "crafted:readers-collection",
+    "name": "Readers Collection",
+    "bounds": [
+      51,
+      61,
+      461,
+      451
+    ]
+  },
+  {
+    "id": "crafted:family-game-night",
+    "name": "Family Game Night",
+    "bounds": [
+      51,
+      61,
+      461,
+      451
+    ]
+  },
+  {
+    "id": "crafted:home-entertainment-hub",
+    "name": "Home Entertainment Hub",
+    "bounds": [
+      51,
+      90,
+      461,
+      422
+    ]
+  },
+  {
+    "id": "crafted:connected-desk-kit",
+    "name": "Connected Desk Kit",
+    "bounds": [
+      51,
+      63,
+      461,
+      448
+    ]
+  },
+  {
+    "id": "crafted:immersive-game-collection",
+    "name": "Immersive Game Collection",
+    "bounds": [
+      51,
+      62,
+      461,
+      449
+    ]
+  },
+  {
+    "id": "crafted:portable-media-station",
+    "name": "Portable Media Station",
+    "bounds": [
+      51,
+      76,
+      461,
+      435
+    ]
+  },
+  {
+    "id": "crafted:polished-gem-set",
+    "name": "Polished Gem Set",
+    "bounds": [
+      51,
+      88,
+      461,
+      424
+    ]
+  },
+  {
+    "id": "crafted:crystal-display-set",
+    "name": "Crystal Display Set",
+    "bounds": [
+      51,
+      59,
+      461,
+      453
+    ]
+  },
+  {
+    "id": "crafted:illuminated-crystal-exhibit",
+    "name": "Illuminated Crystal Exhibit",
+    "bounds": [
+      91,
+      51,
+      421,
+      461
+    ]
+  },
+  {
+    "id": "crafted:gemstone-pendant-set",
+    "name": "Gemstone Pendant Set",
+    "bounds": [
+      85,
+      51,
+      426,
+      461
+    ]
+  },
+  {
+    "id": "crafted:crystal-charm-bracelet",
+    "name": "Crystal Charm Bracelet",
+    "bounds": [
+      60,
+      51,
+      451,
+      461
+    ]
+  },
+  {
+    "id": "crafted:jewelers-display-suite",
+    "name": "Jewelers Display Suite",
+    "bounds": [
+      83,
+      51,
+      428,
+      461
+    ]
+  },
+  {
+    "id": "crafted:archive-starter-pack",
+    "name": "Archive Starter Pack",
+    "bounds": [
+      51,
+      53,
+      461,
+      458
+    ]
+  },
+  {
+    "id": "crafted:museum-display-set",
+    "name": "Museum Display Set",
+    "bounds": [
+      51,
+      54,
+      461,
+      458
+    ]
+  },
+  {
+    "id": "crafted:curator-archive-suite",
+    "name": "Curator Archive Suite",
+    "bounds": [
+      77,
+      51,
+      434,
+      461
+    ]
+  },
+  {
+    "id": "crafted:hikers-supply-pack",
+    "name": "Hikers Supply Pack",
+    "bounds": [
+      82,
+      51,
+      429,
+      461
+    ]
+  },
+  {
+    "id": "crafted:pet-lounge-habitat",
+    "name": "Pet Lounge Habitat",
+    "bounds": [
+      51,
+      71,
+      461,
+      440
+    ]
+  },
+  {
+    "id": "crafted:pet-enrichment-pack",
+    "name": "Pet Enrichment Pack",
+    "bounds": [
+      66,
+      51,
+      446,
+      461
+    ]
+  },
+  {
+    "id": "crafted:travel-companion-kit",
+    "name": "Travel Companion Kit",
+    "bounds": [
+      51,
+      70,
+      461,
+      441
+    ]
+  },
+  {
+    "id": "crafted:basecamp-meal-kit",
+    "name": "Basecamp Meal Kit",
+    "bounds": [
+      57,
+      51,
+      455,
+      461
+    ]
+  },
+  {
+    "id": "crafted:expedition-motor-pool",
+    "name": "Expedition Motor Pool",
+    "bounds": [
+      51,
+      113,
+      461,
+      399
+    ]
+  },
+  {
+    "id": "crafted:expedition-camp-bundle",
+    "name": "Expedition Camp Bundle",
+    "bounds": [
+      51,
+      53,
+      461,
+      458
+    ]
+  },
+  {
+    "id": "crafted:delivery-fleet-kit",
+    "name": "Delivery Fleet Kit",
+    "bounds": [
+      51,
+      121,
+      461,
+      391
+    ]
+  },
+  {
+    "id": "crafted:warehouse-service-kit",
+    "name": "Warehouse Service Kit",
+    "bounds": [
+      51,
+      79,
+      461,
+      433
+    ]
+  },
+  {
+    "id": "crafted:cargo-bicycle-kit",
+    "name": "Cargo Bicycle Kit",
+    "bounds": [
+      51,
+      79,
+      461,
+      432
+    ]
+  },
+  {
+    "id": "crafted:luminous-garden-elixir",
+    "name": "Luminous Garden Elixir",
+    "bounds": [
+      124,
+      51,
+      388,
+      461
+    ]
+  },
+  {
+    "id": "crafted:botanical-cleaner",
+    "name": "Botanical Cleaner",
+    "bounds": [
+      145,
+      51,
+      367,
+      461
+    ]
+  },
+  {
+    "id": "crafted:crystal-growth-kit",
+    "name": "Crystal Growth Kit",
+    "bounds": [
+      93,
+      51,
+      419,
+      461
+    ]
+  },
+  {
+    "id": "crafted:autonomous-cargo-team",
+    "name": "Autonomous Cargo Team",
+    "bounds": [
+      51,
+      92,
+      461,
+      420
+    ]
+  },
+  {
+    "id": "crafted:exploration-robot-network",
+    "name": "Exploration Robot Network",
+    "bounds": [
+      51,
+      72,
+      461,
+      440
+    ]
+  },
+  {
+    "id": "crafted:crystal-focus-kit",
+    "name": "Crystal Focus Kit",
+    "bounds": [
+      93,
+      51,
+      418,
+      461
+    ]
+  },
+  {
+    "id": "crafted:runic-observatory",
+    "name": "Runic Observatory",
+    "bounds": [
+      77,
+      51,
+      434,
+      461
+    ]
+  },
+  {
+    "id": "crafted:enchanted-field-kit",
+    "name": "Enchanted Field Kit",
+    "bounds": [
+      74,
+      51,
+      438,
+      461
+    ]
+  },
+  {
+    "id": "crafted:orbital-explorer-package",
+    "name": "Orbital Explorer Package",
+    "bounds": [
+      51,
+      58,
+      461,
+      454
+    ]
+  },
+  {
+    "id": "crafted:deep-space-expedition-kit",
+    "name": "Deep Space Expedition Kit",
+    "bounds": [
+      51,
+      66,
+      461,
+      445
+    ]
+  },
+  {
+    "id": "crafted:survey-payload-kit",
+    "name": "Survey Payload Kit",
+    "bounds": [
+      51,
+      56,
+      461,
+      456
+    ]
+  },
+  {
+    "id": "crafted:xeno-specimen-set",
+    "name": "Xeno Specimen Set",
+    "bounds": [
+      51,
+      113,
+      461,
+      399
+    ]
+  },
+  {
+    "id": "crafted:first-contact-field-kit",
+    "name": "First Contact Field Kit",
+    "bounds": [
+      86,
+      51,
+      426,
+      461
+    ]
+  },
+  {
+    "id": "crafted:calibrated-chronometer",
+    "name": "Calibrated Chronometer",
+    "bounds": [
+      90,
+      51,
+      422,
+      461
+    ]
+  },
+  {
+    "id": "crafted:anomalous-tableware",
+    "name": "Anomalous Tableware",
+    "bounds": [
+      51,
+      73,
+      461,
+      438
+    ]
+  },
+  {
+    "id": "crafted:xeno-ecology-habitat",
+    "name": "Xeno Ecology Habitat",
+    "bounds": [
+      70,
+      51,
+      441,
+      461
+    ]
+  },
+  {
+    "id": "crafted:orbital-time-observatory",
+    "name": "Orbital Time Observatory",
+    "bounds": [
+      77,
+      51,
+      434,
+      461
+    ]
+  },
+  {
+    "id": "crafted:navigator-timepiece-set",
+    "name": "Navigator Timepiece Set",
+    "bounds": [
+      62,
+      51,
+      449,
+      461
+    ]
+  },
+  {
+    "id": "crafted:anomaly-research-exhibit",
+    "name": "Anomaly Research Exhibit",
+    "bounds": [
+      51,
+      69,
+      461,
+      442
+    ]
+  },
+  {
+    "id": "crafted:pocket-weather-collection",
+    "name": "Pocket Weather Collection",
+    "bounds": [
+      51,
+      104,
+      461,
+      408
+    ]
+  }
+]

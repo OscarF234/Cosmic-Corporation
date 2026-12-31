@@ -50,21 +50,19 @@ export function discoveryLevel(index) {
 }
 
 export function progressionCatalog(catalog) {
-    if(ECONOMY.discoveryProfit.stacking!=='additive')throw new Error('Unsupported discovery profit stacking rule.');
+    if(ECONOMY.discoveryProfit.stacking!=='multiplicative')throw new Error('Unsupported discovery profit stacking rule.');
     let profitStack=1;
     return catalog.map((product, index) => {
-        const rewardFactor=index===0?1:product.profitMultiplier??discoveryProfitFactor(index);
-        if(!Number.isFinite(rewardFactor)||rewardFactor<1)throw new Error('Discovery profit multipliers must be finite and at least one.');
-        const profitBonus=index===0?0:product.profitBonus??rewardFactor-1;
-        if(!Number.isFinite(profitBonus)||profitBonus<0)throw new Error('Discovery profit bonuses must be finite and nonnegative.');
-        const previousStack=profitStack;
-        // Add each reward's bonus above the x1 baseline exactly once. Regular
-        // product values and major level milestones remain separate factors.
-        profitStack+=profitBonus;
+        const rewardFactor=index===0?1:product.profitMultiplier??(product.profitBonus===undefined?discoveryProfitFactor(index):product.profitBonus+1);
+        if(!Number.isInteger(rewardFactor)||rewardFactor<1)throw new Error('Discovery profit multipliers must be finite positive integers.');
+        const profitBonus=rewardFactor-1;
+        // Apply each real integer multiplier once. Existing inventory and cargo
+        // retain their stored value; only new production uses the new total.
+        profitStack*=rewardFactor;
         if(!Number.isFinite(profitStack))throw new Error('Discovery profit data exceeds numeric representation.');
         return {...product,unlockLevel:discoveryLevel(index),multiplier:discoveryValueMultiplier(index),
             discoveryFactor:discoveryValueFactor(index),profitBonus,
-            profitMultiplier:profitStack/previousStack,discoveryProfitMultiplier:profitStack};
+            profitMultiplier:rewardFactor,discoveryProfitMultiplier:profitStack};
     });
 }
 

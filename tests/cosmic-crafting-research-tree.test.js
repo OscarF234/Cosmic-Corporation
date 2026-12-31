@@ -16,7 +16,7 @@ test('the tree draws every real prerequisite once, including branches with multi
 test('every research has one distinct position and all branches point down towards their children',()=>{
     const ids=[WORKSHOP_ROOT,...CRAFTING_RESEARCH.map(t=>t.id)];
     assert.equal(new Set(ids.map(id=>`${layout[id].row}:${layout[id].column}`)).size,ids.length);
-    for(const id of ids){assert.ok(layout[id].row>=1&&layout[id].column>=1&&layout[id].column<=5);}
+    for(const id of ids){assert.ok(layout[id].row>=1&&layout[id].column>=1&&layout[id].column<=6);}
     for(const {from,to} of craftingTreeEdges())assert.ok(layout[from].row<layout[to].row,`${from} -> ${to}`);
 });
 

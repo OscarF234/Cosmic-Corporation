@@ -1,6 +1,10 @@
-import {materialBandsForPlanet} from './planetMaterialCosts.js';
+import {createTutorialUI} from './tutorialUI.js';
+import {createProgressionTestingUI} from './progressionTestingUI.js';
+import {createFleetUI,planetNetworkSummary} from './fleetUI.js';
 import {materialIcon} from './materialArt.js';
 import {createProductionPicker} from './productionPicker.js';
+import {createProductShelf} from './productShelf.js';
+import {createWaitingStock} from './waitingStockUI.js';
 import {createCraftingUI} from './craftingUI.js';
 import {createCraftingResearchUI} from './craftingResearchUI.js';
 import {CRAFTING as CRAFTING} from './craftingConfig.js';
@@ -15,20 +19,23 @@ import { planetPortrait } from "./planetArt.js";
 import { GameSounds, defaultFeelSettings } from "../game/ui/gameFeel.js";
 
 import { formatNumber } from "../game/ui/formatNumber.js";
-import {economyMoney as formatMoney,economyRate,profitFactor} from './economyFormat.js';
+import {economyMoney as formatMoney,economyRate,profitFactor,hudMoney,hudRate} from './economyFormat.js';
 
 import { holdToRepeat } from "../game/ui/holdToRepeat.js";
 
 import { captureCosmicSave, validateCosmicSave, migrateLegacy, sealCosmicSave } from "./save.js";
 import {FEEL, motionReduced, feelPreferences, UnlockTracker} from "./feelTuning.js";
 import {UIFeel} from "./uiFeel.js";
-import {ProductionMeter} from "./productionMeter.js";
 import {goalProgress} from "./goalProgress.js";
 import {mapPlanetRevealed} from "./mapProgression.js";
 import {purchaseAlerts, markAffordable} from "./purchaseAlerts.js";
 import {BackgroundMusic} from "./backgroundMusic.js";
 import {PACKAGING,packagingMax} from './packaging.js';
 import {BOOSTS} from './boosts.js';
+import {PERFORMANCE_MODES} from './performance.js';
+import {shortGoalComplete} from './shortGoals.js';
+import {goalCompletionText} from './goalMilestones.js';
+import {CRAFTING_RECIPE_BY_ID as GOAL_RECIPES} from './craftingRecipes.js';
 
 const el = (tag, cls = "", text = "") => {
     const e = document.createElement(tag);
@@ -63,14 +70,15 @@ const symbol = id => ({
     galaxy: "✧"
 }[id] ?? "◇");
 
-export function createCosmicUI(simulation, store, {save: save, onImport: onImport, onReset: onReset} = {}) {
+export function createCosmicUI(simulation, store, {save: save, onImport: onImport, onReset: onReset, tester, onboardingReady=()=>true} = {}) {
     const app = document.getElementById("app");
     app.className = "cosmic-app";
-    app.innerHTML = `\n    <main class="space-stage"><div id="space-container" role="img" aria-label="Planetary corporation. Select a planet to manage departments. Drag to pan and scroll to zoom."></div><div class="compact-hud"><div class="hud-readouts"><div class="balance" title="Corporate funds"><strong id="cash" aria-label="Corporate funds">$25</strong></div><div class="income" title="Actual wholesale and retail income per second"><strong id="income" aria-label="Corporate income">$0/s</strong></div></div><div id="next-goal" class="goal-hud"><div class="goal-copy"><span id="goal-label"></span><span id="goal-percent"></span></div><div id="goal-track" class="goal-track" role="progressbar" aria-label="Current goal progress" aria-valuemin="0" aria-valuemax="100"><i id="goal-fill"></i></div></div><nav class="hud-actions"><button id="data-open">Settings</button><button id="research-open">Research</button><button id="inventory-open">Inventory</button><button id="craft-open">Craft</button></nav></div></main>\n    <aside id="planet-panel" class="planet-panel" aria-label="Planet management"></aside>\n    <div id="notice" class="game-notice" role="status" aria-live="polite" hidden></div><div id="discovery" class="discovery" role="status" aria-live="polite" hidden></div>\n    <div id="modal" class="modal-backdrop" hidden><section class="modal-window" role="dialog" aria-modal="true" aria-labelledby="modal-title"><header><div><small>CORPORATE COMMAND</small><h2 id="modal-title"></h2></div><button id="modal-close" aria-label="Close panel">×</button></header><div id="modal-body"></div></section></div>`;
+    app.innerHTML = `\n    <main class="space-stage"><div id="space-container" role="img" aria-label="Planetary corporation. Select a planet to manage departments. Drag to pan and scroll to zoom."></div><div class="compact-hud"><div class="hud-readouts"><div class="balance" title="Corporate funds"><strong id="cash" aria-label="Corporate funds">$25.00</strong></div><div class="income" title="Actual wholesale and retail income per second"><strong id="income" aria-label="Corporate income">$0.00/s</strong></div></div><div id="next-goal" class="goal-hud"><div class="goal-copy"><span id="goal-label"></span><span id="goal-percent"></span></div><small id="goal-detail" class="goal-detail"></small><div id="goal-track" class="goal-track" role="progressbar" aria-label="Current goal progress" aria-valuemin="0" aria-valuemax="100"><i id="goal-fill"></i></div></div><nav class="hud-actions"><button id="fleet-open">Fleet</button><button id="research-open">Research</button><button id="inventory-open">Inventory</button><button id="craft-open">Craft</button><button id="data-open">Settings</button></nav></div></main>\n    <aside id="planet-panel" class="planet-panel" aria-label="Planet management"></aside>\n    <div id="notice" class="game-notice" role="status" aria-live="polite" hidden></div><div id="discovery" class="discovery" role="status" aria-live="polite" hidden></div>\n    <div id="modal" class="modal-backdrop" hidden><section class="modal-window" role="dialog" aria-modal="true" aria-labelledby="modal-title"><header><div><h2 id="modal-title"></h2></div><button id="modal-close" aria-label="Close panel">×</button></header><div id="modal-body"></div></section></div>`;
     const get = id => document.getElementById(id), panel = get("planet-panel"), modal = get("modal"), body = get("modal-body");
     const settings = defaultFeelSettings(globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false);
     settings.intensity='system';
     settings.mapView='system';
+    settings.performance='balanced';
     Object.assign(settings,feelPreferences({},motionReduced(settings)));
     try {
         const old = JSON.parse(localStorage.getItem("cosmic-presentation"));
@@ -80,6 +88,7 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
             if (Number.isFinite(old.volume)) settings.volume = Math.max(0, Math.min(1, old.volume));
             settings.muted = old.muted === true;
             if(['system','all'].includes(old.mapView))settings.mapView=old.mapView;
+            if(Object.hasOwn(PERFORMANCE_MODES,old.performance))settings.performance=old.performance;
         }
     } catch {}
     app.dataset.effects = motionReduced(settings)?'reduced':settings.intensity;
@@ -95,17 +104,48 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         selectedDepartment: "fruit",
         bindScene(scene) {
             ui.scene = scene;
+            for(const node of scene.nodes?.values?.()??[])
+                for(const key of ['text','status','badge'])node[key]?.setFontFamily?.('Bahnschrift, sans-serif');
         },
         selectPlanet: selectPlanet,
         update: update,
-        updateProduction: () => productionFrame(),
+        updateProduction: () => {if(modal.hidden&&!document.hidden)productionFrame();},
         processEvents: processEvents,
         notify: notify,
         destroy: destroy
     };
-    let lastGoal = null;
+    const productPages=new Map();
+    let lastGoal = null,lastUIPeriod=-1;
     let holds = [], productionFrame = () => {}, refreshPanel = () => {}, refreshModal = () => {}, noticeTimer, revealTimer, modalFocus, revealAnimation, disposeModal = () => {};
     let lastLevelFeedback=-Infinity;
+    const tutorial=createTutorialUI(simulation,{host:app,resolveTarget:tutorialTarget,
+        defer:()=>!modal.hidden||!onboardingReady()||!!document.getElementById('offline-earnings'),onChange:()=>save?.()});
+    const testControls=tester?createProgressionTestingUI(app,tester,{notify,replay:()=>tutorial.replay(),afterChange:()=>{
+        tutorial.dismiss();resetFeedback();clearTimeout(revealTimer);get('discovery').hidden=true;
+        if(ui.scene)ui.scene.lastClock=Date.now();closeModal();selectPlanet('venus');update();
+        if(!tester.active){save?.();notify('Returned to your saved corporation.');}
+    }}):null;
+    function tutorialTarget(selector,reveal=false,step){
+        if(reveal&&step?.id==='split'&&!simulation.workshop.canSplit(ui.selectedPlanet)){const world=planets.find(p=>simulation.workshop.canSplit(p.id));if(world)selectPlanet(world.id);}
+        if(selector==='planet'){
+            const planet=planets.findLast(p=>simulation.planets[p.id].owned);
+            if(reveal&&planet&&ui.selectedPlanet!==planet.id)selectPlanet(planet.id);
+            const scene=ui.scene,node=scene?.nodes?.get(planet?.id),camera=scene?.cameras?.main;
+            const canvas=scene?.game?.canvas?.getBoundingClientRect?.();
+            if(node?.image.visible&&camera&&canvas){
+                const sx=canvas.width/scene.scale.width,sy=canvas.height/scene.scale.height;
+                const x=canvas.left+((node.position.x-camera.midPoint.x)*camera.zoom+camera.width/2)*sx;
+                const y=canvas.top+((node.position.y-camera.midPoint.y)*camera.zoom+camera.height/2)*sy;
+                const radius=Math.max(20,node.config.radius*camera.zoom*sx);
+                if(x>=0&&x<=globalThis.innerWidth&&y>=0&&y<=globalThis.innerHeight)return {x:x-radius,y:y-radius,width:radius*2,height:radius*2};
+            }
+        }
+        const target=selector==='planet'?panel:app.querySelector(selector)??panel;
+        // Nearest also checks clipping by the dock's own scroll container.
+        if(reveal)target.scrollIntoView?.({block:'nearest',inline:'nearest',behavior:'instant'});
+        const r=target.getBoundingClientRect?.();return r?{x:r.left,y:r.top,width:r.width,height:r.height}:null;
+    }
+
     const destinations=el('nav','map-destinations'),systemPicker=el('select'),worldShortcuts=el('div','map-planet-shortcuts');
     destinations.setAttribute('aria-label','Planet navigation');systemPicker.setAttribute('aria-label','Star system');
     for(const system of systems.filter(s=>planets.some(p=>p.system===s.id))){const option=el('option','',system.name);option.value=system.id;systemPicker.append(option);}
@@ -167,10 +207,19 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         const improvement = el("div", "upgrade-improvement"), buy = el("button", "buy-button");
         buy.type = "button";
         card.append(heading, improvement);
-        const materialLine=el('div','upgrade-materials'), inspect=button('Materials & next band',()=>openCrafting('manufacturing'),'materials-inspect');let costSignature='';
-        if(kind==='value'){materialLine.append(inspect);card.append(materialLine);}
+        const materialLine=el('section','upgrade-materials upgrade-next-tier'), inspect=button('Next tier',()=>openCrafting('manufacturing'),'materials-inspect');
+        const tierHeading=el('div','upgrade-tier-heading'),tierLevel=el('span','upgrade-tier-level'),tierItems=el('div','next-tier-items');
+        let costSignature='',tierSignature='';
+        if(kind==='value'){
+            improvement.title='Sale value per unit before and after upgrading';
+            tierHeading.append(inspect,tierLevel);materialLine.append(tierHeading,tierItems);card.append(materialLine);
+        }
         card.append(buy);
         parent.append(card);
+        const packingValues=[];
+        if(kind==='packaging')for(const label of ['Output/min','Hold','Trip/leg']){
+            const line=el('div','shipping-benefit'),value=el('span');line.append(el('small','',label),value);improvement.append(line);packingValues.push(value);
+        }
         if (kind === 'packaging') buy.addEventListener('click', () => {
             if (simulation.buyPackaging(ui.selectedPlanet)) changed();
         }); else {
@@ -186,16 +235,12 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
             level.textContent = kind==='packaging'?`MILESTONE ${offer.level} / ${packagingMax}${offer.max?'':` → ${offer.nextLevel}`}`
                 :`LEVEL ${offer.level}${offer.count ? ` → ${offer.nextLevel}` : ''}`;
             if(kind==='packaging') {
-                improvement.replaceChildren();
-                const row=(label,before,after,format)=>{const line=el('div','shipping-benefit');line.append(el('small','',label),el('span','',offer.max?format(before):`${format(before)} → ${format(after)}`));improvement.append(line);};
-                row('Production / min',offer.before.rate*60,offer.after.rate*60,quantity);
-                row('Cargo ships',offer.before.ships,offer.after.ships,String);
-                row('Units / ship',offer.before.capacity,offer.after.capacity,quantity);
-                row('Travel / leg',offer.before.seconds,offer.after.seconds,tripTime);
+                const values=[[offer.before.rate*60,offer.after.rate*60,quantity],[offer.before.capacity,offer.after.capacity,quantity],[offer.before.seconds,offer.after.seconds,tripTime]];
+                values.forEach(([before,after,format],i)=>{const text=offer.max?format(before):`${format(before)} → ${format(after)}`;if(packingValues[i].textContent!==text)packingValues[i].textContent=text;});
             } else {
-                feel.number(improvement,[simulation.workshop.primaryProduct(ui.selectedPlanet,offer.level).product.price,simulation.workshop.primaryProduct(ui.selectedPlanet,offer.nextLevel).product.price],values=>`${unitMoney(values[0])} → ${unitMoney(values[1])} / unit`);
+                feel.number(improvement,[simulation.workshop.primaryProduct(ui.selectedPlanet,offer.level).product.price,simulation.workshop.primaryProduct(ui.selectedPlanet,offer.nextLevel).product.price],values=>`${unitMoney(values[0])} → ${unitMoney(values[1])}`);
             }
-            const caption=offer.max?'MAXED':`${kind==='packaging'?'UPGRADE':'LEVEL UP'} \u00b7 ${formatMoney(offer.cost)}`;
+            const caption=offer.max?'MAXED':`UPGRADE \u00b7 ${formatMoney(offer.cost)}`;
             const costs=kind==='value'?(offer.requirements??[]):[],signature=JSON.stringify([caption,costs.map(i=>[i.id,i.quantity])]);
             if(signature!==costSignature){
                 costSignature=signature;buy.textContent=caption;
@@ -203,15 +248,26 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
             }
             buy.classList.toggle('has-materials',costs.length>0);
             buy.setAttribute('aria-label',`${caption}${costs.length?'. Requires '+costs.map(i=>`${i.quantity} ${i.name}; ${quantity(i.held)} held`).join(', '):''}`);
-            buy.title=kind==='value'?'Click for one level. Hold to purchase faster; stops when released or funds run out.':'Buy one Packaging & Shipping milestone.';
+            buy.title=kind==='value'?'Click for one level. Hold to purchase faster; stops when released or funds run out.':'Improve local production and packing. Ships are purchased and upgraded in Fleet.';
             if(kind==='value'){
-                const bands=materialBandsForPlanet(ui.selectedPlanet),relevant=bands.length>0&&offer.level>=bands[0].from-51&&offer.level<=bands.at(-1).to;
-                materialLine.hidden=!relevant;
-                if(relevant){
-                    inspect.title=offer.level<CRAFTING.unlockLevel?`Materials begin after Level ${CRAFTING.unlockLevel}`:'Inspect current and upcoming requirements';
-                    if(offer.reason)buy.title=offer.reason;
-                    else if(costs.length)buy.title=costs.map(i=>`${i.name}: ${quantity(i.held)} held / ${quantity(i.quantity)} required`).join(', ');
+                const tier=simulation.workshop.upcoming(offer.level,ui.selectedPlanet);
+                materialLine.hidden=!tier;
+                const nextSignature=JSON.stringify(tier);
+                if(tier&&nextSignature!==tierSignature){
+                    tierSignature=nextSignature;tierItems.replaceChildren();
+                    tierLevel.textContent=`Lv ${tier.from}`;materialLine.dataset.tierFrom=String(tier.from);
+                    inspect.title='Inspect current and next tier requirements';
+                    inspect.setAttribute('aria-label',`Next tier requirements from Level ${tier.from}`);
+                    for(const need of simulation.workshop.describe(tier.materials)){
+                        const item=el('span','next-tier-material');item.dataset.material=need.id;
+                        item.title=`${need.name}: ${quantity(need.quantity)} per upgrade from Level ${tier.from}`;
+                        item.setAttribute('aria-label',`${quantity(need.quantity)} ${need.name} per upgrade`);
+                        item.append(materialIcon(need.id),el('strong','',`\u00d7${quantity(need.quantity)}`));tierItems.append(item);
+                    }
                 }
+                if(!tier)tierSignature='';
+                if(offer.reason)buy.title=offer.reason;
+                else if(costs.length)buy.title=costs.map(i=>`${i.name}: ${quantity(i.held)} held / ${quantity(i.quantity)} required`).join(', ');
             }
             buy.disabled = !offer.canBuy;
             markAffordable(buy, offer.canBuy);
@@ -245,7 +301,7 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
             unknown.setAttribute('aria-hidden','true');copy.setAttribute('aria-hidden','true');
             for(let i=0;i<4;i++)copy.append(el('i','locked-placeholder'));
             hero.append(unknown,copy);hero.setAttribute('aria-label','Undiscovered products');product.append(hero);
-            for(const label of ['Product Level','Packaging & Shipping']){const card=el('article','upgrade-unit locked-upgrade'),heading=el('div','upgrade-heading'),placeholder=el('div','locked-placeholder');heading.append(el('strong','',label));placeholder.setAttribute('aria-hidden','true');const buy=button('LOCKED',()=>{},'buy-button');buy.disabled=true;card.append(heading,placeholder,buy);pair.append(card);}
+            for(const label of ['Product Level','Production & Packing']){const card=el('article','upgrade-unit locked-upgrade'),heading=el('div','upgrade-heading'),placeholder=el('div','locked-placeholder');heading.append(el('strong','',label));placeholder.setAttribute('aria-hidden','true');const buy=button('LOCKED',()=>{},'buy-button');buy.disabled=true;card.append(heading,placeholder,buy);pair.append(card);}
             upgrades.append(pair);controls.append(product,upgrades);panel.append(controls);
             const unlock = button("", (() => {
                 if (simulation.buyPlanet(id)) {
@@ -272,6 +328,14 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         actual.title='Actual revenue delivered to Earth, averaged over the last 60 seconds. Newly discovered products earn when their cargo arrives.';
         summary.append(actual);
         overview.append(summary,inventory);
+        const networkInfo=button('',()=>openFleet(id),'network-button planet-network-summary');overview.append(networkInfo);
+        const updateNetwork=()=>{
+            const demand=simulation.network.demand(id);
+            networkInfo.textContent=demand.bonusUntil>simulation.elapsed?`Supplies · +${Math.round(demand.activeStrength*100)}%`:'Supplies ↗';
+            networkInfo.title=planetNetworkSummary(simulation,id);
+            networkInfo.setAttribute('aria-label',`Planetary supplies. ${networkInfo.title}`);
+        };
+        const waitingStock=createWaitingStock(panel,simulation,{planetId:id});
         const type = ui.selectedDepartment, d = planet.departments[type];
         const controls = el("div", "department-controls");
         panel.append(controls);
@@ -296,62 +360,44 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
                 markAffordable(buy, offer.canBuy);
             };
         } else {
-            const productSection = el('section', 'dock-product'), upgradeSection = el('section', 'dock-upgrades');
+            const productSection = el('section', 'dock-product product-browser-layout'), upgradeSection = el('section', 'dock-upgrades');
             controls.append(productSection, upgradeSection);
             const hero = el("article", "product-hero"), productImage = el("img"), details = el("div", "product-copy"), productName = el("h3"), value = el("strong", "product-value"), description = el("p"), artTag = el("small", "art-source");
-            productImage.className='production-product-icon';productImage.tabIndex=0;productImage.setAttribute('role','button');
-            productImage.addEventListener('click',()=>openProductionPicker(id));
-            productImage.addEventListener('keydown',event=>{if(['Enter',' '].includes(event.key)){event.preventDefault();openProductionPicker(id);}});
+            productImage.className='product-illustration';description.className='product-description';
             hero.append(productImage, details);
             details.append(productName, value, description);
             productSection.append(hero);
             details.append(artTag);
-            const production=el('div','production-meter'),productionInfo=el('div','production-meter-info');
-            const productionRate=el('span'),productionTrack=el('div','production-track'),productionFill=el('i');
-            productionInfo.append(el('small','','Production'),productionRate);
-            productionTrack.append(productionFill);production.append(productionInfo,productionTrack);details.append(production);
-            productionTrack.setAttribute('role','progressbar');productionTrack.setAttribute('aria-label','Next manufactured unit');
-            productionTrack.setAttribute('aria-valuemin','0');productionTrack.setAttribute('aria-valuemax','100');
-            let displayedShare=100;
-            const meter=new ProductionMeter();
-            productionFrame=()=>{
-                const rate=simulation.rate(id,type),units=simulation.productionUnits?.get(`${id}:${type}`)??0;
-                const sample=meter.sample(units,simulation.elapsed,simulation.fraction,rate);
-                productionFill.style.transform=`scaleX(${sample.progress})`;
-                productionTrack.setAttribute('aria-valuenow',String(Math.round(sample.progress*100)));
-                productionRate.textContent=`${formatNumber(rate*displayedShare/100*60)} / min${displayedShare<100?` (${quantity(displayedShare)}%)`:``}`;
-                if(sample.completed>0) {
-                    feel.animate(productionTrack,'production',[{filter:'brightness(1.7)'},{filter:'brightness(1)'}],{duration:260});
-                    feel.burst(productionTrack,config.accent,4);
-                }
-            };
             const progress = el("div", "discovery-progress"), track = el("div", "progress-track"), fill = el("i"), level = el("strong",'product-level'), next = button("Collection ›", (() => openCollection(type)), "text-button");
             const discoveryHeading=el('div','discovery-heading'),reward=el('strong','discovery-reward');
-            const rail=el('div','discovery-rail'),preview=el('div','next-product-preview'),silhouette=el('img','next-product-silhouette');
+            const rail=el('div','discovery-rail');
             const progressPercent=el('span','discovery-percent');
-            const previewNote=el('span','next-product-pending','Art pending');
-            preview.append(silhouette,previewNote);rail.append(track,progressPercent,preview);
+            rail.append(track,progressPercent);
             discoveryHeading.append(level,next);
             track.append(fill);
             progress.append(discoveryHeading,reward,rail);
             details.append(progress);
+            const shelf=createProductShelf(productSection,simulation,{planetId:id,page:productPages.get(id),
+                onPageChange:page=>{if(page===undefined)productPages.delete(id);else productPages.set(id,page);},
+                onChange:()=>changed(),onUnavailable:message=>notify(message)});
             const upgrades = el("div", "upgrade-pair");
             upgradeSection.append(upgrades);
             const valueRefresh = attachUpgrade(upgrades, "value", "Product Level");
-            const shippingRefresh=attachUpgrade(upgrades,'packaging','Packaging & Shipping');
+            const shippingRefresh=attachUpgrade(upgrades,'packaging','Production & Packing');
 
-            let lastProduct = "",lastNextProduct='';
+            let lastProduct = "";
             refreshPanel = () => {
                 updateSummary();
-                const primary=simulation.workshop.primaryProduct(id),product=primary.product,p=simulation.progress(id,type);displayedShare=primary.share;
-                productImage.title=`Change production / ${quantity(primary.share)}% ${product.name}`;productImage.setAttribute('aria-label',`Change production. ${product.name}, ${quantity(primary.share)}% allocated`);
+                const product=simulation.workshop.primaryProduct(id).product,p=simulation.progress(id,type);
+                productImage.title=product.name;
                 if (lastProduct !== product.id) {
                     lastProduct = product.id;
                     if (!isProductArtPending(product)) productImage.src = productArt(product);
                     productImage.style.visibility = isProductArtPending(product) ? 'hidden' : 'visible';
                     productImage.alt = product.name;
                     productName.textContent = product.name;
-                    description.textContent = product.description;
+                    description.textContent = product.description??'';description.hidden=!product.description;
+                    productName.title = `${product.name}: ${product.description??''}`;
                     artTag.textContent = isProductArtPending(product) ? 'ILLUSTRATION PENDING' : productArtLabel(product);
                     artTag.dataset.pending=String(isProductArtPending(product));
                 }
@@ -361,15 +407,7 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
                 const nextReward=p.next?simulation.discoveryReward(id,type,p.next.unlockLevel):null;
                 reward.textContent=nextReward?`NEXT PRODUCT — ${profitFactor(nextReward.profitGain)} EXTRA PROFIT`:'ALL 50 PRODUCTS DISCOVERED';
                 reward.title=nextReward?`${p.next.name}: an additional ${profitFactor(nextReward.profitGain)} multiplier, stacked separately from regular value growth and level milestones.`:'';
-                preview.hidden=!p.next;rail.dataset.complete=String(!p.next);
-                if(p.next?.id!==lastNextProduct) {
-                    lastNextProduct=p.next?.id;
-                    const pending=!p.next||isProductArtPending(p.next);
-                    silhouette.hidden=pending;previewNote.hidden=!pending;
-                    if(!pending)silhouette.src=productArt(p.next);
-                    silhouette.alt='Next product silhouette';
-                    preview.title=pending?'Next product illustration pending':`Next discovery at level ${p.next.unlockLevel}`;
-                }
+                rail.dataset.complete=String(!p.next);
                 fill.style.width = `${p.fraction * 100}%`;
                 progressPercent.textContent=`${Math.floor(p.fraction*100)}%`;
                 track.setAttribute("role", "progressbar");
@@ -380,9 +418,12 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
                 track.setAttribute('aria-valuetext',p.next?`Level ${d.value} of ${p.next.unlockLevel}. ${Math.floor(p.fraction*100)}% toward the next product. ${profitFactor(nextReward.profitGain)} extra profit.`:'All products discovered');
                 valueRefresh();
                 shippingRefresh();
+                shelf.refresh();
             };
         }
         function updateSummary() {
+            updateNetwork();
+            waitingStock.refresh();
             const r = simulation.report(id);
             waiting.textContent=formatMoney(r.waitingValue);
             inTransit.textContent=formatMoney(r.inTransitValue);
@@ -396,28 +437,42 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         const stats = el("div", "planet-summary");
         panel.append(stats);
         const craftingActions=el('div','crafting-hq-actions');
-        craftingActions.append(button('Inventory',()=>openCrafting('inventory')),button('Exports',()=>openCrafting('exports')),button('Manufacturing',()=>openCrafting('manufacturing')),button('Retail',()=>openCrafting('retail')));
+        craftingActions.append(button('Inventory',()=>openCrafting('inventory')),button('Exports',()=>openCrafting('exports')),button('Craft',()=>openCrafting('manufacturing')),button('Retail',()=>openCrafting('retail')));
         panel.append(craftingActions);
-        for (const config of planets) {
-            const b = button(`${config.name}  ›`, (() => selectPlanet(config.id)), "headquarters-planet");
-            panel.append(b);
-        }
+        const destinations=el('select','headquarters-destinations');
+        destinations.setAttribute('aria-label','Manage a production planet');
+        destinations.add(new Option('Manage a planet…',''));
+        for(const config of planets.filter(p=>simulation.planets[p.id].owned))destinations.add(new Option(config.name,config.id));
+        destinations.addEventListener('change',()=>{if(destinations.value)selectPlanet(destinations.value);});
+        panel.append(destinations);
         refreshPanel = () => {
-            stats.replaceChildren(stat("CORPORATE INCOME", moneyRate(simulation.deliveredRate())), stat("WORLDS", `${Object.values(simulation.planets).filter((p => p.owned)).length}/${planets.length}`), stat("ALL-TIME EARNED", formatMoney(simulation.stats.earned)));
+            stats.replaceChildren(stat("INCOME", moneyRate(simulation.deliveredRate())), stat("WORLDS", `${Object.values(simulation.planets).filter((p => p.owned)).length}/${planets.length}`), stat("TOTAL EARNED", formatMoney(simulation.stats.earned)));
         };
         refreshPanel();
     }
+    function openFleet(planetId=null,options={}) {
+        showModal('Fleet');body.scrollTop=0;
+        const view=createFleetUI(body,simulation,{planetId,onChange:changed,
+            onInventory:materialId=>openCrafting('inventory',ui.selectedPlanet??CRAFTING.planet,{focusMaterial:materialId}),
+            ...options});refreshModal=view.refresh;disposeModal=view.destroy;
+    }
     function openProductionPicker(planetId) {
-        showModal(`${planetById[planetId].name} / Production product`);body.scrollTop=0;
-        const picker=createProductionPicker(body,simulation,{planetId,onSelect:()=>{closeModal();changed();},onAllocations:()=>openCrafting('exports',planetId)});
+        showModal(`${planetById[planetId].name} products`);body.scrollTop=0;
+        const picker=createProductionPicker(body,simulation,{planetId,onSelect:()=>{
+            if(!Object.keys(simulation.crafting.allocations[planetId]??{}).length)productPages.delete(planetId);
+            closeModal();changed();
+        },onAllocations:()=>openCrafting('exports',planetId)});
         refreshModal=picker.refresh;disposeModal=picker.destroy;
     }
-    function openCrafting(tab='manufacturing',planetId=ui.selectedPlanet??CRAFTING.planet) {
-        showModal('Earth HQ / Distribution & crafting');body.scrollTop=0;
-        const view=createCraftingUI(body,simulation,{tab,planetId,onChange:changed,onResearch:openResearch});
+    function openCrafting(tab='manufacturing',planetId=ui.selectedPlanet??CRAFTING.planet,options={}) {
+        const titles={inventory:'Inventory',manufacturing:'Craft',exports:'Exports',retail:'Retail'};
+        showModal(titles[tab]??'Craft');body.scrollTop=0;
+        const view=createCraftingUI(body,simulation,{tab,planetId,onChange:changed,onResearch:openResearch,
+            onPageChange:page=>{get('modal-title').textContent=titles[page]??'Craft';},...options});
         refreshModal=view.refresh;disposeModal=view.destroy;
     }
     function showModal(title) {
+        tutorial.dismiss();
         disposeModal();disposeModal=()=>{};
         stopHolds();
         if (modal.hidden) modalFocus = document.activeElement;
@@ -438,12 +493,14 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         refreshModal = () => {};
         renderPanel();
         modalFocus?.focus?.();
+        tutorial.update();
     }
     get("modal-close").addEventListener("click", closeModal);
     modal.addEventListener("click", (event => {
         if (event.target === modal) closeModal();
     }));
     const key = event => {
+        if(tutorial.active)return;
         if (modal.hidden) return;
         if (event.key === "Escape") closeModal();
         if (event.key === "Tab") {
@@ -459,15 +516,15 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         }
     };
     document.addEventListener("keydown", key);
-    function openResearch() {
+    function openResearch(focusResearch) {
         showModal("Research");
-        const workshopResearch=createCraftingResearchUI(body,simulation,{onPurchase:changed,feedback:card=>feel.upgrade(card,'research')});
+        const workshopResearch=createCraftingResearchUI(body,simulation,{onPurchase:changed,feedback:card=>feel.upgrade(card,'research'),focusResearch});
         refreshModal=()=>workshopResearch.refresh();
         disposeModal=()=>workshopResearch.destroy();
         refreshModal();
     }
     function openCollection(type) {
-        showModal(`${cleanType(type)} / Product collection`);
+        showModal(`${cleanType(type)} collection`);
         const catalog = departmentById[type].catalog;
         body.append(button("Compare new product art", openArtPreview, "art-preview-open"));
         const grid = el("div", "collection-grid");
@@ -484,7 +541,7 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         }
     }
     function openArtPreview() {
-        showModal("Product art / Semi-flat reference set");
+        showModal("Art preview");
         createArtPreview(body);
     }
 
@@ -499,9 +556,13 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         setTimeout((() => URL.revokeObjectURL(url)), 1e3);
     }
     function openData() {
-        showModal("Data, sound & effects");
+        showModal("Settings");
         const section = el("section", "settings-section");
         body.append(section);
+        const performanceSelect=el('select');performanceSelect.id='performance-mode';
+        for(const [id,mode] of Object.entries(PERFORMANCE_MODES))performanceSelect.add(new Option(`${mode.name} · ${mode.fps} FPS`,id));
+        performanceSelect.value=settings.performance;
+        const performanceLabel=el('label','','Rendering');performanceLabel.append(performanceSelect);section.append(performanceLabel);
         const mapView=el('select');mapView.id='map-view';mapView.setAttribute('aria-label','Planet view');
         mapView.add(new Option('System view','system'));mapView.add(new Option('All planets','all'));mapView.value=settings.mapView;
         const mapLabel=el('label','','Planet view');mapLabel.append(mapView);section.append(mapLabel);
@@ -558,6 +619,7 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
                 notify("Presentation preferences could not be saved.", true);
             }
         };
+        performanceSelect.addEventListener('change',()=>{settings.performance=performanceSelect.value;ui.applyPerformance?.();savePrefs();});
         intensity.addEventListener("change", (() => {
             settings.intensity = intensity.value;
             savePrefs();
@@ -568,6 +630,14 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
             settings.volume = Number(volume.value);
             savePrefs();
         }));
+        const tutorialSection=el('section','tutorial-test-section');
+        tutorialSection.append(el('h3','','Tutorial & progression testing'),el('p','panel-note',
+            tester?.active?'Temporary test mode is active. Your normal save is protected. Return using the test toolbar.':'Replay unlocked feature explanations, or test milestones without changing your normal save.'));
+        const tutorialActions=el('div','tutorial-test-actions');
+        tutorialActions.append(button('Replay feature tutorial',()=>{closeModal();tutorial.replay();}));
+        if(testControls&&!tester.active)tutorialActions.append(button('Start progression test',()=>testControls.start()));
+        tutorialSection.append(tutorialActions);body.append(tutorialSection);
+        if(tester?.active)return;
         const actions = el("div", "data-actions");
         actions.append(button('Boost inventory',openBoosts));
         actions.append(button("Product art preview", openArtPreview, "art-preview-open"));
@@ -610,7 +680,7 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         }
     }
     function openBoosts() {
-        showModal('Saved boosts');
+        showModal('Boosts');
         const active=el('p','panel-note');body.append(active);
         const list=el('section','settings-section');body.append(list);
         const rows=[];
@@ -663,7 +733,7 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
     }
     function showImport(data) {
         const valid = validateCosmicSave(data);
-        showModal("Review save import");
+        showModal("Import save");
         body.append(el("p", "panel-note", `Replace this Cosmic Corporation with ${formatMoney(valid.state.money)}, ${Object.values(valid.state.planets).filter((p => p.owned)).length} established worlds and ${valid.state.discoveries.length} discovered products. Your previous IdleEmpire storage key remains untouched.`));
         body.append(button("Confirm import", (() => {
             try {
@@ -722,6 +792,9 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
             sounds.play("milestone");
             notify(milestone.kind === "prestige" ? "A new galaxy. The next chapter starts now." : "CURVATURE PROPULSION online. Asterion Reach is now accessible.");
         } else if (events.some((e => e.kind === "research"))) sounds.play("upgrade");
+        const demand=events.find(e=>e.kind==='planetDemand');
+        if(demand){notify(`${planetById[demand.planetId].name} supply complete: +${Math.round(demand.strength*100)}% ${demand.bonus}.`);sounds.play('upgrade');}
+        if(events.some(e=>['fleetPurchase','fleetRefit'].includes(e.kind)))sounds.play('upgrade');
         if(events.some(e=>e.kind==='craftingUnlocked'))notify('Inventory & crafting unlocked!');
     }
     function reveal(event) {
@@ -785,10 +858,12 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         clearTimeout(revealTimer);revealAnimation?.cancel();get('discovery').hidden=true;
         feel.clear();
     }
-    function update() {
+    function update(force=true) {
+        if(!force&&lastUIPeriod===simulation.elapsed)return;
+        lastUIPeriod=simulation.elapsed;
         refreshDestinations();
         ui.attention = purchaseAlerts(simulation);
-        feel.number(get('income'),[simulation.deliveredRate()],([rate])=>moneyRate(rate));
+        feel.number(get('income'),[simulation.deliveredRate()],([rate])=>hudRate(rate));
         get('income').title='Actual corporate revenue delivered to Earth, averaged over the last 60 seconds.';
         const nextResearch = simulation.workshop.researchOffers()
             .filter(offer=>offer.available).sort((a,b)=>a.cost-b.cost)[0];
@@ -797,41 +872,67 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         markAffordable(researchButton, ui.attention.research);
         researchButton.style.setProperty("--funded", `${nextResearch ? Math.min(100, simulation.money / nextResearch.cost * 100) : 100}%`);
         researchButton.title = nextResearch ? `Next research: ${nextResearch.name} / ${formatMoney(nextResearch.cost)}${nextResearch.requirements?.some(i=>i.missing)?' / Materials needed':''}` : "All currently available research completed";
-        feel.balance(get("cash"),simulation.money,formatMoney);
+        feel.balance(get("cash"),simulation.money,hudMoney);
         get('cash').title=`Corporate funds: $${simulation.money.toLocaleString('en-US',{maximumFractionDigits:2})}`;
         const goal=goalProgress(simulation);
         get('goal-label').textContent=goal.text;
-        get('goal-percent').textContent=`${Math.floor(goal.fraction*100)}%`;
+        get('goal-detail').textContent=goal.detail??'Click to open the next action.';
+        get('goal-percent').textContent=goal.ready?'GO':`${Math.floor(goal.fraction*100)}%`;
+        get('next-goal').title=goal.detail??goal.text;
+        get('next-goal').setAttribute('aria-label',`${goal.text}. ${goal.detail??''}. Open task.`);
         get('goal-fill').style.width=`${goal.fraction*100}%`;
         get('goal-track').setAttribute('aria-valuenow',String(Math.round(goal.fraction*100)));
         if(lastGoal?.key===goal.key&&goal.fraction>lastGoal.fraction+1e-8) {
             feel.burst(get('goal-track'),'#8dffd4',3,goal.fraction);
             feel.animate(get('goal-track'),'progress',[{filter:'brightness(1.5)'},{filter:'brightness(1)'}],{duration:240});
         }
+        if(lastGoal?.key!==goal.key&&lastGoal&&shortGoalComplete(simulation,lastGoal)){
+            notify(goalCompletionText(lastGoal));
+            feel.burst(get('goal-track'),'#8dffd4',lastGoal.milestone?8:4,1);
+            feel.animate(get('next-goal'),'complete',[{filter:'brightness(1.3)'},{filter:'brightness(1)'}],{duration:450});
+        }
         lastGoal=goal;
         refreshPanel();
         productionFrame();
         if (!modal.hidden) refreshModal();
+        testControls?.refresh();tutorial.update();
     }
     get("next-goal").addEventListener("click", (() => {
         const goal = simulation.nextGoal();
+        if(goal.screen==='fleet'){openFleet(null,{tab:goal.fleetTab,shipId:goal.shipId,route:goal.route});return;}
+        if(goal.screen==='research'){openResearch(goal.research);highlightTask('.workshop-tree-inspector');return;}
+        if(goal.screen==='inventory'){openCrafting('inventory',goal.planetId,{focusMaterial:goal.materialId});highlightTask(`[data-inventory-product="${goal.materialId}"]`);return;}
+        if(goal.screen==='queue'){openCrafting('manufacturing',goal.planetId,{craftPage:'queue'});highlightTask(`[data-craft-job="${goal.queuedJobId}"]`);return;}
+        if(goal.screen==='craft'){
+            const recipe=GOAL_RECIPES[goal.recipeId],held=simulation.crafting.inventory[goal.recipeId]?.quantity??0;
+            openCrafting('manufacturing',goal.planetId,{focusRecipe:goal.recipeId,suggestedBatches:Math.ceil((goal.total-held)/recipe.output)});
+            highlightTask(`[data-recipe="${goal.recipeId}"]`);return;
+        }
+        if(goal.screen==='production'){selectPlanet(goal.planetId);openProductionPicker(goal.planetId);highlightTask(`[data-production-product="${goal.materialId}"]`);return;}
+        if (goal.kind === 'fleet') {openFleet();return;}
         if (goal.kind === 'research') { openResearch(); return; }
         selectPlanet(goal.planetId);
         if (goal.department) {
             ui.selectedDepartment = goal.department;
             renderPanel();
         }
+        if(goal.upgrade)highlightTask(`[data-upgrade="${goal.upgrade}"]`,panel);
     }));
+    function highlightTask(selector,root=body){
+        requestAnimationFrame(()=>{for(const previous of root.querySelectorAll('.task-target'))previous.classList.remove('task-target');const target=root.querySelector(selector);if(target){target.classList.add('task-target');target.scrollIntoView?.({block:'nearest',inline:'nearest'});}});
+    }
     get("next-goal").setAttribute("role", "button");
     get("next-goal").tabIndex = 0;
     get("next-goal").addEventListener("keydown", (e => {
         if (e.key === "Enter" || e.key === " ") get("next-goal").click();
     }));
+    get("fleet-open").addEventListener("click",()=>openFleet());
     get("research-open").addEventListener("click", openResearch);
     get("inventory-open").addEventListener("click", ()=>openCrafting('inventory'));
     get("craft-open").addEventListener("click", ()=>openCrafting('manufacturing'));
     get("data-open").addEventListener("click", openData);
     function destroy() {
+        tutorial.destroy();testControls?.destroy();
         disposeModal();
         stopHolds();
         clearTimeout(noticeTimer);

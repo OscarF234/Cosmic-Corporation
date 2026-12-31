@@ -1,0 +1,81 @@
+[
+  {
+    "stage": "TEST MODE 1/9 / New corporation",
+    "titles": [
+      "Your corporation",
+      "Actual deliveries"
+    ],
+    "panelsFit": true,
+    "normalSaveUnchanged": true
+  },
+  {
+    "stage": "TEST MODE 2/9 / First discovery & delivery",
+    "titles": [
+      "Product levels",
+      "New products",
+      "Actual deliveries"
+    ],
+    "panelsFit": true,
+    "normalSaveUnchanged": true
+  },
+  {
+    "stage": "TEST MODE 3/9 / Global fleet",
+    "titles": [
+      "Your global fleet"
+    ],
+    "panelsFit": true,
+    "normalSaveUnchanged": true
+  },
+  {
+    "stage": "TEST MODE 4/9 / First expansion",
+    "titles": [
+      "Another production world"
+    ],
+    "panelsFit": true,
+    "normalSaveUnchanged": true
+  },
+  {
+    "stage": "TEST MODE 5/9 / Inventory, crafting & research",
+    "titles": [
+      "Store or sell",
+      "Craft useful products",
+      "Research branches",
+      "Optional planetary demands"
+    ],
+    "panelsFit": true,
+    "normalSaveUnchanged": true
+  },
+  {
+    "stage": "TEST MODE 6/9 / Split production",
+    "titles": [
+      "Split production"
+    ],
+    "panelsFit": true,
+    "normalSaveUnchanged": true
+  },
+  {
+    "stage": "TEST MODE 7/9 / Retail distribution",
+    "titles": [
+      "Retail destinations"
+    ],
+    "panelsFit": true,
+    "normalSaveUnchanged": true
+  },
+  {
+    "stage": "TEST MODE 8/9 / Specialized logistics",
+    "titles": [
+      "Optional planetary demands",
+      "Specialized shipping"
+    ],
+    "panelsFit": true,
+    "normalSaveUnchanged": true
+  },
+  {
+    "stage": "TEST MODE 9/9 / Curvature freight",
+    "titles": [
+      "CURVATURE PROPULSION"
+    ],
+    "panelsFit": true,
+    "normalSaveUnchanged": true
+  }
+]

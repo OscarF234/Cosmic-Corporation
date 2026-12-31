@@ -1,0 +1,17 @@
+/* Queue cards share the recipe menu's artwork, heading and ingredient rows. */
+.crafting-panel .crafting-queue.crafting-recipes { align-items: stretch; }
+.crafting-panel .craft-queue-card { margin: 0; aspect-ratio: auto; gap: 10px; }
+.crafting-panel .craft-queue-card .recipe-heading { flex-wrap: wrap; }
+.crafting-panel .craft-queue-card .recipe-heading > div { flex: 1; min-width: 120px; }
+.craft-job-status { align-self: flex-start; padding: 4px 7px; border: 1px solid #466774; border-radius: 3px; font-size: 11px; line-height: 1.25; color: #f3d4a6; background: #18303b; }
+.craft-queue-card[data-status=running] .craft-job-status { color: #b3f4d7; border-color: #659d88; background: #193c37; }
+.craft-job-metrics { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+.craft-job-metrics > div { display: flex; flex-direction: column; gap: 3px; padding: 9px; border: 1px solid #355461; background: #102632; min-width: 0; }
+.craft-job-metrics small { font-size: 11px; color: #b2cfd6; }
+.craft-job-metrics strong { font-size: 22px; line-height: 1.2; color: #e0fff0; overflow-wrap: anywhere; }
+.crafting-panel .craft-queue-card .recipe-ingredients { min-height: 36px; }
+.crafting-panel .craft-queue-card .craft-job-progress { margin: 0; height: 10px; flex: 0 0 10px; }
+.crafting-panel .craft-queue-card .recipe-timing { margin-top: auto; flex-wrap: wrap; }
+.crafting-panel .craft-queue-card .craft-job-cancel { width: 100%; min-height: 38px; border-radius: 2px; font-size: 13px; color: #efd4bd; border-color: #785e54; background: #302f34; }
+.crafting-panel .craft-queue-card .craft-job-cancel:hover { border-color: #e7bba0; background: #443638; }
+.craft-queue-card [hidden] { display: none !important; }

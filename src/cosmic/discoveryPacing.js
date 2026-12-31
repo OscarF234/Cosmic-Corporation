@@ -21,17 +21,29 @@ export const DISCOVERY_PACING=Object.freeze({
     ]
 });
 
+// Keep the fast introduction, then gradually increase the investment between
+// discoveries. Values are interpolated; no price resets or timed unlocks.
+export const PACING_REFINEMENT={enabled:true,anchors:[[1,1],[75,1],[300,1.1],[1000,1.18],[4800,1.25]]};
+export function pacingPremium(level){
+    if(!PACING_REFINEMENT.enabled)return 1;
+    const anchors=PACING_REFINEMENT.anchors;
+    for(let i=1;i<anchors.length;i++)if(level<=anchors[i][0]){
+        const [a,x]=anchors[i-1],[b,y]=anchors[i];return x+(y-x)*Math.max(0,level-a)/(b-a);
+    }
+    return anchors.at(-1)[1];
+}
+
 export function levelInvestmentCost(level) {
     const anchors=DISCOVERY_PACING.levelCostAnchors,last=anchors.at(-1),value=Math.max(1,level);
-    if(value>=last[0])return last[1]*DISCOVERY_PACING.postCollectionGrowth**(value-last[0]);
+    if(value>=last[0])return last[1]*DISCOVERY_PACING.postCollectionGrowth**(value-last[0])*pacingPremium(value);
     let low=0,high=anchors.length-1;
     while(low+1<high) {
         const middle=(low+high)>>1;
         if(anchors[middle][0]<=value)low=middle;else high=middle;
     }
     const [startLevel,startCost]=anchors[low],[endLevel,endCost]=anchors[high];
-    if(value===startLevel)return startCost;
-    return startCost*(endCost/startCost)**((value-startLevel)/(endLevel-startLevel));
+    if(value===startLevel)return startCost*pacingPremium(value);
+    return startCost*(endCost/startCost)**((value-startLevel)/(endLevel-startLevel))*pacingPremium(value);
 }
 
 // Diagnostic targets only. The simulation never reads these to grant progress.

@@ -44,20 +44,18 @@ test('old-world discoveries produce a strong lead, then newer discoveries can ov
     const s=new CosmicSimulation({materialUpgrades:false});ownWorld(s,'aurora');
     const old=level=>s.product('venus','fruit',level).price;
     const newer=level=>s.product('aurora','bakery',level).price;
-    assert.ok(old(499)<newer(120));assert.ok(old(500)>newer(120));
-    assert.ok(old(525)>newer(150)*1.4);
-    assert.ok(newer(300)>old(525)*2);
-    assert.ok(old(1000)>newer(450)*3);
-    assert.ok(newer(600)>old(1000)*2);
+    assert.ok(old(999)<newer(824));assert.ok(old(1000)>newer(824)*1.2);
+    assert.ok(newer(825)>old(1000)*2);
+    assert.ok(old(2699)<newer(2449));assert.ok(old(2700)>newer(2449)*1.2);
+    assert.ok(newer(2450)>old(2700)*2);
     const exportRatio=(olderLevel,newerLevel)=>{
         s.planets.venus.departments.fruit.value=olderLevel;
         s.planets.aurora.departments.bakery.value=newerLevel;
         return s.projected('venus')/s.projected('aurora');
     };
-    assert.ok(exportRatio(525,150)>1.5);
-    assert.ok(exportRatio(525,300)<.5);
-    assert.ok(exportRatio(1000,450)>4);
-    assert.ok(exportRatio(1000,600)<.5);
+    assert.ok(exportRatio(999,824)<1);
+    assert.ok(exportRatio(1000,824)>1.2);
+    assert.ok(exportRatio(1000,825)<1);
     const catalog=departmentById.fruit.catalog;
     for(let i=2;i<catalog.length;i++)assert.ok(catalog[i].discoveryFactor>catalog[i-1].discoveryFactor);
 });
@@ -65,8 +63,8 @@ test('old-world discoveries produce a strong lead, then newer discoveries can ov
 test('a late Verdara discovery overtakes Hearthwyn in actual deliveries until Hearthwyn discovers its next product',()=>{
     const s=new CosmicSimulation({materialUpgrades:false});ownWorld(s,'aurora');
     s.planets.venus.departments.fruit.value=2699;
-    s.planets.aurora.departments.bakery.value=1950;
-    for(const id of ['venus','aurora']){s.planets[id].transport=2;s.ensureShips(id);}
+    s.planets.aurora.departments.bakery.value=2449;
+    for(const id of ['venus','aurora']){const cash=s.money;s.money=1e20;while(s.network.assigned(id).length<2){s.network.purchase('courier');const ship=s.logistics.ships.at(-1);ship.equipment=['resistance'];s.network.assign(ship.id,{source:id,destination:'earth'});}s.money=cash;}
     const receipts=()=>{
         s.advance(180,{emitEvents:false});s.drainEvents();
         s.advance(600);const values={venus:0,aurora:0};
@@ -80,10 +78,10 @@ test('a late Verdara discovery overtakes Hearthwyn in actual deliveries until He
     assert.deepEqual(s.cargo,cargo,'Already manufactured cargo retains its value');
     const reward=s.drainEvents().find(e=>e.kind==='product').discoveryReward;
     assert.equal(reward.after.name,departmentById.fruit.catalog[35].name);
-    assert.ok(Math.abs(reward.profitGain-631/596)<1e-12);
+    assert.equal(reward.profitGain,6);assert.ok(Number.isInteger(reward.profitGain));
     const after=receipts();assert.ok(after.venus>after.aurora*1.2);
-    s.money=s.quote('aurora','bakery','level',100).cost;
-    assert.equal(s.buyUpgrade('aurora','bakery','level',100),true);
+    s.money=s.quote('aurora','bakery','level').cost;
+    assert.equal(s.buyUpgrade('aurora','bakery','level'),true);
     const later=receipts();assert.ok(later.aurora>later.venus*2);
 });
 

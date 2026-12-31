@@ -1,0 +1,37 @@
+{
+  "version": 2,
+  "assets": [
+    {
+      "id": "crafted:everyday-outfit",
+      "name": "Everyday Outfit",
+      "source": "art/source/crafted-industry-v2/everyday-outfit.png",
+      "runtime": "public/assets/crafted-industry-v2/everyday-outfit.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE collectible item illustration PNG for Cosmic Corporation. STYLE LOCK v2: polished SEMI-FLAT 2D cartoon art; moderate smooth dark navy outer outlines, thinner internal separations, vibrant restrained colors, 2–4 broad cel-shaded tones per material, upper-left light, lower-right shadows, one or two controlled small highlights, rounded chunky recognizable silhouettes. Medium detail with clean smooth edges. Gentle three-quarter side view. Recognizable at 64 pixels; more dimensional than a flat vector icon but less glossy than rendered 3D art.\nSubject: EVERYDAY OUTFIT. One neatly folded coral T-shirt stacked on indigo denim trousers with a mint-green fabric belly band; two broad fabric folds and a plain cream button, no mannequin or person.\nOne cohesive isolated product, centered on a square canvas with balanced transparent padding, longest visible extent about 76%. Genuine transparent RGBA background. No lettering, readable text, numbers, logos, frames, watermarks, ground plane, cast shadows, scenery, humans, humanoids, decorative particles, surrounding glow, photorealism, noisy texture, painterly rendering, pixel art or excessive glossy gradients. Products may have pictograms without lettering. No random extra props. Containers and included objects must form one readable silhouette.",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-8d3aaf84-7273-429d-9604-d88eb58d233a.png"
+    },
+    {
+      "id": "crafted:layered-workwear",
+      "name": "Layered Workwear",
+      "source": "art/source/crafted-industry-v2/layered-workwear.png",
+      "runtime": "public/assets/crafted-industry-v2/layered-workwear.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE collectible item illustration PNG for Cosmic Corporation. STYLE LOCK v2: polished SEMI-FLAT 2D cartoon art; moderate smooth dark navy outer outlines, thinner internal separations, vibrant restrained colors, 2–4 broad cel-shaded tones per material, upper-left light, lower-right shadows, one or two controlled small highlights, rounded chunky recognizable silhouettes. Medium detail with clean smooth edges. Gentle three-quarter side view. Recognizable at 64 pixels; more dimensional than a flat vector icon but less glossy than rendered 3D art.\nSubject: LAYERED WORKWEAR. One folded navy work jacket with a broad amber collar layered over an olive shirt and slate work trousers, secured by one simple tan strap; a cohesive clothing bundle, no body or mannequin.\nOne cohesive isolated product, centered on a square canvas with balanced transparent padding, longest visible extent about 76%. Genuine transparent RGBA background. No lettering, readable text, numbers, logos, frames, watermarks, ground plane, cast shadows, scenery, humans, humanoids, decorative particles, surrounding glow, photorealism, noisy texture, painterly rendering, pixel art or excessive glossy gradients. Products may have pictograms without lettering. No random extra props. Containers and included objects must form one readable silhouette.",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-a23c27be-0b44-4ac1-acb0-98cdee7c5204.png"
+    },
+    {
+      "id": "crafted:chicken-sandwich-pack",
+      "name": "Chicken Sandwich Pack",
+      "source": "art/source/crafted-industry-v2/chicken-sandwich-pack.png",
+      "runtime": "public/assets/crafted-industry-v2/chicken-sandwich-pack.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE collectible item illustration PNG for Cosmic Corporation. STYLE LOCK v2: polished SEMI-FLAT 2D cartoon art; moderate smooth dark navy outer outlines, thinner internal separations, vibrant restrained colors, 2–4 broad cel-shaded tones per material, upper-left light, lower-right shadows, one or two controlled small highlights, rounded chunky recognizable silhouettes. Medium detail with clean smooth edges. Gentle three-quarter side view. Recognizable at 64 pixels; more dimensional than a flat vector icon but less glossy than rendered 3D art.\nSubject: CHICKEN SANDWICH PACK. One open cream-and-coral sandwich carton containing a thick golden bread sandwich, with pale chicken slices, a wavy lettuce layer and tomato clearly visible along its cut side.\nOne cohesive isolated product, centered on a square canvas with balanced transparent padding, longest visible extent about 76%. Genuine transparent RGBA background. No lettering, readable text, numbers, logos, frames, watermarks, ground plane, cast shadows, scenery, humans, humanoids, decorative particles, surrounding glow, photorealism, noisy texture, painterly rendering, pixel art or excessive glossy gradients. Products may have pictograms without lettering. No random extra props. Containers and included objects must form one readable silhouette.",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-3c229629-e8fd-4dfc-9b24-90d39fac109a.png"
+    },
+    {
+      "id": "crafted:tailored-wardrobe",
+      "name": "Tailored Wardrobe Set",
+      "source": "art/source/crafted-industry-v2/tailored-wardrobe.png",
+      "runtime": "public/assets/crafted-industry-v2/tailored-wardrobe.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE collectible item illustration PNG for Cosmic Corporation. STYLE LOCK v2: polished SEMI-FLAT 2D cartoon art; moderate smooth dark navy outer outlines, thinner internal separations, vibrant restrained colors, 2–4 broad cel-shaded tones per material, upper-left light, lower-right shadows, one or two controlled small highlights, rounded chunky recognizable silhouettes. Medium detail with clean smooth edges. Gentle three-quarter side view. Recognizable at 64 pixels; more dimensional than a flat vector icon but less glossy than rendered 3D art.\nSubject: TAILORED WARDROBE SET. One neatly folded deep-plum tailored coat stacked over a cream shirt with a broad coral collar, tied with a mint ribbon and a simple amber oval clasp; no mannequin, body or hanger shaped like a person.\nOne cohesive isolated product, centered on a square canvas with balanced transparent padding, longest visible extent about 76%. Genuine transparent RGBA background. No lettering, readable text, numbers, logos, frames, watermarks, ground plane, cast shadows, scenery, humans, humanoids, decorative particles, surrounding glow, photorealism, noisy texture, painterly rendering, pixel art or excessive glossy gradients. Products may have pictograms without lettering. No random extra props. Containers and included objects must form one readable silhouette.",
+      "generatedOrigin": "C:\\Users\\XFeng\\.codex\\generated_images\\01a21013-46c4-7db1-8888-85b2a004a853\\exec-5bc83000-ee1e-47ab-b1d8-d7ed4c7e7f33.png"
+    }
+  ]
+}
