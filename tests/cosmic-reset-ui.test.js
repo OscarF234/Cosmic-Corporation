@@ -383,13 +383,16 @@ test('switching planets cancels an active level hold and binds both cards to the
     assert.equal(s.planets.aurora.packaging,1);assert.equal(s.planets.venus.packaging,0);
 });
 
-test('material requirements render inside the purchase button and the inspector is a separate button',t=>{
+test('current ingredients show available and required quantities above a money-only upgrade button',t=>{
  const env=environment(),s=new CosmicSimulation();let ui;t.after(()=>{ui?.destroy();env.restore();});s.planets.venus.departments.fruit.value=500;s.workshop.unlock(false);ui=createCosmicUI(s,createCosmicStore());
- const card=env.nodes().find(n=>n.dataset.upgrade==='value'),buy=card.querySelector('.buy-button'),inspect=card.querySelector('.materials-inspect'),cost=buy.querySelector('.buy-material-cost');
- assert.equal(inspect.tagName,'button');assert.equal(inspect.textContent,'Next tier');assert.equal(cost.dataset.material,'product:fruit:apple');assert.equal(cost.querySelector('img').src,'./assets/products-v2/apple.png');assert.equal(cost.children.at(-1).textContent,'\u00d79');assert.equal(buy.disabled,true);
- assert.match(buy.textContent,/^UPGRADE/);
- assert.equal(card.querySelector('.upgrade-tier-level').textContent,'Lv 601');
- const next=card.querySelector('.next-tier-material');assert.equal(next.dataset.material,'crafted:pressed-apple-juice');assert.equal(next.querySelector('strong').textContent,'\u00d76');
+ const card=env.nodes().find(n=>n.dataset.upgrade==='value'),buy=card.querySelector('.buy-button'),material=card.querySelector('.current-tier-material');
+ assert.equal(card.querySelector('.materials-inspect'),null);assert.equal(card.querySelector('.next-tier-material'),null);assert.equal(card.querySelector('.upgrade-tier-level'),null);
+ assert.equal(material.dataset.material,'product:fruit:apple');assert.equal(material.querySelector('.upgrade-material-name').textContent,'Apple');assert.equal(material.querySelector('strong').textContent,'0 / 9');assert.equal(buy.disabled,true);
+ assert.equal(material.querySelector('img').src,'./assets/products-v2/apple.png');assert.equal(buy.children.length,0);assert.match(buy.textContent,/^UPGRADE/);
+ s.crafting.inventory['product:fruit:apple']={quantity:18,value:18};s.money=s.quote('venus','fruit','level',10).cost;ui.update();
+ assert.equal(material.querySelector('strong').textContent,'18 / 9');assert.equal(buy.disabled,false);
+ buy.click();assert.equal(material.querySelector('strong').textContent,'9 / 9');
+ buy.click();assert.equal(material.querySelector('strong').textContent,'0 / 9');assert.equal(buy.disabled,true);assert.equal(s.planets.venus.departments.fruit.value,502);
 });
 
 test('the product image is passive, its description replaces production, and grid selection still works',t=>{
@@ -404,19 +407,23 @@ test('the product image is passive, its description replaces production, and gri
  assert.equal(panel.querySelector('.product-description').textContent,s.workshop.primaryProduct('venus').product.description);
 });
 
-test('the next-tier preview tracks the real requirements across tier transitions',t=>{
+test('the current ingredient list tracks actual purchase requirements across tier transitions',t=>{
  const env=environment(),s=new CosmicSimulation();let ui;t.after(()=>{ui?.destroy();env.restore();});
  s.planets.venus.departments.fruit.value=500;s.workshop.unlock(false);ui=createCosmicUI(s,createCosmicStore());
  const card=env.nodes().find(n=>n.dataset.upgrade==='value');
- for(const level of [500,600,800,1050,2050]){
+ for(const level of [499,500,600,800,1050,2050,3100,4200]){
   s.planets.venus.departments.fruit.value=level;ui.update();
-  const expected=s.workshop.upcoming(level,'venus');
-  assert.equal(card.querySelector('.upgrade-tier-level').textContent,`Lv ${expected.from}`);
-  assert.deepEqual(card.querySelectorAll('.next-tier-material').map(n=>n.dataset.material),expected.materials.map(n=>n.id));
+  const expected=s.upgradeOffer('venus','fruit','value',1).requirements;
+  assert.equal(card.querySelector('.upgrade-current-materials').hidden,expected.length===0);
+  assert.deepEqual(card.querySelectorAll('.current-tier-material').map(n=>n.dataset.material),expected.map(n=>n.id));
+  assert.deepEqual(card.querySelectorAll('.upgrade-material-amount').map(n=>n.textContent),expected.map(n=>`${n.held.toLocaleString('en-US',{maximumFractionDigits:2})} / ${n.quantity}`));
  }
  s.planets.venus.departments.fruit.value=10000;ui.update();
- assert.equal(card.querySelector('.upgrade-next-tier').hidden,true);
+ assert.equal(card.querySelector('.upgrade-current-materials').hidden,true);
  assert.equal(card.querySelector('.buy-button').textContent,'MAXED');
+ s.planets.aurora.owned=s.planets.aurora.departments.bakery.owned=true;s.planets.aurora.departments.bakery.value=600;ui.selectPlanet('aurora');
+ const switched=env.nodes().find(n=>n.dataset.upgrade==='value');
+ assert.deepEqual(switched.querySelectorAll('.current-tier-material').map(n=>n.dataset.material),s.quote('aurora','bakery','value').requirements.map(n=>n.id));
 });
 
 

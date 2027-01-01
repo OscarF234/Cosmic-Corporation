@@ -208,12 +208,12 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         const improvement = el("div", "upgrade-improvement"), buy = el("button", "buy-button");
         buy.type = "button";
         card.append(heading, improvement);
-        const materialLine=el('section','upgrade-materials upgrade-next-tier'), inspect=button('Next tier',()=>openCrafting('manufacturing'),'materials-inspect');
-        const tierHeading=el('div','upgrade-tier-heading'),tierLevel=el('span','upgrade-tier-level'),tierItems=el('div','next-tier-items');
-        let costSignature='',tierSignature='';
+        const materialLine=el('section','upgrade-materials upgrade-current-materials'),materialItems=el('div','current-tier-items');
+        materialLine.setAttribute('aria-label','Current upgrade ingredients');
+        let costSignature='',materialSignature='',materialViews=[];
         if(kind==='value'){
             improvement.title='Sale value per unit before and after upgrading';
-            tierHeading.append(inspect,tierLevel);materialLine.append(tierHeading,tierItems);card.append(materialLine);
+            materialLine.append(materialItems);card.append(materialLine);
         }
         card.append(buy);
         parent.append(card);
@@ -242,31 +242,26 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
                 feel.number(improvement,[simulation.workshop.primaryProduct(ui.selectedPlanet,offer.level).product.price,simulation.workshop.primaryProduct(ui.selectedPlanet,offer.nextLevel).product.price],values=>`${unitMoney(values[0])} → ${unitMoney(values[1])}`);
             }
             const caption=offer.max?'MAXED':`UPGRADE \u00b7 ${formatMoney(offer.cost)}`;
-            const costs=kind==='value'?(offer.requirements??[]):[],signature=JSON.stringify([caption,costs.map(i=>[i.id,i.quantity])]);
-            if(signature!==costSignature){
-                costSignature=signature;buy.textContent=caption;
-                if(costs.length){const badges=el('span','buy-materials');for(const need of costs){const badge=el('span','buy-material-cost');badge.dataset.material=need.id;badge.append(materialIcon(need.id),el('span','',`\u00d7${quantity(need.quantity)}`));badges.append(badge);}buy.append(badges);}
-            }
-            buy.classList.toggle('has-materials',costs.length>0);
+            const costs=kind==='value'?(offer.requirements??[]):[];
+            if(caption!==costSignature){costSignature=caption;buy.textContent=caption;}
             buy.setAttribute('aria-label',`${caption}${costs.length?'. Requires '+costs.map(i=>`${i.quantity} ${i.name}; ${quantity(i.held)} held`).join(', '):''}`);
             buy.title=kind==='value'?'Click for one level. Hold to purchase faster; stops when released or funds run out.':'Improve local production and packing. Ships are purchased and upgraded in Fleet.';
             if(kind==='value'){
-                const tier=simulation.workshop.upcoming(offer.level,ui.selectedPlanet);
-                materialLine.hidden=!tier;
-                const nextSignature=JSON.stringify(tier);
-                if(tier&&nextSignature!==tierSignature){
-                    tierSignature=nextSignature;tierItems.replaceChildren();
-                    tierLevel.textContent=`Lv ${tier.from}`;materialLine.dataset.tierFrom=String(tier.from);
-                    inspect.title='Inspect current and next tier requirements';
-                    inspect.setAttribute('aria-label',`Next tier requirements from Level ${tier.from}`);
-                    for(const need of simulation.workshop.describe(tier.materials)){
-                        const item=el('span','next-tier-material');item.dataset.material=need.id;
-                        item.title=`${need.name}: ${quantity(need.quantity)} per upgrade from Level ${tier.from}`;
-                        item.setAttribute('aria-label',`${quantity(need.quantity)} ${need.name} per upgrade`);
-                        item.append(materialIcon(need.id),el('strong','',`\u00d7${quantity(need.quantity)}`));tierItems.append(item);
-                    }
+                materialLine.hidden=!costs.length;
+                const signature=JSON.stringify(costs.map(i=>[i.id,i.name,i.quantity]));
+                if(signature!==materialSignature){
+                    materialSignature=signature;materialItems.replaceChildren();
+                    materialViews=costs.map(need=>{
+                        const item=el('div','current-tier-material'),name=el('span','upgrade-material-name',need.name),amount=el('strong','upgrade-material-amount');
+                        item.dataset.material=need.id;item.append(materialIcon(need.id),name,amount);materialItems.append(item);return {item,amount};
+                    });
                 }
-                if(!tier)tierSignature='';
+                costs.forEach((need,index)=>{
+                    const view=materialViews[index];view.amount.textContent=`${quantity(need.held)} / ${quantity(need.quantity)}`;
+                    view.item.classList.toggle('missing',!!need.missing||!need.accessible);
+                    view.item.title=`${need.name}: ${quantity(need.held)} available / ${quantity(need.quantity)} needed for one upgrade`;
+                    view.item.setAttribute('aria-label',view.item.title);
+                });
                 if(offer.reason)buy.title=offer.reason;
                 else if(costs.length)buy.title=costs.map(i=>`${i.name}: ${quantity(i.held)} held / ${quantity(i.quantity)} required`).join(', ');
             }
