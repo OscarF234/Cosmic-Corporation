@@ -6,6 +6,7 @@ import {inventoryAmount as held} from './craftingInventory.js';
 import {economyMoney,economyRate} from './economyFormat.js';
 import {createWorkshopStats} from './workshopStats.js';
 import {createFeatureLock} from './featureLock.js';
+import {CRAFTING} from './craftingConfig.js';
 const el=(tag,cls='',text='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=text;return n;};
 const button=(text,fn)=>{const n=el('button','',text);n.type='button';n.addEventListener('click',fn);return n;};
 const count=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
@@ -15,7 +16,7 @@ export function createRetailUI(host,sim,{onChange=()=>{},onManufacturing=()=>{},
  let selected=Object.keys(sim.retail.businesses)[0]??RETAILERS.find(d=>!net.requirements(d.id).length)?.id??RETAILERS[0].id,hooks=[],signature='';
  const act=(fn,message='Saved.')=>{const result=fn();status.textContent=result===false?'Check the requirements and available funds.':message;if(result!==false)onChange();render();};
  function render(){hooks=[];root.replaceChildren();signature=structure();
-  if(!net.unlocked){root.append(createFeatureLock('Own Stridion (Planet 5) \u00b7 Verdara Level 500'));return;}
+  if(!net.unlocked){root.append(createFeatureLock(`Own Stridion (Planet 5) \u00b7 Verdara Level ${CRAFTING.unlockLevel}`));return;}
   const stats=createWorkshopStats([
    ['Wholesale / s',()=>economyRate(Math.max(0,sim.deliveredRate()-RETAILERS.reduce((n,d)=>n+net.report(d.id).revenueRate,0)))],
    ['Retail / s',()=>economyRate(RETAILERS.reduce((n,d)=>n+net.report(d.id).revenueRate,0))],

@@ -29,7 +29,7 @@ test('old split plans are retained in saves but produce only their primary produ
 });
 
 test('material stages change more frequently while every older craft supports late progression',()=>{
- assert.equal(C.bands[0].from,501);assert.equal(C.bands.at(-1).to,10000);
+ assert.equal(C.bands[0].from,251);assert.equal(C.bands.at(-1).to,10000);
  for(let i=0;i<C.bands.length;i++){
   const band=C.bands[i];assert.ok(band.to-band.from+1>=100);if(i)assert.equal(band.from,C.bands[i-1].to+1);
   for(const material of band.materials)if(recipes[material.id])assert.ok(recipes[material.id].level<band.from);
@@ -37,7 +37,7 @@ test('material stages change more frequently while every older craft supports la
  const late=new Set();function ancestors(id){if(late.has(id)||!recipes[id])return;late.add(id);recipes[id].ingredients.forEach(i=>ancestors(i.id));}
  C.bands.at(-1).materials.forEach(i=>ancestors(i.id));assert.deepEqual(late,new Set(CRAFTING_RECIPES.filter(r=>!r.planetId).map(r=>r.id)));
  assert.ok(C.bands.filter(b=>b.materials.some(i=>i.id===juice)).length>=4);
- const milestones=new Set(CRAFTING_RESEARCH.map(t=>t.level));assert.ok(Math.max(...milestones)>=3500);assert.equal(Object.keys(RECIPE_RESEARCH).length,CRAFTING_RECIPES.length);
+ const milestones=new Set(CRAFTING_RESEARCH.map(t=>t.level));assert.ok(Math.max(...milestones)>=3250);assert.equal(Object.keys(RECIPE_RESEARCH).length,CRAFTING_RECIPES.length);
 });
 
 test('every research material and prerequisite is obtainable before its unlock; learned recipes stay usable',()=>{
@@ -48,7 +48,7 @@ test('every research material and prerequisite is obtainable before its unlock; 
  const old=setup(650);old.crafting.researched=['recipe-puree'];addMaterial(old.crafting.inventory,'crafted:strawberry-puree',8,16);
  const file=captureCosmicSave(old,1000);delete file.state.crafting.researchTreeVersion;delete file.state.crafting.retainedResearch;validateCosmicSave(file);const copy=new CosmicSimulation();restoreCosmicSave(copy,file,1000);
  assert.equal(copy.workshop.accessible('crafted:strawberry-puree'),true);assert.equal(copy.workshop.enqueue('crafted:strawberry-puree'),true);
- const fresh=setup(650);assert.equal(fresh.workshop.researchOffer('recipe-puree').canBuy,false);assert.equal(fresh.workshop.researchOffer('recipe-puree').requirement,'');assert.ok(fresh.workshop.researchOffer('recipe-puree').requirements.some(i=>i.missing));
+ const fresh=setup(499);assert.equal(fresh.workshop.researchOffer('recipe-puree').canBuy,false);assert.equal(fresh.workshop.researchOffer('recipe-puree').requirement,'Verdara level 500');assert.ok(fresh.workshop.researchOffer('recipe-puree').requirements.some(i=>i.missing));
 });
 
 test('automatic stock targets cannot fill the queue with duplicate waiting jobs and block ingredient crafts',()=>{
@@ -64,7 +64,7 @@ test('automatic stock targets cannot fill the queue with duplicate waiting jobs 
 
 test('recipe research arrives regularly and each new upgrade material has advance preparation time',()=>{
  const ordered=CRAFTING_RECIPES.filter(r=>!r.planetId).sort((a,b)=>a.level-b.level);
- assert.equal(ordered[0].level,C.unlockLevel);assert.equal(ordered.at(-1).level,3000);
+ assert.equal(ordered[0].level,C.unlockLevel);assert.equal(ordered.at(-1).level,2750);
  for(let i=1;i<ordered.length;i++){
   const r=ordered[i],tech=CRAFTING_RESEARCH.find(t=>t.recipe===r.id);
   assert.equal(tech.level,r.level);assert.ok(r.level-ordered[i-1].level<=500);

@@ -16,14 +16,18 @@ test('all 108 recipes have unique research entries and levels alone unlock none'
  for(const recipe of CRAFTING_RECIPES){assert.ok(RECIPE_RESEARCH[recipe.id]);assert.equal(s.workshop.recipeUnlocked(recipe.id),false);assert.equal(s.workshop.accessible(recipe.id),false);}
 });
 
-test('research unlocks recipes below former level gates while ingredients and planet ownership still matter',()=>{
+test('recipe research requires its source planet stage even with unlimited cash and materials',()=>{
  const s=setup();assert.equal(s.workshop.buyResearch('recipe-tropical'),false,'Fruit research still requires the starting workshop recipe');
  assert.ok(s.workshop.buyResearch(RECIPE_RESEARCH[juice]));assert.equal(s.workshop.accessible(juice),true);
  function buy(id){const t=CRAFTING_RESEARCH_BY_ID[id];for(const parent of t.requires)if(!s.workshop.researchComplete(parent))buy(parent);for(const i of t.materials){s.workshop.setPolicy(i.id,'store');addMaterial(s.crafting.inventory,i.id,i.quantity,1);}assert.ok(s.workshop.buyResearch(id),id);}
- buy('recipe-tropical');assert.equal(s.workshop.accessible('crafted:tropical-juice'),true);assert.equal(s.planets.venus.departments.fruit.value,500);
+ assert.equal(s.workshop.buyResearch('recipe-tropical'),false);assert.match(s.workshop.researchOffer('recipe-tropical').requirement,/1250/);
+ s.planets.venus.departments.fruit.value=1250;
+ buy('recipe-tropical');assert.equal(s.workshop.accessible('crafted:tropical-juice'),true);
  assert.equal(s.workshop.buyResearch(RECIPE_RESEARCH[toast]),false);
  s.planets.aurora.owned=s.planets.aurora.departments.bakery.owned=true;
- assert.ok(s.workshop.buyResearch(RECIPE_RESEARCH[toast]));assert.equal(s.workshop.accessible(toast),true);assert.equal(s.planets.aurora.departments.bakery.value,1);
+ assert.equal(s.workshop.buyResearch(RECIPE_RESEARCH[toast]),false);assert.match(s.workshop.researchOffer(RECIPE_RESEARCH[toast]).requirement,/Hearthwyn level 500/);
+ s.planets.aurora.departments.bakery.value=500;
+ assert.ok(s.workshop.buyResearch(RECIPE_RESEARCH[toast]));assert.equal(s.workshop.accessible(toast),true);
  assert.equal(s.workshop.canConsume([{id:'product:bakery:white-bread',quantity:4}],'crafting'),false);
  validateCosmicSave(captureCosmicSave(s));
 });

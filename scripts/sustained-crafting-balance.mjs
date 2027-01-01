@@ -52,7 +52,7 @@ export function probe(profile='prepared',goal=4800,limit=7*86400){
   if(playing){
    if(s.crafting.unlocked&&profile!=='money-only'&&s.elapsed-lastPlan>=(profile==='casual'?600:60)){plan();lastPlan=s.elapsed;}
    const packaging=s.packagingOffer('venus');if(packaging.canBuy&&level()>=[75,300,675,1050,1500,2000,2700,3500,4200,4800][s.planets.venus.packaging??0])s.buyPackaging('venus');
-   for(let i=0;i<16&&level()<goal;i++){if(!s.buyUpgrade('venus','fruit','level'))break;purchases++;for(const n of [500,750,1000,1100,1500,2000,2500,3000,3600,4200,4800])if(level()>=n&&marks[n]===undefined)marks[n]=s.elapsed;}
+   for(let i=0;i<16&&level()<goal;i++){if(!s.buyUpgrade('venus','fruit','level'))break;purchases++;for(const n of [250,350,500,750,1000,1100,1500,2000,2500,3000,3600,4200,4800])if(level()>=n&&marks[n]===undefined)marks[n]=s.elapsed;}
    const q=s.quote('venus','fruit','level');if(!q.canBuy)wait[q.cost>s.money?(q.materialBlocked?'both':'money'):'materials']++;
   }else wait.away++;
   s.advance(1,{emitEvents:false});s.drainEvents();

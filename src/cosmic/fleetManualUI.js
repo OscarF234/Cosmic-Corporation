@@ -5,6 +5,7 @@ import {materialIcon} from './materialArt.js';
 import {economyMoney} from './economyFormat.js';
 import {createFeatureLock} from './featureLock.js';
 import {fleetJobs,fleetJobKey,fleetJobReason,fleetLocation as location} from './fleetJobs.js';
+import {CRAFTING} from './craftingConfig.js';
 
 const el=(tag,cls='',text='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=text;return n;};
 const count=n=>Number(n??0).toLocaleString('en-US',{maximumFractionDigits:1});
@@ -135,7 +136,7 @@ export function createManualFleetUI(host,sim,{onChange=()=>{},onInventory,planet
         host.append(section);
     }
     function requests(){
-        if(!sim.crafting.unlocked){body.append(createFeatureLock('Verdara · Level 500'));return;}
+        if(!sim.crafting.unlocked){body.append(createFeatureLock(`Verdara · Level ${CRAFTING.unlockLevel}`));return;}
         const grid=el('div','network-demand-grid');body.append(grid);
         for(const p of owned()){
             const card=el('article','network-demand'),goods=el('div'),progress=el('progress'),numbers=el('p'),reward=el('strong'),choose=button('Choose ship',()=>{

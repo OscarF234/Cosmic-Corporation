@@ -2,16 +2,17 @@ import {LOGISTICS_RESEARCH} from './logisticsRecipes.js';
 import {researchInvestment} from './researchBalance.js';
 import {CRAFTING_RECIPES} from './craftingRecipes.js';
 import {planetById} from './data.js';
-import {CRAFTING} from './craftingConfig.js';
+import {CRAFTING,verdaraCraftingLevel} from './craftingConfig.js';
 import {RESEARCH_BRANCHES,RESEARCH_PREREQUISITES,RESEARCH_PACING} from './researchProgression.js';
 import {researchIngredientQuantity} from './ingredientBalance.js';
+import {recipeResearchSeconds} from './progressionPressure.js';
 
 // Workshop research is independent of the existing space/corporate technologies.
 // Costs are fixed, data-driven investments; materials are consumed on purchase.
 export const CRAFTING_TIMING = {minimumSeconds: 5, maximumSeconds: 300};
 const item = (id, quantity) => ({id: `crafted:${id}`, quantity});
 const tech = (id, name, branch, level, requires, materials, benefit, description) => ({
-    id, name, branch, level, requires, materials, ...benefit,
+    id, name, branch, level:verdaraCraftingLevel(level), requires, materials, ...benefit,
     cost: researchInvestment({world: 0, level, levels: 6}), description
 });
 
@@ -87,13 +88,14 @@ for(const branch of RESEARCH_BRANCHES){
         if(chain.length)anchor=chain[0].id;
     }
 }
-// Basic fruit processes should be affordable at their original workshop stage,
-// not priced like late collection discoveries. Nominal recipe/material tiers
-// remain unchanged; this only tunes the money required for new research.
+// Price new research at its intended source-world stage. legacyLevel exists
+// only for old-save access; it must not make future recipes bargain purchases.
 for(const tech of CRAFTING_RESEARCH){
     const recipe=recipeById.get(tech.recipe);
-    tech.investmentLevel=recipe?.legacyLevel??tech.level;
-    if(recipe?.legacyLevel!==undefined)tech.cost=researchInvestment({world:0,level:tech.investmentLevel,levels:6});
+    tech.investmentLevel=tech.level;
+    const world=planetById[recipe?.planetId??CRAFTING.planet].order;
+    tech.cost=researchInvestment({world,level:tech.investmentLevel,levels:recipe?.planetId?3:6,
+        seconds:recipeResearchSeconds(tech.investmentLevel)});
 }
 for(const tech of CRAFTING_RESEARCH){
     const ingredients=recipeById.get(tech.recipe)?.ingredients??[];

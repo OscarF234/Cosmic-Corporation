@@ -5,6 +5,7 @@ import {MATERIALS} from './craftingRecipes.js';
 import {materialIcon} from './materialArt.js';
 import {formatIdleTime} from './offlineEarnings.js';
 import {formatNumber} from '../game/ui/formatNumber.js';
+import {CRAFTING} from './craftingConfig.js';
 
 const el=(tag,cls='',text='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=text;return n;};
 const count=n=>n<1000?n.toLocaleString('en-US',{maximumFractionDigits:1}):formatNumber(n);
@@ -25,7 +26,7 @@ export function createPlanetSupport(host,sim,{planetId,onChange=()=>{}}){
         supply.use.addEventListener('click',()=>{if(sim.network.useSupply(planetId,material))onChange();refresh();});
         return {...supply,material};
     });
-    const locked=el('p','support-locked','Supplies · Verdara Level 500');list.append(locked);
+    const locked=el('p','support-locked',`Supplies · Verdara Level ${CRAFTING.unlockLevel}`);list.append(locked);
     const boosts=Object.values(BOOSTS).filter(def=>!RETIRED_BOOSTS.includes(def.id)).map(def=>{
         const icon=el('span','support-boost-icon',glyphs[def.id]);icon.setAttribute('aria-hidden','true');
         const view=item(def.name,icon);view.card.dataset.planetBoost=def.id;

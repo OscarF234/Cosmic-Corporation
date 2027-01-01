@@ -16,7 +16,7 @@ export class RetailNetwork{
  eligible(slot){return Object.values(MATERIALS).filter(r=>retailSlotMatches(slot,r.id)&&this.sim.workshop.accessible(r.id));}
  produced(id){return this.state.made.includes(id)||held(this.sim.crafting.inventory,id)>0;}
  requirements(id){const d=RETAILER_BY_ID[id];if(!d)return ['Unknown retailer'];
-  if(!this.unlocked)return ['Own five planets and unlock crafting at Verdara Level 500'];
+  if(!this.unlocked)return [`Own five planets and unlock crafting at Verdara Level ${C.unlockLevel}`];
   return d.slots.flatMap(slot=>{const choices=this.eligible(slot);return !choices.length?[`Discover ${slot.label}`]:slot.kind==='crafted'&&!choices.some(r=>this.produced(r.id))?[`Craft ${choices[0].name}`]:[];});
  }
  estimate(id){const raw=RAW_MATERIALS[id];if(raw)return this.sim.deliveryUnitValue(raw.planetId,this.sim.workshop.product(id));

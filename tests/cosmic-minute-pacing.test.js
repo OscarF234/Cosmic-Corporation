@@ -6,10 +6,12 @@ import {MINUTE_PACING,referenceRevenue,expectedPacking} from '../src/cosmic/minu
 import {departmentById} from '../src/cosmic/data.js';
 import {captureCosmicSave,restoreCosmicSave} from '../src/cosmic/save.js';
 
-test('real delivered income spaces the entire collection and milestones at least a minute apart',()=>{
-    const result=measurePacing({seconds:4600,packing:true});
+test('real deliveries preserve the introduction and transition to longer collection investments',()=>{
+    const result=measurePacing({seconds:36000,packing:true});
     assert.equal(result.events.filter(e=>e.product).length,49);
-    for(const event of result.events)assert.ok(event.gap>=60&&event.gap<=180,JSON.stringify(event));
+    for(const event of result.events)assert.ok(event.gap>=60&&event.gap<=2400,JSON.stringify(event));
+    assert.ok(result.events.slice(0,8).every(e=>e.gap<=120));
+    assert.ok(result.events.slice(-10).every(e=>e.gap>=600));
     assert.ok(result.earned>0);
 });
 
@@ -33,9 +35,9 @@ test('research and expansion use fixed earning-time investments without clocks o
     assert.ok(quote.cost>=rate*MINUTE_PACING.expansionSeconds);
     s.money=1e100;s.advance(60);
     assert.equal(s.planetOffer('aurora').cost,quote.cost);
-    s.planets.venus.departments.fruit.value=500;s.workshop.unlock(false);
+    s.planets.venus.departments.fruit.value=250;s.workshop.unlock(false);
     const research=s.workshop.researchOffer('recipe-pressed-apple-juice');
-    assert.ok(research.cost>=referenceRevenue(500,0,expectedPacking(500))*60);
+    assert.ok(research.cost>=referenceRevenue(250,0,expectedPacking(250))*60);
 });
 
 test('the slower curve preserves saved levels, purchased bonuses, cargo and offline receipts',()=>{

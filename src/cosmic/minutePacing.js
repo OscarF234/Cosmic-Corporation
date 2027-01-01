@@ -1,6 +1,7 @@
 import {ECONOMY,efficiencyRate,levelProduction,milestoneMultiplier,milestoneThresholds} from './economyConfig.js';
 import {progressionCatalog,unitValueAtLevel} from './progression.js';
 import {PACKAGING,packagingBenefits} from './packaging.js';
+import {levelInvestmentSeconds} from './progressionPressure.js';
 
 // Fixed earning-time budgets, never timers or prices based on the player's cash.
 // Ordinary levels are small steps; discoveries and revenue milestones get a
@@ -30,7 +31,7 @@ export function investmentCurve({offset=0,revenue,firstCost=MINUTE_PACING.firstL
     const anchors=[];let start=1,last=firstCost;
     for(const goal of goals){
         const count=goal-start,first=start===1?last:last*MINUTE_PACING.boundaryGrowth;
-        const budget=revenue(start)*MINUTE_PACING.investmentSeconds+(start===1?startingBudget:0);
+        const budget=revenue(start)*levelInvestmentSeconds(start)+(start===1?startingBudget:0);
         // Sum of a geometric price segment. Solve its endpoint once, not per tick.
         const total=ratio=>Math.abs(ratio-1)<1e-10?first*count:first*Math.expm1(count*Math.log(ratio))/(ratio-1);
         let low=1,high=Math.max(1.01,(budget/first+1)**(1/Math.max(1,count-1)));

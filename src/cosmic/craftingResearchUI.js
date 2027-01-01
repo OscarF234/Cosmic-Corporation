@@ -8,6 +8,7 @@ import {economyMoney} from './economyFormat.js';
 import {markAffordable} from './purchaseAlerts.js';
 import {createFeatureLock} from './featureLock.js';
 import {createResearchIngredientIcon,researchIngredientName,maskResearchIngredientNames} from './researchIngredientUI.js';
+import {recipeUseLabel} from './recipeUses.js';
 
 const el=(tag,cls='',text='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=text;return n;};
 const svg=tag=>document.createElementNS?.('http://www.w3.org/2000/svg',tag)??document.createElement(tag);
@@ -110,7 +111,7 @@ export function createCraftingResearchUI(host,simulation,{onPurchase=()=>{},feed
         const prerequisite=tech.requires.find(id=>offer.requirement===`Research ${CRAFTING_RESEARCH_BY_ID[id].name}`);
         level.textContent=maskResearchIngredientNames(offer.done?'Complete':prerequisite?`Research ${researchName(CRAFTING_RESEARCH_BY_ID[prerequisite])}`:offer.requirement||(tech.recipe?'Unlocks a crafting recipe':`Verdara Level ${tech.level.toLocaleString('en-US')}`),workshop,ingredientIds);
         for(const parent of parents.children){const definition=CRAFTING_RESEARCH_BY_ID[parent.dataset.researchParent],done=workshop.researchComplete(definition.id);parent.textContent=definition.recipe&&ingredientIds.has(definition.recipe)?researchIngredientName(workshop,definition.recipe):researchName(definition);parent.classList.toggle('complete',done);parent.setAttribute('aria-label',`${parent.textContent}, ${done?'complete':'required'}`);}
-        benefit.textContent=tech.recipe?`${CRAFTING_RECIPE_BY_ID[tech.recipe].output} items \u00b7 ${workshop.seconds(tech.recipe)}s per craft`
+        benefit.textContent=tech.recipe?`${CRAFTING_RECIPE_BY_ID[tech.recipe].output} items \u00b7 ${workshop.seconds(tech.recipe)}s · ${recipeUseLabel(tech.recipe)}`
             :tech.speed?`Crafting speed ${workshop.bonuses.speed.toFixed(2)}\u00d7${offer.done?'':` \u2192 ${craftingBonuses([...simulation.crafting.researched,tech.id]).speed.toFixed(2)}\u00d7`}`
             :tech.stations?`Stations ${offer.done?workshop.slots:`${workshop.slots} \u2192 ${workshop.slots+tech.stations}`}`:tech.description;
         offer.requirements.forEach((item,index)=>{const {row,label,art}=detailCosts[index];row.hidden=offer.done;row.classList.toggle('missing',!!item.missing);label.textContent=`${art.refresh()} \u00b7 ${count(item.held)} / ${count(item.quantity)}`;});

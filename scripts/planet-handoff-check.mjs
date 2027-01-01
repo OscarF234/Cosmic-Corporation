@@ -16,6 +16,7 @@ export function measureHandoff(seconds=4000,{stopAt=50,includeSave=false}={}){
         else if(action.kind==='assign'&&action.route)sim.network.assign(action.shipId,action.route);
         else if(action.kind==='ship-upgrade')sim.network.upgrade(action.shipId);
         else if(action.kind==='packaging')sim.buyPackaging(action.planetId);
+        else if(action.kind==='research')sim.workshop.buyResearch(action.research);
         for(const event of sim.drainEvents())if(event.kind==='product')discoveries.push({second,planet:event.planetId,level:sim.planets[event.planetId].departments[event.department].value});
         if(sim.planets.aurora.owned&&sim.planets.aurora.departments.bakery.value>=stopAt)break;
         if(second<seconds)sim.advance(1);

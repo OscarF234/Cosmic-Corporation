@@ -86,6 +86,7 @@ test('completed research and fleet lessons remain completed across loading an ex
 test('an oversized waiting craft points to its queue rather than requesting duplicate batches',()=>{
     const sim=createTestMilestone(4);sim.planets.venus.departments.fruit.value=750;sim.logistics.ships[0].level=2;
     sim.crafting.researched=['recipe-pressed-apple-juice','craft-speed-1'];sim.crafting.inventory={};
+    sim.money=sim.packagingOffer('venus').cost+sim.packagingOffer('aurora').cost;
     sim.buyPackaging('venus');sim.buyPackaging('aurora');
     sim.workshop.toggleAutosell('product:fruit:apple',false);sim.workshop.selectProduct('venus','product:fruit:apple');
     assert.ok(sim.workshop.enqueue('crafted:pressed-apple-juice',1000));
@@ -106,7 +107,7 @@ test('a full fleet gets a reuse task rather than an impossible ship purchase',()
 test('ingredient collection does not oscillate between producing Apples and resuming exports',()=>{
     const sim=createTestMilestone(4);sim.logistics.ships[0].level=2;
     sim.buyPackaging('venus');sim.buyPackaging('aurora');
-    sim.planets.venus.departments.fruit.value=590;sim.planets.aurora.departments.bakery.value=1;
+    sim.planets.venus.departments.fruit.value=290;sim.planets.aurora.departments.bakery.value=1;
     sim.money=0;sim.recent=[];sim.crafting.inventory={};
     sim.workshop.toggleAutosell('product:fruit:apple',false);
     addMaterial(sim.crafting.inventory,'product:fruit:apple',15,1);
@@ -118,11 +119,12 @@ test('ingredient collection does not oscillate between producing Apples and resu
     addMaterial(sim.crafting.inventory,collect.materialId,collect.total-15,1);
     const resume=sim.nextGoal();assert.equal(resume.kind,'select-product');assert.match(resume.text,/Resume/);
     assert.ok(sim.workshop.selectProduct(resume.planetId,resume.materialId));
-    const levels=sim.nextGoal();assert.equal(levels.kind,'value');assert.equal(levels.targetLevel,600);
+    const levels=sim.nextGoal();assert.equal(levels.kind,'value');assert.equal(levels.targetLevel,300);
 });
 
 test('new-world discoveries alternate with useful returns rather than grinding the old expansion gate',()=>{
     const sim=createTestMilestone(3);sim.materialUpgrades=false;sim.money=1e30;
+    sim.crafting.researched=['recipe-pressed-apple-juice'];
     sim.planets.aurora.departments.bakery.value=1;sim.logistics.ships[0].level=2;sim.buyPackaging('venus');
     let goal=sim.nextGoal();assert.equal(goal.planetId,'aurora');assert.equal(goal.targetLevel,10);
     sim.planets.aurora.departments.bakery.value=10;
@@ -132,7 +134,7 @@ test('new-world discoveries alternate with useful returns rather than grinding t
     sim.planets.aurora.departments.bakery.value=25;
     goal=sim.nextGoal();assert.equal(goal.planetId,'aurora');assert.equal(goal.targetLevel,50);
     sim.planets.aurora.departments.bakery.value=50;
-    goal=sim.nextGoal();assert.equal(goal.planetId,'venus');assert.equal(goal.targetLevel,450);
+    goal=sim.nextGoal();assert.equal(goal.planetId,'venus');assert.equal(goal.targetLevel,400);
 });
 
 test('staggered revenue milestones and research capabilities count as real outcomes',()=>{
@@ -140,11 +142,11 @@ test('staggered revenue milestones and research capabilities count as real outco
     sim.planets.aurora.departments.bakery.value=50;
     const revenue=nextLevelMilestone(sim,planetById.aurora);
     assert.equal(revenue.targetLevel,60);assert.equal(revenue.kind,'revenue');assert.match(revenue.benefit,/2× department revenue/);
-    sim.planets.venus.departments.fruit.value=600;
+    sim.planets.venus.departments.fruit.value=399;
     const research=nextLevelMilestone(sim,planetById.venus);
-    assert.equal(research.targetLevel,650);assert.equal(research.kind,'research-level');
+    assert.equal(research.targetLevel,400);assert.equal(research.kind,'research-level');
     assert.match(research.benefit,/becomes researchable/);assert.match(research.completion,/can now be researched/);
-    sim.planets.venus.departments.fruit.value=450;
+    sim.planets.venus.departments.fruit.value=249;
     assert.equal(nextLevelMilestone(sim,planetById.venus).kind,'workshop');
 });
 

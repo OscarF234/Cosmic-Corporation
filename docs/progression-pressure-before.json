@@ -1,0 +1,144 @@
+{
+  "assumptions": "Fresh corporation, one planet, real delivered money, production, shipping, material deductions and research purchases. No boosts, gifted resources or gifted cash. Active policies plan each minute; money-only disables material fees as a cash-curve reference. 12-hour observation cap. Uses the existing sustained-crafting probe.",
+  "results": [
+    {
+      "profile": "money-only",
+      "goal": 1500,
+      "level": 1500,
+      "elapsed": 2012,
+      "marks": {
+        "500": 918,
+        "750": 1226,
+        "1000": 1545,
+        "1100": 1710,
+        "1500": 2011
+      },
+      "research": [],
+      "wait": {
+        "money": 1988,
+        "materials": 0,
+        "both": 0,
+        "away": 0
+      },
+      "purchases": 1499,
+      "productionChanges": 0,
+      "averagePlanSeconds": 0,
+      "stuck": false
+    },
+    {
+      "profile": "prepared",
+      "goal": 1500,
+      "level": 1500,
+      "elapsed": 12076,
+      "marks": {
+        "500": 918,
+        "750": 2343,
+        "1000": 4900,
+        "1100": 6445,
+        "1500": 12075
+      },
+      "research": [
+        {
+          "id": "recipe-pressed-apple-juice",
+          "second": 1159,
+          "level": 529
+        },
+        {
+          "id": "craft-speed-1",
+          "second": 1999,
+          "level": 684
+        },
+        {
+          "id": "recipe-puree",
+          "second": 2659,
+          "level": 800
+        },
+        {
+          "id": "recipe-compote",
+          "second": 5419,
+          "level": 1050
+        },
+        {
+          "id": "recipe-smoothie",
+          "second": 7339,
+          "level": 1154
+        },
+        {
+          "id": "craft-station-2",
+          "second": 9919,
+          "level": 1267
+        },
+        {
+          "id": "recipe-tropical",
+          "second": 10879,
+          "level": 1402
+        }
+      ],
+      "wait": {
+        "money": 1675,
+        "materials": 10195,
+        "both": 200,
+        "away": 0
+      },
+      "purchases": 1499,
+      "productionChanges": 168,
+      "averagePlanSeconds": 66.46706586826348,
+      "stuck": false
+    },
+    {
+      "profile": "reactive",
+      "goal": 1500,
+      "level": 1500,
+      "elapsed": 12584,
+      "marks": {
+        "500": 918,
+        "750": 2568,
+        "1000": 5186,
+        "1100": 6815,
+        "1500": 12583
+      },
+      "research": [
+        {
+          "id": "recipe-pressed-apple-juice",
+          "second": 1579,
+          "level": 600
+        },
+        {
+          "id": "craft-speed-1",
+          "second": 1999,
+          "level": 656
+        },
+        {
+          "id": "recipe-puree",
+          "second": 2959,
+          "level": 800
+        },
+        {
+          "id": "recipe-compote",
+          "second": 5839,
+          "level": 1050
+        },
+        {
+          "id": "craft-station-2",
+          "second": 10039,
+          "level": 1282
+        },
+        {
+          "id": "recipe-smoothie",
+          "second": 10279,
+          "level": 1300
+        }
+      ],
+      "wait": {
+        "money": 1567,
+        "materials": 10874,
+        "both": 139,
+        "away": 0
+      },
+      "purchases": 1499,
+      "productionChanges": 184,
+      "averagePlanSeconds": 63.60655737704918,
+      "stuck": false
+    }
+  ]
+}

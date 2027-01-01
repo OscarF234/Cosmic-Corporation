@@ -170,7 +170,7 @@ export const INDUSTRY_UPGRADE_MATERIALS=[
  [{tier:1,quantity:2},{tier:0,quantity:1}],
  [{tier:1,quantity:2},{raw:4,quantity:1}],
  [{tier:1,quantity:2},{tier:0,quantity:1}],
- [{tier:1,quantity:2},{raw:0,quantity:1}],
+ [{tier:2,quantity:2},{raw:0,quantity:1}],
  [{tier:2,quantity:2},{tier:0,quantity:1}],
  [{tier:2,quantity:2},{tier:1,quantity:1}],
  [{tier:2,quantity:2},{raw:0,quantity:1}],

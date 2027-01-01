@@ -67,11 +67,11 @@ test('selecting a discovered product changes the real production allocation and 
     assert.equal(tiles()[0].attributes['aria-pressed'],'false');
 });
 
-test('the shelf respects the existing level-500 production selection gate',t=>{
+test('the shelf respects the level-250 production selection gate',t=>{
     let unavailable='';
     const {sim,tiles}=setup(t,25,{page:0,onUnavailable:message=>unavailable=message}),before=sim.capture();
     tiles()[0].click();
-    assert.match(unavailable,/Verdara Level 500/);
+    assert.match(unavailable,/Verdara Level 250/);
     assert.deepEqual(sim.capture(),before);
 });
 

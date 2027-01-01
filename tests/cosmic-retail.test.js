@@ -74,7 +74,7 @@ test('retail buffers sit above an existing crafting stock target and follow poli
  s.retailNetwork.setReserve(apple,2,3);assert.equal(s.retailNetwork.holdTarget(apple),10);
 });
 test('crafting and upgrade partitions are protected from other uses and retail',()=>{
- const s=fixture();s.planets.venus.departments.fruit.value=500;stock(s,apple,36);s.retailNetwork.setReserve(apple,12,18);
+ const s=fixture();s.planets.venus.departments.fruit.value=250;stock(s,apple,36);s.retailNetwork.setReserve(apple,12,18);
  // Craft reserves cannot fund levels; upgrade reserves cannot start crafts.
  assert.equal(s.workshop.requirements(juice)[0].held,18);assert.equal(s.workshop.enqueue(juice),true);assert.equal(held(s.crafting.inventory,apple),24);
  assert.equal(s.retailNetwork.available(apple,'upgrade'),12);assert.equal(s.buyUpgrade('venus','fruit','level'),true);assert.equal(held(s.crafting.inventory,apple),15);

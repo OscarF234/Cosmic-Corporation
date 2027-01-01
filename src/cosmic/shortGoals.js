@@ -5,6 +5,7 @@ import {CRAFTING_RESEARCH,CRAFTING_RESEARCH_BY_ID as TECH,RECIPE_RESEARCH} from 
 import {economyMoney} from './economyFormat.js';
 import {INTRO_RESEARCH,nextLevelMilestone,comebackMilestones,questResearchDescription} from './goalMilestones.js';
 import {planetPreparations} from './campaign.js';
+import {researchStage} from './craftingAccess.js';
 
 export const SHORT_GOALS={budgetSeconds:480};
 const home=planets[0];
@@ -31,8 +32,6 @@ export function shortTermGoal(sim,strategic) {
         const r=RECIPES[id];if(!r)return false;
         const p=planetById[r.planetId??home.id];
         if(!sim.planets[p.id].owned)return false;
-        const tech=TECH[RECIPE_RESEARCH[id]];
-        if(tech&&!tech.recipe&&homeLevel<tech.level)return false;
         return r.ingredients.every(i=>canSource(i.id,new Set(seen).add(id)));
     }
     function materialGoal(id,required,depth=0) {
@@ -75,7 +74,8 @@ export function shortTermGoal(sim,strategic) {
         const description=questResearchDescription(sim,tech);
         const parent=tech.requires.find(p=>!workshop.researchComplete(p));
         if(parent)return researchGoal(parent,depth+1);
-        if(!tech.recipe&&homeLevel<tech.level)return levelGoal(home,tech.level,`Prepare ${tech.name} in Research`,depth+1);
+        const stage=researchStage(sim,tech,RECIPES[tech.recipe]);
+        if(!stage.reached)return levelGoal(stage.planet,stage.required,`Prepare ${tech.name} in Research`,depth+1);
         for(const item of tech.materials){const missing=materialGoal(item.id,item.quantity,depth+1);if(missing)return {...missing,detail:`Unlock ${tech.name}: ${description} ${missing.detail}`};}
         for(const producer of owned){const resume=resumeGoal(producer);if(resume)return resume;}
         const offer=workshop.researchOffer(id);
@@ -170,7 +170,7 @@ export function shortTermGoal(sim,strategic) {
     if(strategic.kind==='fleet')return routeGoal(planetById[strategic.planetId]);
     if(workshop.state.unlocked) {
         const introductions=INTRO_RESEARCH;
-        const research=CRAFTING_RESEARCH.filter(t=>!workshop.researchComplete(t.id)&&(t.recipe||homeLevel>=t.level)&&t.materials.every(i=>canSource(i.id))&&(!t.recipe||sim.planets[RECIPES[t.recipe].planetId??home.id].owned&&RECIPES[t.recipe].ingredients.every(i=>canSource(i.id))));
+        const research=CRAFTING_RESEARCH.filter(t=>!workshop.researchComplete(t.id)&&researchStage(sim,t,RECIPES[t.recipe]).reached&&t.materials.every(i=>canSource(i.id))&&(!t.recipe||RECIPES[t.recipe].ingredients.every(i=>canSource(i.id))));
         const priority=id=>introductions.includes(id)?introductions.indexOf(id):introductions.length;
         research.sort((a,b)=>priority(a.id)-priority(b.id)||a.cost-b.cost);
         const tech=research.find(t=>workshop.researchOffer(t.id).cost<=budget);
@@ -210,7 +210,7 @@ export function shortTermGoal(sim,strategic) {
         const offer=sim.network.purchaseOffer(p.order>=15?'curvature':'courier');
         if(!pending&&offer.cost<=budget&&Math.min(sim.rate(p.id,p.department),extra.throughput)>=current*1.15)return routeGoal(p);
     }
-    const growth=limit>level(p)?levelGoal(p,limit,level(p)<CRAFTING.unlockLevel&&p.id===home.id?'Open Inventory, Craft and Research at Lv 500':`Build toward ${strategic.kind==='value'?'your next expansion':'your next discovery'}`):null;
+    const growth=limit>level(p)?levelGoal(p,limit,level(p)<CRAFTING.unlockLevel&&p.id===home.id?`Open Inventory, Craft and Research at Lv ${CRAFTING.unlockLevel}`:`Build toward ${strategic.kind==='value'?'your next expansion':'your next discovery'}`):null;
     if(growth)return growth;
     return task('review','review','Review your Fleet and Research', 'Choose a researched recipe, improve an export ship, or establish your next world.',{screen:'fleet',fleetTab:'fleet',current:0,total:1,ready:true});
 }

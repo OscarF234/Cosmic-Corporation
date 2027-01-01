@@ -2,6 +2,7 @@ import {departments,homePlanetByDepartment} from './data.js';
 import {INDUSTRY_RECIPES} from './industryCrafting.js';
 import {LOGISTICS_RECIPES} from './logisticsRecipes.js';
 import {craftIngredientQuantity} from './ingredientBalance.js';
+import {verdaraCraftingLevel} from './craftingConfig.js';
 export const rawId=(department,id)=>`product:${department}:${id}`;
 export const RAW_MATERIALS=Object.fromEntries(departments.flatMap(d=>d.catalog.map(p=>{
     const id=rawId(d.type,p.id);return [id,{...p,id,productId:p.id,department:d.type,planetId:homePlanetByDepartment[d.type].id,kind:'raw'}];
@@ -11,7 +12,7 @@ const made=(id,quantity)=>({id:`crafted:${id}`,quantity});
 // Retain the original durations only to validate jobs already running in old saves.
 const cycleSeconds={'pressed-apple-juice':8,'strawberry-puree':12,'berry-compote-pilot':15,'orchard-smoothie':15,'tropical-juice':18,'fruit-preserve':20,'mixed-fruit-juice':25,'rainbow-smoothie':30,'glazed-fruit-mix':30,'corporate-fruit-crate':45};
 const legacyLevels={'pressed-apple-juice': 500, 'strawberry-puree': 600, 'berry-compote-pilot': 650, 'orchard-smoothie': 700, 'tropical-juice': 750, 'fruit-preserve': 800, 'mixed-fruit-juice': 825, 'rainbow-smoothie': 850, 'glazed-fruit-mix': 875, 'corporate-fruit-crate': 900};
-const recipe=(id,name,level,seconds,ingredients,purpose)=>({legacyLevel:legacyLevels[id],id:`crafted:${id}`,name,level,seconds:cycleSeconds[id]??Math.min(300,seconds),legacySeconds:seconds,output:8,ingredients,purpose,kind:'crafted'});
+const recipe=(id,name,level,seconds,ingredients,purpose)=>({legacyLevel:legacyLevels[id],id:`crafted:${id}`,name,level:verdaraCraftingLevel(level),seconds:cycleSeconds[id]??Math.min(300,seconds),legacySeconds:seconds,output:8,ingredients,purpose,kind:'crafted'});
 export const CRAFTING_RECIPES=[
     recipe('pressed-apple-juice','Pressed Apple Juice',500,20,[raw('apple',4)],'An upgrade staple used directly through later stages and in smoothies and mixed juices.'),
     recipe('strawberry-puree','Strawberry Puree',750,25,[raw('strawberry',4)],'Supports long upgrade stages, compotes, preserves and later smoothies.'),

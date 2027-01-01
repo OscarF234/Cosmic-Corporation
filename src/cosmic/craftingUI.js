@@ -10,6 +10,7 @@ import {formatIdleTime} from './offlineEarnings.js';
 import {createWorkshopStats} from './workshopStats.js';
 import {createFeatureLock} from './featureLock.js';
 import {createCraftQueueCard} from './craftQueueCard.js';
+import {recipeUseLabel} from './recipeUses.js';
 const el=(tag,cls='',text='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=text;return n;};
 const button=(text,fn)=>{const b=el('button','',text);b.type='button';b.addEventListener('click',fn);return b;};
 const number=(value,label,max=C.maximumInventory)=>{const i=el('input');i.type='number';i.min=0;i.max=max;i.step=1;i.value=value;i.setAttribute('aria-label',label);return i;};
@@ -75,7 +76,7 @@ export function createCraftingUI(host,simulation,{tab='manufacturing',planetId='
    time.append(batchTime,total);
    const refresh=()=>{
     const n=Math.min(C.maxBatch,Math.max(1,Math.floor(Number(batch.value)||1)));
-    stock.textContent=`${count(held(state().inventory,r.id))} stored · ${r.output} per craft`;ingredientLabel.textContent='Ingredients';
+    stock.textContent=`${count(held(state().inventory,r.id))} stored · ${recipeUseLabel(r.id)}`;ingredientLabel.textContent='Ingredients';
     workshop.requirements(r.id,n).forEach((i,index)=>{views[index].row.classList.toggle('material-missing',!!i.missing);views[index].row.classList.toggle('material-ready',!i.missing);views[index].amount.textContent=`${count(i.held)} / ${count(i.quantity)}`;});
     batchTime.textContent=`${formatIdleTime(workshop.seconds(r.id)*n)}`;total.textContent=`${count(n*r.output)} items`;
     const valid=Number.isSafeInteger(Number(batch.value))&&Number(batch.value)>=1&&Number(batch.value)<=C.maxBatch;

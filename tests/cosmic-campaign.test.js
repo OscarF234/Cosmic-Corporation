@@ -6,10 +6,10 @@ import { ECONOMY, milestoneMultiplier } from '../src/cosmic/economyConfig.js';
 import { runIdleStrategy, profiles } from '../scripts/idle-economy.mjs';
 
 test('cash cannot skip the preceding industry, but expansion never requires all fifty products',()=>{
-    const s=new CosmicSimulation();s.money=1e60;assert.equal(s.buyPlanet('aurora'),false);
+    const s=new CosmicSimulation({materialUpgrades:false});s.money=1e60;assert.equal(s.buyPlanet('aurora'),false);
     assert.equal(ECONOMY.expansion.firstPlanetLevel,300);
     assert.ok(s.planetOffer('aurora').requirement.includes('Fresh Picks Lv 300'));
-    while(s.planets.venus.departments.fruit.value<300)s.buyUpgrade('venus','fruit','level');
+    while(s.planets.venus.departments.fruit.value<300)assert.equal(s.buyUpgrade('venus','fruit','level'),true);
     assert.equal(s.buyPlanet('aurora'),true);
     assert.ok(s.discoveries.filter(k=>k.startsWith('fruit:')).length<50);
     assert.deepEqual(Object.keys(s.planets.aurora.departments),['bakery']);assert.equal(s.buyDepartment('venus','bakery'),false);

@@ -66,8 +66,9 @@ test('new requests are bounded and worthwhile, and both old and extended rewards
     assert.doesNotThrow(()=>restoreCosmicSave(copy,captureCosmicSave(sim,100000),100000));
 });
 
-test('logistics research prices follow the existing workshop investment curve',()=>{
-    for(const tech of LOGISTICS_RESEARCH)assert.equal(tech.cost,Math.ceil(researchInvestment({world:0,level:tech.level,levels:6})*RESEARCH_PACING.costFactor));
+test('logistics research prices follow the staged workshop investment curve',async()=>{
+    const {recipeResearchSeconds}=await import('../src/cosmic/progressionPressure.js');
+    for(const tech of LOGISTICS_RESEARCH)assert.equal(tech.cost,Math.ceil(researchInvestment({world:0,level:tech.level,levels:6,seconds:recipeResearchSeconds(tech.level)})*RESEARCH_PACING.costFactor));
     assert.ok(LOGISTICS_RESEARCH[0].cost>=1e9);
     assert.ok(LOGISTICS_RESEARCH.at(-1).cost>LOGISTICS_RESEARCH[0].cost);
 });

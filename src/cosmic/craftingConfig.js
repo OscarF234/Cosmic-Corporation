@@ -1,4 +1,7 @@
 import {upgradeIngredientQuantity} from './ingredientBalance.js';
+// Verdara introduces crafting earlier; other industries retain their local
+// stages. Legacy levels remain available for validating old paid work.
+export const verdaraCraftingLevel=level=>level-250;
 // Cash formulas and crafting times stay unchanged.
 // Recipes unlock before their first required band, allowing advance stockpiling.
 const bands=[
@@ -38,8 +41,8 @@ const localMaterials=[
     [{index:1,quantity:3},{index:6,quantity:2},{index:7,quantity:2}],
     [{index:0,quantity:3},{index:2,quantity:2},{index:4,quantity:2}],
  ];
-export const CRAFTING={version:1,splitProductionLevel:2000,unlockLevel:500,planet:'venus',department:'fruit',
+export const CRAFTING={version:1,splitProductionLevel:2000,unlockLevel:250,planet:'venus',department:'fruit',
     maximumInventory:1e30,maximumValue:1e290,maxQueue:20,maxBatch:1000,repeatBatchLimit:2,
-    bands:bands.map(b=>({...b,legacyMaterials:b.materials,materials:b.materials.map(i=>({...i,quantity:upgradeIngredientQuantity(i)}))})),
+    bands:bands.map(b=>({...b,from:verdaraCraftingLevel(b.from),to:b.to===10000?b.to:verdaraCraftingLevel(b.to),legacyMaterials:b.materials,materials:b.materials.map(i=>({...i,quantity:upgradeIngredientQuantity(i)}))})),
     otherPlanetBands:bands.map(({from,to},index)=>({from,to,products:localMaterials[index]}))
 };

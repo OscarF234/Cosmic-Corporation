@@ -31,7 +31,7 @@ test('planetary and research costs increase once, including generated industry r
     assert.equal(materialBandsForPlanet('aurora')[1].materials[0].quantity,6);
     assert.equal(technologies['recipe-puree'].materials[0].quantity,32);
     assert.equal(technologies['recipe-berry-breakfast-box'].materials.find(i=>i.id==='crafted:apple-toast-pack').quantity,4,'Generated research is doubled from its former fee, not from repriced crafting inputs');
-    const s=fixture();s.planets.venus.departments.fruit.value=500;
+    const s=fixture();s.planets.venus.departments.fruit.value=CRAFTING.unlockLevel;
     const moneyOnly=new CosmicSimulation({materialUpgrades:false});moneyOnly.restore(s.capture());
     assert.equal(s.quote('venus','fruit','level').cost,moneyOnly.quote('venus','fruit','level').cost);
     addMaterial(s.crafting.inventory,apple,8,80);let q=s.quote('venus','fruit','level');s.money=q.cost;

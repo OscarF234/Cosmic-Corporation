@@ -33,7 +33,7 @@ test('Hearthwyn is attainable with Verdara held at level 300 and earned delivery
 });
 
 test('the full collection remains attainable through substantial earned investments',()=>{
-    const run=discoveryProbe({profile:'balanced',seconds:7200});
+    const run=discoveryProbe({profile:'balanced',seconds:36000});
     assert.equal(run.products.at(-1).number,50);
     for(const product of run.products.filter(p=>p.number>=21))
         assert.ok(product.gap>0&&product.gap<=5400,`${product.number}: ${product.gap}s`);

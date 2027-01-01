@@ -6,6 +6,7 @@ import {CRAFTING_RECIPE_BY_ID as recipes} from '../src/cosmic/craftingRecipes.js
 import {RESEARCH_BRANCHES,RESEARCH_PACING} from '../src/cosmic/researchProgression.js';
 import {homePlanetByDepartment} from '../src/cosmic/data.js';
 import {researchInvestment} from '../src/cosmic/researchBalance.js';
+import {recipeResearchSeconds} from '../src/cosmic/progressionPressure.js';
 import {CosmicSimulation} from '../src/cosmic/simulation.js';
 import {captureCosmicSave,restoreCosmicSave} from '../src/cosmic/save.js';
 
@@ -19,6 +20,7 @@ test('every research node is acyclic, prices follow prerequisites and ingredient
 test('basic bakery research is purchasable without unrelated fruit processing',()=>{
     const s=new CosmicSimulation();s.planets.venus.departments.fruit.value=500;s.workshop.unlock(false);
     s.planets.aurora.owned=s.planets.aurora.departments.bakery.owned=true;
+    s.planets.aurora.departments.bakery.value=500;
     s.money=s.workshop.researchOffer('recipe-pressed-apple-juice').cost;
     assert.equal(s.workshop.buyResearch('recipe-pressed-apple-juice'),true);
     const quote=s.workshop.researchOffer('recipe-apple-toast-pack');
@@ -28,12 +30,12 @@ test('basic bakery research is purchasable without unrelated fruit processing',(
     for(const id of ['recipe-puree','recipe-compote','recipe-smoothie','recipe-tropical'])assert.equal(s.workshop.researchComplete(id),false,id);
 });
 
-test('fruit prices use foundational investment stages without changing recipe tiers or real ingredients',()=>{
+test('fruit research is priced at its actual progression stage with its real ingredients',()=>{
     const smoothie=techs['recipe-smoothie'];
-    assert.equal(smoothie.investmentLevel,700);assert.equal(recipes[smoothie.recipe].level,1250);
+    assert.equal(smoothie.investmentLevel,1000);assert.equal(recipes[smoothie.recipe].level,1000);
     assert.deepEqual(smoothie.requires,['recipe-pressed-apple-juice']);
-    assert.equal(smoothie.cost,Math.ceil(researchInvestment({world:0,level:700,levels:6})*RESEARCH_PACING.costFactor));
-    assert.ok(smoothie.cost<researchInvestment({world:0,level:1250,levels:6})/1000);
+    assert.equal(smoothie.cost,Math.ceil(researchInvestment({world:0,level:1000,levels:6,seconds:recipeResearchSeconds(1000)})*RESEARCH_PACING.costFactor));
+    assert.ok(smoothie.cost>researchInvestment({world:0,level:700,levels:6}));
     assert.deepEqual(techs['recipe-tropical'].requires,['recipe-pressed-apple-juice']);
     assert.ok(techs['recipe-rainbow'].requires.includes('recipe-smoothie'),'A real smoothie ingredient still requires its recipe');
     assert.ok(techs['recipe-enchanted-field-kit'].requires.includes('recipe-luminous-garden-elixir'));

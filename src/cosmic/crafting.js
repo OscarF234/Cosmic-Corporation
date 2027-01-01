@@ -2,7 +2,7 @@ import {ECONOMY} from './economyConfig.js';
 import {planetById} from './data.js';
 import {CRAFTING as C} from './craftingConfig.js';
 import {materialBandsForPlanet} from './planetMaterialCosts.js';
-import {recipeLevelReached,recipeProgressAccessible} from './craftingAccess.js';
+import {recipeLevelReached,recipeProgressAccessible,researchStage} from './craftingAccess.js';
 import {RAW_MATERIALS,MATERIALS,CRAFTING_RECIPE_BY_ID as RECIPES,CRAFTING_RECIPE_DEPTH,rawId} from './craftingRecipes.js';
 import {inventoryAmount as held,addMaterial,canConsumeMaterials,consumeMaterials} from './craftingInventory.js';
 import {deliveryRevenue} from './boosts.js';
@@ -36,12 +36,12 @@ export class Crafting {
         const tech=CRAFTING_RESEARCH_BY_ID[id];if(!tech)return {canBuy:false};
         const done=!!this.researchComplete(id);
         const missing=tech.requires.find(parent=>!this.researchComplete(parent));
-        const level=this.sim.planets[C.planet].departments[C.department].value;
+        const stage=researchStage(this.sim,tech,RECIPES[tech.recipe]);
         const world=tech.recipe?(RECIPES[tech.recipe].planetId??C.planet):C.planet;
         const ingredient=tech.recipe?RECIPES[tech.recipe].ingredients.find(i=>RAW_MATERIALS[i.id]&&!this.known(i.id)):null;
         const raw=ingredient&&RAW_MATERIALS[ingredient.id];
         const parent=missing&&CRAFTING_RESEARCH_BY_ID[missing],parentName=parent?.recipe?RECIPES[parent.recipe].name:parent?.name;
-        const requirement=!this.state.unlocked?'Open crafting at Verdara level 500':missing?`Research ${parentName}`:!this.sim.planets[world].owned?`Establish ${planetById[world].name}`:raw?`Discover ${raw.name} on ${planetById[raw.planetId].name} (Level ${raw.unlockLevel})`:!tech.recipe&&level<tech.level?`Verdara level ${tech.level}`:'';
+        const requirement=!this.state.unlocked?`Open crafting at Verdara level ${C.unlockLevel}`:missing?`Research ${parentName}`:!this.sim.planets[world].owned?`Establish ${planetById[world].name}`:!stage.reached?`${stage.planet.name} level ${stage.required}`:raw?`Discover ${raw.name} on ${planetById[raw.planetId].name} (Level ${raw.unlockLevel})`:'';
         const requirements=this.describe(tech.materials,'crafting'),points=Math.min(this.sim.researchPoints,Math.floor(tech.cost*ECONOMY.quests.researchDiscountCap/ECONOMY.quests.researchPointValue)),cost=tech.cost-points*ECONOMY.quests.researchPointValue;
         return {...tech,cost,points,baseCost:tech.cost,done,requirement,requirements,available:!done&&!requirement,
             canBuy:!done&&!requirement&&this.sim.money>=cost&&requirements.every(i=>!i.missing)&&this.canConsume(tech.materials,'crafting')};

@@ -7,11 +7,11 @@ import {planetFundingReference,planetLevelInvestment} from './planetPacing.js';
 // later by the one authoritative research quote in the simulation.
 export function researchInvestment(reference) {
     if(typeof reference==='number')return reference; // Archived fixed corporate research prices.
-    const {world,level,levels}=reference;
+    const {world,level,levels,seconds=MINUTE_PACING.researchSeconds}=reference;
     const raw=world?Math.max(planetLevelInvestment(world,level)*levels*industryInvestmentFactor(world),
-        planetFundingReference(world,level)*MINUTE_PACING.researchSeconds)
+        planetFundingReference(world,level)*seconds)
         :Math.max(levelInvestmentCost(level)*levels,
-            referenceRevenue(level,0,expectedPacking(level))*MINUTE_PACING.researchSeconds);
+            referenceRevenue(level,0,expectedPacking(level))*seconds);
     const scale=10**Math.floor(Math.log10(raw));
     return Number(([1,1.5,2,2.5,3,4,5,6,8,10].find(n=>n*scale>=raw)*scale).toPrecision(2));
 }
