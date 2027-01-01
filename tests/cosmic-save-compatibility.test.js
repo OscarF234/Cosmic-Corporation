@@ -154,13 +154,14 @@ test('paid crafting keeps original input refunds, output and timing across recip
     const sim=advanced(),file=checkpoint(sim),recipe=recipes[juice];
     const previous={seconds:recipe.seconds,output:recipe.output,ingredients:recipe.ingredients};
     t.after(()=>Object.assign(recipe,previous));
-    recipe.seconds=100;recipe.output=24;recipe.ingredients=[{id:apple,quantity:12}];
+    const paidInput=recipe.ingredients[0].quantity;
+    recipe.seconds=100;recipe.output=24;recipe.ingredients=[{id:apple,quantity:paidInput*3}];
     const copy=new CosmicSimulation();restoreCosmicSave(copy,file,file.savedAt);
     copy.advance(5);
     assert.equal(copy.crafting.inventory[juice].quantity,8,'Original eight-second batch produces eight units');
     assert.equal(copy.workshop.cancel(copy.crafting.queue[0].id),true);
-    assert.equal(copy.crafting.inventory[apple].quantity,36,'Only four apples consumed; other eight refunded');
-    assert.equal(copy.crafting.inventory[apple].value,360);
+    assert.equal(copy.crafting.inventory[apple].quantity,40-paidInput,'Only the completed batch stays spent; unfinished inputs are refunded');
+    assert.equal(copy.crafting.inventory[apple].value,(40-paidInput)*10);
     assert.doesNotThrow(()=>validateCosmicSave(captureCosmicSave(copy)));
 });
 
@@ -172,7 +173,7 @@ test('older active jobs retain their duration even if it is no longer offered by
     assert.equal(copy.crafting.queue[0].secondsPerBatch,17);
     copy.advance(14);assert.equal(copy.crafting.inventory[juice].quantity,8);
     assert.equal(copy.workshop.cancel(copy.crafting.queue[0].id),true);
-    assert.equal(copy.crafting.inventory[apple].quantity,36);
+    assert.equal(copy.crafting.inventory[apple].quantity,40-recipes[juice].ingredients[0].quantity);
 });
 
 test('newer or unknown formats never roll back to an older backup or overwrite progress',()=>{

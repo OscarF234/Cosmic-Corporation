@@ -72,12 +72,12 @@ test('cross-planet raw ingredients must arrive at Earth; crafted upgrades spend 
  const s=setup();s.money=0;const r=INDUSTRY_RECIPES_BY_PLANET.aurora[0];
  for(const i of r.ingredients){const raw=RAW_MATERIALS[i.id];s.workshop.selectProduct(raw.planetId,i.id);s.workshop.setPolicy(i.id,'store');}
  s.advance(3);for(const i of r.ingredients)assert.equal(held(s.crafting.inventory,i.id),0);
- assert.equal(s.workshop.enqueue(r.id,3),true);assert.equal(s.crafting.queue[0].status,'waiting');
- s.advance(600);assert.equal(held(s.crafting.inventory,r.id),24);assert.equal(s.crafting.queue.length,0);
- const q=s.quote('aurora','bakery','level',10);assert.deepEqual(q.materials,[{id:r.id,quantity:20}]);
- s.money=q.cost;const before=s.capture();s.crafting.inventory[r.id].quantity=19;
+ assert.equal(s.workshop.enqueue(r.id,8),true);assert.equal(s.crafting.queue[0].status,'waiting');
+ s.advance(600);assert.equal(held(s.crafting.inventory,r.id),64);assert.equal(s.crafting.queue.length,0);
+ const q=s.quote('aurora','bakery','level',10);assert.deepEqual(q.materials,[{id:r.id,quantity:60}]);
+ s.money=q.cost;const before=s.capture();s.crafting.inventory[r.id].quantity=59;
  const short=s.capture();assert.equal(s.buyUpgrade('aurora','bakery','level',10),false);assert.deepEqual(s.capture(),short);
- s.crafting.inventory[r.id].quantity=24;assert.equal(s.buyUpgrade('aurora','bakery','level',10),true);
+ s.crafting.inventory[r.id].quantity=64;assert.equal(s.buyUpgrade('aurora','bakery','level',10),true);
  assert.equal(s.money,0);assert.equal(held(s.crafting.inventory,r.id),4);assert.equal(s.planets.aurora.departments.bakery.value,610);assert.ok(before.money>0);
 });
 

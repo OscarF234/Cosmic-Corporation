@@ -9,6 +9,7 @@ import {CRAFTING_RESEARCH} from '../src/cosmic/craftingResearch.js';
 import {goalProgress} from '../src/cosmic/goalProgress.js';
 import {captureCosmicSave,restoreCosmicSave,validateCosmicSave} from '../src/cosmic/save.js';
 import {addMaterial} from '../src/cosmic/craftingInventory.js';
+import {CRAFTING_RECIPE_BY_ID as recipeDefinitions} from '../src/cosmic/craftingRecipes.js';
 
 test('near-term goals end at meaningful milestones and never mutate the saved corporation',()=>{
     for(let stage=0;stage<9;stage++){
@@ -62,9 +63,11 @@ test('research lessons prepare actual ingredients, craft a small job, and then b
     goal=sim.nextGoal();assert.equal(goal.kind,'retain');assert.equal(goal.materialId,'product:fruit:apple');
     assert.ok(sim.workshop.toggleAutosell(goal.materialId,false));
     goal=sim.nextGoal();assert.equal(goal.kind,'select-product');assert.ok(sim.workshop.selectProduct(goal.planetId,goal.materialId));
-    goal=sim.nextGoal();assert.equal(goal.kind,'inventory');assert.equal(goal.total,8);
-    sim.advance(120);goal=sim.nextGoal();assert.equal(goal.kind,'craft');assert.equal(goal.recipeId,'crafted:pressed-apple-juice');assert.equal(goal.total,16);
-    assert.ok(sim.workshop.enqueue(goal.recipeId,2));sim.advance(sim.workshop.seconds(goal.recipeId)*2);
+    const recipe=recipeDefinitions['crafted:pressed-apple-juice'],required=CRAFTING_RESEARCH.find(t=>t.id==='recipe-puree').materials[0].quantity;
+    const batches=Math.ceil(required/recipe.output);
+    goal=sim.nextGoal();assert.equal(goal.kind,'inventory');assert.equal(goal.total,recipe.ingredients[0].quantity*batches);
+    sim.advance(120);goal=sim.nextGoal();assert.equal(goal.kind,'craft');assert.equal(goal.recipeId,recipe.id);assert.equal(goal.total,required);
+    assert.ok(sim.workshop.enqueue(goal.recipeId,batches));sim.advance(sim.workshop.seconds(goal.recipeId)*batches);
     goal=sim.nextGoal();assert.equal(goal.kind,'select-product');assert.match(goal.text,/Resume/);
     assert.ok(sim.workshop.selectProduct(goal.planetId,goal.materialId));
     goal=sim.nextGoal();assert.equal(goal.kind,'research');assert.equal(goal.research,'recipe-puree');

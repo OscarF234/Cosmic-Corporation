@@ -6,6 +6,7 @@ import {CRAFTING_RESEARCH} from '../src/cosmic/craftingResearch.js';
 import {addMaterial,inventoryAmount} from '../src/cosmic/craftingInventory.js';
 import {captureCosmicSave,restoreCosmicSave,validateCosmicSave} from '../src/cosmic/save.js';
 const apple='product:fruit:apple',juice='crafted:pressed-apple-juice';
+const juiceInput=CRAFTING_RECIPES.find(r=>r.id===juice).ingredients[0].quantity;
 function fixture(){
     const s=new CosmicSimulation();s.planets.venus.departments.fruit.value=1000;s.workshop.unlock(false);
     s.crafting.researched=CRAFTING_RESEARCH.filter(r=>r.recipe).map(r=>r.id);
@@ -28,21 +29,21 @@ test('waiting cancellation consumes nothing, stops its repeat target, and leaves
     const job=s.crafting.queue[0];assert.equal(job.status,'waiting');const inventory=structuredClone(s.crafting.inventory);
     assert.equal(s.workshop.cancel(job.id),true);assert.deepEqual(s.crafting.inventory,inventory);
     assert.equal(s.crafting.targets[juice],undefined);s.advance(30);assert.equal(s.crafting.queue.length,0);
-    addMaterial(s.crafting.inventory,apple,8,80);s.workshop.enqueue(juice,1);s.workshop.enqueue(juice,1);
+    addMaterial(s.crafting.inventory,apple,juiceInput*2,80);s.workshop.enqueue(juice,1);s.workshop.enqueue(juice,1);
     const first=s.crafting.queue[0].id,second=s.crafting.queue[1].id;
     assert.equal(s.workshop.cancel(first),true);assert.equal(s.crafting.queue.length,1);
     assert.equal(s.crafting.queue[0].id,second);assert.equal(s.crafting.queue[0].status,'running');
-    assert.equal(inventoryAmount(s.crafting.inventory,apple),4);
+    assert.equal(inventoryAmount(s.crafting.inventory,apple),juiceInput);
 });
 
 test('running cancellation and original book values survive saving and offline progress',()=>{
-    const s=fixture();addMaterial(s.crafting.inventory,apple,40,123);s.workshop.enqueue(juice,10);
+    const s=fixture();addMaterial(s.crafting.inventory,apple,juiceInput*10,123);s.workshop.enqueue(juice,10);
     const file=captureCosmicSave(s,1000);validateCosmicSave(file);const copy=new CosmicSimulation();restoreCosmicSave(copy,file,2000);
     assert.equal(copy.workshop.cancel(copy.crafting.queue[0].id),true);
-    assert.deepEqual(copy.crafting.inventory[apple],{quantity:40,value:123});validateCosmicSave(captureCosmicSave(copy));
+    assert.deepEqual(copy.crafting.inventory[apple],{quantity:juiceInput*10,value:123});validateCosmicSave(captureCosmicSave(copy));
     const legacy=structuredClone(file);delete legacy.state.crafting.queue[0].refunds;
     validateCosmicSave(legacy);const old=new CosmicSimulation();restoreCosmicSave(old,legacy,2000);
-    assert.equal(old.workshop.cancel(old.crafting.queue[0].id),true);assert.deepEqual(old.crafting.inventory[apple],{quantity:40,value:123});
+    assert.equal(old.workshop.cancel(old.crafting.queue[0].id),true);assert.deepEqual(old.crafting.inventory[apple],{quantity:juiceInput*10,value:123});
     const completed=new CosmicSimulation();restoreCosmicSave(completed,file,200000);
     assert.equal(completed.workshop.cancel(file.state.crafting.queue[0].id),false);
     assert.equal(inventoryAmount(completed.crafting.inventory,juice),80);

@@ -21,5 +21,8 @@ const report={assumptions:'Established corporations, cash for 100 actual levels,
 if(!baseline){
     const previous=JSON.parse(readFileSync('docs/ingredient-demand-baseline.json','utf8'));
     report.comparison=results.map((r,index)=>({planet:r.world,levels:`${r.start}–${r.goal}`,beforeSeconds:previous.results[index].seconds,afterSeconds:r.seconds,ratio:Number((r.seconds/previous.results[index].seconds).toFixed(2)),stuck:r.stuck,materials:r.materialsSpent}));
+    const {diagnostics,...focused}=industryProbe('glacia',2050,{stations:4,ingredientShare:100,limit:12*3600});
+    report.focusedManufacturing=focused;
+    console.log(JSON.stringify({focusedManufacturing:focused}));
 }
 writeFileSync(baseline?'docs/ingredient-demand-baseline.json':'docs/ingredient-demand-report.json',JSON.stringify(report,null,2)+'\n');

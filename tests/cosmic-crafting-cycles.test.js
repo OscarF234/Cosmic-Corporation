@@ -8,6 +8,7 @@ import {addMaterial,inventoryAmount as held} from '../src/cosmic/craftingInvento
 import {captureCosmicSave,restoreCosmicSave,validateCosmicSave} from '../src/cosmic/save.js';
 
 const apple='product:fruit:apple',juice='crafted:pressed-apple-juice',puree='crafted:strawberry-puree';
+const juiceInput=recipes[juice].ingredients[0].quantity,pureeInput=recipes[puree].ingredients[0].quantity;
 function fixture(){
  const s=new CosmicSimulation();s.planets.venus.departments.fruit.value=1000;s.workshop.unlock(false);
  s.crafting.researched=CRAFTING_RESEARCH.filter(t=>t.recipe).map(t=>t.id);
@@ -16,11 +17,11 @@ function fixture(){
 const near=(a,b)=>assert.ok(Math.abs(a-b)<Math.max(1e-10,Math.abs(b)*1e-12),`${a} != ${b}`);
 
 test('bulk orders deliver one batch every recipe cycle and conserve value',()=>{
- const s=fixture();addMaterial(s.crafting.inventory,apple,12,99);s.workshop.enqueue(juice,3);
+ const s=fixture();addMaterial(s.crafting.inventory,apple,juiceInput*3,99);s.workshop.enqueue(juice,3);
  const job=s.crafting.queue[0];s.advance(7);assert.equal(held(s.crafting.inventory,juice),0);
  s.advance(1);assert.equal(held(s.crafting.inventory,juice),8);assert.equal(job.batches,2);
  assert.equal(job.startedAt,8);assert.equal(job.endsAt,24);assert.equal(job.value,66);
- assert.deepEqual(job.refunds,[{id:apple,quantity:8,value:66}]);validateCosmicSave(captureCosmicSave(s));
+ assert.deepEqual(job.refunds,[{id:apple,quantity:juiceInput*2,value:66}]);validateCosmicSave(captureCosmicSave(s));
  s.advance(8);assert.equal(held(s.crafting.inventory,juice),16);assert.equal(job.batches,1);
  s.advance(8);assert.equal(held(s.crafting.inventory,juice),24);assert.equal(s.crafting.inventory[juice].value,99);
  assert.equal(s.crafting.crafted,24);assert.equal(s.crafting.queue.length,0);
@@ -42,7 +43,7 @@ test('partial cancellation refunds only unfinished inputs and keeps completed ou
 
 test('partially completed orders save and finish identically during live and offline play',()=>{
  const a=fixture();a.crafting.researched.push('craft-station-2');
- addMaterial(a.crafting.inventory,apple,40,123);addMaterial(a.crafting.inventory,'product:fruit:strawberry',40,177);
+ addMaterial(a.crafting.inventory,apple,juiceInput*10,123);addMaterial(a.crafting.inventory,'product:fruit:strawberry',pureeInput*10,177);
  a.workshop.enqueue(juice,10);a.workshop.enqueue(puree,10);a.advance(17.25);
  assert.equal(held(a.crafting.inventory,juice),16);assert.equal(held(a.crafting.inventory,puree),8);
  const file=captureCosmicSave(a,100000),b=new CosmicSimulation();validateCosmicSave(file);
@@ -54,18 +55,19 @@ test('partially completed orders save and finish identically during live and off
 });
 
 test('outputs can supply another station and autosell pays only completed batches',()=>{
- const s=fixture();s.crafting.researched.push('craft-station-2');addMaterial(s.crafting.inventory,apple,12,120);
- addMaterial(s.crafting.inventory,'product:fruit:banana',2,20);s.workshop.enqueue('crafted:orchard-smoothie');s.workshop.enqueue(juice,3);
+ const s=fixture();s.crafting.researched.push('craft-station-2');addMaterial(s.crafting.inventory,apple,juiceInput*3,120);
+ const smoothie=recipes['crafted:orchard-smoothie'];
+ addMaterial(s.crafting.inventory,'product:fruit:banana',smoothie.ingredients.find(i=>i.id==='product:fruit:banana').quantity,20);s.workshop.enqueue(smoothie.id);s.workshop.enqueue(juice,3);
  s.advance(8);assert.equal(s.crafting.queue.find(j=>j.recipe==='crafted:orchard-smoothie').status,'running');
- assert.equal(held(s.crafting.inventory,juice),6);s.advance(s.workshop.seconds('crafted:orchard-smoothie'));assert.equal(held(s.crafting.inventory,'crafted:orchard-smoothie'),8);
- const selling=fixture();addMaterial(selling.crafting.inventory,apple,12,120);selling.workshop.setPolicy(juice,'sell');selling.workshop.enqueue(juice,3);
+ assert.equal(held(s.crafting.inventory,juice),8-smoothie.ingredients.find(i=>i.id===juice).quantity);s.advance(s.workshop.seconds('crafted:orchard-smoothie'));assert.equal(held(s.crafting.inventory,'crafted:orchard-smoothie'),8);
+ const selling=fixture();addMaterial(selling.crafting.inventory,apple,juiceInput*3,120);selling.workshop.setPolicy(juice,'sell');selling.workshop.enqueue(juice,3);
  const cash=selling.money;selling.advance(7);assert.equal(selling.money,cash);
  selling.advance(1);assert.equal(selling.money,cash+40);assert.equal(held(selling.crafting.inventory,juice),0);
  selling.advance(8);assert.equal(selling.money,cash+80);selling.advance(8);assert.equal(selling.money,cash+120);
 });
 
 test('full output storage pauses completion without losing or duplicating a batch',()=>{
- const s=fixture();addMaterial(s.crafting.inventory,apple,8,80);s.workshop.enqueue(juice,2);
+ const s=fixture();addMaterial(s.crafting.inventory,apple,juiceInput*2,80);s.workshop.enqueue(juice,2);
  addMaterial(s.crafting.inventory,juice,C.maximumInventory,0);s.advance(8);
  assert.equal(s.crafting.queue[0].batches,2);assert.equal(s.crafting.crafted,0);
  s.workshop.sell(juice,C.maximumInventory);s.advance(1);
@@ -74,11 +76,11 @@ test('full output storage pauses completion without losing or duplicating a batc
 });
 
 test('older bulk saves without refund lots release cycles and refund their remaining value safely',()=>{
- const s=fixture();addMaterial(s.crafting.inventory,apple,12,99);s.workshop.enqueue(juice,3);
+ const s=fixture();addMaterial(s.crafting.inventory,apple,juiceInput*3,99);s.workshop.enqueue(juice,3);
  const file=captureCosmicSave(s,100000);delete file.state.crafting.queue[0].refunds;
  validateCosmicSave(file);const copy=new CosmicSimulation();restoreCosmicSave(copy,file,108000);
  assert.equal(held(copy.crafting.inventory,juice),8);assert.equal(copy.crafting.queue[0].batches,2);
  assert.equal(copy.workshop.cancel(copy.crafting.queue[0].id),true);
- assert.deepEqual(copy.crafting.inventory[apple],{quantity:8,value:66});assert.equal(copy.crafting.inventory[juice].value,33);
+ assert.deepEqual(copy.crafting.inventory[apple],{quantity:juiceInput*2,value:66});assert.equal(copy.crafting.inventory[juice].value,33);
  validateCosmicSave(captureCosmicSave(copy));
 });

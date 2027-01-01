@@ -9,6 +9,7 @@
       "seconds": 417,
       "checkSeconds": 30,
       "stations": 2,
+      "ingredientShare": 50,
       "purchases": 100,
       "waitMaterials": 416,
       "configurationChanges": 1,
@@ -28,6 +29,7 @@
       "seconds": 424,
       "checkSeconds": 30,
       "stations": 2,
+      "ingredientShare": 50,
       "purchases": 100,
       "waitMaterials": 423,
       "configurationChanges": 1,
@@ -47,6 +49,7 @@
       "seconds": 658,
       "checkSeconds": 30,
       "stations": 2,
+      "ingredientShare": 50,
       "purchases": 100,
       "waitMaterials": 657,
       "configurationChanges": 11,
@@ -67,9 +70,10 @@
       "seconds": 962,
       "checkSeconds": 30,
       "stations": 2,
+      "ingredientShare": 50,
       "purchases": 100,
       "waitMaterials": 959,
-      "configurationChanges": 18,
+      "configurationChanges": 16,
       "ingredientPlanets": [
         "Verdara"
       ],
@@ -89,6 +93,7 @@
       "seconds": 1734,
       "checkSeconds": 30,
       "stations": 2,
+      "ingredientShare": 50,
       "purchases": 100,
       "waitMaterials": 1733,
       "configurationChanges": 16,
@@ -109,6 +114,7 @@
       "seconds": 647,
       "checkSeconds": 30,
       "stations": 2,
+      "ingredientShare": 50,
       "purchases": 100,
       "waitMaterials": 646,
       "configurationChanges": 4,
@@ -129,9 +135,10 @@
       "seconds": 1114,
       "checkSeconds": 30,
       "stations": 2,
+      "ingredientShare": 50,
       "purchases": 100,
       "waitMaterials": 1113,
-      "configurationChanges": 28,
+      "configurationChanges": 26,
       "ingredientPlanets": [
         "Hearthwyn",
         "Verdara"
@@ -147,12 +154,13 @@
       "start": 2050,
       "goal": 2150,
       "reached": 2150,
-      "seconds": 4771,
+      "seconds": 3393,
       "checkSeconds": 30,
       "stations": 2,
+      "ingredientShare": 50,
       "purchases": 100,
-      "waitMaterials": 4770,
-      "configurationChanges": 69,
+      "waitMaterials": 3392,
+      "configurationChanges": 68,
       "ingredientPlanets": [
         "Glacielle",
         "Crispora",
@@ -254,13 +262,37 @@
       "planet": "Glacielle",
       "levels": "2050–2150",
       "beforeSeconds": 637,
-      "afterSeconds": 4771,
-      "ratio": 7.49,
+      "afterSeconds": 3393,
+      "ratio": 5.33,
       "stuck": false,
       "materials": {
         "crafted:frozen-party-buffet": 600,
         "crafted:berry-ice-pops": 300
       }
     }
-  ]
+  ],
+  "focusedManufacturing": {
+    "world": "Glacielle",
+    "start": 2050,
+    "goal": 2150,
+    "reached": 2150,
+    "seconds": 1856,
+    "checkSeconds": 30,
+    "stations": 4,
+    "ingredientShare": 100,
+    "purchases": 100,
+    "waitMaterials": 1855,
+    "configurationChanges": 56,
+    "ingredientPlanets": [
+      "Glacielle",
+      "Crispora",
+      "Verdara",
+      "Hearthwyn"
+    ],
+    "materialsSpent": {
+      "crafted:frozen-party-buffet": 600,
+      "crafted:berry-ice-pops": 300
+    },
+    "stuck": false
+  }
 }

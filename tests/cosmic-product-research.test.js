@@ -8,10 +8,10 @@ import {researchGroup,visibleResearch,craftingTreeLayout,craftingTreeEdges} from
 import {addMaterial} from '../src/cosmic/craftingInventory.js';
 import {captureCosmicSave,restoreCosmicSave,validateCosmicSave} from '../src/cosmic/save.js';
 
-test('bakery opens after five fruit researches and all industries have ordered recipe chains',()=>{
+test('bakery opens from basic juice research and all industries retain ordered recipe chains',()=>{
  const ancestors=(id,seen=new Set())=>{for(const parent of techs[id].requires)if(!seen.has(parent)){seen.add(parent);ancestors(parent,seen);}return seen;};
  const bakery=ancestors('recipe-apple-toast-pack');
- for(const id of ['recipe-pressed-apple-juice','recipe-puree','recipe-compote','recipe-smoothie','recipe-tropical'])assert.ok(bakery.has(id),id);
+ assert.deepEqual([...bakery],['recipe-pressed-apple-juice']);
  assert.deepEqual(technologies.filter(t=>!t.requires.length).map(t=>t.id),['recipe-pressed-apple-juice']);
  for(const p of planets.slice(1)){
   const recipes=technologies.filter(t=>researchGroup(t)===p.department);

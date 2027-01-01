@@ -74,21 +74,21 @@ test('retail buffers sit above an existing crafting stock target and follow poli
  s.retailNetwork.setReserve(apple,2,3);assert.equal(s.retailNetwork.holdTarget(apple),10);
 });
 test('crafting and upgrade partitions are protected from other uses and retail',()=>{
- const s=fixture();s.planets.venus.departments.fruit.value=500;stock(s,apple,12);s.retailNetwork.setReserve(apple,4,6);
- // Four craft units cannot be used by upgrades; six upgrade units cannot be crafted.
- assert.equal(s.workshop.requirements(juice)[0].held,6);assert.equal(s.workshop.enqueue(juice),true);assert.equal(held(s.crafting.inventory,apple),8);
- assert.equal(s.retailNetwork.available(apple,'upgrade'),4);assert.equal(s.buyUpgrade('venus','fruit','level'),true);assert.equal(held(s.crafting.inventory,apple),5);
+ const s=fixture();s.planets.venus.departments.fruit.value=500;stock(s,apple,36);s.retailNetwork.setReserve(apple,12,18);
+ // Craft reserves cannot fund levels; upgrade reserves cannot start crafts.
+ assert.equal(s.workshop.requirements(juice)[0].held,18);assert.equal(s.workshop.enqueue(juice),true);assert.equal(held(s.crafting.inventory,apple),24);
+ assert.equal(s.retailNetwork.available(apple,'upgrade'),12);assert.equal(s.buyUpgrade('venus','fruit','level'),true);assert.equal(held(s.crafting.inventory,apple),15);
  const before=s.capture();assert.equal(s.buyUpgrade('venus','fruit','level'),false);assert.deepEqual(s.capture(),before);
  assert.equal(s.workshop.enqueue(juice),true);assert.equal(s.crafting.queue.at(-1).status,'waiting');
  assert.equal(s.workshop.sell(apple,1),false);assert.equal(s.retailNetwork.available(apple,'retail'),0);
- assert.equal(s.workshop.canConsume([{id:apple,quantity:1},{id:apple,quantity:1}],'upgrade'),false);
+ assert.equal(s.workshop.canConsume([{id:apple,quantity:2},{id:apple,quantity:2}],'upgrade'),false);
 });
 test('distribution priority decides between a waiting craft and a complete retail basket atomically',()=>{
  for(const priority of ['crafting','retail']){
   const s=fixture();open(s,'lunch-counter',[apple,bread,meat]);s.retailNetwork.setPriority(priority);s.retail.businesses['lunch-counter'].credit=cycle('lunch-counter');
-  stock(s,bread,1);stock(s,meat,1);assert.equal(s.workshop.enqueue(juice),true);stock(s,apple,4);s.advance(1);
+  stock(s,bread,1);stock(s,meat,1);assert.equal(s.workshop.enqueue(juice),true);stock(s,apple,RECIPES[juice].ingredients[0].quantity);s.advance(1);
   if(priority==='crafting'){assert.equal(s.retail.businesses['lunch-counter'].stats.baskets,0);assert.equal(s.crafting.queue[0].status,'running');assert.equal(held(s.crafting.inventory,apple),0);}
-  else{assert.equal(s.retail.businesses['lunch-counter'].stats.baskets,1);assert.equal(s.crafting.queue[0].status,'waiting');assert.equal(held(s.crafting.inventory,apple),3);}
+  else{assert.equal(s.retail.businesses['lunch-counter'].stats.baskets,1);assert.equal(s.crafting.queue[0].status,'waiting');assert.equal(held(s.crafting.inventory,apple),RECIPES[juice].ingredients[0].quantity-1);}
  }
 });
 test('multiple shops share finite inventory with rotating access and cannot multiply a shared product',()=>{

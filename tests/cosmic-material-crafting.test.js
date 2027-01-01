@@ -10,6 +10,8 @@ import {CRAFTING_RECIPES as recipes,CRAFTING_RECIPE_BY_ID as byId,RAW_MATERIALS}
 import {addMaterial,consumeMaterials,inventoryAmount as held} from '../src/cosmic/craftingInventory.js';
 import {captureCosmicSave,validateCosmicSave,restoreCosmicSave,createCosmicStore} from '../src/cosmic/save.js';
 const apple='product:fruit:apple',berry='product:fruit:strawberry',juice='crafted:pressed-apple-juice';
+const appleLevel=C.bands[0].materials[0].quantity,juiceLevel=C.bands[1].materials[0].quantity;
+const juiceInput=byId[juice].ingredients[0].quantity,pureeInput=byId['crafted:strawberry-puree'].ingredients[0].quantity;
 const near=(a,b)=>assert.ok(Math.abs(a-b)<=Math.max(1e-7,Math.abs(b)*1e-10),`${a} != ${b}`);
 // These inventory/transport fixtures have already learned their level's recipes.
 // Purchase gates and research payments are exercised in cosmic-workshop-research.
@@ -19,18 +21,18 @@ test('cash-only introduction ends precisely at level 500; ordinary cash costs ar
  const a=fixture(499),b=new CosmicSimulation({materialUpgrades:false});b.planets.venus.departments.fruit.value=499;
  assert.equal(a.quote('venus','fruit','level').cost,b.quote('venus','fruit','level').cost);assert.equal(a.buyUpgrade('venus','fruit','level'),true);assert.equal(a.crafting.unlocked,true);
  const before=a.capture();assert.equal(a.buyUpgrade('venus','fruit','level'),false);assert.deepEqual(a.capture(),before);assert.equal(a.quote('venus','fruit','level').requirements[0].name,'Apple');
- stock(a,apple,3);const q=a.quote('venus','fruit','level'),cash=a.money;a.money=q.cost;assert.equal(a.buyUpgrade('venus','fruit','level'),true);assert.equal(a.money,0);assert.equal(held(a.crafting.inventory,apple),0);assert.equal(a.planets.venus.departments.fruit.value,501);
+ stock(a,apple,appleLevel);const q=a.quote('venus','fruit','level'),cash=a.money;a.money=q.cost;assert.equal(a.buyUpgrade('venus','fruit','level'),true);assert.equal(a.money,0);assert.equal(held(a.crafting.inventory,apple),0);assert.equal(a.planets.venus.departments.fruit.value,501);
  assert.ok(cash>q.cost);
 });
 test('bulk purchases aggregate requirements across bands and deduct cash and materials atomically',()=>{
- const s=fixture(C.bands[0].to-5);stock(s,apple,15);stock(s,juice,10);const q=s.quote('venus','fruit','level',10);assert.deepEqual(q.materials,[{id:apple,quantity:15},{id:juice,quantity:10}]);s.money=q.cost;
+ const s=fixture(C.bands[0].to-5);stock(s,apple,appleLevel*5);stock(s,juice,juiceLevel*5);const q=s.quote('venus','fruit','level',10);assert.deepEqual(q.materials,[{id:apple,quantity:appleLevel*5},{id:juice,quantity:juiceLevel*5}]);s.money=q.cost;
  assert.equal(s.buyUpgrade('venus','fruit','level',10),true);assert.equal(s.money,0);assert.deepEqual(s.crafting.inventory,{});assert.equal(s.planets.venus.departments.fruit.value,C.bands[0].to+5);
- const bad=fixture(C.bands[0].to-5);stock(bad,apple,15);stock(bad,juice,9);const before=bad.capture();assert.equal(bad.buyUpgrade('venus','fruit','level',10),false);assert.deepEqual(bad.capture(),before);
+ const bad=fixture(C.bands[0].to-5);stock(bad,apple,appleLevel*5);stock(bad,juice,juiceLevel*5-1);const before=bad.capture();assert.equal(bad.buyUpgrade('venus','fruit','level',10),false);assert.deepEqual(bad.capture(),before);
  const poor=fixture();stock(poor,apple,10);poor.money=0;const old=poor.capture();assert.equal(poor.buyUpgrade('venus','fruit','level'),false);assert.deepEqual(poor.capture(),old);
 });
 test('MAX stops exactly at the limiting material; repeated single purchases stop safely',()=>{
- const s=fixture();stock(s,apple,7);assert.equal(s.quote('venus','fruit','level','max').count,2);assert.equal(s.buyUpgrade('venus','fruit','level','max'),true);assert.equal(s.planets.venus.departments.fruit.value,502);assert.equal(s.buyUpgrade('venus','fruit','level'),false);assert.equal(held(s.crafting.inventory,apple),1);
- const a=fixture();stock(a,apple,9);let count=0;while(a.buyUpgrade('venus','fruit','level'))count++;assert.equal(count,3);assert.equal(held(a.crafting.inventory,apple),0);
+ const s=fixture();stock(s,apple,appleLevel*2+1);assert.equal(s.quote('venus','fruit','level','max').count,2);assert.equal(s.buyUpgrade('venus','fruit','level','max'),true);assert.equal(s.planets.venus.departments.fruit.value,502);assert.equal(s.buyUpgrade('venus','fruit','level'),false);assert.equal(held(s.crafting.inventory,apple),1);
+ const a=fixture();stock(a,apple,appleLevel*3);let count=0;while(a.buyUpgrade('venus','fruit','level'))count++;assert.equal(count,3);assert.equal(held(a.crafting.inventory,apple),0);
 });
 test('inventory duplicate requirements are aggregated, with no precision or negative-stock exploits',()=>{
  const inventory={};addMaterial(inventory,apple,5,10);assert.equal(consumeMaterials(inventory,[{id:apple,quantity:3},{id:apple,quantity:3}]),null);assert.equal(inventory[apple].quantity,5);assert.equal(consumeMaterials(inventory,[{id:apple,quantity:2},{id:apple,quantity:3}]),10);assert.deepEqual(inventory,{});
@@ -60,11 +62,11 @@ test('all ten recipes use real reachable materials and a cycle-free dependency c
  const fresh=fixture();assert.equal(recipes.filter(r=>fresh.workshop.accessible(r.id)).length,1);for(const band of C.bands)for(const i of band.materials){const a=fixture(band.from-1);assert.equal(a.workshop.accessible(i.id),true);}
 });
 test('queues consume ingredients when starting, complete once, skip waiting shortages and conserve book value',()=>{
- const s=fixture(1400);assert.equal(s.workshop.enqueue('crafted:strawberry-puree',2),true);assert.equal(s.crafting.queue[0].status,'waiting');stock(s,apple,8,80);assert.equal(s.workshop.enqueue(juice,2),true);assert.equal(held(s.crafting.inventory,apple),0);assert.equal(s.crafting.queue[1].status,'running');
- s.advance(byId[juice].seconds*2-1);assert.equal(held(s.crafting.inventory,juice),8);s.advance(1);assert.equal(held(s.crafting.inventory,juice),16);assert.equal(s.crafting.inventory[juice].value,80);s.advance(100);assert.equal(held(s.crafting.inventory,juice),16);stock(s,berry,8,16);s.advance(51);assert.equal(held(s.crafting.inventory,'crafted:strawberry-puree'),16);assert.equal(s.crafting.queue.length,0);
+ const s=fixture(1400);assert.equal(s.workshop.enqueue('crafted:strawberry-puree',2),true);assert.equal(s.crafting.queue[0].status,'waiting');stock(s,apple,juiceInput*2,80);assert.equal(s.workshop.enqueue(juice,2),true);assert.equal(held(s.crafting.inventory,apple),0);assert.equal(s.crafting.queue[1].status,'running');
+ s.advance(byId[juice].seconds*2-1);assert.equal(held(s.crafting.inventory,juice),8);s.advance(1);assert.equal(held(s.crafting.inventory,juice),16);assert.equal(s.crafting.inventory[juice].value,80);s.advance(100);assert.equal(held(s.crafting.inventory,juice),16);stock(s,berry,pureeInput*2,16);s.advance(51);assert.equal(held(s.crafting.inventory,'crafted:strawberry-puree'),16);assert.equal(s.crafting.queue.length,0);
 });
 test('repeat targets account for queued outputs and crafted autosell respects its explicit policy',()=>{
- const s=fixture();s.money=0;stock(s,apple,40,400);s.workshop.setTarget(juice,24);s.advance(61);assert.equal(held(s.crafting.inventory,juice),24);assert.equal(s.crafting.queue.length,0);s.advance(100);assert.equal(held(s.crafting.inventory,juice),24);s.workshop.setTarget(juice,0);s.workshop.setPolicy(juice,'sell');const money=s.money;s.workshop.enqueue(juice,1);s.advance(20);assert.equal(held(s.crafting.inventory,juice),0);assert.ok(s.money>=money+280);
+ const s=fixture();s.money=0;stock(s,apple,juiceInput*10,400);s.workshop.setTarget(juice,24);s.advance(61);assert.equal(held(s.crafting.inventory,juice),24);assert.equal(s.crafting.queue.length,0);s.advance(100);assert.equal(held(s.crafting.inventory,juice),24);s.workshop.setTarget(juice,0);s.workshop.setPolicy(juice,'sell');const money=s.money;s.workshop.enqueue(juice,1);s.advance(20);assert.equal(held(s.crafting.inventory,juice),0);assert.ok(s.money>=money+160);
 });
 test('live and offline crafting use identical production, actual deliveries and queue completion',()=>{
  const a=fixture(2000);a.money=1000;a.workshop.setAllocations('venus',{[apple]:20,[berry]:20});a.workshop.setPolicy(apple,'store');a.workshop.setPolicy(berry,'store');a.workshop.setTarget(juice,80);a.workshop.enqueue('crafted:strawberry-puree',10);a.advance(51.25);const saved=captureCosmicSave(a,100000);validateCosmicSave(saved);const b=new CosmicSimulation();
@@ -136,9 +138,9 @@ test('quick product selection changes the primary illustration data and actual p
 
 test('master autosell stores every stream when off, then sells raw and crafted stock once when on',()=>{
  const s=fixture();s.money=0;assert.equal(s.workshop.toggleAllAutosell(false),true);
- assert.equal(s.workshop.receive({items:[{department:'fruit',productId:'apple',quantity:10,value:100,unboostedValue:100}]},'venus'),0);
+ assert.equal(s.workshop.receive({items:[{department:'fruit',productId:'apple',quantity:juiceInput*2,value:100,unboostedValue:100}]},'venus'),0);
  assert.equal(s.workshop.receive({items:[{department:'fruit',productId:'banana',quantity:5,value:50,unboostedValue:50}]},'venus'),0);
- assert.equal(s.workshop.enqueue(juice,1),true);s.advance(20);assert.equal(held(s.crafting.inventory,juice),8);assert.equal(held(s.crafting.inventory,apple),6);assert.equal(held(s.crafting.inventory,'product:fruit:banana'),5);assert.equal(s.workshop.autosellSummary().selling,0);
+ assert.equal(s.workshop.enqueue(juice,1),true);s.advance(20);assert.equal(held(s.crafting.inventory,juice),8);assert.equal(held(s.crafting.inventory,apple),juiceInput);assert.equal(held(s.crafting.inventory,'product:fruit:banana'),5);assert.equal(s.workshop.autosellSummary().selling,0);
  const stored=Object.values(s.crafting.inventory).reduce((n,i)=>n+i.value,0),before=s.money;assert.equal(s.workshop.toggleAllAutosell(true),true);s.advance(1);near(s.money-before,stored);assert.deepEqual(s.crafting.inventory,{});const paid=s.money;s.advance(1);assert.equal(s.money,paid);assert.equal(s.workshop.autosellSummary().all,true);
 });
 test('individual autosell overrides the master; new raw and crafted unlocks inherit the master preference',()=>{

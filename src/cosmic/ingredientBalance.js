@@ -2,7 +2,7 @@
 // discovery thresholds, production rates and paid crafting contracts are intact.
 export const INGREDIENT_BALANCE=Object.freeze({
     rawRecipeMultiplier:3,
-    minimumRawPerOutput:1,
+    minimumRawPerOutput:.5,
     craftedRecipeMultiplier:2,
     rawUpgradeMultiplier:3,
     craftedUpgradeMultiplier:3,

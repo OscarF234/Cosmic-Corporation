@@ -9,6 +9,7 @@ import {captureCosmicSave,validateCosmicSave,restoreCosmicSave} from '../src/cos
 import {ownWorld} from './helpers/cosmic-fixtures.js';
 
 const apple='product:fruit:apple',juice='crafted:pressed-apple-juice',puree='crafted:strawberry-puree';
+const juiceInput=CRAFTING_RECIPE_BY_ID[juice].ingredients[0].quantity,pureeInput=CRAFTING_RECIPE_BY_ID[puree].ingredients[0].quantity;
 function setup(level=500){
     const s=new CosmicSimulation();s.planets.venus.departments.fruit.value=level;
     for(const p of departmentById.fruit.catalog)if(p.unlockLevel<=level)s.remember('fruit',p.id);
@@ -22,7 +23,7 @@ test('juice takes eight seconds; new recipes require research and charge both co
     assert.equal(s.workshop.accessible(puree),false);assert.equal(s.workshop.enqueue(puree),false);
     const offer=s.workshop.researchOffer('recipe-puree'),before=s.capture();
     assert.equal(s.workshop.buyResearch('recipe-puree'),false);assert.deepEqual(s.capture(),before);
-    stock(s,juice,16);s.money=offer.cost-1;const insufficient=s.capture();
+    stock(s,juice,offer.materials[0].quantity);s.money=offer.cost-1;const insufficient=s.capture();
     assert.equal(s.workshop.buyResearch('recipe-puree'),false);assert.deepEqual(s.capture(),insufficient);
     s.money=offer.cost;const earned=s.stats.earned;
     assert.equal(s.workshop.buyResearch('recipe-puree'),true);assert.equal(s.money,0);assert.equal(held(s.crafting.inventory,juice),0);
@@ -46,17 +47,17 @@ test('research chains unlock every recipe without requiring their own output',()
 });
 
 test('station research starts waiting jobs in parallel without duplicating ingredients or outputs',()=>{
-    const s=setup(1500);stock(s,apple,12);s.workshop.enqueue(juice);s.workshop.enqueue(juice);s.workshop.enqueue(juice);
+    const s=setup(1500);stock(s,apple,juiceInput*3);s.workshop.enqueue(juice);s.workshop.enqueue(juice);s.workshop.enqueue(juice);
     assert.equal(s.crafting.queue.filter(j=>j.status==='running').length,1);
     purchase(s,'craft-station-2');assert.equal(s.workshop.slots,2);
-    assert.equal(s.crafting.queue.filter(j=>j.status==='running').length,2);assert.equal(held(s.crafting.inventory,apple),4);
+    assert.equal(s.crafting.queue.filter(j=>j.status==='running').length,2);assert.equal(held(s.crafting.inventory,apple),juiceInput);
     s.advance(8);assert.equal(held(s.crafting.inventory,juice),16);assert.equal(held(s.crafting.inventory,apple),0);
     s.advance(8);assert.equal(held(s.crafting.inventory,juice),24);assert.equal(s.crafting.queue.length,0);
-    assert.equal(s.crafting.inventory[juice].value,24);validateCosmicSave(captureCosmicSave(s));
+    assert.equal(s.crafting.inventory[juice].value,juiceInput*3*2);validateCosmicSave(captureCosmicSave(s));
 });
 
 test('speed research improves earlier recipes while running jobs keep their quoted time',()=>{
-    const s=setup(750);stock(s,apple,8);s.workshop.enqueue(juice);
+    const s=setup(750);stock(s,apple,juiceInput*2);s.workshop.enqueue(juice);
     const first=s.crafting.queue[0];assert.equal(first.endsAt,8);
     purchase(s,'craft-speed-1');assert.equal(s.workshop.seconds(juice),7);assert.equal(first.endsAt,8);
     s.workshop.enqueue(juice);validateCosmicSave(captureCosmicSave(s));
@@ -66,14 +67,14 @@ test('speed research improves earlier recipes while running jobs keep their quot
 
 test('parallel researched crafting and idle earnings match live play across save/load',()=>{
     const a=setup(1500);purchase(a,'craft-speed-1');purchase(a,'craft-station-2');purchase(a,'recipe-puree');
-    stock(a,apple,80);stock(a,'product:fruit:strawberry',40);a.workshop.enqueue(juice,10);a.workshop.enqueue(puree,10);a.advance(3.25);
+    stock(a,apple,juiceInput*20);stock(a,'product:fruit:strawberry',pureeInput*10);a.workshop.enqueue(juice,10);a.workshop.enqueue(puree,10);a.advance(3.25);
     const file=captureCosmicSave(a,100000),b=new CosmicSimulation();validateCosmicSave(file);
     a.advance(100.5);restoreCosmicSave(b,file,200500);assert.deepEqual(b.capture(),a.capture());
     const saved=captureCosmicSave(b,200500),c=new CosmicSimulation();restoreCosmicSave(c,saved,200500);assert.deepEqual(c.capture(),b.capture());
 });
 
 test('older saves retain learned recipes and in-progress legacy durations',()=>{
-    const a=setup(700);stock(a,apple,4);a.workshop.enqueue(juice);
+    const a=setup(700);stock(a,apple,juiceInput);a.workshop.enqueue(juice);
     const file=captureCosmicSave(a,100000),old=file.state.crafting;
     delete old.researchVersion;delete old.researched;delete old.legacyRecipes;
     delete old.queue[0].secondsPerBatch;old.queue[0].endsAt=20;
@@ -84,7 +85,7 @@ test('older saves retain learned recipes and in-progress legacy durations',()=>{
 });
 
 test('invalid research, missing prerequisites and forged running durations are rejected',()=>{
-    const s=setup();stock(s,apple,4);s.workshop.enqueue(juice);const file=captureCosmicSave(s);
+    const s=setup();stock(s,apple,juiceInput);s.workshop.enqueue(juice);const file=captureCosmicSave(s);
     for(const alter of [x=>x.researched.push('unknown'),x=>x.researched.push('craft-speed-2'),
         x=>x.legacyRecipes.push('crafted:fake'),x=>x.queue[0].secondsPerBatch=1]){
         const bad=structuredClone(file);alter(bad.state.crafting);assert.throws(()=>validateCosmicSave(bad));

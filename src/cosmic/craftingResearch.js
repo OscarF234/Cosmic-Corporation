@@ -59,7 +59,7 @@ const researchId=id=>existingRecipes.get(id)??`recipe-${id.slice('crafted:'.leng
 export const ADDED_RECIPE_RESEARCH=missingRecipes.map(recipe=>{
     const planet=planetById[recipe.planetId??CRAFTING.planet];
     const siblings=missingRecipes.filter(r=>(r.planetId??CRAFTING.planet)===planet.id);
-    const crafted=recipe.ingredients.filter(item=>item.id.startsWith('crafted:'));
+    const crafted=(recipe.legacyIngredients??recipe.ingredients).filter(item=>item.id.startsWith('crafted:'));
     return {id:researchId(recipe.id),name:planet.order===0?'Juice Pressing':`${planet.title} recipe ${siblings.indexOf(recipe)+1}`,
         branch:planet.order===0?'Recipes':planet.title,level:recipe.level,recipe:recipe.id,
         requires:[...new Set(crafted.map(item=>researchId(item.id)))],
@@ -87,13 +87,38 @@ for(const branch of RESEARCH_BRANCHES){
         if(chain.length)anchor=chain[0].id;
     }
 }
+// Basic fruit processes should be affordable at their original workshop stage,
+// not priced like late collection discoveries. Nominal recipe/material tiers
+// remain unchanged; this only tunes the money required for new research.
+for(const tech of CRAFTING_RESEARCH){
+    const recipe=recipeById.get(tech.recipe);
+    tech.investmentLevel=recipe?.legacyLevel??tech.level;
+    if(recipe?.legacyLevel!==undefined)tech.cost=researchInvestment({world:0,level:tech.investmentLevel,levels:6});
+}
 for(const tech of CRAFTING_RESEARCH){
     const ingredients=recipeById.get(tech.recipe)?.ingredients??[];
     tech.requires=[...new Set([...tech.requires,...(RESEARCH_PREREQUISITES[tech.id]??[]),
         ...ingredients.filter(i=>allResearchRecipes.has(i.id)).map(i=>allResearchRecipes.get(i.id))])];
     tech.cost=Math.ceil(tech.cost*RESEARCH_PACING.costFactor);
-    tech.materials=tech.materials.map(i=>({...i,quantity:researchIngredientQuantity(i)}));
+    tech.legacyMaterials??=tech.materials.map(i=>({...i}));
+    tech.materials=tech.legacyMaterials.map(i=>({...i,quantity:researchIngredientQuantity(i)}));
 }
+// Composite research follows its real component technologies. Do not advertise
+// an investment as cheaper/earlier than the component required to reach it.
+const priced=new Set(),pricing=new Set(),pricedById=new Map(CRAFTING_RESEARCH.map(t=>[t.id,t]));
+function alignResearchPrice(tech){
+    if(priced.has(tech.id))return;
+    if(pricing.has(tech.id))throw Error(`Research cycle at ${tech.id}`);
+    pricing.add(tech.id);
+    for(const id of tech.requires){
+        const parent=pricedById.get(id);
+        if(!parent)throw Error(`Unknown research prerequisite ${id}`);
+        alignResearchPrice(parent);
+        if(parent.cost>tech.cost)tech.cost=Math.ceil(parent.cost*RESEARCH_PACING.prerequisiteCostFactor);
+    }
+    pricing.delete(tech.id);priced.add(tech.id);
+}
+CRAFTING_RESEARCH.forEach(alignResearchPrice);
 export const CRAFTING_RESEARCH_BY_ID = Object.fromEntries(CRAFTING_RESEARCH.map(tech => [tech.id, tech]));
 export const RECIPE_RESEARCH = Object.fromEntries(CRAFTING_RESEARCH.filter(tech => tech.recipe).map(tech => [tech.recipe, tech.id]));
 

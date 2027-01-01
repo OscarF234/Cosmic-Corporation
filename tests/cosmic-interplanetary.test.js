@@ -151,6 +151,7 @@ test('offline caps still advance real demand cycles and expire finite supply bon
 test('packaging never rewrites fleet ownership or corrupts a world with zero assigned ships',()=>{
     const s=developed();s.network.unassign(s.logistics.ships[0].id);
     const count=s.logistics.ships.length;
+    s.money=Math.max(s.money,s.packagingOffer('aurora').cost);
     assert.equal(s.buyPackaging('aurora'),true);assert.equal(s.planets.aurora.transport,1);
     assert.equal(s.logistics.ships.length,count);assert.equal(s.projected('aurora'),0);
     validateCosmicSave(captureCosmicSave(s,0));

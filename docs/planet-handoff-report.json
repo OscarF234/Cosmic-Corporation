@@ -1,0 +1,193 @@
+{
+  "elapsed": 1246,
+  "establishedAt": 784,
+  "earned": 171313720532.129,
+  "money": 956058116.1288357,
+  "levels": {
+    "verdara": 375,
+    "hearthwyn": 50
+  },
+  "goals": [
+    {
+      "second": 0,
+      "kind": "value",
+      "planet": "venus",
+      "target": 10
+    },
+    {
+      "second": 76,
+      "kind": "value",
+      "planet": "venus",
+      "target": 25
+    },
+    {
+      "second": 154,
+      "kind": "value",
+      "planet": "venus",
+      "target": 50
+    },
+    {
+      "second": 232,
+      "kind": "value",
+      "planet": "venus",
+      "target": 75
+    },
+    {
+      "second": 310,
+      "kind": "value",
+      "planet": "venus",
+      "target": 100
+    },
+    {
+      "second": 388,
+      "kind": "buy-ship",
+      "planet": "venus"
+    },
+    {
+      "second": 401,
+      "kind": "assign",
+      "planet": "venus"
+    },
+    {
+      "second": 402,
+      "kind": "value",
+      "planet": "venus",
+      "target": 150
+    },
+    {
+      "second": 487,
+      "kind": "ship-upgrade",
+      "planet": "venus"
+    },
+    {
+      "second": 492,
+      "kind": "packaging",
+      "planet": "venus",
+      "target": 1
+    },
+    {
+      "second": 493,
+      "kind": "value",
+      "planet": "venus",
+      "target": 200
+    },
+    {
+      "second": 559,
+      "kind": "value",
+      "planet": "venus",
+      "target": 250
+    },
+    {
+      "second": 631,
+      "kind": "value",
+      "planet": "venus",
+      "target": 300
+    },
+    {
+      "second": 702,
+      "kind": "planet",
+      "planet": "aurora"
+    },
+    {
+      "second": 785,
+      "kind": "buy-ship",
+      "planet": "aurora"
+    },
+    {
+      "second": 786,
+      "kind": "assign",
+      "planet": "aurora"
+    },
+    {
+      "second": 787,
+      "kind": "value",
+      "planet": "aurora",
+      "target": 10
+    },
+    {
+      "second": 856,
+      "kind": "value",
+      "planet": "venus",
+      "target": 375
+    },
+    {
+      "second": 917,
+      "kind": "value",
+      "planet": "aurora",
+      "target": 25
+    },
+    {
+      "second": 1016,
+      "kind": "value",
+      "planet": "aurora",
+      "target": 50
+    }
+  ],
+  "discoveries": [
+    {
+      "second": 75,
+      "planet": "venus",
+      "level": 10
+    },
+    {
+      "second": 153,
+      "planet": "venus",
+      "level": 25
+    },
+    {
+      "second": 231,
+      "planet": "venus",
+      "level": 50
+    },
+    {
+      "second": 309,
+      "planet": "venus",
+      "level": 75
+    },
+    {
+      "second": 387,
+      "planet": "venus",
+      "level": 100
+    },
+    {
+      "second": 486,
+      "planet": "venus",
+      "level": 150
+    },
+    {
+      "second": 558,
+      "planet": "venus",
+      "level": 200
+    },
+    {
+      "second": 630,
+      "planet": "venus",
+      "level": 250
+    },
+    {
+      "second": 701,
+      "planet": "venus",
+      "level": 300
+    },
+    {
+      "second": 855,
+      "planet": "aurora",
+      "level": 10
+    },
+    {
+      "second": 916,
+      "planet": "venus",
+      "level": 375
+    },
+    {
+      "second": 1015,
+      "planet": "aurora",
+      "level": 25
+    },
+    {
+      "second": 1246,
+      "planet": "aurora",
+      "level": 50
+    }
+  ]
+}

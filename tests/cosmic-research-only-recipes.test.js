@@ -7,6 +7,7 @@ import {captureCosmicSave,restoreCosmicSave,validateCosmicSave} from '../src/cos
 import {addMaterial} from '../src/cosmic/craftingInventory.js';
 
 const juice='crafted:pressed-apple-juice',toast='crafted:apple-toast-pack';
+const juiceInput=CRAFTING_RECIPES.find(r=>r.id===juice).ingredients[0].quantity;
 function setup(){const s=new CosmicSimulation();s.money=1e280;s.planets.venus.departments.fruit.value=500;s.workshop.unlock(false);return s;}
 
 test('all 108 recipes have unique research entries and levels alone unlock none',()=>{
@@ -16,8 +17,8 @@ test('all 108 recipes have unique research entries and levels alone unlock none'
 });
 
 test('research unlocks recipes below former level gates while ingredients and planet ownership still matter',()=>{
- const s=setup();assert.ok(s.workshop.buyResearch(RECIPE_RESEARCH[juice]));assert.equal(s.workshop.accessible(juice),true);
- assert.equal(s.workshop.buyResearch('recipe-tropical'),false,'Later fruit research cannot skip its parents');
+ const s=setup();assert.equal(s.workshop.buyResearch('recipe-tropical'),false,'Fruit research still requires the starting workshop recipe');
+ assert.ok(s.workshop.buyResearch(RECIPE_RESEARCH[juice]));assert.equal(s.workshop.accessible(juice),true);
  function buy(id){const t=CRAFTING_RESEARCH_BY_ID[id];for(const parent of t.requires)if(!s.workshop.researchComplete(parent))buy(parent);for(const i of t.materials){s.workshop.setPolicy(i.id,'store');addMaterial(s.crafting.inventory,i.id,i.quantity,1);}assert.ok(s.workshop.buyResearch(id),id);}
  buy('recipe-tropical');assert.equal(s.workshop.accessible('crafted:tropical-juice'),true);assert.equal(s.planets.venus.departments.fruit.value,500);
  assert.equal(s.workshop.buyResearch(RECIPE_RESEARCH[toast]),false);
@@ -29,7 +30,7 @@ test('research unlocks recipes below former level gates while ingredients and pl
 
 test('old headerless saves retain automatic recipe knowledge and paid jobs, then stop unlocking recipes by levels',()=>{
  const s=setup();s.planets.aurora.owned=s.planets.aurora.departments.bakery.owned=true;
- s.crafting.legacyRecipes=[juice];s.workshop.setPolicy('product:fruit:apple','store');addMaterial(s.crafting.inventory,'product:fruit:apple',8,16);
+ s.crafting.legacyRecipes=[juice];s.workshop.setPolicy('product:fruit:apple','store');addMaterial(s.crafting.inventory,'product:fruit:apple',juiceInput*2,16);
  assert.ok(s.workshop.enqueue(juice,2));s.advance(3);
  const file=captureCosmicSave(s,100000);delete file.header;delete file.state.crafting.recipeUnlockVersion;file.state.crafting.legacyRecipes=[];
  const original=structuredClone(file),copy=new CosmicSimulation();restoreCosmicSave(copy,file,100000);
@@ -42,7 +43,7 @@ test('old headerless saves retain automatic recipe knowledge and paid jobs, then
 
 test('researched recipe knowledge and active work survive live/offline progression identically',()=>{
  const s=setup();s.workshop.buyResearch(RECIPE_RESEARCH[juice]);s.workshop.setPolicy('product:fruit:apple','store');
- addMaterial(s.crafting.inventory,'product:fruit:apple',12,24);s.workshop.enqueue(juice,3);s.advance(2.25);
+ addMaterial(s.crafting.inventory,'product:fruit:apple',juiceInput*3,24);s.workshop.enqueue(juice,3);s.advance(2.25);
  const file=captureCosmicSave(s,100000),copy=new CosmicSimulation();s.advance(30);restoreCosmicSave(copy,file,130000);
  assert.deepEqual(copy.capture(),s.capture());assert.equal(copy.crafting.inventory[juice].quantity,24);
 });

@@ -1,5 +1,5 @@
 import {CRAFTING_RESEARCH,CRAFTING_RESEARCH_BY_ID,craftingBonuses} from './craftingResearch.js';
-import {CRAFTING_RECIPE_BY_ID,MATERIALS} from './craftingRecipes.js';
+import {CRAFTING_RECIPE_BY_ID} from './craftingRecipes.js';
 import {CRAFTING} from './craftingConfig.js';
 import {createResearchAtlas,researchAtlasPath,nextIntendedResearch} from './researchAtlas.js';
 import {ResearchTreeCamera,bindResearchTreeCamera} from './researchTreeCamera.js';
@@ -7,6 +7,7 @@ import {materialIcon} from './materialArt.js';
 import {economyMoney} from './economyFormat.js';
 import {markAffordable} from './purchaseAlerts.js';
 import {createFeatureLock} from './featureLock.js';
+import {createResearchIngredientIcon,researchIngredientName,maskResearchIngredientNames} from './researchIngredientUI.js';
 
 const el=(tag,cls='',text='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=text;return n;};
 const svg=tag=>document.createElementNS?.('http://www.w3.org/2000/svg',tag)??document.createElement(tag);
@@ -64,7 +65,7 @@ export function createCraftingResearchUI(host,simulation,{onPurchase=()=>{},feed
     const level=el('p','workshop-tech-requirement'),parents=el('div','workshop-parent-links'),items=el('div','workshop-tech-items'),purchase=el('div','workshop-detail-purchase'),buy=el('button','research-buy');buy.type='button';
     const costLabel=el('small','workshop-cost-label','Research cost');
     inspector.setAttribute('aria-label','Selected research details');identity.append(title,benefit,level,parents);ingredients.append(el('small','','Ingredients'),recipeIngredients);purchase.append(costLabel,items,buy);inspector.append(icon,identity,ingredients,purchase);root.append(inspector);host.append(root);
-    let detailsId='',detailCosts=[],statusTimer;
+    let detailsId='',detailCosts=[],recipeViews=[],statusTimer;
     function announce(text){
         clearTimeout(statusTimer);status.textContent=text;
         statusTimer=setTimeout(()=>status.textContent='',2200);
@@ -96,24 +97,26 @@ export function createCraftingResearchUI(host,simulation,{onPurchase=()=>{},feed
             edge.path.setAttribute('class',`workshop-tree-edge ${complete?'complete':ready?'ready':'locked'}${edge.from===selected||edge.to===selected?' highlighted':''}`);
         }
         const tech=CRAFTING_RESEARCH_BY_ID[selected],offer=workshop.researchOffer(selected);
+        const ingredientIds=new Set([...tech.materials.map(i=>i.id),...(tech.recipe?CRAFTING_RECIPE_BY_ID[tech.recipe].ingredients.map(i=>i.id):[])]);
         if(detailsId!==selected){
             detailsId=selected;icon.replaceChildren(researchIcon(tech));title.textContent=researchName(tech);
             inspector.dataset.recipe=String(!!tech.recipe);ingredients.hidden=!tech.recipe;
-            recipeIngredients.replaceChildren();
-            if(tech.recipe)for(const ingredient of CRAFTING_RECIPE_BY_ID[tech.recipe].ingredients){const row=el('div','material-row');row.append(materialIcon(ingredient.id),el('span','',`${ingredient.quantity} × ${MATERIALS[ingredient.id].name}`));recipeIngredients.append(row);}
-            parents.replaceChildren();for(const id of tech.requires){const parent=el('button','',researchName(CRAFTING_RESEARCH_BY_ID[id]));parent.type='button';parent.dataset.researchParent=id;parent.addEventListener('click',()=>{select(id);cards.get(id).focus({preventScroll:true});});parents.append(parent);}
-            items.replaceChildren();detailCosts=tech.materials.map(item=>{const row=el('div','workshop-tech-item'),label=el('span');row.append(materialIcon(item.id),label);items.append(row);return {row,label};});
+            recipeIngredients.replaceChildren();recipeViews=[];
+            if(tech.recipe)for(const ingredient of CRAFTING_RECIPE_BY_ID[tech.recipe].ingredients){const row=el('div','material-row'),label=el('span'),art=createResearchIngredientIcon(workshop,ingredient.id);row.append(art.element,label);recipeIngredients.append(row);recipeViews.push({art,label,quantity:ingredient.quantity});}
+            parents.replaceChildren();for(const id of tech.requires){const parent=el('button');parent.type='button';parent.dataset.researchParent=id;parent.addEventListener('click',()=>{select(id);cards.get(id).focus({preventScroll:true});});parents.append(parent);}
+            items.replaceChildren();detailCosts=tech.materials.map(item=>{const row=el('div','workshop-tech-item'),label=el('span'),art=createResearchIngredientIcon(workshop,item.id);row.append(art.element,label);items.append(row);return {row,label,art};});
         }
+        for(const view of recipeViews)view.label.textContent=`${view.quantity} × ${view.art.refresh()}`;
         const prerequisite=tech.requires.find(id=>offer.requirement===`Research ${CRAFTING_RESEARCH_BY_ID[id].name}`);
-        level.textContent=offer.done?'Complete':prerequisite?`Research ${researchName(CRAFTING_RESEARCH_BY_ID[prerequisite])}`:offer.requirement||(tech.recipe?'Unlocks a crafting recipe':`Verdara Level ${tech.level.toLocaleString('en-US')}`);
-        for(const parent of parents.children){const done=workshop.researchComplete(parent.dataset.researchParent);parent.classList.toggle('complete',done);parent.setAttribute('aria-label',`${parent.textContent}, ${done?'complete':'required'}`);}
+        level.textContent=maskResearchIngredientNames(offer.done?'Complete':prerequisite?`Research ${researchName(CRAFTING_RESEARCH_BY_ID[prerequisite])}`:offer.requirement||(tech.recipe?'Unlocks a crafting recipe':`Verdara Level ${tech.level.toLocaleString('en-US')}`),workshop,ingredientIds);
+        for(const parent of parents.children){const definition=CRAFTING_RESEARCH_BY_ID[parent.dataset.researchParent],done=workshop.researchComplete(definition.id);parent.textContent=definition.recipe&&ingredientIds.has(definition.recipe)?researchIngredientName(workshop,definition.recipe):researchName(definition);parent.classList.toggle('complete',done);parent.setAttribute('aria-label',`${parent.textContent}, ${done?'complete':'required'}`);}
         benefit.textContent=tech.recipe?`${CRAFTING_RECIPE_BY_ID[tech.recipe].output} items \u00b7 ${workshop.seconds(tech.recipe)}s per craft`
             :tech.speed?`Crafting speed ${workshop.bonuses.speed.toFixed(2)}\u00d7${offer.done?'':` \u2192 ${craftingBonuses([...simulation.crafting.researched,tech.id]).speed.toFixed(2)}\u00d7`}`
             :tech.stations?`Stations ${offer.done?workshop.slots:`${workshop.slots} \u2192 ${workshop.slots+tech.stations}`}`:tech.description;
-        offer.requirements.forEach((item,index)=>{const {row,label}=detailCosts[index];row.hidden=offer.done;row.classList.toggle('missing',!!item.missing);label.textContent=`${item.name} \u00b7 ${count(item.held)} / ${count(item.quantity)}`;});
+        offer.requirements.forEach((item,index)=>{const {row,label,art}=detailCosts[index];row.hidden=offer.done;row.classList.toggle('missing',!!item.missing);label.textContent=`${art.refresh()} \u00b7 ${count(item.held)} / ${count(item.quantity)}`;});
         costLabel.hidden=offer.done||!offer.requirements.length;
         buy.textContent=offer.done?'\u2713 RESEARCHED':`Research \u00b7 ${economyMoney(offer.cost)}`;buy.disabled=!offer.canBuy;markAffordable(buy,offer.canBuy);
-        buy.setAttribute('aria-label',offer.done?`${researchName(tech)} complete`:`Research ${researchName(tech)} for ${economyMoney(offer.cost)}${offer.requirements.map(i=>`, ${i.quantity} ${i.name}`).join('')}`);
+        buy.setAttribute('aria-label',offer.done?`${researchName(tech)} complete`:`Research ${researchName(tech)} for ${economyMoney(offer.cost)}${offer.requirements.map(i=>`, ${i.quantity} ${researchIngredientName(workshop,i.id)}`).join('')}`);
     }
     let framed=false;
     const resize=()=>{

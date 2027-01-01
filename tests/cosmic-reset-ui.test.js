@@ -9,6 +9,7 @@ import {ECONOMY} from '../src/cosmic/economyConfig.js';
 import {returnPreparations} from '../src/cosmic/campaign.js';
 import {createTestMilestone} from '../src/cosmic/progressionTesting.js';
 import {createCraftQueueCard} from '../src/cosmic/craftQueueCard.js';
+import {CRAFTING_RECIPE_BY_ID as recipeDefinitions} from '../src/cosmic/craftingRecipes.js';
 
 // Exercise real UI event handlers with a small DOM/Canvas adapter. This verifies
 // reset behavior, not browser layout or rendering.
@@ -218,8 +219,8 @@ test('all research shares one tree and prerequisite navigation selects its node 
  assert.equal(node('recipe-apple-toast-pack').hidden,false);assert.equal(node('recipe-tropical').hidden,false);
  assert.equal(node('recipe-everyday-outfit').hidden,false);
  node('recipe-apple-toast-pack').click();
- const parent=env.nodes().find(n=>n.dataset.researchParent==='recipe-tropical');assert.ok(parent);parent.click();
- assert.equal(node('recipe-tropical').attributes['aria-pressed'],'true');
+ const parent=env.nodes().find(n=>n.dataset.researchParent==='recipe-pressed-apple-juice');assert.ok(parent);parent.click();
+ assert.equal(node('recipe-pressed-apple-juice').attributes['aria-pressed'],'true');
  assert.deepEqual(s.capture(),before,'Exploring the tree never purchases research');
 });
 
@@ -385,10 +386,10 @@ test('switching planets cancels an active level hold and binds both cards to the
 test('material requirements render inside the purchase button and the inspector is a separate button',t=>{
  const env=environment(),s=new CosmicSimulation();let ui;t.after(()=>{ui?.destroy();env.restore();});s.planets.venus.departments.fruit.value=500;s.workshop.unlock(false);ui=createCosmicUI(s,createCosmicStore());
  const card=env.nodes().find(n=>n.dataset.upgrade==='value'),buy=card.querySelector('.buy-button'),inspect=card.querySelector('.materials-inspect'),cost=buy.querySelector('.buy-material-cost');
- assert.equal(inspect.tagName,'button');assert.equal(inspect.textContent,'Next tier');assert.equal(cost.dataset.material,'product:fruit:apple');assert.equal(cost.querySelector('img').src,'./assets/products-v2/apple.png');assert.equal(cost.children.at(-1).textContent,'\u00d73');assert.equal(buy.disabled,true);
+ assert.equal(inspect.tagName,'button');assert.equal(inspect.textContent,'Next tier');assert.equal(cost.dataset.material,'product:fruit:apple');assert.equal(cost.querySelector('img').src,'./assets/products-v2/apple.png');assert.equal(cost.children.at(-1).textContent,'\u00d79');assert.equal(buy.disabled,true);
  assert.match(buy.textContent,/^UPGRADE/);
  assert.equal(card.querySelector('.upgrade-tier-level').textContent,'Lv 601');
- const next=card.querySelector('.next-tier-material');assert.equal(next.dataset.material,'crafted:pressed-apple-juice');assert.equal(next.querySelector('strong').textContent,'\u00d72');
+ const next=card.querySelector('.next-tier-material');assert.equal(next.dataset.material,'crafted:pressed-apple-juice');assert.equal(next.querySelector('strong').textContent,'\u00d76');
 });
 
 test('the product image is passive, its description replaces production, and grid selection still works',t=>{
@@ -492,11 +493,12 @@ test('Craft searches researched recipes across planets without dropdowns or chan
 test('the clean Craft action uses the entered quantity, updates ingredient totals and queues exactly one job',t=>{
  const env=environment(),s=new CosmicSimulation();let ui;t.after(()=>{ui?.destroy();env.restore();});
  s.planets.venus.departments.fruit.value=500;s.workshop.unlock(false);s.crafting.researched=['recipe-pressed-apple-juice'];
- s.crafting.inventory['product:fruit:apple']={quantity:12,value:24};
+ const inputs=recipeDefinitions['crafted:pressed-apple-juice'].ingredients[0].quantity*3;
+ s.crafting.inventory['product:fruit:apple']={quantity:inputs,value:24};
  ui=createCosmicUI(s,createCosmicStore());env.document.getElementById('craft-open').click();
  const card=env.nodes().find(n=>n.dataset.recipe==='crafted:pressed-apple-juice'),input=card.querySelector('input');
  input.value=3;input.dispatchEvent(new Event('input'));
- assert.equal(card.querySelector('.recipe-ingredient').querySelector('strong').textContent,'12 / 12');
+ assert.equal(card.querySelector('.recipe-ingredient').querySelector('strong').textContent,`${inputs} / ${inputs}`);
  const actions=card.querySelectorAll('button');assert.equal(actions.length,1);assert.equal(actions[0].textContent,'Craft');assert.equal(actions[0].disabled,false);
  actions[0].click();assert.equal(s.crafting.queue.length,1);assert.equal(s.crafting.queue[0].batches,3);assert.equal(s.crafting.queue[0].status,'running');
  assert.equal(s.crafting.inventory['product:fruit:apple'],undefined);
@@ -505,7 +507,8 @@ test('the clean Craft action uses the entered quantity, updates ingredient total
 test('illustrated queue cards track committed ingredients, shortages, remaining batches and real cancellation',t=>{
  const env=environment(),s=createTestMilestone(7);let ui;t.after(()=>{ui?.destroy();env.restore();});
  const apple='product:fruit:apple',juice='crafted:pressed-apple-juice',puree='crafted:strawberry-puree';
- s.tutorial.enabled=false;s.workshop.toggleAllAutosell(false);s.crafting.inventory[apple]={quantity:12,value:120};
+ const inputs=recipeDefinitions[juice].ingredients[0].quantity;
+ s.tutorial.enabled=false;s.workshop.toggleAllAutosell(false);s.crafting.inventory[apple]={quantity:inputs*3,value:120};
  assert.equal(s.workshop.enqueue(juice,3),true);assert.equal(s.workshop.enqueue(juice,1),true);assert.equal(s.workshop.enqueue(puree,2),true);
  const [active,waiting,shortage]=s.crafting.queue,before=s.capture();
  ui=createCosmicUI(s,createCosmicStore());env.click('Craft');
@@ -517,21 +520,21 @@ test('illustrated queue cards track committed ingredients, shortages, remaining 
  assert.equal(card(active.id).querySelector('h3').textContent,'Pressed Apple Juice');
  assert.equal(card(active.id).querySelector('.craft-job-batches').textContent,'3');
  assert.equal(card(active.id).querySelector('.craft-job-items').textContent,'24');
- assert.equal(ingredient(card(active.id)).textContent,'12');
+ assert.equal(ingredient(card(active.id)).textContent,String(inputs*3));
  assert.equal(card(active.id).querySelector('.recipe-ingredient-heading').querySelector('small').textContent,'Committed');
  assert.equal(card(waiting.id).querySelector('.craft-job-status').textContent,'Needs ingredients');
- assert.equal(ingredient(card(waiting.id)).textContent,'0 / 4');
+ assert.equal(ingredient(card(waiting.id)).textContent,`0 / ${inputs}`);
  assert.equal(card(shortage.id).querySelector('.recipe-ingredient').querySelector('img').alt,'Strawberry');
  assert.deepEqual(s.capture(),before,'Opening either page never consumes ingredients');
  s.advance(active.secondsPerBatch+.25);ui.update();
  assert.equal(card(active.id).querySelector('.craft-job-batches').textContent,'2');
  assert.equal(card(active.id).querySelector('.craft-job-items').textContent,'16');
- assert.equal(ingredient(card(active.id)).textContent,'8');
+ assert.equal(ingredient(card(active.id)).textContent,String(inputs*2));
  assert.ok(card(active.id).querySelector('progress').value>0);
  assert.equal(s.crafting.inventory[juice].quantity,8);
  card(waiting.id).querySelector('.craft-job-cancel').click();assert.equal(card(waiting.id),undefined);
  card(active.id).querySelector('.craft-job-cancel').click();assert.equal(card(active.id),undefined);
- assert.equal(s.crafting.inventory[apple].quantity,8);assert.equal(s.crafting.inventory[juice].quantity,8);
+ assert.equal(s.crafting.inventory[apple].quantity,inputs*2);assert.equal(s.crafting.inventory[juice].quantity,8);
  assert.ok(card(shortage.id),'Other jobs remain in the queue');
 });
 

@@ -1,7 +1,7 @@
 // Candidate tuning, not a final balance claim. All gameplay knobs live here;
 // scripts/idle-economy.mjs exercises these same rules without rendering.
 export const ECONOMY = Object.freeze({
-    version: 13,
+    version: 14,
     maxProductLevel: 10000,
     maxEfficiency: 50,
     maxFleet: 24,

@@ -14,24 +14,23 @@ const catalog=progressionCatalog(Array.from({length:50},(_,i)=>({id:String(i)}))
 const curves=new Map();
 
 export const expectedPacking=level=>PACKAGING.investmentLevels.filter(anchor=>anchor<level).length;
-export function referenceRevenue(level,offset=0,packing=0){
+export function referenceRevenue(level,offset=0,packing=0,baseLegSeconds=MINUTE_PACING.referenceLegSeconds){
     const product=unitValueAtLevel(level,catalog),tier=catalog.indexOf(catalog.find(p=>p.id===product.id));
     const benefits=packagingBenefits(packing);
     const capacity=ECONOMY.fleet.capacity*(1+tier*ECONOMY.fleet.capacityPerProduct)*benefits.capacity;
-    const leg=Math.ceil(MINUTE_PACING.referenceLegSeconds/benefits.speed);
+    const leg=Math.max(1,Math.ceil(baseLegSeconds/benefits.speed));
     const throughput=capacity/(2*leg+ECONOMY.fleet.loadingSeconds);
     return product.price*product.discoveryProfitMultiplier*milestoneMultiplier(level,offset)
         *Math.min(efficiencyRate(PACKAGING.efficiencyTargets[packing])*levelProduction(level)*benefits.production,throughput);
 }
 
-function curve(offset){
-    if(curves.has(offset))return curves.get(offset);
+export function investmentCurve({offset=0,revenue,firstCost=MINUTE_PACING.firstLevelCost,startingBudget=MINUTE_PACING.startingBudget}){
     const goals=[...new Set([...catalog.map(p=>p.unlockLevel),...milestoneThresholds(offset).map(m=>m.level),ECONOMY.maxProductLevel])]
         .filter(level=>level>1&&level<=ECONOMY.maxProductLevel).sort((a,b)=>a-b);
-    const anchors=[];let start=1,last=MINUTE_PACING.firstLevelCost;
+    const anchors=[];let start=1,last=firstCost;
     for(const goal of goals){
         const count=goal-start,first=start===1?last:last*MINUTE_PACING.boundaryGrowth;
-        const budget=referenceRevenue(start,offset,expectedPacking(start))*MINUTE_PACING.investmentSeconds+(start===1?MINUTE_PACING.startingBudget:0);
+        const budget=revenue(start)*MINUTE_PACING.investmentSeconds+(start===1?startingBudget:0);
         // Sum of a geometric price segment. Solve its endpoint once, not per tick.
         const total=ratio=>Math.abs(ratio-1)<1e-10?first*count:first*Math.expm1(count*Math.log(ratio))/(ratio-1);
         let low=1,high=Math.max(1.01,(budget/first+1)**(1/Math.max(1,count-1)));
@@ -43,12 +42,17 @@ function curve(offset){
         start=goal;
     }
     anchors.push([ECONOMY.maxProductLevel,last*MINUTE_PACING.boundaryGrowth]);
-    curves.set(offset,anchors);return anchors;
+    return anchors;
 }
 
-export function pacedLevelCost(level,offset=0){
-    const anchors=curve(offset),value=Math.max(1,level);let low=0,high=anchors.length-1;
+export function investmentCurveCost(anchors,level){
+    const value=Math.max(1,level);let low=0,high=anchors.length-1;
     if(value>=anchors[high][0])return anchors[high][1]*MINUTE_PACING.postCollectionGrowth**(value-anchors[high][0]);
     while(low+1<high){const middle=(low+high)>>1;if(anchors[middle][0]<=value)low=middle;else high=middle;}
     const [a,x]=anchors[low],[b,y]=anchors[high];return x*(y/x)**((value-a)/(b-a));
+}
+
+export function pacedLevelCost(level,offset=0){
+    if(!curves.has(offset))curves.set(offset,investmentCurve({offset,revenue:l=>referenceRevenue(l,offset,expectedPacking(l))}));
+    return investmentCurveCost(curves.get(offset),level);
 }

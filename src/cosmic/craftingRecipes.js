@@ -26,8 +26,8 @@ export const CRAFTING_RECIPES=[
     ...INDUSTRY_RECIPES, ...LOGISTICS_RECIPES
 ];
 for(const r of CRAFTING_RECIPES){
-    r.legacyIngredients=r.ingredients.map(i=>({...i}));
-    r.ingredients=r.ingredients.map(i=>({...i,quantity:craftIngredientQuantity(i,r.output)}));
+    r.legacyIngredients??=r.ingredients.map(i=>({...i}));
+    r.ingredients=r.legacyIngredients.map(i=>({...i,quantity:craftIngredientQuantity(i,r.output)}));
 }
 export const CRAFTING_RECIPE_BY_ID=Object.fromEntries(CRAFTING_RECIPES.map(r=>[r.id,r]));
 export const MATERIALS={...RAW_MATERIALS,...CRAFTING_RECIPE_BY_ID};

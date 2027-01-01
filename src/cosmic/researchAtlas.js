@@ -81,5 +81,5 @@ export function nextIntendedResearch(purchased,researched,technologies=CRAFTING_
     const candidates=same.length?same:direct.length?direct:pending.filter(t=>family(t)===family(source));
     const choices=candidates.length?candidates:pending;
     const missing=t=>t.requires.filter(id=>!done.has(id)).length;
-    return [...choices].sort((a,b)=>missing(a)-missing(b)||a.level-b.level||a.id.localeCompare(b.id))[0]?.id??null;
+    return [...choices].sort((a,b)=>missing(a)-missing(b)||(a.investmentLevel??a.level)-(b.investmentLevel??b.level)||a.id.localeCompare(b.id))[0]?.id??null;
 }

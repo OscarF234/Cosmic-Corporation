@@ -69,7 +69,8 @@ export function comebackMilestones(sim,owned) {
         const baselineTier=catalog.findLastIndex(product=>product.unlockLevel<=baseline);
         const target=catalog[Math.min(catalog.length-1,baselineTier+turns)];
         return {planet:p,limit:target.unlockLevel,purpose:`Strengthen ${p.title} while ${frontier.name} grows`};
-    }).filter(r=>sim.planets[r.planet.id].departments[r.planet.department].value<r.limit);
+    }).filter(r=>sim.planets[r.planet.id].departments[r.planet.department].value<r.limit)
+        .sort((a,b)=>b.planet.order-a.planet.order);
 }
 
 export function goalCompletionText(goal){return goal.completion??`Task complete: ${goal.text}`;}

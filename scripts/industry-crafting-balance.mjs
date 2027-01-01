@@ -10,7 +10,7 @@ import {PACKAGING} from '../src/cosmic/packaging.js';
 // Controlled material-throughput probe, not a fresh-save campaign estimate.
 // Seed an established corporation and the cash for 100 levels, never resources.
 // Run real production, independent cargo round trips, queues and upgrade quotes.
-export function industryProbe(world,start=600,{checkSeconds=30,stations=2,limit=7200}={}){
+export function industryProbe(world,start=600,{checkSeconds=30,stations=2,ingredientShare=50,limit=7200}={}){
  const s=new CosmicSimulation(),planet=planetById[world],goal=start+100,changes=new Map();let configChanges=0,purchases=0;
  for(const p of planets.filter(p=>p.order<=planet.order)){
   s.planets[p.id]=freshPlanet(p,true);const w=s.planets[p.id];
@@ -48,7 +48,7 @@ export function industryProbe(world,start=600,{checkSeconds=30,stations=2,limit=
   }
   for(const source of new Set([...sourceWorlds,...changes.keys()])){
    const missing=(byWorld.get(source)??[]).sort(([a,n],[b,m])=>held(s.crafting.inventory,a)/n-held(s.crafting.inventory,b)/m);
-   const allocation=!missing.length?{}:s.workshop.canSplit(source)?Object.fromEntries(missing.map(([id])=>[id,50/missing.length])):{[missing[0][0]]:100};
+   const allocation=!missing.length?{}:s.workshop.canSplit(source)?Object.fromEntries(missing.map(([id])=>[id,ingredientShare/missing.length])):{[missing[0][0]]:100};
    const key=JSON.stringify(allocation);if(changes.get(source)!==key){if(!s.workshop.setAllocations(source,allocation))throw Error(`Invalid production plan ${source}`);changes.set(source,key);configChanges++;}
   }
  }
@@ -62,7 +62,7 @@ export function industryProbe(world,start=600,{checkSeconds=30,stations=2,limit=
   if(level()<goal&&s.quote(world,planet.department,'level').materialBlocked)waitMaterials++;
   s.advance(1,{emitEvents:false});s.drainEvents();
  }
- return {world:planet.name,start,goal,reached:level(),seconds:s.elapsed,checkSeconds,stations:s.workshop.slots,purchases,waitMaterials,configurationChanges:configChanges,ingredientPlanets:[...sourceWorlds].map(id=>planetById[id].name),materialsSpent,stuck:level()<goal,diagnostics:level()<goal?{inventory:s.crafting.inventory,queue:s.crafting.queue,targets:s.crafting.targets,allocations:s.crafting.allocations}:undefined};
+ return {world:planet.name,start,goal,reached:level(),seconds:s.elapsed,checkSeconds,stations:s.workshop.slots,ingredientShare,purchases,waitMaterials,configurationChanges:configChanges,ingredientPlanets:[...sourceWorlds].map(id=>planetById[id].name),materialsSpent,stuck:level()<goal,diagnostics:level()<goal?{inventory:s.crafting.inventory,queue:s.crafting.queue,targets:s.crafting.targets,allocations:s.crafting.allocations}:undefined};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const results=[];

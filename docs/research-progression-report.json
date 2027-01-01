@@ -1,0 +1,2461 @@
+{
+  "nodesChecked": 115,
+  "recipesChecked": 108,
+  "issues": [],
+  "nodes": [
+    {
+      "id": "network-agriculture",
+      "name": "Hydroponic Nutrients",
+      "cost": 1650000000001,
+      "investmentLevel": 500,
+      "planet": "venus",
+      "requires": [
+        "recipe-pressed-apple-juice"
+      ],
+      "ancestors": [
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 1650000000001
+    },
+    {
+      "id": "network-cooling",
+      "name": "Coolant Cell",
+      "cost": 11000000000000,
+      "investmentLevel": 550,
+      "planet": "venus",
+      "requires": [
+        "recipe-pressed-apple-juice"
+      ],
+      "ancestors": [
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 1650000000001
+    },
+    {
+      "id": "network-thermal",
+      "name": "Thermal Panels",
+      "cost": 88000000000000,
+      "investmentLevel": 600,
+      "planet": "venus",
+      "requires": [
+        "recipe-pressed-apple-juice"
+      ],
+      "ancestors": [
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 1650000000001
+    },
+    {
+      "id": "network-filters",
+      "name": "Atmosphere Filter",
+      "cost": 88000000000000,
+      "investmentLevel": 650,
+      "planet": "venus",
+      "requires": [
+        "network-agriculture",
+        "network-thermal"
+      ],
+      "ancestors": [
+        "network-agriculture",
+        "recipe-pressed-apple-juice",
+        "network-thermal"
+      ],
+      "prerequisiteCost": 91300000000002
+    },
+    {
+      "id": "network-frames",
+      "name": "Cargo Frame",
+      "cost": 880000000000001,
+      "investmentLevel": 700,
+      "planet": "venus",
+      "requires": [
+        "network-thermal"
+      ],
+      "ancestors": [
+        "network-thermal",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 89650000000001
+    },
+    {
+      "id": "network-alloy",
+      "name": "Reinforced Alloy",
+      "cost": 6600000000000001,
+      "investmentLevel": 750,
+      "planet": "venus",
+      "requires": [
+        "network-frames",
+        "network-cooling"
+      ],
+      "ancestors": [
+        "network-frames",
+        "network-thermal",
+        "recipe-pressed-apple-juice",
+        "network-cooling"
+      ],
+      "prerequisiteCost": 980650000000002
+    },
+    {
+      "id": "network-circuits",
+      "name": "Navigation Circuit",
+      "cost": 8800000000000001,
+      "investmentLevel": 800,
+      "planet": "venus",
+      "requires": [
+        "network-filters"
+      ],
+      "ancestors": [
+        "network-filters",
+        "network-agriculture",
+        "recipe-pressed-apple-juice",
+        "network-thermal"
+      ],
+      "prerequisiteCost": 179300000000002
+    },
+    {
+      "id": "network-reefer",
+      "name": "Refrigeration Unit",
+      "cost": 55000000000000010,
+      "investmentLevel": 850,
+      "planet": "venus",
+      "requires": [
+        "network-cooling",
+        "network-frames"
+      ],
+      "ancestors": [
+        "network-cooling",
+        "recipe-pressed-apple-juice",
+        "network-frames",
+        "network-thermal"
+      ],
+      "prerequisiteCost": 980650000000002
+    },
+    {
+      "id": "network-fuel",
+      "name": "Plasma Fuel",
+      "cost": 440000000000000060,
+      "investmentLevel": 900,
+      "planet": "venus",
+      "requires": [
+        "network-cooling",
+        "network-agriculture"
+      ],
+      "ancestors": [
+        "network-cooling",
+        "recipe-pressed-apple-juice",
+        "network-agriculture"
+      ],
+      "prerequisiteCost": 14300000000002
+    },
+    {
+      "id": "network-hulls",
+      "name": "Freighter Hull",
+      "cost": 16500000000000002000,
+      "investmentLevel": 1000,
+      "planet": "venus",
+      "requires": [
+        "network-alloy",
+        "network-thermal",
+        "network-frames"
+      ],
+      "ancestors": [
+        "network-alloy",
+        "network-frames",
+        "network-thermal",
+        "recipe-pressed-apple-juice",
+        "network-cooling"
+      ],
+      "prerequisiteCost": 7580650000000003
+    },
+    {
+      "id": "network-core",
+      "name": "Curvature Core",
+      "cost": 1.6500000000000001e+22,
+      "investmentLevel": 1250,
+      "planet": "venus",
+      "requires": [
+        "network-fuel",
+        "network-circuits",
+        "network-alloy"
+      ],
+      "ancestors": [
+        "network-fuel",
+        "network-cooling",
+        "recipe-pressed-apple-juice",
+        "network-agriculture",
+        "network-circuits",
+        "network-filters",
+        "network-thermal",
+        "network-alloy",
+        "network-frames"
+      ],
+      "prerequisiteCost": 456470300000000060
+    },
+    {
+      "id": "network-curvature",
+      "name": "Curvature Freight Integration",
+      "cost": 1.6500000000000002e+24,
+      "investmentLevel": 1500,
+      "planet": "venus",
+      "requires": [
+        "network-core",
+        "network-hulls"
+      ],
+      "ancestors": [
+        "network-core",
+        "network-fuel",
+        "network-cooling",
+        "recipe-pressed-apple-juice",
+        "network-agriculture",
+        "network-circuits",
+        "network-filters",
+        "network-thermal",
+        "network-alloy",
+        "network-frames",
+        "network-hulls"
+      ],
+      "prerequisiteCost": 1.65169564703e+22
+    },
+    {
+      "id": "recipe-puree",
+      "name": "Strawberry Puree",
+      "cost": 88000000000000,
+      "investmentLevel": 600,
+      "planet": "venus",
+      "requires": [
+        "recipe-pressed-apple-juice"
+      ],
+      "ancestors": [
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 1650000000001
+    },
+    {
+      "id": "recipe-compote",
+      "name": "Blueberry Compote",
+      "cost": 88000000000000,
+      "investmentLevel": 650,
+      "planet": "venus",
+      "requires": [
+        "recipe-puree"
+      ],
+      "ancestors": [
+        "recipe-puree",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 89650000000001
+    },
+    {
+      "id": "recipe-smoothie",
+      "name": "Orchard Smoothie",
+      "cost": 880000000000001,
+      "investmentLevel": 700,
+      "planet": "venus",
+      "requires": [
+        "recipe-pressed-apple-juice"
+      ],
+      "ancestors": [
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 1650000000001
+    },
+    {
+      "id": "recipe-tropical",
+      "name": "Tropical Juice",
+      "cost": 6600000000000001,
+      "investmentLevel": 750,
+      "planet": "venus",
+      "requires": [
+        "recipe-pressed-apple-juice"
+      ],
+      "ancestors": [
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 1650000000001
+    },
+    {
+      "id": "recipe-preserve",
+      "name": "Strawberry Cherry Preserve",
+      "cost": 8800000000000001,
+      "investmentLevel": 800,
+      "planet": "venus",
+      "requires": [
+        "recipe-puree"
+      ],
+      "ancestors": [
+        "recipe-puree",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 89650000000001
+    },
+    {
+      "id": "recipe-mixed-juice",
+      "name": "Mixed Fruit Juice",
+      "cost": 55000000000000010,
+      "investmentLevel": 825,
+      "planet": "venus",
+      "requires": [
+        "recipe-tropical",
+        "recipe-pressed-apple-juice"
+      ],
+      "ancestors": [
+        "recipe-tropical",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 6601650000000002
+    },
+    {
+      "id": "recipe-rainbow",
+      "name": "Rainbow Smoothie",
+      "cost": 55000000000000010,
+      "investmentLevel": 850,
+      "planet": "venus",
+      "requires": [
+        "recipe-smoothie",
+        "recipe-compote",
+        "recipe-tropical"
+      ],
+      "ancestors": [
+        "recipe-smoothie",
+        "recipe-pressed-apple-juice",
+        "recipe-compote",
+        "recipe-puree",
+        "recipe-tropical"
+      ],
+      "prerequisiteCost": 7657650000000003
+    },
+    {
+      "id": "recipe-glaze",
+      "name": "Glazed Fruit Mix",
+      "cost": 66000000000000010,
+      "investmentLevel": 875,
+      "planet": "venus",
+      "requires": [
+        "recipe-preserve"
+      ],
+      "ancestors": [
+        "recipe-preserve",
+        "recipe-puree",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 8889650000000002
+    },
+    {
+      "id": "recipe-crate",
+      "name": "Corporate Fruit Crate",
+      "cost": 440000000000000060,
+      "investmentLevel": 900,
+      "planet": "venus",
+      "requires": [
+        "recipe-mixed-juice",
+        "recipe-rainbow",
+        "recipe-glaze"
+      ],
+      "ancestors": [
+        "recipe-mixed-juice",
+        "recipe-tropical",
+        "recipe-pressed-apple-juice",
+        "recipe-rainbow",
+        "recipe-smoothie",
+        "recipe-compote",
+        "recipe-puree",
+        "recipe-glaze",
+        "recipe-preserve"
+      ],
+      "prerequisiteCost": 192457650000000030
+    },
+    {
+      "id": "craft-speed-1",
+      "name": "Quick-Cycle Tools",
+      "cost": 88000000000000,
+      "investmentLevel": 650,
+      "planet": "venus",
+      "requires": [
+        "recipe-pressed-apple-juice"
+      ],
+      "ancestors": [
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 1650000000001
+    },
+    {
+      "id": "craft-speed-2",
+      "name": "Parallel Processing Tools",
+      "cost": 2.7500000000000004e+27,
+      "investmentLevel": 1800,
+      "planet": "venus",
+      "requires": [
+        "craft-speed-1",
+        "recipe-puree"
+      ],
+      "ancestors": [
+        "craft-speed-1",
+        "recipe-pressed-apple-juice",
+        "recipe-puree"
+      ],
+      "prerequisiteCost": 177650000000001
+    },
+    {
+      "id": "craft-speed-3",
+      "name": "Precision Batch Control",
+      "cost": 3.3e+41,
+      "investmentLevel": 3200,
+      "planet": "venus",
+      "requires": [
+        "craft-speed-2",
+        "recipe-mixed-juice"
+      ],
+      "ancestors": [
+        "craft-speed-2",
+        "craft-speed-1",
+        "recipe-pressed-apple-juice",
+        "recipe-puree",
+        "recipe-mixed-juice",
+        "recipe-tropical"
+      ],
+      "prerequisiteCost": 2.7500000000617775e+27
+    },
+    {
+      "id": "craft-station-2",
+      "name": "Second Crafting Station",
+      "cost": 1.6500000000000003e+21,
+      "investmentLevel": 1150,
+      "planet": "venus",
+      "requires": [
+        "recipe-pressed-apple-juice"
+      ],
+      "ancestors": [
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 1650000000001
+    },
+    {
+      "id": "craft-station-3",
+      "name": "Third Crafting Station",
+      "cost": 1.65e+31,
+      "investmentLevel": 2100,
+      "planet": "venus",
+      "requires": [
+        "craft-station-2",
+        "recipe-smoothie"
+      ],
+      "ancestors": [
+        "craft-station-2",
+        "recipe-pressed-apple-juice",
+        "recipe-smoothie"
+      ],
+      "prerequisiteCost": 1.6500008816500002e+21
+    },
+    {
+      "id": "craft-station-4",
+      "name": "Fourth Crafting Station",
+      "cost": 2.2000000000000004e+44,
+      "investmentLevel": 3500,
+      "planet": "venus",
+      "requires": [
+        "craft-station-3",
+        "recipe-glaze"
+      ],
+      "ancestors": [
+        "craft-station-3",
+        "craft-station-2",
+        "recipe-pressed-apple-juice",
+        "recipe-smoothie",
+        "recipe-glaze",
+        "recipe-preserve",
+        "recipe-puree"
+      ],
+      "prerequisiteCost": 1.6500000001650073e+31
+    },
+    {
+      "id": "recipe-pressed-apple-juice",
+      "name": "Pressed Apple Juice",
+      "cost": 1650000000001,
+      "investmentLevel": 500,
+      "planet": "venus",
+      "requires": [],
+      "ancestors": [],
+      "prerequisiteCost": 0
+    },
+    {
+      "id": "recipe-apple-toast-pack",
+      "name": "Apple Toast Pack",
+      "cost": 8800000000000001,
+      "investmentLevel": 500,
+      "planet": "aurora",
+      "requires": [
+        "recipe-pressed-apple-juice"
+      ],
+      "ancestors": [
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 1650000000001
+    },
+    {
+      "id": "recipe-berry-breakfast-box",
+      "name": "Berry Breakfast Box",
+      "cost": 2.75e+21,
+      "investmentLevel": 1000,
+      "planet": "aurora",
+      "requires": [
+        "recipe-apple-toast-pack",
+        "recipe-puree"
+      ],
+      "ancestors": [
+        "recipe-apple-toast-pack",
+        "recipe-pressed-apple-juice",
+        "recipe-puree"
+      ],
+      "prerequisiteCost": 8889650000000002
+    },
+    {
+      "id": "recipe-orchard-pastry-hamper",
+      "name": "Orchard Pastry Hamper",
+      "cost": 2.2000000000000003e+30,
+      "investmentLevel": 1750,
+      "planet": "aurora",
+      "requires": [
+        "recipe-berry-breakfast-box",
+        "recipe-preserve"
+      ],
+      "ancestors": [
+        "recipe-berry-breakfast-box",
+        "recipe-apple-toast-pack",
+        "recipe-pressed-apple-juice",
+        "recipe-puree",
+        "recipe-preserve"
+      ],
+      "prerequisiteCost": 2.7500176896500003e+21
+    },
+    {
+      "id": "recipe-everyday-outfit",
+      "name": "Everyday Outfit",
+      "cost": 1.65e+29,
+      "investmentLevel": 500,
+      "planet": "cinder",
+      "requires": [
+        "recipe-pressed-apple-juice"
+      ],
+      "ancestors": [
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 1650000000001
+    },
+    {
+      "id": "recipe-layered-workwear",
+      "name": "Layered Workwear",
+      "cost": 2.2000000000000004e+32,
+      "investmentLevel": 1000,
+      "planet": "cinder",
+      "requires": [
+        "recipe-everyday-outfit"
+      ],
+      "ancestors": [
+        "recipe-everyday-outfit",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 1.65e+29
+    },
+    {
+      "id": "recipe-tailored-wardrobe",
+      "name": "Tailored Wardrobe Set",
+      "cost": 2.2e+37,
+      "investmentLevel": 1750,
+      "planet": "cinder",
+      "requires": [
+        "recipe-layered-workwear",
+        "recipe-everyday-outfit"
+      ],
+      "ancestors": [
+        "recipe-layered-workwear",
+        "recipe-everyday-outfit",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 2.2016500000000005e+32
+    },
+    {
+      "id": "recipe-chicken-sandwich-pack",
+      "name": "Chicken Sandwich Pack",
+      "cost": 1.65e+32,
+      "investmentLevel": 500,
+      "planet": "mars",
+      "requires": [
+        "recipe-apple-toast-pack"
+      ],
+      "ancestors": [
+        "recipe-apple-toast-pack",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 8801650000000002
+    },
+    {
+      "id": "recipe-barbecue-slider-box",
+      "name": "Barbecue Slider Box",
+      "cost": 1.65e+35,
+      "investmentLevel": 1000,
+      "planet": "mars",
+      "requires": [
+        "recipe-chicken-sandwich-pack"
+      ],
+      "ancestors": [
+        "recipe-chicken-sandwich-pack",
+        "recipe-apple-toast-pack",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 1.65e+32
+    },
+    {
+      "id": "recipe-frontier-meal-box",
+      "name": "Frontier Meal Box",
+      "cost": 1.6500000000000002e+40,
+      "investmentLevel": 1750,
+      "planet": "mars",
+      "requires": [
+        "recipe-barbecue-slider-box",
+        "recipe-pressed-apple-juice"
+      ],
+      "ancestors": [
+        "recipe-barbecue-slider-box",
+        "recipe-chicken-sandwich-pack",
+        "recipe-apple-toast-pack",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 1.65165e+35
+    },
+    {
+      "id": "recipe-weekend-travel-kit",
+      "name": "Weekend Travel Kit",
+      "cost": 8.8e+34,
+      "investmentLevel": 500,
+      "planet": "solara",
+      "requires": [
+        "recipe-everyday-outfit"
+      ],
+      "ancestors": [
+        "recipe-everyday-outfit",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 1.65e+29
+    },
+    {
+      "id": "recipe-hiking-wardrobe",
+      "name": "Hiking Wardrobe",
+      "cost": 1.6500000000000001e+38,
+      "investmentLevel": 1000,
+      "planet": "solara",
+      "requires": [
+        "recipe-weekend-travel-kit"
+      ],
+      "ancestors": [
+        "recipe-weekend-travel-kit",
+        "recipe-everyday-outfit",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 8.8000165e+34
+    },
+    {
+      "id": "recipe-expedition-wardrobe",
+      "name": "Expedition Wardrobe",
+      "cost": 1.1000000000000001e+43,
+      "investmentLevel": 1750,
+      "planet": "solara",
+      "requires": [
+        "recipe-hiking-wardrobe",
+        "recipe-weekend-travel-kit"
+      ],
+      "ancestors": [
+        "recipe-hiking-wardrobe",
+        "recipe-weekend-travel-kit",
+        "recipe-everyday-outfit",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 1.6508800016500002e+38
+    },
+    {
+      "id": "recipe-sweet-salty-box",
+      "name": "Sweet and Salty Snack Box",
+      "cost": 8.8e+37,
+      "investmentLevel": 500,
+      "planet": "elysium",
+      "requires": [
+        "recipe-chicken-sandwich-pack"
+      ],
+      "ancestors": [
+        "recipe-chicken-sandwich-pack",
+        "recipe-apple-toast-pack",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 1.65e+32
+    },
+    {
+      "id": "recipe-orchard-trail-mix",
+      "name": "Orchard Trail Mix",
+      "cost": 1.1000000000000001e+41,
+      "investmentLevel": 1000,
+      "planet": "elysium",
+      "requires": [
+        "recipe-sweet-salty-box"
+      ],
+      "ancestors": [
+        "recipe-sweet-salty-box",
+        "recipe-chicken-sandwich-pack",
+        "recipe-apple-toast-pack",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 8.800016500000001e+37
+    },
+    {
+      "id": "recipe-movie-night-hamper",
+      "name": "Movie Night Hamper",
+      "cost": 8.8e+45,
+      "investmentLevel": 1750,
+      "planet": "elysium",
+      "requires": [
+        "recipe-orchard-trail-mix",
+        "recipe-sweet-salty-box"
+      ],
+      "ancestors": [
+        "recipe-orchard-trail-mix",
+        "recipe-sweet-salty-box",
+        "recipe-chicken-sandwich-pack",
+        "recipe-apple-toast-pack",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 1.1008800016500002e+41
+    },
+    {
+      "id": "recipe-orchard-fruit-punch",
+      "name": "Orchard Fruit Punch",
+      "cost": 8.800000000000001e+41,
+      "investmentLevel": 500,
+      "planet": "europa",
+      "requires": [
+        "recipe-pressed-apple-juice",
+        "recipe-sweet-salty-box"
+      ],
+      "ancestors": [
+        "recipe-pressed-apple-juice",
+        "recipe-sweet-salty-box",
+        "recipe-chicken-sandwich-pack",
+        "recipe-apple-toast-pack"
+      ],
+      "prerequisiteCost": 8.800016500000001e+37
+    },
+    {
+      "id": "recipe-refreshment-crate",
+      "name": "Refreshment Crate",
+      "cost": 3.300000000000001e+45,
+      "investmentLevel": 1000,
+      "planet": "europa",
+      "requires": [
+        "recipe-orchard-fruit-punch"
+      ],
+      "ancestors": [
+        "recipe-orchard-fruit-punch",
+        "recipe-pressed-apple-juice",
+        "recipe-sweet-salty-box",
+        "recipe-chicken-sandwich-pack",
+        "recipe-apple-toast-pack"
+      ],
+      "prerequisiteCost": 8.800880001650002e+41
+    },
+    {
+      "id": "recipe-picnic-drinks-hamper",
+      "name": "Picnic Drinks Hamper",
+      "cost": 1.1e+50,
+      "investmentLevel": 1750,
+      "planet": "europa",
+      "requires": [
+        "recipe-refreshment-crate",
+        "recipe-sweet-salty-box"
+      ],
+      "ancestors": [
+        "recipe-refreshment-crate",
+        "recipe-orchard-fruit-punch",
+        "recipe-pressed-apple-juice",
+        "recipe-sweet-salty-box",
+        "recipe-chicken-sandwich-pack",
+        "recipe-apple-toast-pack"
+      ],
+      "prerequisiteCost": 3.300880088000165e+45
+    },
+    {
+      "id": "recipe-berry-ice-pops",
+      "name": "Berry Ice Pops",
+      "cost": 6.6e+44,
+      "investmentLevel": 500,
+      "planet": "glacia",
+      "requires": [
+        "recipe-pressed-apple-juice",
+        "recipe-orchard-fruit-punch"
+      ],
+      "ancestors": [
+        "recipe-pressed-apple-juice",
+        "recipe-orchard-fruit-punch",
+        "recipe-sweet-salty-box",
+        "recipe-chicken-sandwich-pack",
+        "recipe-apple-toast-pack"
+      ],
+      "prerequisiteCost": 8.800880001650002e+41
+    },
+    {
+      "id": "recipe-cookie-sundae-kit",
+      "name": "Cookie Sundae Kit",
+      "cost": 2.75e+48,
+      "investmentLevel": 1000,
+      "planet": "glacia",
+      "requires": [
+        "recipe-berry-ice-pops"
+      ],
+      "ancestors": [
+        "recipe-berry-ice-pops",
+        "recipe-pressed-apple-juice",
+        "recipe-orchard-fruit-punch",
+        "recipe-sweet-salty-box",
+        "recipe-chicken-sandwich-pack",
+        "recipe-apple-toast-pack"
+      ],
+      "prerequisiteCost": 6.608800880001651e+44
+    },
+    {
+      "id": "recipe-frozen-party-buffet",
+      "name": "Frozen Party Buffet",
+      "cost": 8.800000000000001e+52,
+      "investmentLevel": 1750,
+      "planet": "glacia",
+      "requires": [
+        "recipe-berry-ice-pops",
+        "recipe-cookie-sundae-kit",
+        "recipe-movie-night-hamper"
+      ],
+      "ancestors": [
+        "recipe-berry-ice-pops",
+        "recipe-pressed-apple-juice",
+        "recipe-orchard-fruit-punch",
+        "recipe-sweet-salty-box",
+        "recipe-chicken-sandwich-pack",
+        "recipe-apple-toast-pack",
+        "recipe-cookie-sundae-kit",
+        "recipe-movie-night-hamper",
+        "recipe-orchard-trail-mix"
+      ],
+      "prerequisiteCost": 2.759460990088e+48
+    },
+    {
+      "id": "recipe-playtime-starter-set",
+      "name": "Playtime Starter Set",
+      "cost": 5.500000000000001e+47,
+      "investmentLevel": 500,
+      "planet": "ludara",
+      "requires": [
+        "recipe-weekend-travel-kit"
+      ],
+      "ancestors": [
+        "recipe-weekend-travel-kit",
+        "recipe-everyday-outfit",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 8.8000165e+34
+    },
+    {
+      "id": "recipe-build-race-set",
+      "name": "Build and Race Set",
+      "cost": 2.7500000000000003e+51,
+      "investmentLevel": 1000,
+      "planet": "ludara",
+      "requires": [
+        "recipe-playtime-starter-set"
+      ],
+      "ancestors": [
+        "recipe-playtime-starter-set",
+        "recipe-weekend-travel-kit",
+        "recipe-everyday-outfit",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 5.500000000000881e+47
+    },
+    {
+      "id": "recipe-birthday-party-kit",
+      "name": "Birthday Party Kit",
+      "cost": 8.8e+55,
+      "investmentLevel": 1750,
+      "planet": "ludara",
+      "requires": [
+        "recipe-build-race-set",
+        "recipe-playtime-starter-set",
+        "recipe-sweet-salty-box",
+        "recipe-berry-ice-pops"
+      ],
+      "ancestors": [
+        "recipe-build-race-set",
+        "recipe-playtime-starter-set",
+        "recipe-weekend-travel-kit",
+        "recipe-everyday-outfit",
+        "recipe-pressed-apple-juice",
+        "recipe-sweet-salty-box",
+        "recipe-chicken-sandwich-pack",
+        "recipe-apple-toast-pack",
+        "recipe-berry-ice-pops",
+        "recipe-orchard-fruit-punch"
+      ],
+      "prerequisiteCost": 2.7505506608800885e+51
+    },
+    {
+      "id": "recipe-garden-salad-box",
+      "name": "Garden Salad Box",
+      "cost": 5.5000000000000006e+51,
+      "investmentLevel": 500,
+      "planet": "vegetable",
+      "requires": [
+        "recipe-berry-ice-pops"
+      ],
+      "ancestors": [
+        "recipe-berry-ice-pops",
+        "recipe-pressed-apple-juice",
+        "recipe-orchard-fruit-punch",
+        "recipe-sweet-salty-box",
+        "recipe-chicken-sandwich-pack",
+        "recipe-apple-toast-pack"
+      ],
+      "prerequisiteCost": 6.608800880001651e+44
+    },
+    {
+      "id": "recipe-harvest-lunch-box",
+      "name": "Harvest Lunch Box",
+      "cost": 2.750000000000001e+55,
+      "investmentLevel": 1000,
+      "planet": "vegetable",
+      "requires": [
+        "recipe-garden-salad-box",
+        "recipe-chicken-sandwich-pack"
+      ],
+      "ancestors": [
+        "recipe-garden-salad-box",
+        "recipe-berry-ice-pops",
+        "recipe-pressed-apple-juice",
+        "recipe-orchard-fruit-punch",
+        "recipe-sweet-salty-box",
+        "recipe-chicken-sandwich-pack",
+        "recipe-apple-toast-pack"
+      ],
+      "prerequisiteCost": 5.500000660880089e+51
+    },
+    {
+      "id": "recipe-harvest-feast-hamper",
+      "name": "Harvest Feast Hamper",
+      "cost": 1.1e+60,
+      "investmentLevel": 1750,
+      "planet": "vegetable",
+      "requires": [
+        "recipe-harvest-lunch-box",
+        "recipe-garden-salad-box",
+        "recipe-frontier-meal-box"
+      ],
+      "ancestors": [
+        "recipe-harvest-lunch-box",
+        "recipe-garden-salad-box",
+        "recipe-berry-ice-pops",
+        "recipe-pressed-apple-juice",
+        "recipe-orchard-fruit-punch",
+        "recipe-sweet-salty-box",
+        "recipe-chicken-sandwich-pack",
+        "recipe-apple-toast-pack",
+        "recipe-frontier-meal-box",
+        "recipe-barbecue-slider-box"
+      ],
+      "prerequisiteCost": 2.7505500000660907e+55
+    },
+    {
+      "id": "recipe-mixed-flower-bouquet",
+      "name": "Mixed Flower Bouquet",
+      "cost": 5.5e+54,
+      "investmentLevel": 500,
+      "planet": "plant",
+      "requires": [
+        "recipe-playtime-starter-set"
+      ],
+      "ancestors": [
+        "recipe-playtime-starter-set",
+        "recipe-weekend-travel-kit",
+        "recipe-everyday-outfit",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 5.500000000000881e+47
+    },
+    {
+      "id": "recipe-lavender-sachet",
+      "name": "Lavender Sachet",
+      "cost": 2.75e+58,
+      "investmentLevel": 1000,
+      "planet": "plant",
+      "requires": [
+        "recipe-mixed-flower-bouquet"
+      ],
+      "ancestors": [
+        "recipe-mixed-flower-bouquet",
+        "recipe-playtime-starter-set",
+        "recipe-weekend-travel-kit",
+        "recipe-everyday-outfit",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 5.50000055e+54
+    },
+    {
+      "id": "recipe-botanical-gift-basket",
+      "name": "Botanical Gift Basket",
+      "cost": 8.8e+62,
+      "investmentLevel": 1750,
+      "planet": "plant",
+      "requires": [
+        "recipe-mixed-flower-bouquet",
+        "recipe-lavender-sachet",
+        "recipe-pressed-apple-juice"
+      ],
+      "ancestors": [
+        "recipe-mixed-flower-bouquet",
+        "recipe-playtime-starter-set",
+        "recipe-weekend-travel-kit",
+        "recipe-everyday-outfit",
+        "recipe-pressed-apple-juice",
+        "recipe-lavender-sachet"
+      ],
+      "prerequisiteCost": 2.750550000055e+58
+    },
+    {
+      "id": "recipe-botanical-hand-cream",
+      "name": "Botanical Hand Cream",
+      "cost": 4.400000000000001e+57,
+      "investmentLevel": 500,
+      "planet": "cosmetic",
+      "requires": [
+        "recipe-mixed-flower-bouquet"
+      ],
+      "ancestors": [
+        "recipe-mixed-flower-bouquet",
+        "recipe-playtime-starter-set",
+        "recipe-weekend-travel-kit",
+        "recipe-everyday-outfit",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 5.50000055e+54
+    },
+    {
+      "id": "recipe-berry-bath-set",
+      "name": "Berry Bath Set",
+      "cost": 2.2e+61,
+      "investmentLevel": 1000,
+      "planet": "cosmetic",
+      "requires": [
+        "recipe-puree",
+        "recipe-botanical-hand-cream"
+      ],
+      "ancestors": [
+        "recipe-puree",
+        "recipe-pressed-apple-juice",
+        "recipe-botanical-hand-cream",
+        "recipe-mixed-flower-bouquet",
+        "recipe-playtime-starter-set",
+        "recipe-weekend-travel-kit",
+        "recipe-everyday-outfit"
+      ],
+      "prerequisiteCost": 4.4055000005500004e+57
+    },
+    {
+      "id": "recipe-botanical-spa-hamper",
+      "name": "Botanical Spa Hamper",
+      "cost": 8.800000000000001e+65,
+      "investmentLevel": 1750,
+      "planet": "cosmetic",
+      "requires": [
+        "recipe-botanical-hand-cream",
+        "recipe-berry-bath-set",
+        "recipe-lavender-sachet"
+      ],
+      "ancestors": [
+        "recipe-botanical-hand-cream",
+        "recipe-mixed-flower-bouquet",
+        "recipe-playtime-starter-set",
+        "recipe-weekend-travel-kit",
+        "recipe-everyday-outfit",
+        "recipe-pressed-apple-juice",
+        "recipe-berry-bath-set",
+        "recipe-puree",
+        "recipe-lavender-sachet"
+      ],
+      "prerequisiteCost": 2.203190550000055e+61
+    },
+    {
+      "id": "recipe-reading-nook-set",
+      "name": "Reading Nook Set",
+      "cost": 4.4e+61,
+      "investmentLevel": 500,
+      "planet": "furniture",
+      "requires": [
+        "recipe-botanical-hand-cream"
+      ],
+      "ancestors": [
+        "recipe-botanical-hand-cream",
+        "recipe-mixed-flower-bouquet",
+        "recipe-playtime-starter-set",
+        "recipe-weekend-travel-kit",
+        "recipe-everyday-outfit",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 4.4055000005500004e+57
+    },
+    {
+      "id": "recipe-floral-vanity-set",
+      "name": "Floral Vanity Set",
+      "cost": 2.7500000000000003e+65,
+      "investmentLevel": 1000,
+      "planet": "furniture",
+      "requires": [
+        "recipe-mixed-flower-bouquet",
+        "recipe-reading-nook-set"
+      ],
+      "ancestors": [
+        "recipe-mixed-flower-bouquet",
+        "recipe-playtime-starter-set",
+        "recipe-weekend-travel-kit",
+        "recipe-everyday-outfit",
+        "recipe-pressed-apple-juice",
+        "recipe-reading-nook-set",
+        "recipe-botanical-hand-cream"
+      ],
+      "prerequisiteCost": 4.4004405500000555e+61
+    },
+    {
+      "id": "recipe-furnished-studio-kit",
+      "name": "Furnished Studio Kit",
+      "cost": 1.65e+70,
+      "investmentLevel": 1750,
+      "planet": "furniture",
+      "requires": [
+        "recipe-reading-nook-set",
+        "recipe-floral-vanity-set"
+      ],
+      "ancestors": [
+        "recipe-reading-nook-set",
+        "recipe-botanical-hand-cream",
+        "recipe-mixed-flower-bouquet",
+        "recipe-playtime-starter-set",
+        "recipe-weekend-travel-kit",
+        "recipe-everyday-outfit",
+        "recipe-pressed-apple-juice",
+        "recipe-floral-vanity-set"
+      ],
+      "prerequisiteCost": 2.7504400440550003e+65
+    },
+    {
+      "id": "recipe-meal-prep-kit",
+      "name": "Meal Prep Kit",
+      "cost": 4.4000000000000006e+64,
+      "investmentLevel": 500,
+      "planet": "kitchen",
+      "requires": [
+        "recipe-pressed-apple-juice"
+      ],
+      "ancestors": [
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 1650000000001
+    },
+    {
+      "id": "recipe-garden-cooking-set",
+      "name": "Garden Cooking Set",
+      "cost": 2.75e+68,
+      "investmentLevel": 1000,
+      "planet": "kitchen",
+      "requires": [
+        "recipe-meal-prep-kit"
+      ],
+      "ancestors": [
+        "recipe-meal-prep-kit",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 4.4000000000000006e+64
+    },
+    {
+      "id": "recipe-home-chef-workstation",
+      "name": "Home Chef Workstation",
+      "cost": 1.1e+73,
+      "investmentLevel": 1750,
+      "planet": "kitchen",
+      "requires": [
+        "recipe-garden-cooking-set",
+        "recipe-meal-prep-kit",
+        "recipe-harvest-lunch-box"
+      ],
+      "ancestors": [
+        "recipe-garden-cooking-set",
+        "recipe-meal-prep-kit",
+        "recipe-pressed-apple-juice",
+        "recipe-harvest-lunch-box",
+        "recipe-garden-salad-box",
+        "recipe-berry-ice-pops",
+        "recipe-orchard-fruit-punch",
+        "recipe-sweet-salty-box",
+        "recipe-chicken-sandwich-pack",
+        "recipe-apple-toast-pack"
+      ],
+      "prerequisiteCost": 2.750440000000275e+68
+    },
+    {
+      "id": "recipe-readers-collection",
+      "name": "Readers Collection",
+      "cost": 4.4e+67,
+      "investmentLevel": 500,
+      "planet": "media",
+      "requires": [
+        "recipe-reading-nook-set"
+      ],
+      "ancestors": [
+        "recipe-reading-nook-set",
+        "recipe-botanical-hand-cream",
+        "recipe-mixed-flower-bouquet",
+        "recipe-playtime-starter-set",
+        "recipe-weekend-travel-kit",
+        "recipe-everyday-outfit",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 4.400440550000055e+61
+    },
+    {
+      "id": "recipe-illustrated-story-chest",
+      "name": "Illustrated Story Chest",
+      "cost": 2.75e+71,
+      "investmentLevel": 1000,
+      "planet": "media",
+      "requires": [
+        "recipe-readers-collection"
+      ],
+      "ancestors": [
+        "recipe-readers-collection",
+        "recipe-reading-nook-set",
+        "recipe-botanical-hand-cream",
+        "recipe-mixed-flower-bouquet",
+        "recipe-playtime-starter-set",
+        "recipe-weekend-travel-kit",
+        "recipe-everyday-outfit",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 4.40000440044055e+67
+    },
+    {
+      "id": "recipe-reading-lounge-bundle",
+      "name": "Reading Lounge Bundle",
+      "cost": 1.1000000000000002e+76,
+      "investmentLevel": 1750,
+      "planet": "media",
+      "requires": [
+        "recipe-readers-collection",
+        "recipe-illustrated-story-chest",
+        "recipe-reading-nook-set"
+      ],
+      "ancestors": [
+        "recipe-readers-collection",
+        "recipe-reading-nook-set",
+        "recipe-botanical-hand-cream",
+        "recipe-mixed-flower-bouquet",
+        "recipe-playtime-starter-set",
+        "recipe-weekend-travel-kit",
+        "recipe-everyday-outfit",
+        "recipe-pressed-apple-juice",
+        "recipe-illustrated-story-chest"
+      ],
+      "prerequisiteCost": 2.750440000440044e+71
+    },
+    {
+      "id": "recipe-tabletop-game-set",
+      "name": "Tabletop Game Set",
+      "cost": 4.4000000000000006e+70,
+      "investmentLevel": 500,
+      "planet": "gaming",
+      "requires": [
+        "recipe-meal-prep-kit"
+      ],
+      "ancestors": [
+        "recipe-meal-prep-kit",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 4.4000000000000006e+64
+    },
+    {
+      "id": "recipe-family-game-night",
+      "name": "Family Game Night",
+      "cost": 2.2e+74,
+      "investmentLevel": 1000,
+      "planet": "gaming",
+      "requires": [
+        "recipe-tabletop-game-set",
+        "recipe-sweet-salty-box"
+      ],
+      "ancestors": [
+        "recipe-tabletop-game-set",
+        "recipe-meal-prep-kit",
+        "recipe-pressed-apple-juice",
+        "recipe-sweet-salty-box",
+        "recipe-chicken-sandwich-pack",
+        "recipe-apple-toast-pack"
+      ],
+      "prerequisiteCost": 4.400004400000001e+70
+    },
+    {
+      "id": "recipe-immersive-game-collection",
+      "name": "Immersive Game Collection",
+      "cost": 1.1000000000000001e+79,
+      "investmentLevel": 1750,
+      "planet": "gaming",
+      "requires": [
+        "recipe-family-game-night",
+        "recipe-tabletop-game-set"
+      ],
+      "ancestors": [
+        "recipe-family-game-night",
+        "recipe-tabletop-game-set",
+        "recipe-meal-prep-kit",
+        "recipe-pressed-apple-juice",
+        "recipe-sweet-salty-box",
+        "recipe-chicken-sandwich-pack",
+        "recipe-apple-toast-pack"
+      ],
+      "prerequisiteCost": 2.2004400004400002e+74
+    },
+    {
+      "id": "recipe-connected-desk-kit",
+      "name": "Connected Desk Kit",
+      "cost": 4.4e+73,
+      "investmentLevel": 500,
+      "planet": "electronic",
+      "requires": [
+        "recipe-tabletop-game-set"
+      ],
+      "ancestors": [
+        "recipe-tabletop-game-set",
+        "recipe-meal-prep-kit",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 4.400004400000001e+70
+    },
+    {
+      "id": "recipe-portable-media-station",
+      "name": "Portable Media Station",
+      "cost": 2.2e+77,
+      "investmentLevel": 1000,
+      "planet": "electronic",
+      "requires": [
+        "recipe-connected-desk-kit"
+      ],
+      "ancestors": [
+        "recipe-connected-desk-kit",
+        "recipe-tabletop-game-set",
+        "recipe-meal-prep-kit",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 4.4044000044e+73
+    },
+    {
+      "id": "recipe-home-entertainment-hub",
+      "name": "Home Entertainment Hub",
+      "cost": 1.1e+82,
+      "investmentLevel": 1750,
+      "planet": "electronic",
+      "requires": [
+        "recipe-connected-desk-kit",
+        "recipe-portable-media-station",
+        "recipe-family-game-night"
+      ],
+      "ancestors": [
+        "recipe-connected-desk-kit",
+        "recipe-tabletop-game-set",
+        "recipe-meal-prep-kit",
+        "recipe-pressed-apple-juice",
+        "recipe-portable-media-station",
+        "recipe-family-game-night",
+        "recipe-sweet-salty-box",
+        "recipe-chicken-sandwich-pack",
+        "recipe-apple-toast-pack"
+      ],
+      "prerequisiteCost": 2.2026404400004401e+77
+    },
+    {
+      "id": "recipe-polished-gem-set",
+      "name": "Polished Gem Set",
+      "cost": 3.3e+76,
+      "investmentLevel": 500,
+      "planet": "mineral",
+      "requires": [
+        "recipe-connected-desk-kit"
+      ],
+      "ancestors": [
+        "recipe-connected-desk-kit",
+        "recipe-tabletop-game-set",
+        "recipe-meal-prep-kit",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 4.4044000044e+73
+    },
+    {
+      "id": "recipe-crystal-display-set",
+      "name": "Crystal Display Set",
+      "cost": 2.2000000000000003e+80,
+      "investmentLevel": 1000,
+      "planet": "mineral",
+      "requires": [
+        "recipe-polished-gem-set"
+      ],
+      "ancestors": [
+        "recipe-polished-gem-set",
+        "recipe-connected-desk-kit",
+        "recipe-tabletop-game-set",
+        "recipe-meal-prep-kit",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 3.3044044000044e+76
+    },
+    {
+      "id": "recipe-illuminated-crystal-exhibit",
+      "name": "Illuminated Crystal Exhibit",
+      "cost": 8.800000000000001e+84,
+      "investmentLevel": 1750,
+      "planet": "mineral",
+      "requires": [
+        "recipe-crystal-display-set",
+        "recipe-polished-gem-set"
+      ],
+      "ancestors": [
+        "recipe-crystal-display-set",
+        "recipe-polished-gem-set",
+        "recipe-connected-desk-kit",
+        "recipe-tabletop-game-set",
+        "recipe-meal-prep-kit",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 2.2003304404400007e+80
+    },
+    {
+      "id": "recipe-crystal-charm-bracelet",
+      "name": "Crystal Charm Bracelet",
+      "cost": 1.1e+81,
+      "investmentLevel": 500,
+      "planet": "jewelry",
+      "requires": [
+        "recipe-polished-gem-set"
+      ],
+      "ancestors": [
+        "recipe-polished-gem-set",
+        "recipe-connected-desk-kit",
+        "recipe-tabletop-game-set",
+        "recipe-meal-prep-kit",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 3.3044044000044e+76
+    },
+    {
+      "id": "recipe-gemstone-pendant-set",
+      "name": "Gemstone Pendant Set",
+      "cost": 2.75e+84,
+      "investmentLevel": 1000,
+      "planet": "jewelry",
+      "requires": [
+        "recipe-crystal-charm-bracelet"
+      ],
+      "ancestors": [
+        "recipe-crystal-charm-bracelet",
+        "recipe-polished-gem-set",
+        "recipe-connected-desk-kit",
+        "recipe-tabletop-game-set",
+        "recipe-meal-prep-kit",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 1.1000330440439997e+81
+    },
+    {
+      "id": "recipe-jewelers-display-suite",
+      "name": "Jewelers Display Suite",
+      "cost": 1.6500000000000002e+89,
+      "investmentLevel": 1750,
+      "planet": "jewelry",
+      "requires": [
+        "recipe-gemstone-pendant-set",
+        "recipe-crystal-charm-bracelet",
+        "recipe-floral-vanity-set",
+        "recipe-crystal-display-set"
+      ],
+      "ancestors": [
+        "recipe-gemstone-pendant-set",
+        "recipe-crystal-charm-bracelet",
+        "recipe-polished-gem-set",
+        "recipe-connected-desk-kit",
+        "recipe-tabletop-game-set",
+        "recipe-meal-prep-kit",
+        "recipe-pressed-apple-juice",
+        "recipe-floral-vanity-set",
+        "recipe-mixed-flower-bouquet",
+        "recipe-playtime-starter-set",
+        "recipe-weekend-travel-kit",
+        "recipe-everyday-outfit",
+        "recipe-reading-nook-set",
+        "recipe-botanical-hand-cream",
+        "recipe-crystal-display-set"
+      ],
+      "prerequisiteCost": 2.7513200330440446e+84
+    },
+    {
+      "id": "recipe-archive-starter-pack",
+      "name": "Archive Starter Pack",
+      "cost": 1.1000000000000001e+84,
+      "investmentLevel": 500,
+      "planet": "collectible",
+      "requires": [
+        "recipe-readers-collection"
+      ],
+      "ancestors": [
+        "recipe-readers-collection",
+        "recipe-reading-nook-set",
+        "recipe-botanical-hand-cream",
+        "recipe-mixed-flower-bouquet",
+        "recipe-playtime-starter-set",
+        "recipe-weekend-travel-kit",
+        "recipe-everyday-outfit",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 4.40000440044055e+67
+    },
+    {
+      "id": "recipe-museum-display-set",
+      "name": "Museum Display Set",
+      "cost": 2.75e+87,
+      "investmentLevel": 1000,
+      "planet": "collectible",
+      "requires": [
+        "recipe-archive-starter-pack",
+        "recipe-crystal-display-set"
+      ],
+      "ancestors": [
+        "recipe-archive-starter-pack",
+        "recipe-readers-collection",
+        "recipe-reading-nook-set",
+        "recipe-botanical-hand-cream",
+        "recipe-mixed-flower-bouquet",
+        "recipe-playtime-starter-set",
+        "recipe-weekend-travel-kit",
+        "recipe-everyday-outfit",
+        "recipe-pressed-apple-juice",
+        "recipe-crystal-display-set",
+        "recipe-polished-gem-set",
+        "recipe-connected-desk-kit",
+        "recipe-tabletop-game-set",
+        "recipe-meal-prep-kit"
+      ],
+      "prerequisiteCost": 1.100220033044044e+84
+    },
+    {
+      "id": "recipe-curator-archive-suite",
+      "name": "Curator Archive Suite",
+      "cost": 1.6500000000000002e+92,
+      "investmentLevel": 1750,
+      "planet": "collectible",
+      "requires": [
+        "recipe-museum-display-set",
+        "recipe-archive-starter-pack"
+      ],
+      "ancestors": [
+        "recipe-museum-display-set",
+        "recipe-archive-starter-pack",
+        "recipe-readers-collection",
+        "recipe-reading-nook-set",
+        "recipe-botanical-hand-cream",
+        "recipe-mixed-flower-bouquet",
+        "recipe-playtime-starter-set",
+        "recipe-weekend-travel-kit",
+        "recipe-everyday-outfit",
+        "recipe-pressed-apple-juice",
+        "recipe-crystal-display-set",
+        "recipe-polished-gem-set",
+        "recipe-connected-desk-kit",
+        "recipe-tabletop-game-set",
+        "recipe-meal-prep-kit"
+      ],
+      "prerequisiteCost": 2.751100220033044e+87
+    },
+    {
+      "id": "recipe-pet-enrichment-pack",
+      "name": "Pet Enrichment Pack",
+      "cost": 1.1e+87,
+      "investmentLevel": 500,
+      "planet": "pet",
+      "requires": [
+        "recipe-garden-salad-box"
+      ],
+      "ancestors": [
+        "recipe-garden-salad-box",
+        "recipe-berry-ice-pops",
+        "recipe-pressed-apple-juice",
+        "recipe-orchard-fruit-punch",
+        "recipe-sweet-salty-box",
+        "recipe-chicken-sandwich-pack",
+        "recipe-apple-toast-pack"
+      ],
+      "prerequisiteCost": 5.500000660880089e+51
+    },
+    {
+      "id": "recipe-travel-companion-kit",
+      "name": "Travel Companion Kit",
+      "cost": 2.7500000000000004e+90,
+      "investmentLevel": 1000,
+      "planet": "pet",
+      "requires": [
+        "recipe-pet-enrichment-pack"
+      ],
+      "ancestors": [
+        "recipe-pet-enrichment-pack",
+        "recipe-garden-salad-box",
+        "recipe-berry-ice-pops",
+        "recipe-pressed-apple-juice",
+        "recipe-orchard-fruit-punch",
+        "recipe-sweet-salty-box",
+        "recipe-chicken-sandwich-pack",
+        "recipe-apple-toast-pack"
+      ],
+      "prerequisiteCost": 1.1e+87
+    },
+    {
+      "id": "recipe-pet-lounge-habitat",
+      "name": "Pet Lounge Habitat",
+      "cost": 1.1000000000000001e+95,
+      "investmentLevel": 1750,
+      "planet": "pet",
+      "requires": [
+        "recipe-travel-companion-kit",
+        "recipe-pet-enrichment-pack"
+      ],
+      "ancestors": [
+        "recipe-travel-companion-kit",
+        "recipe-pet-enrichment-pack",
+        "recipe-garden-salad-box",
+        "recipe-berry-ice-pops",
+        "recipe-pressed-apple-juice",
+        "recipe-orchard-fruit-punch",
+        "recipe-sweet-salty-box",
+        "recipe-chicken-sandwich-pack",
+        "recipe-apple-toast-pack"
+      ],
+      "prerequisiteCost": 2.7511000000000006e+90
+    },
+    {
+      "id": "recipe-hikers-supply-pack",
+      "name": "Hikers Supply Pack",
+      "cost": 1.65e+91,
+      "investmentLevel": 500,
+      "planet": "outdoor",
+      "requires": [
+        "recipe-archive-starter-pack"
+      ],
+      "ancestors": [
+        "recipe-archive-starter-pack",
+        "recipe-readers-collection",
+        "recipe-reading-nook-set",
+        "recipe-botanical-hand-cream",
+        "recipe-mixed-flower-bouquet",
+        "recipe-playtime-starter-set",
+        "recipe-weekend-travel-kit",
+        "recipe-everyday-outfit",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 1.1000000000000001e+84
+    },
+    {
+      "id": "recipe-basecamp-meal-kit",
+      "name": "Basecamp Meal Kit",
+      "cost": 3.3000000000000004e+94,
+      "investmentLevel": 1000,
+      "planet": "outdoor",
+      "requires": [
+        "recipe-hikers-supply-pack",
+        "recipe-harvest-lunch-box"
+      ],
+      "ancestors": [
+        "recipe-hikers-supply-pack",
+        "recipe-archive-starter-pack",
+        "recipe-readers-collection",
+        "recipe-reading-nook-set",
+        "recipe-botanical-hand-cream",
+        "recipe-mixed-flower-bouquet",
+        "recipe-playtime-starter-set",
+        "recipe-weekend-travel-kit",
+        "recipe-everyday-outfit",
+        "recipe-pressed-apple-juice",
+        "recipe-harvest-lunch-box",
+        "recipe-garden-salad-box",
+        "recipe-berry-ice-pops",
+        "recipe-orchard-fruit-punch",
+        "recipe-sweet-salty-box",
+        "recipe-chicken-sandwich-pack",
+        "recipe-apple-toast-pack"
+      ],
+      "prerequisiteCost": 1.65000011e+91
+    },
+    {
+      "id": "recipe-expedition-camp-bundle",
+      "name": "Expedition Camp Bundle",
+      "cost": 1.6500000000000002e+99,
+      "investmentLevel": 1750,
+      "planet": "outdoor",
+      "requires": [
+        "recipe-basecamp-meal-kit",
+        "recipe-hikers-supply-pack",
+        "recipe-portable-media-station"
+      ],
+      "ancestors": [
+        "recipe-basecamp-meal-kit",
+        "recipe-hikers-supply-pack",
+        "recipe-archive-starter-pack",
+        "recipe-readers-collection",
+        "recipe-reading-nook-set",
+        "recipe-botanical-hand-cream",
+        "recipe-mixed-flower-bouquet",
+        "recipe-playtime-starter-set",
+        "recipe-weekend-travel-kit",
+        "recipe-everyday-outfit",
+        "recipe-pressed-apple-juice",
+        "recipe-harvest-lunch-box",
+        "recipe-garden-salad-box",
+        "recipe-berry-ice-pops",
+        "recipe-orchard-fruit-punch",
+        "recipe-sweet-salty-box",
+        "recipe-chicken-sandwich-pack",
+        "recipe-apple-toast-pack",
+        "recipe-portable-media-station",
+        "recipe-connected-desk-kit",
+        "recipe-tabletop-game-set",
+        "recipe-meal-prep-kit"
+      ],
+      "prerequisiteCost": 3.3016500001100004e+94
+    },
+    {
+      "id": "recipe-cargo-bicycle-kit",
+      "name": "Cargo Bicycle Kit",
+      "cost": 1.1e+94,
+      "investmentLevel": 500,
+      "planet": "vehicle",
+      "requires": [
+        "recipe-crystal-charm-bracelet"
+      ],
+      "ancestors": [
+        "recipe-crystal-charm-bracelet",
+        "recipe-polished-gem-set",
+        "recipe-connected-desk-kit",
+        "recipe-tabletop-game-set",
+        "recipe-meal-prep-kit",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 1.1000330440439997e+81
+    },
+    {
+      "id": "recipe-delivery-fleet-kit",
+      "name": "Delivery Fleet Kit",
+      "cost": 3.3e+97,
+      "investmentLevel": 1000,
+      "planet": "vehicle",
+      "requires": [
+        "recipe-cargo-bicycle-kit",
+        "recipe-connected-desk-kit"
+      ],
+      "ancestors": [
+        "recipe-cargo-bicycle-kit",
+        "recipe-crystal-charm-bracelet",
+        "recipe-polished-gem-set",
+        "recipe-connected-desk-kit",
+        "recipe-tabletop-game-set",
+        "recipe-meal-prep-kit",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 1.1000000000001101e+94
+    },
+    {
+      "id": "recipe-expedition-motor-pool",
+      "name": "Expedition Motor Pool",
+      "cost": 1.65e+102,
+      "investmentLevel": 1750,
+      "planet": "vehicle",
+      "requires": [
+        "recipe-delivery-fleet-kit",
+        "recipe-cargo-bicycle-kit",
+        "recipe-expedition-camp-bundle"
+      ],
+      "ancestors": [
+        "recipe-delivery-fleet-kit",
+        "recipe-cargo-bicycle-kit",
+        "recipe-crystal-charm-bracelet",
+        "recipe-polished-gem-set",
+        "recipe-connected-desk-kit",
+        "recipe-tabletop-game-set",
+        "recipe-meal-prep-kit",
+        "recipe-pressed-apple-juice",
+        "recipe-expedition-camp-bundle",
+        "recipe-basecamp-meal-kit",
+        "recipe-hikers-supply-pack",
+        "recipe-archive-starter-pack",
+        "recipe-readers-collection",
+        "recipe-reading-nook-set",
+        "recipe-botanical-hand-cream",
+        "recipe-mixed-flower-bouquet",
+        "recipe-playtime-starter-set",
+        "recipe-weekend-travel-kit",
+        "recipe-everyday-outfit",
+        "recipe-harvest-lunch-box",
+        "recipe-garden-salad-box",
+        "recipe-berry-ice-pops",
+        "recipe-orchard-fruit-punch",
+        "recipe-sweet-salty-box",
+        "recipe-chicken-sandwich-pack",
+        "recipe-apple-toast-pack",
+        "recipe-portable-media-station"
+      ],
+      "prerequisiteCost": 1.6830440165000013e+99
+    },
+    {
+      "id": "recipe-warehouse-service-kit",
+      "name": "Warehouse Service Kit",
+      "cost": 1.1000000000000002e+97,
+      "investmentLevel": 500,
+      "planet": "robotic",
+      "requires": [
+        "recipe-cargo-bicycle-kit"
+      ],
+      "ancestors": [
+        "recipe-cargo-bicycle-kit",
+        "recipe-crystal-charm-bracelet",
+        "recipe-polished-gem-set",
+        "recipe-connected-desk-kit",
+        "recipe-tabletop-game-set",
+        "recipe-meal-prep-kit",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 1.1000000000001101e+94
+    },
+    {
+      "id": "recipe-autonomous-cargo-team",
+      "name": "Autonomous Cargo Team",
+      "cost": 3.3e+100,
+      "investmentLevel": 1000,
+      "planet": "robotic",
+      "requires": [
+        "recipe-warehouse-service-kit",
+        "recipe-delivery-fleet-kit"
+      ],
+      "ancestors": [
+        "recipe-warehouse-service-kit",
+        "recipe-cargo-bicycle-kit",
+        "recipe-crystal-charm-bracelet",
+        "recipe-polished-gem-set",
+        "recipe-connected-desk-kit",
+        "recipe-tabletop-game-set",
+        "recipe-meal-prep-kit",
+        "recipe-pressed-apple-juice",
+        "recipe-delivery-fleet-kit"
+      ],
+      "prerequisiteCost": 4.401100000000001e+97
+    },
+    {
+      "id": "recipe-exploration-robot-network",
+      "name": "Exploration Robot Network",
+      "cost": 1.6500000000000002e+105,
+      "investmentLevel": 1750,
+      "planet": "robotic",
+      "requires": [
+        "recipe-autonomous-cargo-team",
+        "recipe-warehouse-service-kit",
+        "recipe-expedition-camp-bundle"
+      ],
+      "ancestors": [
+        "recipe-autonomous-cargo-team",
+        "recipe-warehouse-service-kit",
+        "recipe-cargo-bicycle-kit",
+        "recipe-crystal-charm-bracelet",
+        "recipe-polished-gem-set",
+        "recipe-connected-desk-kit",
+        "recipe-tabletop-game-set",
+        "recipe-meal-prep-kit",
+        "recipe-pressed-apple-juice",
+        "recipe-delivery-fleet-kit",
+        "recipe-expedition-camp-bundle",
+        "recipe-basecamp-meal-kit",
+        "recipe-hikers-supply-pack",
+        "recipe-archive-starter-pack",
+        "recipe-readers-collection",
+        "recipe-reading-nook-set",
+        "recipe-botanical-hand-cream",
+        "recipe-mixed-flower-bouquet",
+        "recipe-playtime-starter-set",
+        "recipe-weekend-travel-kit",
+        "recipe-everyday-outfit",
+        "recipe-harvest-lunch-box",
+        "recipe-garden-salad-box",
+        "recipe-berry-ice-pops",
+        "recipe-orchard-fruit-punch",
+        "recipe-sweet-salty-box",
+        "recipe-chicken-sandwich-pack",
+        "recipe-apple-toast-pack",
+        "recipe-portable-media-station"
+      ],
+      "prerequisiteCost": 3.4694044016499998e+100
+    },
+    {
+      "id": "recipe-botanical-cleaner",
+      "name": "Botanical Cleaner",
+      "cost": 1.65e+101,
+      "investmentLevel": 500,
+      "planet": "alchemy",
+      "requires": [
+        "recipe-warehouse-service-kit"
+      ],
+      "ancestors": [
+        "recipe-warehouse-service-kit",
+        "recipe-cargo-bicycle-kit",
+        "recipe-crystal-charm-bracelet",
+        "recipe-polished-gem-set",
+        "recipe-connected-desk-kit",
+        "recipe-tabletop-game-set",
+        "recipe-meal-prep-kit",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 1.1011000000000005e+97
+    },
+    {
+      "id": "recipe-crystal-growth-kit",
+      "name": "Crystal Growth Kit",
+      "cost": 4.4000000000000006e+104,
+      "investmentLevel": 1000,
+      "planet": "alchemy",
+      "requires": [
+        "recipe-botanical-cleaner"
+      ],
+      "ancestors": [
+        "recipe-botanical-cleaner",
+        "recipe-warehouse-service-kit",
+        "recipe-cargo-bicycle-kit",
+        "recipe-crystal-charm-bracelet",
+        "recipe-polished-gem-set",
+        "recipe-connected-desk-kit",
+        "recipe-tabletop-game-set",
+        "recipe-meal-prep-kit",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 1.65011011e+101
+    },
+    {
+      "id": "recipe-luminous-garden-elixir",
+      "name": "Luminous Garden Elixir",
+      "cost": 2.2000000000000003e+109,
+      "investmentLevel": 1750,
+      "planet": "alchemy",
+      "requires": [
+        "recipe-crystal-growth-kit",
+        "recipe-botanical-cleaner",
+        "recipe-mixed-flower-bouquet"
+      ],
+      "ancestors": [
+        "recipe-crystal-growth-kit",
+        "recipe-botanical-cleaner",
+        "recipe-warehouse-service-kit",
+        "recipe-cargo-bicycle-kit",
+        "recipe-crystal-charm-bracelet",
+        "recipe-polished-gem-set",
+        "recipe-connected-desk-kit",
+        "recipe-tabletop-game-set",
+        "recipe-meal-prep-kit",
+        "recipe-pressed-apple-juice",
+        "recipe-mixed-flower-bouquet",
+        "recipe-playtime-starter-set",
+        "recipe-weekend-travel-kit",
+        "recipe-everyday-outfit"
+      ],
+      "prerequisiteCost": 4.4016501101100005e+104
+    },
+    {
+      "id": "recipe-crystal-focus-kit",
+      "name": "Crystal Focus Kit",
+      "cost": 1.65e+104,
+      "investmentLevel": 500,
+      "planet": "arcane",
+      "requires": [
+        "recipe-polished-gem-set",
+        "recipe-pressed-apple-juice"
+      ],
+      "ancestors": [
+        "recipe-polished-gem-set",
+        "recipe-connected-desk-kit",
+        "recipe-tabletop-game-set",
+        "recipe-meal-prep-kit",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 3.3044044000044e+76
+    },
+    {
+      "id": "recipe-enchanted-field-kit",
+      "name": "Enchanted Field Kit",
+      "cost": 2.4200000000000007e+109,
+      "investmentLevel": 1000,
+      "planet": "arcane",
+      "requires": [
+        "recipe-crystal-focus-kit",
+        "recipe-luminous-garden-elixir"
+      ],
+      "ancestors": [
+        "recipe-crystal-focus-kit",
+        "recipe-polished-gem-set",
+        "recipe-connected-desk-kit",
+        "recipe-tabletop-game-set",
+        "recipe-meal-prep-kit",
+        "recipe-pressed-apple-juice",
+        "recipe-luminous-garden-elixir",
+        "recipe-crystal-growth-kit",
+        "recipe-botanical-cleaner",
+        "recipe-warehouse-service-kit",
+        "recipe-cargo-bicycle-kit",
+        "recipe-crystal-charm-bracelet",
+        "recipe-mixed-flower-bouquet",
+        "recipe-playtime-starter-set",
+        "recipe-weekend-travel-kit",
+        "recipe-everyday-outfit"
+      ],
+      "prerequisiteCost": 2.200060516501102e+109
+    },
+    {
+      "id": "recipe-runic-observatory",
+      "name": "Runic Observatory",
+      "cost": 2.2e+112,
+      "investmentLevel": 1750,
+      "planet": "arcane",
+      "requires": [
+        "recipe-enchanted-field-kit",
+        "recipe-crystal-focus-kit"
+      ],
+      "ancestors": [
+        "recipe-enchanted-field-kit",
+        "recipe-crystal-focus-kit",
+        "recipe-polished-gem-set",
+        "recipe-connected-desk-kit",
+        "recipe-tabletop-game-set",
+        "recipe-meal-prep-kit",
+        "recipe-pressed-apple-juice",
+        "recipe-luminous-garden-elixir",
+        "recipe-crystal-growth-kit",
+        "recipe-botanical-cleaner",
+        "recipe-warehouse-service-kit",
+        "recipe-cargo-bicycle-kit",
+        "recipe-crystal-charm-bracelet",
+        "recipe-mixed-flower-bouquet",
+        "recipe-playtime-starter-set",
+        "recipe-weekend-travel-kit",
+        "recipe-everyday-outfit"
+      ],
+      "prerequisiteCost": 4.620060516501101e+109
+    },
+    {
+      "id": "recipe-survey-payload-kit",
+      "name": "Survey Payload Kit",
+      "cost": 1.65e+107,
+      "investmentLevel": 500,
+      "planet": "aerospace",
+      "requires": [
+        "recipe-crystal-focus-kit"
+      ],
+      "ancestors": [
+        "recipe-crystal-focus-kit",
+        "recipe-polished-gem-set",
+        "recipe-connected-desk-kit",
+        "recipe-tabletop-game-set",
+        "recipe-meal-prep-kit",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 1.65e+104
+    },
+    {
+      "id": "recipe-orbital-explorer-package",
+      "name": "Orbital Explorer Package",
+      "cost": 4.4000000000000005e+110,
+      "investmentLevel": 1000,
+      "planet": "aerospace",
+      "requires": [
+        "recipe-survey-payload-kit",
+        "recipe-exploration-robot-network"
+      ],
+      "ancestors": [
+        "recipe-survey-payload-kit",
+        "recipe-crystal-focus-kit",
+        "recipe-polished-gem-set",
+        "recipe-connected-desk-kit",
+        "recipe-tabletop-game-set",
+        "recipe-meal-prep-kit",
+        "recipe-pressed-apple-juice",
+        "recipe-exploration-robot-network",
+        "recipe-autonomous-cargo-team",
+        "recipe-warehouse-service-kit",
+        "recipe-cargo-bicycle-kit",
+        "recipe-crystal-charm-bracelet",
+        "recipe-delivery-fleet-kit",
+        "recipe-expedition-camp-bundle",
+        "recipe-basecamp-meal-kit",
+        "recipe-hikers-supply-pack",
+        "recipe-archive-starter-pack",
+        "recipe-readers-collection",
+        "recipe-reading-nook-set",
+        "recipe-botanical-hand-cream",
+        "recipe-mixed-flower-bouquet",
+        "recipe-playtime-starter-set",
+        "recipe-weekend-travel-kit",
+        "recipe-everyday-outfit",
+        "recipe-harvest-lunch-box",
+        "recipe-garden-salad-box",
+        "recipe-berry-ice-pops",
+        "recipe-orchard-fruit-punch",
+        "recipe-sweet-salty-box",
+        "recipe-chicken-sandwich-pack",
+        "recipe-apple-toast-pack",
+        "recipe-portable-media-station"
+      ],
+      "prerequisiteCost": 1.6681503469404407e+107
+    },
+    {
+      "id": "recipe-deep-space-expedition-kit",
+      "name": "Deep Space Expedition Kit",
+      "cost": 2.2e+115,
+      "investmentLevel": 1750,
+      "planet": "aerospace",
+      "requires": [
+        "recipe-orbital-explorer-package",
+        "recipe-survey-payload-kit",
+        "recipe-portable-media-station"
+      ],
+      "ancestors": [
+        "recipe-orbital-explorer-package",
+        "recipe-survey-payload-kit",
+        "recipe-crystal-focus-kit",
+        "recipe-polished-gem-set",
+        "recipe-connected-desk-kit",
+        "recipe-tabletop-game-set",
+        "recipe-meal-prep-kit",
+        "recipe-pressed-apple-juice",
+        "recipe-exploration-robot-network",
+        "recipe-autonomous-cargo-team",
+        "recipe-warehouse-service-kit",
+        "recipe-cargo-bicycle-kit",
+        "recipe-crystal-charm-bracelet",
+        "recipe-delivery-fleet-kit",
+        "recipe-expedition-camp-bundle",
+        "recipe-basecamp-meal-kit",
+        "recipe-hikers-supply-pack",
+        "recipe-archive-starter-pack",
+        "recipe-readers-collection",
+        "recipe-reading-nook-set",
+        "recipe-botanical-hand-cream",
+        "recipe-mixed-flower-bouquet",
+        "recipe-playtime-starter-set",
+        "recipe-weekend-travel-kit",
+        "recipe-everyday-outfit",
+        "recipe-harvest-lunch-box",
+        "recipe-garden-salad-box",
+        "recipe-berry-ice-pops",
+        "recipe-orchard-fruit-punch",
+        "recipe-sweet-salty-box",
+        "recipe-chicken-sandwich-pack",
+        "recipe-apple-toast-pack",
+        "recipe-portable-media-station"
+      ],
+      "prerequisiteCost": 4.40166815034694e+110
+    },
+    {
+      "id": "recipe-xeno-specimen-set",
+      "name": "Xeno Specimen Set",
+      "cost": 1.6500000000000002e+110,
+      "investmentLevel": 500,
+      "planet": "alien",
+      "requires": [
+        "recipe-survey-payload-kit"
+      ],
+      "ancestors": [
+        "recipe-survey-payload-kit",
+        "recipe-crystal-focus-kit",
+        "recipe-polished-gem-set",
+        "recipe-connected-desk-kit",
+        "recipe-tabletop-game-set",
+        "recipe-meal-prep-kit",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 1.65165e+107
+    },
+    {
+      "id": "recipe-first-contact-field-kit",
+      "name": "First Contact Field Kit",
+      "cost": 3.3e+113,
+      "investmentLevel": 1000,
+      "planet": "alien",
+      "requires": [
+        "recipe-xeno-specimen-set",
+        "recipe-orbital-explorer-package"
+      ],
+      "ancestors": [
+        "recipe-xeno-specimen-set",
+        "recipe-survey-payload-kit",
+        "recipe-crystal-focus-kit",
+        "recipe-polished-gem-set",
+        "recipe-connected-desk-kit",
+        "recipe-tabletop-game-set",
+        "recipe-meal-prep-kit",
+        "recipe-pressed-apple-juice",
+        "recipe-orbital-explorer-package",
+        "recipe-exploration-robot-network",
+        "recipe-autonomous-cargo-team",
+        "recipe-warehouse-service-kit",
+        "recipe-cargo-bicycle-kit",
+        "recipe-crystal-charm-bracelet",
+        "recipe-delivery-fleet-kit",
+        "recipe-expedition-camp-bundle",
+        "recipe-basecamp-meal-kit",
+        "recipe-hikers-supply-pack",
+        "recipe-archive-starter-pack",
+        "recipe-readers-collection",
+        "recipe-reading-nook-set",
+        "recipe-botanical-hand-cream",
+        "recipe-mixed-flower-bouquet",
+        "recipe-playtime-starter-set",
+        "recipe-weekend-travel-kit",
+        "recipe-everyday-outfit",
+        "recipe-harvest-lunch-box",
+        "recipe-garden-salad-box",
+        "recipe-berry-ice-pops",
+        "recipe-orchard-fruit-punch",
+        "recipe-sweet-salty-box",
+        "recipe-chicken-sandwich-pack",
+        "recipe-apple-toast-pack",
+        "recipe-portable-media-station"
+      ],
+      "prerequisiteCost": 6.051668150346941e+110
+    },
+    {
+      "id": "recipe-xeno-ecology-habitat",
+      "name": "Xeno Ecology Habitat",
+      "cost": 2.2000000000000003e+118,
+      "investmentLevel": 1750,
+      "planet": "alien",
+      "requires": [
+        "recipe-first-contact-field-kit",
+        "recipe-xeno-specimen-set",
+        "recipe-crystal-growth-kit"
+      ],
+      "ancestors": [
+        "recipe-first-contact-field-kit",
+        "recipe-xeno-specimen-set",
+        "recipe-survey-payload-kit",
+        "recipe-crystal-focus-kit",
+        "recipe-polished-gem-set",
+        "recipe-connected-desk-kit",
+        "recipe-tabletop-game-set",
+        "recipe-meal-prep-kit",
+        "recipe-pressed-apple-juice",
+        "recipe-orbital-explorer-package",
+        "recipe-exploration-robot-network",
+        "recipe-autonomous-cargo-team",
+        "recipe-warehouse-service-kit",
+        "recipe-cargo-bicycle-kit",
+        "recipe-crystal-charm-bracelet",
+        "recipe-delivery-fleet-kit",
+        "recipe-expedition-camp-bundle",
+        "recipe-basecamp-meal-kit",
+        "recipe-hikers-supply-pack",
+        "recipe-archive-starter-pack",
+        "recipe-readers-collection",
+        "recipe-reading-nook-set",
+        "recipe-botanical-hand-cream",
+        "recipe-mixed-flower-bouquet",
+        "recipe-playtime-starter-set",
+        "recipe-weekend-travel-kit",
+        "recipe-everyday-outfit",
+        "recipe-harvest-lunch-box",
+        "recipe-garden-salad-box",
+        "recipe-berry-ice-pops",
+        "recipe-orchard-fruit-punch",
+        "recipe-sweet-salty-box",
+        "recipe-chicken-sandwich-pack",
+        "recipe-apple-toast-pack",
+        "recipe-portable-media-station",
+        "recipe-crystal-growth-kit",
+        "recipe-botanical-cleaner"
+      ],
+      "prerequisiteCost": 3.3060516725519966e+113
+    },
+    {
+      "id": "recipe-calibrated-chronometer",
+      "name": "Calibrated Chronometer",
+      "cost": 1.65e+113,
+      "investmentLevel": 500,
+      "planet": "chrono",
+      "requires": [
+        "recipe-xeno-specimen-set"
+      ],
+      "ancestors": [
+        "recipe-xeno-specimen-set",
+        "recipe-survey-payload-kit",
+        "recipe-crystal-focus-kit",
+        "recipe-polished-gem-set",
+        "recipe-connected-desk-kit",
+        "recipe-tabletop-game-set",
+        "recipe-meal-prep-kit",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 1.6516516500000004e+110
+    },
+    {
+      "id": "recipe-navigator-timepiece-set",
+      "name": "Navigator Timepiece Set",
+      "cost": 3.3e+116,
+      "investmentLevel": 1000,
+      "planet": "chrono",
+      "requires": [
+        "recipe-calibrated-chronometer"
+      ],
+      "ancestors": [
+        "recipe-calibrated-chronometer",
+        "recipe-xeno-specimen-set",
+        "recipe-survey-payload-kit",
+        "recipe-crystal-focus-kit",
+        "recipe-polished-gem-set",
+        "recipe-connected-desk-kit",
+        "recipe-tabletop-game-set",
+        "recipe-meal-prep-kit",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 1.6516516516500002e+113
+    },
+    {
+      "id": "recipe-orbital-time-observatory",
+      "name": "Orbital Time Observatory",
+      "cost": 1.6500000000000004e+121,
+      "investmentLevel": 1750,
+      "planet": "chrono",
+      "requires": [
+        "recipe-navigator-timepiece-set",
+        "recipe-calibrated-chronometer",
+        "recipe-survey-payload-kit"
+      ],
+      "ancestors": [
+        "recipe-navigator-timepiece-set",
+        "recipe-calibrated-chronometer",
+        "recipe-xeno-specimen-set",
+        "recipe-survey-payload-kit",
+        "recipe-crystal-focus-kit",
+        "recipe-polished-gem-set",
+        "recipe-connected-desk-kit",
+        "recipe-tabletop-game-set",
+        "recipe-meal-prep-kit",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 3.30165165165165e+116
+    },
+    {
+      "id": "recipe-anomalous-tableware",
+      "name": "Anomalous Tableware",
+      "cost": 1.65e+116,
+      "investmentLevel": 500,
+      "planet": "oddity",
+      "requires": [
+        "recipe-calibrated-chronometer"
+      ],
+      "ancestors": [
+        "recipe-calibrated-chronometer",
+        "recipe-xeno-specimen-set",
+        "recipe-survey-payload-kit",
+        "recipe-crystal-focus-kit",
+        "recipe-polished-gem-set",
+        "recipe-connected-desk-kit",
+        "recipe-tabletop-game-set",
+        "recipe-meal-prep-kit",
+        "recipe-pressed-apple-juice"
+      ],
+      "prerequisiteCost": 1.6516516516500002e+113
+    },
+    {
+      "id": "recipe-pocket-weather-collection",
+      "name": "Pocket Weather Collection",
+      "cost": 3.3e+119,
+      "investmentLevel": 1000,
+      "planet": "oddity",
+      "requires": [
+        "recipe-calibrated-chronometer",
+        "recipe-anomalous-tableware"
+      ],
+      "ancestors": [
+        "recipe-calibrated-chronometer",
+        "recipe-xeno-specimen-set",
+        "recipe-survey-payload-kit",
+        "recipe-crystal-focus-kit",
+        "recipe-polished-gem-set",
+        "recipe-connected-desk-kit",
+        "recipe-tabletop-game-set",
+        "recipe-meal-prep-kit",
+        "recipe-pressed-apple-juice",
+        "recipe-anomalous-tableware"
+      ],
+      "prerequisiteCost": 1.6516516516516498e+116
+    },
+    {
+      "id": "recipe-anomaly-research-exhibit",
+      "name": "Anomaly Research Exhibit",
+      "cost": 1.65e+124,
+      "investmentLevel": 1750,
+      "planet": "oddity",
+      "requires": [
+        "recipe-anomalous-tableware",
+        "recipe-pocket-weather-collection",
+        "recipe-museum-display-set",
+        "recipe-first-contact-field-kit"
+      ],
+      "ancestors": [
+        "recipe-anomalous-tableware",
+        "recipe-calibrated-chronometer",
+        "recipe-xeno-specimen-set",
+        "recipe-survey-payload-kit",
+        "recipe-crystal-focus-kit",
+        "recipe-polished-gem-set",
+        "recipe-connected-desk-kit",
+        "recipe-tabletop-game-set",
+        "recipe-meal-prep-kit",
+        "recipe-pressed-apple-juice",
+        "recipe-pocket-weather-collection",
+        "recipe-museum-display-set",
+        "recipe-archive-starter-pack",
+        "recipe-readers-collection",
+        "recipe-reading-nook-set",
+        "recipe-botanical-hand-cream",
+        "recipe-mixed-flower-bouquet",
+        "recipe-playtime-starter-set",
+        "recipe-weekend-travel-kit",
+        "recipe-everyday-outfit",
+        "recipe-crystal-display-set",
+        "recipe-first-contact-field-kit",
+        "recipe-orbital-explorer-package",
+        "recipe-exploration-robot-network",
+        "recipe-autonomous-cargo-team",
+        "recipe-warehouse-service-kit",
+        "recipe-cargo-bicycle-kit",
+        "recipe-crystal-charm-bracelet",
+        "recipe-delivery-fleet-kit",
+        "recipe-expedition-camp-bundle",
+        "recipe-basecamp-meal-kit",
+        "recipe-hikers-supply-pack",
+        "recipe-harvest-lunch-box",
+        "recipe-garden-salad-box",
+        "recipe-berry-ice-pops",
+        "recipe-orchard-fruit-punch",
+        "recipe-sweet-salty-box",
+        "recipe-chicken-sandwich-pack",
+        "recipe-apple-toast-pack",
+        "recipe-portable-media-station"
+      ],
+      "prerequisiteCost": 3.301654956051668e+119
+    }
+  ]
+}

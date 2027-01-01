@@ -137,6 +137,20 @@ export function shortTermGoal(sim,strategic) {
 
     const inactive=owned.find(p=>sim.planets[p.id].departments[p.department].owned&&!sim.network.assigned(p.id).length);
     if(inactive)return routeGoal(inactive);
+    const newest=owned.at(-1);
+    // Introduce every newly established department immediately, before optional
+    // fleet lessons, older-world returns or a backlog of research purchases.
+    if(owned.length>1&&level(newest)<10)return levelGoal(newest,10,`Start ${newest.title}'s product collection`);
+    // A discovery on the frontier earns an attainable return, then its next
+    // discovery. Keep this ahead of optional research so it cannot be buried.
+    for(const thread of comebackMilestones(sim,owned)){
+        const next=nextLevelMilestone(sim,thread.planet,thread.limit,thread.purpose);
+        if(next&&levelCost(thread.planet,next.targetLevel)<=budget){
+            const goal=levelGoal(thread.planet,thread.limit,thread.purpose);
+            if(goal)return {...goal,detail:`Return to ${thread.planet.name} · ${goal.detail}`};
+        }
+    }
+    if(owned.length>1&&level(newest)<25)return levelGoal(newest,25,`Start ${newest.title}'s product collection`);
     if(homeLevel<25)return levelGoal(home,25,'Discover your next fruit');
     if(homeLevel>=100&&ships.length<2)return routeGoal(home);
     const idle=ships.find(s=>!s.source&&s.state==='loading'&&s.availableAt<=sim.elapsed);
@@ -153,19 +167,7 @@ export function shortTermGoal(sim,strategic) {
     if(strategic.kind==='planet'&&sim.planetOffer(strategic.planetId).canBuy)
         return cashTask('planet',`planet:${strategic.planetId}`,`Establish ${planetById[strategic.planetId].name}`,
             'Planet menu → Establish. Then allocate an export ship to start receiving its products.',sim.planetOffer(strategic.planetId).cost,sim.money,{planetId:strategic.planetId});
-    // A discovery on the frontier earns a return to an established world. Only
-    // offer returns within the short-term funding budget; costly detours never
-    // hold the whole corporation hostage. No timer or random reroll is involved.
-    for(const thread of comebackMilestones(sim,owned)){
-        const next=nextLevelMilestone(sim,thread.planet,thread.limit,thread.purpose);
-        if(next&&levelCost(thread.planet,next.targetLevel)<=budget){
-            const goal=levelGoal(thread.planet,thread.limit,thread.purpose);
-            if(goal)return {...goal,detail:`Return to ${thread.planet.name} · ${goal.detail}`};
-        }
-    }
     if(strategic.kind==='fleet')return routeGoal(planetById[strategic.planetId]);
-    const newest=owned.at(-1);
-    if(owned.length>1&&level(newest)<25)return levelGoal(newest,25,`Start ${newest.title}'s product collection`);
     if(workshop.state.unlocked) {
         const introductions=INTRO_RESEARCH;
         const research=CRAFTING_RESEARCH.filter(t=>!workshop.researchComplete(t.id)&&(t.recipe||homeLevel>=t.level)&&t.materials.every(i=>canSource(i.id))&&(!t.recipe||sim.planets[RECIPES[t.recipe].planetId??home.id].owned&&RECIPES[t.recipe].ingredients.every(i=>canSource(i.id))));
