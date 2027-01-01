@@ -1,6 +1,7 @@
 import {departments,homePlanetByDepartment} from './data.js';
 import {INDUSTRY_RECIPES} from './industryCrafting.js';
 import {LOGISTICS_RECIPES} from './logisticsRecipes.js';
+import {craftIngredientQuantity} from './ingredientBalance.js';
 export const rawId=(department,id)=>`product:${department}:${id}`;
 export const RAW_MATERIALS=Object.fromEntries(departments.flatMap(d=>d.catalog.map(p=>{
     const id=rawId(d.type,p.id);return [id,{...p,id,productId:p.id,department:d.type,planetId:homePlanetByDepartment[d.type].id,kind:'raw'}];
@@ -24,6 +25,10 @@ export const CRAFTING_RECIPES=[
     recipe('corporate-fruit-crate','Corporate Fruit Crate',3000,60,[made('mixed-fruit-juice',2),made('rainbow-smoothie',2),made('glazed-fruit-mix',2),raw('apple',4)],'A long-term upgrade material that brings older fruit crafts together.'),
     ...INDUSTRY_RECIPES, ...LOGISTICS_RECIPES
 ];
+for(const r of CRAFTING_RECIPES){
+    r.legacyIngredients=r.ingredients.map(i=>({...i}));
+    r.ingredients=r.ingredients.map(i=>({...i,quantity:craftIngredientQuantity(i,r.output)}));
+}
 export const CRAFTING_RECIPE_BY_ID=Object.fromEntries(CRAFTING_RECIPES.map(r=>[r.id,r]));
 export const MATERIALS={...RAW_MATERIALS,...CRAFTING_RECIPE_BY_ID};
 for(const r of CRAFTING_RECIPES)for(const i of r.ingredients)if(!MATERIALS[i.id])throw Error(`Unknown material ${i.id}`);

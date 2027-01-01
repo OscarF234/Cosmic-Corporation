@@ -4,6 +4,7 @@ import {CRAFTING_RECIPES} from './craftingRecipes.js';
 import {planetById} from './data.js';
 import {CRAFTING} from './craftingConfig.js';
 import {RESEARCH_BRANCHES,RESEARCH_PREREQUISITES,RESEARCH_PACING} from './researchProgression.js';
+import {researchIngredientQuantity} from './ingredientBalance.js';
 
 // Workshop research is independent of the existing space/corporate technologies.
 // Costs are fixed, data-driven investments; materials are consumed on purchase.
@@ -91,6 +92,7 @@ for(const tech of CRAFTING_RESEARCH){
     tech.requires=[...new Set([...tech.requires,...(RESEARCH_PREREQUISITES[tech.id]??[]),
         ...ingredients.filter(i=>allResearchRecipes.has(i.id)).map(i=>allResearchRecipes.get(i.id))])];
     tech.cost=Math.ceil(tech.cost*RESEARCH_PACING.costFactor);
+    tech.materials=tech.materials.map(i=>({...i,quantity:researchIngredientQuantity(i)}));
 }
 export const CRAFTING_RESEARCH_BY_ID = Object.fromEntries(CRAFTING_RESEARCH.map(tech => [tech.id, tech]));
 export const RECIPE_RESEARCH = Object.fromEntries(CRAFTING_RESEARCH.filter(tech => tech.recipe).map(tech => [tech.recipe, tech.id]));

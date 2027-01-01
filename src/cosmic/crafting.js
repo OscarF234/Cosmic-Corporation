@@ -8,6 +8,7 @@ import {inventoryAmount as held,addMaterial,canConsumeMaterials,consumeMaterials
 import {deliveryRevenue} from './boosts.js';
 import {CRAFTING_RESEARCH,CRAFTING_RESEARCH_BY_ID,RECIPE_RESEARCH,craftingBonuses,craftingSeconds} from './craftingResearch.js';
 import {migrateResearchTree} from './researchTreeMigration.js';
+import {paidCraftRecipe} from './craftingContracts.js';
 export const createCraftingState=()=>({version:1,researchVersion:1,researchTreeVersion:2,retainedResearch:[],recipeUnlockVersion:1,researched:[],legacyRecipes:[],unlocked:false,autosellDefault:null,allocations:{},profiles:{},policies:{},inventory:{},queue:[],targets:{},nextJob:1,crafted:0});
 export class Crafting {
     constructor(simulation){this.sim=simulation;}
@@ -28,9 +29,7 @@ export class Crafting {
             job.secondsPerBatch=(job.endsAt-job.startedAt)/job.batches;
         for(const job of this.state.queue)if(job.status==='running'&&!job.recipeSnapshot){
             const recipe=RECIPES[job.recipe];
-            job.recipeSnapshot={output:recipe.output,ingredients:job.refunds
-                ?job.refunds.map(i=>({id:i.id,quantity:i.quantity/job.batches}))
-                :recipe.ingredients.map(i=>({...i}))};
+            job.recipeSnapshot=paidCraftRecipe(job,recipe);
         }
     }
     researchOffer(id){

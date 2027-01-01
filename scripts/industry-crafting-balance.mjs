@@ -18,6 +18,13 @@ export function industryProbe(world,start=600,{checkSeconds=30,stations=2,limit=
   w.packaging=p.id===world?(start<1000?2:4):6;w.transport=PACKAGING.fleetTargets[w.packaging];
   w.departments[p.department].speed=PACKAGING.efficiencyTargets[w.packaging];s.ensureShips(p.id);
  }
+ // Current fleets require explicit jobs; ensureShips only synchronizes views.
+ // Assign real couriers so cross-planet probes do not stall on an empty route.
+ s.money=1e200;
+ for(const p of planets.filter(p=>s.planets[p.id].owned))if(!s.network.assigned(p.id).length){
+  if(!s.network.purchase('courier'))throw Error(`Cannot fund probe courier for ${p.id}`);
+  const ship=s.logistics.ships.at(-1);if(!s.network.assign(ship.id,{source:p.id,destination:'earth'}).ok)throw Error(`Cannot assign probe courier for ${p.id}`);
+ }
  s.workshop.unlock(false);s.crafting.researched=CRAFTING_RESEARCH.filter(t=>t.recipe||t.id==='craft-speed-1'||stations>=2&&t.id==='craft-station-2'||stations>=3&&t.id==='craft-station-3'||stations>=4&&t.id==='craft-station-4').map(t=>t.id);
  const level=()=>s.planets[world].departments[planet.department].value;
  const originalQuote=s.quote(world,planet.department,'level',100);s.money=originalQuote.cost;

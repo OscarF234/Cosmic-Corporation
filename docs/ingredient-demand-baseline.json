@@ -1,0 +1,169 @@
+{
+  "assumptions": "Established corporations, cash for 100 actual levels, no ingredient grants or boosts. Existing industryProbe: real production, round-trip deliveries, per-planet production selection, repeat crafting targets and research bonuses; planning every 30 seconds. These isolate material throughput, not fresh-save campaign times.",
+  "results": [
+    {
+      "world": "Verdara",
+      "start": 500,
+      "goal": 600,
+      "reached": 600,
+      "seconds": 142,
+      "checkSeconds": 30,
+      "stations": 2,
+      "purchases": 100,
+      "waitMaterials": 141,
+      "configurationChanges": 1,
+      "ingredientPlanets": [
+        "Verdara"
+      ],
+      "materialsSpent": {
+        "product:fruit:apple": 300
+      },
+      "stuck": false
+    },
+    {
+      "world": "Verdara",
+      "start": 600,
+      "goal": 700,
+      "reached": 700,
+      "seconds": 138,
+      "checkSeconds": 30,
+      "stations": 2,
+      "purchases": 100,
+      "waitMaterials": 137,
+      "configurationChanges": 3,
+      "ingredientPlanets": [
+        "Verdara"
+      ],
+      "materialsSpent": {
+        "crafted:pressed-apple-juice": 200
+      },
+      "stuck": false
+    },
+    {
+      "world": "Verdara",
+      "start": 800,
+      "goal": 900,
+      "reached": 900,
+      "seconds": 207,
+      "checkSeconds": 30,
+      "stations": 2,
+      "purchases": 100,
+      "waitMaterials": 206,
+      "configurationChanges": 6,
+      "ingredientPlanets": [
+        "Verdara"
+      ],
+      "materialsSpent": {
+        "crafted:strawberry-puree": 200,
+        "crafted:pressed-apple-juice": 100
+      },
+      "stuck": false
+    },
+    {
+      "world": "Verdara",
+      "start": 1250,
+      "goal": 1350,
+      "reached": 1350,
+      "seconds": 359,
+      "checkSeconds": 30,
+      "stations": 2,
+      "purchases": 100,
+      "waitMaterials": 355,
+      "configurationChanges": 7,
+      "ingredientPlanets": [
+        "Verdara"
+      ],
+      "materialsSpent": {
+        "crafted:berry-compote-pilot": 100,
+        "crafted:pressed-apple-juice": 50,
+        "crafted:orchard-smoothie": 100,
+        "crafted:strawberry-puree": 50
+      },
+      "stuck": false
+    },
+    {
+      "world": "Verdara",
+      "start": 2300,
+      "goal": 2400,
+      "reached": 2400,
+      "seconds": 519,
+      "checkSeconds": 30,
+      "stations": 2,
+      "purchases": 100,
+      "waitMaterials": 518,
+      "configurationChanges": 9,
+      "ingredientPlanets": [
+        "Verdara"
+      ],
+      "materialsSpent": {
+        "crafted:glazed-fruit-mix": 200,
+        "crafted:strawberry-puree": 100
+      },
+      "stuck": false
+    },
+    {
+      "world": "Hearthwyn",
+      "start": 600,
+      "goal": 700,
+      "reached": 700,
+      "seconds": 134,
+      "checkSeconds": 30,
+      "stations": 2,
+      "purchases": 100,
+      "waitMaterials": 133,
+      "configurationChanges": 5,
+      "ingredientPlanets": [
+        "Hearthwyn",
+        "Verdara"
+      ],
+      "materialsSpent": {
+        "crafted:apple-toast-pack": 200
+      },
+      "stuck": false
+    },
+    {
+      "world": "Hearthwyn",
+      "start": 1050,
+      "goal": 1150,
+      "reached": 1150,
+      "seconds": 386,
+      "checkSeconds": 30,
+      "stations": 2,
+      "purchases": 100,
+      "waitMaterials": 385,
+      "configurationChanges": 13,
+      "ingredientPlanets": [
+        "Hearthwyn",
+        "Verdara"
+      ],
+      "materialsSpent": {
+        "crafted:berry-breakfast-box": 200,
+        "crafted:apple-toast-pack": 100
+      },
+      "stuck": false
+    },
+    {
+      "world": "Glacielle",
+      "start": 2050,
+      "goal": 2150,
+      "reached": 2150,
+      "seconds": 637,
+      "checkSeconds": 30,
+      "stations": 2,
+      "purchases": 100,
+      "waitMaterials": 636,
+      "configurationChanges": 31,
+      "ingredientPlanets": [
+        "Glacielle",
+        "Crispora",
+        "Verdara",
+        "Hearthwyn"
+      ],
+      "materialsSpent": {
+        "crafted:frozen-party-buffet": 200,
+        "crafted:berry-ice-pops": 100
+      },
+      "stuck": false
+    }
+  ]
+}

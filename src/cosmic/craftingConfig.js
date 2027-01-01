@@ -1,4 +1,5 @@
-// Cash formulas, recipe ingredients and crafting times stay unchanged.
+import {upgradeIngredientQuantity} from './ingredientBalance.js';
+// Cash formulas and crafting times stay unchanged.
 // Recipes unlock before their first required band, allowing advance stockpiling.
 const bands=[
     {from:501,to:600,materials:[{id:'product:fruit:apple',quantity:3}]},
@@ -39,6 +40,6 @@ const localMaterials=[
  ];
 export const CRAFTING={version:1,splitProductionLevel:2000,unlockLevel:500,planet:'venus',department:'fruit',
     maximumInventory:1e30,maximumValue:1e290,maxQueue:20,maxBatch:1000,repeatBatchLimit:2,
-    bands,
+    bands:bands.map(b=>({...b,legacyMaterials:b.materials,materials:b.materials.map(i=>({...i,quantity:upgradeIngredientQuantity(i)}))})),
     otherPlanetBands:bands.map(({from,to},index)=>({from,to,products:localMaterials[index]}))
 };

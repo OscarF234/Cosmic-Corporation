@@ -3,6 +3,7 @@ import {recipeProgressAccessible} from './craftingAccess.js';
 import {MATERIALS,RAW_MATERIALS,CRAFTING_RECIPE_BY_ID as RECIPES} from './craftingRecipes.js';
 import {CRAFTING_RESEARCH,CRAFTING_RESEARCH_BY_ID,RECIPE_RESEARCH,craftingBonuses} from './craftingResearch.js';
 import {PREVIOUS_RESEARCH_REQUIREMENTS} from './craftingResearch.js';
+import {paidCraftRecipe} from './craftingContracts.js';
 const record=o=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.getPrototypeOf(o)===Object.prototype;
 const number=(n,max=C.maximumValue)=>Number.isFinite(n)&&n>=0&&n<=max;
 const integer=(n,min=0,max=1e12)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
@@ -36,11 +37,11 @@ export function validateCrafting(s,game){
         if(!j||!integer(j.id,1,s.nextJob-1)||!Object.hasOwn(RECIPES,j.recipe)||!accessible(j.recipe)||!integer(j.batches,1,C.maxBatch)||!['waiting','running'].includes(j.status)||!number(j.value)||!integer(j.startedAt,0,game.elapsed)||!integer(j.endsAt))return false;
         if(j.status==='waiting'&&(j.startedAt!==0||j.endsAt!==0||j.value!==0||j.secondsPerBatch!==undefined||j.refunds!==undefined||j.recipeSnapshot!==undefined))return false;
         if(j.status==='running'){
-            const recipe=j.recipeSnapshot??RECIPES[j.recipe];
-            if(j.recipeSnapshot!==undefined&&(!record(recipe)||!integer(recipe.output,1,C.maximumInventory)
+            const recipe=paidCraftRecipe(j,RECIPES[j.recipe]);
+            if(!record(recipe)||!integer(recipe.output,1,C.maximumInventory)
                 ||!Array.isArray(recipe.ingredients)||!recipe.ingredients.length||recipe.ingredients.length>50
                 ||new Set(recipe.ingredients.map(i=>i?.id)).size!==recipe.ingredients.length
-                ||!recipe.ingredients.every(i=>record(i)&&accessible(i.id)&&number(i.quantity,C.maximumInventory)&&i.quantity>0)))return false;
+                ||!recipe.ingredients.every(i=>record(i)&&accessible(i.id)&&number(i.quantity,C.maximumInventory)&&i.quantity>0))return false;
             const seconds=j.secondsPerBatch??(legacy?(j.endsAt-j.startedAt)/j.batches:NaN);
             // The saved duration is a contract for paid work, not a fresh quote
             // from today's research and balancing formulas.
