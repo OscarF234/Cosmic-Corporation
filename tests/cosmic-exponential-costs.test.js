@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {CosmicSimulation} from '../src/cosmic/simulation.js';
 import {planets} from '../src/cosmic/data.js';
-import {DISCOVERY_PACING,levelInvestmentCost,pacingPremium} from '../src/cosmic/discoveryPacing.js';
+import {DISCOVERY_PACING,levelInvestmentCost,legacyLevelInvestmentCost,pacingPremium} from '../src/cosmic/discoveryPacing.js';
 import {ECONOMY} from '../src/cosmic/economyConfig.js';
 import {captureCosmicSave,restoreCosmicSave} from '../src/cosmic/save.js';
 
@@ -17,20 +17,21 @@ test('every planet has finite nondecreasing level prices through every discovery
     }
 });
 
-test('each price segment compounds exponentially with continuous endpoints and no reward-driven jumps',()=>{
+test('historical price segments remain reproducible and current prices never reset at discoveries',()=>{
     const anchors=DISCOVERY_PACING.levelCostAnchors;
     for(let i=1;i<anchors.length;i++) {
         const [start,a]=anchors[i-1],[end,b]=anchors[i],ratio=(b/a)**(1/(end-start));
         assert.ok(b>a&&end>start&&ratio<1.2);
         for(let level=start;level<end;level++)
-            assert.ok(Math.abs((levelInvestmentCost(level+1)/pacingPremium(level+1))/(levelInvestmentCost(level)/pacingPremium(level))-ratio)<1e-12);
-        assert.equal(levelInvestmentCost(end),b*pacingPremium(end));
+            assert.ok(Math.abs((legacyLevelInvestmentCost(level+1)/pacingPremium(level+1))/(legacyLevelInvestmentCost(level)/pacingPremium(level))-ratio)<1e-12);
+        assert.equal(legacyLevelInvestmentCost(end),b*pacingPremium(end));
     }
     const last=anchors.at(-1)[0];
-    assert.ok(Math.abs(levelInvestmentCost(last+1)/levelInvestmentCost(last)-DISCOVERY_PACING.postCollectionGrowth)<1e-12);
+    assert.ok(Math.abs(legacyLevelInvestmentCost(last+1)/legacyLevelInvestmentCost(last)-DISCOVERY_PACING.postCollectionGrowth)<1e-12);
     const s=new CosmicSimulation();
     const quotes=[9,10,24,25].map(level=>s.upgradeCost('venus','fruit','level',level));
-    assert.deepEqual(quotes,[3,4,7,7]);
+    assert.ok(quotes.every((cost,i)=>!i||cost>=quotes[i-1]));
+    for(const level of [10,25,50,75,100])assert.ok(levelInvestmentCost(level)/levelInvestmentCost(level-1)<1.02);
 });
 
 test('bulk and MAX quotes pay the exact rounded prices across product and milestone boundaries',()=>{

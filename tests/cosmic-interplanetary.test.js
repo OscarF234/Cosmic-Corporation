@@ -27,9 +27,11 @@ test('supply deliveries consume real cargo, activate one optional bonus and pay 
     const sim=developed();sim.network.unassign(sim.logistics.ships[0].id);
     const demand=sim.network.demand('venus');assert.equal(demand.materialId,SUPPLIES.fertilizer);
     assert.equal(addMaterial(sim.crafting.inventory,demand.materialId,demand.quantity,100),true);
-    sim.network.purchase('hauler');const ship=sim.logistics.ships.at(-1);
+    sim.money=sim.network.purchaseOffer('hauler').cost;assert.equal(sim.network.purchase('hauler'),true);const ship=sim.logistics.ships.at(-1);
     assert.equal(sim.network.assign(ship.id,{source:'earth',destination:'venus',mode:'supply',materialId:demand.materialId}).ok,true);
     const cash=sim.money;sim.advance(600);
+    assert.equal(sim.network.demand('venus').completed,false);assert.equal(sim.network.bonus('venus','production'),1);
+    assert.equal(sim.network.supplyQuantity('venus',demand.materialId),demand.quantity);assert.equal(sim.network.useSupply('venus'),true);
     const after=sim.network.demand('venus');assert.equal(after.completed,true);assert.equal(after.delivered,demand.quantity);
     assert.ok(sim.network.bonus('venus','production')>1);assert.equal(sim.money,cash);assert.equal(sim.stats.earned,0);
     const deliveredEvents=sim.drainEvents().filter(e=>e.kind==='planetDemand');assert.equal(deliveredEvents.length,1);
@@ -39,11 +41,11 @@ test('direct planet-to-planet water routes require compatible equipment and neve
     const sim=developed();sim.network.purchase('courier');const ship=sim.logistics.ships.at(-1);
     const route={source:'europa',destination:'mars',mode:'supply',materialId:SUPPLIES.water};
     assert.match(sim.network.assign(ship.id,route).reason,/water/i);
-    addMaterial(sim.crafting.inventory,SUPPLIES.filters,4,10);assert.equal(sim.network.refit(ship.id,'water'),true);
+    addMaterial(sim.crafting.inventory,SUPPLIES.filters,4,10);sim.money=sim.network.refitOffer(ship.id,'water').cost;assert.equal(sim.network.refit(ship.id,'water'),true);assert.equal(sim.money,0);
     assert.equal(sim.network.assign(ship.id,route).ok,true);
     const demand=sim.network.demand('mars');sim.logistics.demands.mars.materialId=SUPPLIES.water;
     sim.workshop.setAllocations('europa',{[SUPPLIES.water]:100});sim.advance(1200);
-    assert.equal(sim.network.demand('mars').completed,true);
+    assert.equal(sim.network.useSupply('mars'),true);assert.equal(sim.network.demand('mars').completed,true);
     assert.ok(sim.stats.delivered<=sim.stats.shipped);assert.ok(sim.stats.shipped<=sim.stats.produced);
     assert.equal(sim.network.demand('mars').quantity,demand.quantity);
 });
@@ -95,13 +97,14 @@ test('parking lets a returning ship wait safely for a deliberate reassignment',(
 test('manufacturing and refits spend their exact cash and component costs once',()=>{
     const s=developed(),offer=s.network.purchaseOffer('tanker',true);
     for(const i of offer.materials)addMaterial(s.crafting.inventory,i.id,i.quantity,i.quantity);
+    s.money=offer.cost;
     const cash=s.money,ships=s.logistics.ships.length;
     assert.equal(s.network.purchase('tanker',true),true);assert.equal(s.money,cash-offer.cost);
     assert.equal(s.logistics.ships.length,ships+1);
     for(const i of offer.materials)assert.equal(s.crafting.inventory[i.id],undefined);
     assert.equal(s.network.purchase('tanker',true),false);
     const ship=s.logistics.ships.at(-1),before=s.network.transport(ship);
-    assert.equal(s.network.upgrade(ship.id),true);const after=s.network.transport(ship);
+    s.money=s.network.upgradeOffer(ship.id).cost;assert.equal(s.network.upgrade(ship.id),true);assert.equal(s.money,0);const after=s.network.transport(ship);
     assert.ok(after.capacity>before.capacity);assert.ok(after.seconds<=before.seconds);
     validateCosmicSave(captureCosmicSave(s,0));
 });
@@ -122,7 +125,7 @@ test('distant new routes require curvature while legacy export routes retain the
 
 test('expired requests return real goods; full inventory holds cargo instead of deleting it',()=>{
     const s=developed(),ship=s.logistics.ships[0];
-    s.network.unassign(ship.id);s.network.purchase('hauler');const supply=s.logistics.ships.at(-1),d=s.network.demand('venus');
+    s.network.unassign(ship.id);s.money=s.network.purchaseOffer('hauler').cost;assert.equal(s.network.purchase('hauler'),true);const supply=s.logistics.ships.at(-1),d=s.network.demand('venus');
     addMaterial(s.crafting.inventory,d.materialId,d.quantity,80);
     s.network.assign(supply.id,{source:'earth',destination:'venus',mode:'supply',materialId:d.materialId});
     s.advance(1);assert.equal(supply.state,'outbound');const aboard=supply.quantity,book=supply.value;

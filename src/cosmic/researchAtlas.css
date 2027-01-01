@@ -1,0 +1,89 @@
+#app .workshop-research { position: relative; display: flex; flex-direction: column; height: 100%; min-height: 360px; margin: 0; gap: 8px; }
+#app .workshop-research-status {
+    position: absolute; top: 46px; right: 12px; z-index: 5; max-width: calc(100% - 24px);
+    margin: 0; padding: 7px 10px; border: 1px solid #598678; background: #142e3bf5;
+    pointer-events: none;
+}
+#app .workshop-research-status:empty { display: none; }
+#app .workshop-tree-controls { display: flex; flex: 0 0 auto; align-items: center; gap: 12px; flex-wrap: wrap; }
+#app .workshop-tree-controls .workshop-tree-legend { gap: 12px; padding: 0; font-size: 11px; }
+#app .workshop-tree-help { color: #8eafb9; font-size: 11px; }
+#app .workshop-tree-navigation { display: flex; align-items: center; gap: 5px; margin-left: auto; }
+#app .workshop-tree-navigation button { min-width: 30px; padding: 5px 8px; font-size: 14px; line-height: 1.2; }
+#app .workshop-tree-zoom { min-width: 40px; text-align: center; font-size: 12px; color: #bcebd9; font-variant-numeric: tabular-nums; }
+#app .workshop-research .workshop-tree-viewport {
+    position: relative; flex: 1 1 260px; min-height: 220px; max-height: none; overflow: clip;
+    padding: 0; border: 1px solid #355864; touch-action: none; overscroll-behavior: contain;
+    cursor: grab; user-select: none; isolation: isolate;
+    background: radial-gradient(circle,#49706270 1px,transparent 1px) 0 0 / 22px 22px,#0b202d;
+}
+#app .workshop-tree-viewport.dragging,#app .workshop-tree-viewport.dragging * { cursor: grabbing; }
+#app .workshop-research .workshop-tree-board {
+    position: absolute; left: 0; top: 0; min-width: 0; padding: 0; border: 0; background: none;
+    transform-origin: 0 0; will-change: transform;
+}
+#app .workshop-research .workshop-tree-grid { position: absolute; inset: 0; display: block; }
+#app .workshop-tree-grid > .workshop-tech,#app .workshop-tree-grid > .workshop-foundation { position: absolute; margin: 0; }
+#app .workshop-research .workshop-tech,
+#app .workshop-research .workshop-foundation {
+    display: grid; place-items: center; padding: 12px; border: 2px solid #365969;
+    border-radius: 0; background: #102632; box-shadow: none;
+}
+#app .workshop-research .workshop-tech > .material-art { width: 78px; height: 78px; }
+#app .workshop-upgrade-icon { width: 64px; height: 64px; color: #93ccdf; }
+#app .workshop-research .workshop-tech.available { border-color: #75ad9f; background: #142e37; }
+#app .workshop-research .workshop-tech.locked { background: #101f2c; }
+#app .workshop-research .workshop-tech.locked > .material-art { opacity: .65; filter: saturate(.55); }
+#app .workshop-research .workshop-tech.researched,
+#app .workshop-research .workshop-foundation.researched {
+    border: 3px solid #91ffcf; background: #15362f;
+    box-shadow: 0 0 12px #70fbc64a, inset 0 0 14px #70fbc614;
+}
+#app .workshop-research .workshop-tech.selected { outline: 2px solid #d9fff3; outline-offset: 4px; }
+#app .workshop-research .workshop-tech:hover { border-color: #d9fff3; }
+#app .workshop-research .workshop-tree-edge { stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+#app .workshop-research .workshop-tree-edge.highlighted { stroke-width: 2.5; }
+#app .workshop-research .workshop-tree-edge.locked { stroke: #3d5966; }
+#app .workshop-research .workshop-tree-edge.complete {
+    stroke: #91ffcf; stroke-width: 4; filter: drop-shadow(0 0 3px #70fbc6a6);
+}
+#app .workshop-research .workshop-tree-inspector {
+    position: relative; bottom: auto; flex: 0 0 160px; min-height: 160px; max-height: 160px; margin: 0;
+    display: grid; grid-template-columns: 86px minmax(160px,1fr) minmax(180px,1.15fr) minmax(170px,.9fr);
+    gap: 14px; padding: 14px; align-items: center;
+    overflow: auto; scrollbar-width: thin; scrollbar-gutter: stable;
+}
+#app .workshop-research .workshop-tree-inspector[data-recipe=false] { grid-template-columns: 86px minmax(160px,1fr) minmax(190px,.7fr); }
+#app .workshop-detail-art { display: grid; place-items: center; }
+#app .workshop-detail-art > .material-art { width: 86px; height: 86px; }
+#app .workshop-research .workshop-detail-copy { grid-column: auto; min-width: 0; }
+#app .workshop-detail-copy h4 { font-size: 18px; line-height: 1.2; margin: 0; }
+#app .workshop-detail-ingredients { border-left: 1px solid #355864; padding-left: 14px; min-width: 0; }
+#app .workshop-detail-ingredients[hidden] { display: none; }
+#app .workshop-recipe-ingredients { display: grid; gap: 5px; margin-top: 8px; }
+#app .workshop-recipe-ingredients .material-row { display: flex; align-items: center; gap: 7px; font-size: 13px; }
+#app .workshop-recipe-ingredients .material-art { width: 30px; height: 30px; flex: 0 0 30px; }
+#app .workshop-detail-purchase { align-self: center; min-width: 0; border-left: 1px solid #355864; padding-left: 14px; }
+#app .workshop-detail-purchase .workshop-tech-items { margin: 4px 0 8px; }
+#app .workshop-detail-purchase .workshop-tech-items:empty { display: none; }
+#app .workshop-detail-purchase .research-buy { font-size: 14px; }
+#app .workshop-research .workshop-tech:focus-visible { outline-offset: 2px; }
+@media(max-width:700px) {
+    #app .workshop-research { min-height: 360px; gap: 6px; }
+    #app .workshop-tree-help { display: none; }
+    #app .workshop-tree-controls { gap: 6px; }
+    #app .workshop-tree-controls .workshop-tree-legend { gap: 8px; font-size: 10px; }
+    #app .workshop-tree-navigation { gap: 3px; }
+    #app .workshop-tree-navigation button { padding: 5px 6px; }
+    #app .workshop-research .workshop-tree-inspector,
+    #app .workshop-research .workshop-tree-inspector[data-recipe=false] {
+        grid-template-columns: 56px minmax(0,1fr) 130px; gap: 10px; padding: 10px;
+        flex-basis: 240px; min-height: 240px; max-height: 240px;
+    }
+    #app .workshop-detail-art > .material-art { width: 56px; height: 56px; }
+    #app .workshop-detail-art .workshop-upgrade-icon { width: 48px; height: 48px; }
+    #app .workshop-detail-copy h4 { font-size: 16px; }
+    #app .workshop-detail-purchase { grid-column: 3; grid-row: 1; padding-left: 10px; }
+    #app .workshop-detail-ingredients { grid-column: 1/-1; border-left: 0; border-top: 1px solid #355864; padding: 8px 0 0; }
+    #app .workshop-recipe-ingredients { display: flex; flex-wrap: wrap; gap: 5px 14px; }
+}

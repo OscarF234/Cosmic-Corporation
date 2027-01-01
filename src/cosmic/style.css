@@ -648,6 +648,10 @@ strong {
     box-shadow: 0 28px 100px #0009;
     overflow: hidden;
 }
+/* Menu navigation and live updates scroll within a stable dialog frame. */
+#modal > .modal-window {
+    height: min(780px,calc(100dvh - 48px));
+}
 .modal-window>header {
     display: flex;
     align-items: center;
@@ -669,10 +673,13 @@ strong {
     color: #b4c6d0;
 }
 #modal-body {
+    flex: 1;
+    min-height: 0;
     padding: 4px 26px 26px;
     overflow: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
+    scrollbar-gutter: stable;
 }
 #modal-body>button {
     margin-top: 15px;
@@ -1203,6 +1210,9 @@ strong {
     }
     .modal-window {
         max-height: calc(100dvh - 20px);
+    }
+    #modal > .modal-window {
+        height: min(780px,calc(100dvh - 20px));
     }
     .modal-window>header {
         padding: 16px;

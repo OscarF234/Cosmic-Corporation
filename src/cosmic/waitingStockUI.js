@@ -7,14 +7,15 @@ const quantity=n=>n<.01?'<0.01':n<1000?n.toLocaleString('en-US',{maximumFraction
 
 // Read the planet's waiting lots only. Ships and Earth inventory have separate
 // owners; showing a backlog must never transfer, revalue or sell those goods.
-export function createWaitingStock(host,simulation,{planetId}){
+export function createWaitingStock(host,simulation,{planetId,compact=false,limit=Infinity,sortByQuantity=false}){
     const root=node('section','waiting-stock'),heading=node('h3','','Waiting to ship'),list=node('div','waiting-stock-list'),empty=node('p','waiting-stock-empty','No goods waiting');
     root.setAttribute('aria-label',`${planetById[planetId].name} products waiting to ship`);
+    if(compact){root.className+=' waiting-stock-compact';heading.textContent='Top stock';}
     list.setAttribute('role','list');list.setAttribute('aria-label','Waiting products');list.tabIndex=0;
     root.append(heading,list,empty);host.append(root);
-    const rows=new Map();
+    const rows=new Map();let order='';
     function refresh(){
-        const stock=new Map();
+        let stock=new Map();
         for(const [department,d]of Object.entries(simulation.planets[planetId].departments)){
             for(const lot of d.stock){
                 if(!Number.isFinite(lot.quantity)||lot.quantity<=0)continue;
@@ -23,6 +24,8 @@ export function createWaitingStock(host,simulation,{planetId}){
                 const entry=stock.get(key)??{product,quantity:0};entry.quantity+=lot.quantity;stock.set(key,entry);
             }
         }
+        if(sortByQuantity)stock=new Map([...stock].sort((a,b)=>b[1].quantity-a[1].quantity));
+        stock=new Map([...stock].slice(0,limit));
         for(const [key,row]of rows)if(!stock.has(key)){row.root.remove();rows.delete(key);}
         for(const [key,entry]of stock){
             let row=rows.get(key);
@@ -36,6 +39,8 @@ export function createWaitingStock(host,simulation,{planetId}){
             row.amount.textContent=quantity(entry.quantity);
             row.root.title=`${entry.product.name}: ${entry.quantity.toLocaleString('en-US',{maximumFractionDigits:6})} units waiting to ship`;
         }
+        const nextOrder=[...stock.keys()].join('|');
+        if(order!==nextOrder){const top=list.scrollTop;list.replaceChildren(...[...stock.keys()].map(key=>rows.get(key).root));list.scrollTop=top;order=nextOrder;}
         empty.hidden=stock.size>0;list.hidden=stock.size===0;
     }
     refresh();return {refresh,destroy:()=>root.remove()};

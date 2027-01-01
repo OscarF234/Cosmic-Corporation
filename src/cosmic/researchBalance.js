@@ -1,11 +1,15 @@
 import {ECONOMY,industryInvestmentFactor} from './economyConfig.js';
 import {levelInvestmentCost} from './discoveryPacing.js';
+import {MINUTE_PACING,referenceRevenue,expectedPacking} from './minutePacing.js';
 
 // Round fixed prices up to readable investment amounts. Discounts are applied
 // later by the one authoritative research quote in the simulation.
-export function researchInvestment({world,level,levels}) {
-    const raw=levelInvestmentCost(level)*ECONOMY.expansion.valueGrowth**world
-        *industryInvestmentFactor(world)*levels;
+export function researchInvestment(reference) {
+    if(typeof reference==='number')return reference; // Archived fixed corporate research prices.
+    const {world,level,levels}=reference;
+    const raw=Math.max(levelInvestmentCost(level)*levels,
+        referenceRevenue(level,0,expectedPacking(level))*MINUTE_PACING.researchSeconds)
+        *ECONOMY.expansion.valueGrowth**world*industryInvestmentFactor(world);
     const scale=10**Math.floor(Math.log10(raw));
     return Number(([1,1.5,2,2.5,3,4,5,6,8,10].find(n=>n*scale>=raw)*scale).toPrecision(2));
 }

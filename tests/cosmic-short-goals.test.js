@@ -31,7 +31,7 @@ test('near-term goals end at meaningful milestones and never mutate the saved co
 });
 
 test('fleet lessons require a real purchase, then a confirmed exclusive assignment',()=>{
-    const sim=new CosmicSimulation();sim.planets.venus.departments.fruit.value=100;sim.money=1000;
+    const sim=new CosmicSimulation();sim.planets.venus.departments.fruit.value=100;sim.money=sim.network.purchaseOffer('courier').cost;
     const buy=sim.nextGoal();assert.equal(buy.kind,'buy-ship');assert.equal(buy.fleetTab,'shipyard');
     assert.equal(shortGoalComplete(sim,buy),false);assert.equal(goalProgress(sim).ready,true);
     assert.ok(sim.network.purchase(buy.shipType));assert.equal(shortGoalComplete(sim,buy),true);

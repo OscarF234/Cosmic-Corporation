@@ -4,11 +4,13 @@
 // wins. Reusing the same boost extends duration, never raises its strength.
 export const BOOST_CONFIG=Object.freeze({
     stacking:'strongest-per-family-and-effect; add-different-family-bonuses',
-    starter:{market:1},
-    questRewards:{discovery:{market:1},expansion:{freight:1},
-        'research:production':{market:1},'research:curvature':{rush:1}},
-    milestoneReward:{overdrive:1},prestigeReward:{market:1,rush:1}
+    starter:{},
+    questRewards:{'research:curvature':{rush:1}},
+    milestoneReward:{},prestigeReward:{rush:1}
 });
+// Legacy definitions remain readable so existing inventory and active effects
+// survive save migration. Only current boosts appear in player controls.
+export const RETIRED_BOOSTS=Object.freeze(['market','overdrive','freight']);
 export const BOOSTS=Object.freeze({
     market:{id:'market',name:'Market Rally',rarity:'Common',family:'profit',scope:'global',duration:1200,
         effects:{profit:2},description:'Double the value of newly produced goods across the corporation.'},

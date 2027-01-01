@@ -1,6 +1,50 @@
-/* Use the product/upgrade typeface throughout menus, readouts and controls. */
-:root { font-family: 'Bahnschrift',sans-serif; }
+/* One type treatment for menus, readouts and controls. Sizes keep their hierarchy. */
+:root {
+    --game-font: 'Bahnschrift', sans-serif;
+    --game-font-weight: 700;
+    font-family: var(--game-font);
+    font-weight: var(--game-font-weight);
+}
 #app.cosmic-app,
 #app.cosmic-app :where(*),
 #app.cosmic-app :where(*)::before,
-#app.cosmic-app :where(*)::after { font-family: 'Bahnschrift',sans-serif; }
+#app.cosmic-app :where(*)::after {
+    /* Component styles still own size/color, but cannot introduce another type style. */
+    font-family: var(--game-font) !important;
+    font-weight: var(--game-font-weight) !important;
+    font-style: normal !important;
+    letter-spacing: normal !important;
+}
+
+/* Quest copy must be readable without opening the goal details. */
+#app.cosmic-app #goal-label {
+    font-size: 20px;
+    line-height: 1.3;
+}
+#app.cosmic-app #goal-percent {
+    font-size: 20px;
+    line-height: 1.3;
+}
+#app.cosmic-app .goal-detail {
+    font-size: 15px;
+    line-height: 1.4;
+    margin: 0 0 8px;
+}
+
+@media (max-width: 700px) {
+    #app.cosmic-app #goal-label,
+    #app.cosmic-app #goal-percent { font-size: 18px; }
+    #app.cosmic-app .goal-detail { font-size: 14px; }
+    /* Keep room for the larger quest above the bottom management dock. */
+    #app.cosmic-app .compact-hud .hud-actions {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        width: min(52vw, 330px);
+        gap: 6px;
+    }
+    #app.cosmic-app .compact-hud .hud-actions button {
+        min-width: 0;
+        padding: 8px 6px;
+        font-size: 13px;
+    }
+}

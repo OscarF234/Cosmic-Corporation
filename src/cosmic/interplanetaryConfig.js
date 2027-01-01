@@ -48,6 +48,12 @@ export function planetIdentity(config) {
         distanceChallenge: config.order >= 15 ? 'Curvature equipment required for new assignments' : config.order >= 6 ? 'Long-haul turnaround' : 'Regional freight'};
 }
 
+// Put the planet's usual supplies first, then expose the complete logistics
+// crafting catalog. The same list governs controls, shipping and saved stock.
+export function planetSupplyMaterials(config){
+    return [...new Set([...planetIdentity(config).supplies,...Object.values(SUPPLIES)])];
+}
+
 export const SHIP_TYPES = {
     courier: {name:'Courier', cost:40, investmentLevel:25, capacity:1, speed:1, cargo:['dry','fragile'], equipment:[], materials:[]},
     tanker: {name:'Water tanker', cost:500, investmentLevel:700, capacity:2.8, speed:.85, cargo:['dry','liquid'], equipment:['water'], materials:[{id:SUPPLIES.frames,quantity:8},{id:SUPPLIES.filters,quantity:4}]},

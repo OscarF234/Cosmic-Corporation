@@ -1,11 +1,12 @@
 import {ECONOMY} from './economyConfig.js';
 import {planets,planetById} from './data.js';
-import {LOGISTICS,SHIP_TYPES,SHIP_EQUIPMENT,planetIdentity,SUPPLIES,shipCargoTypes,shipmentCargoType} from './interplanetaryConfig.js';
+import {LOGISTICS,SHIP_TYPES,SHIP_EQUIPMENT,planetIdentity,planetSupplyMaterials,SUPPLIES,shipCargoTypes,shipmentCargoType} from './interplanetaryConfig.js';
 import {RAW_MATERIALS,MATERIALS} from './craftingRecipes.js';
 import {addMaterial,consumeMaterials} from './craftingInventory.js';
 import {researchInvestment} from './researchBalance.js';
+import {migrateLocalSupplies,localSupplyQuantity,usePlanetSupply,planetSupplyOffer} from './planetSupplies.js';
 
-export const createLogisticsState=()=>({version:1,seed:19691,clockOffset:0,ships:[],demands:{}});
+export const createLogisticsState=()=>({version:1,seed:19691,clockOffset:0,ships:[],demands:{},localSupplyVersion:1,supplyInventory:{},supplyUses:{}});
 const hash=(seed,id,cycle)=>{let n=seed>>>0;for(const c of `${id}:${cycle}`)n=Math.imul(n^c.charCodeAt(0),16777619)>>>0;return n;};
 const emptyFlight=(id,planetId,now)=>({id,planetId,state:'loading',departedAt:now,arrivesAt:now,readyAt:now+LOGISTICS.loadingSeconds,quantity:0,value:0,items:[]});
 
@@ -21,11 +22,12 @@ export class InterplanetaryNetwork {
                 this.state.ships.push({...old,type:'courier',level:1,equipment:[],source:p.id,destination:'earth',mode:'export',materialId:null,availableAt:0,legacyPermit:true,legacySource:p.id});
             }
         }
-        this.state.clockOffset??=0;this.syncPlanetViews();
+        this.state.clockOffset??=0;migrateLocalSupplies(this.state);this.syncPlanetViews();
     }
     skipTime(seconds){
         if(seconds<=0)return;this.state.clockOffset+=Math.floor(seconds);
         for(const d of Object.values(this.state.demands))d.bonusUntil=Math.max(0,d.bonusUntil-Math.floor(seconds));
+        for(const uses of Object.values(this.state.supplyUses))for(const use of Object.values(uses))use.bonusUntil=Math.max(0,use.bonusUntil-Math.floor(seconds));
     }
     syncPlanetViews(){
         for(const p of Object.values(this.sim.planets))p.ships=[];
@@ -48,6 +50,7 @@ export class InterplanetaryNetwork {
         const distant=[source,destination].some(id=>planetById[id]?.order>=15);
         if(distant&&!(ship.legacyPermit&&source===ship.legacySource&&destination==='earth')&&!equipment.has('curvature'))return 'Requires curvature propulsion equipment';
         if(mode==='supply'){
+            if(!planetSupplyMaterials(planetById[destination]).includes(materialId))return 'This planet does not use that supply';
             if(!this.sim.workshop.accessible(materialId))return 'Discover and research this resource first';
             if(source!=='earth'&&RAW_MATERIALS[materialId]?.planetId!==source)return 'This source does not manufacture that resource; use Earth inventory';
             if(materialId===SUPPLIES.water&&!equipment.has('water'))return 'Requires sealed water tanks or a water tanker';
@@ -176,17 +179,25 @@ export class InterplanetaryNetwork {
         }
         return current;
     }
-    incomingKey(ship){return `${ship.destination}:${ship.demandCycle}`;}
+    incomingKey(ship){return `${ship.destination}:${ship.demandCycle}:${ship.materialId}`;}
     demand(world,forecast=true){
         const current=this.ensureDemand(world),cycle=current.cycle;
-        const incoming=this.tickIncoming?(this.tickIncoming.get(`${world}:${cycle}`)??0):this.state.ships.filter(s=>s.mode==='supply'&&s.destination===world&&s.state==='outbound'&&s.demandCycle===cycle).reduce((n,s)=>n+s.quantity,0);
-        return {...current,incoming,remaining:Math.max(0,current.quantity-current.delivered-incoming),endsAt:(cycle+1)*LOGISTICS.demandCycle-(this.state.clockOffset??0),
+        const incoming=this.tickIncoming?(this.tickIncoming.get(`${world}:${cycle}:${current.materialId}`)??0):this.state.ships.filter(s=>s.mode==='supply'&&s.destination===world&&s.materialId===current.materialId&&s.state==='outbound'&&s.demandCycle===cycle).reduce((n,s)=>n+s.quantity,0);
+        const stocked=this.supplyQuantity(world,current.materialId);
+        return {...current,incoming,stocked,remaining:current.completed?0:Math.max(0,current.quantity-stocked-incoming),endsAt:(cycle+1)*LOGISTICS.demandCycle-(this.state.clockOffset??0),
             ...(forecast?{next:this.demandSpec(world,cycle+1)}:{})};
     }
-    bonus(world,kind){const d=this.state.demands[world];return d?.bonusUntil>this.sim.elapsed&&d.activeKind===kind?1+d.activeStrength:1;}
+    bonus(world,kind){
+        const d=this.state.demands[world];let strength=d?.bonusUntil>this.sim.elapsed&&d.activeKind===kind?d.activeStrength:0;
+        for(const use of Object.values(this.state.supplyUses?.[world]??{}))if(use.bonusUntil>this.sim.elapsed&&use.kind===kind)strength=Math.max(strength,use.strength);
+        return 1+strength;
+    }
+    supplyQuantity(world,material){return localSupplyQuantity(this.sim,world,material);}
+    supplyOffer(world,material){return planetSupplyOffer(this.sim,world,material);}
+    useSupply(world,material){return usePlanetSupply(this.sim,world,material);}
     loadSupply(ship,transport){
-        const d=this.demand(ship.destination,false);
-        if(ship.materialId!==d.materialId||d.completed||d.remaining<=0)return false;
+        const d=this.supplyOffer(ship.destination,ship.materialId);
+        if(!d||d.completed||d.remaining<=0)return false;
         let quantity=Math.min(transport.capacity,d.remaining),value=0,item;
         if(ship.source==='earth'){
             quantity=Math.min(quantity,this.sim.retailNetwork.available(ship.materialId,'crafting'));
@@ -207,11 +218,11 @@ export class InterplanetaryNetwork {
         return true;
     }
     arriveSupply(ship,emitEvents){
-        const d=this.demand(ship.destination,false),current=this.state.demands[ship.destination];
-        if(d.cycle===ship.demandCycle&&d.materialId===ship.materialId&&!current.completed){
-            current.delivered=Math.min(d.quantity,current.delivered+ship.quantity);
-            if(current.delivered+1e-7>=d.quantity){current.completed=true;current.bonusUntil=this.sim.elapsed+d.duration;current.activeKind=d.kind;current.activeStrength=d.strength;
-                if(emitEvents)this.sim.emit({kind:'planetDemand',planetId:ship.destination,strength:d.strength,bonus:d.kind});}
+        const d=this.supplyOffer(ship.destination,ship.materialId),current=this.state.demands[ship.destination];
+        if(d&&d.cycle===ship.demandCycle&&!d.completed){
+            const inventory=this.state.supplyInventory[ship.destination]??={};
+            if(!addMaterial(inventory,ship.materialId,ship.quantity,ship.value)){ship.arrivesAt=this.sim.elapsed+1;return false;}
+            if(current.materialId===ship.materialId)current.delivered=Math.min(d.quantity,current.delivered+ship.quantity);
         }else{
             // An expired request never destroys cargo. It is returned to the
             // central inventory at book value and can be used next cycle.

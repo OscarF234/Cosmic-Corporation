@@ -1,13 +1,13 @@
 // Candidate tuning, not a final balance claim. All gameplay knobs live here;
 // scripts/idle-economy.mjs exercises these same rules without rendering.
 export const ECONOMY = Object.freeze({
-    version: 12,
+    version: 13,
     maxProductLevel: 10000,
     maxEfficiency: 50,
     maxFleet: 24,
     level: { costFloor: 1, costScale: 1,planetCostGrowth:1.12,
-        openingIndustryCostGrowth:1.75,openingIndustryCount:8,
-        baseValue: .75, valuePerLevel: .035, productGrowth: 1.7 },
+        openingIndustryCostGrowth:1.08,openingIndustryCount:8,
+        baseValue: .75, valuePerLevel: .0075, productGrowth: 1.7 },
     discoveryValue: { firstFactor: 1.55, factorStep: .02 },
     // Extra revenue reward, independent of regular product value growth.
     // Real whole-number boosts: x3 for the first ten discoveries, then x4,
@@ -15,7 +15,7 @@ export const ECONOMY = Object.freeze({
     discoveryProfit: { factor: 3, growthPerTier: 1, tiersPerIncrease:10, stacking: 'multiplicative' },
     discoveries: { openingLevels: [1,10,25,50,75,100,150,200,250,300], middleGap:75, advancedGap:100, cosmicGap:150 },
     efficiency: { baseRate: .8, gain: .055, cost: 60, costGrowth: 1.65 },
-    production: { levelGain: .18, levelScale: 25 },
+    production: { levelGain: .12, levelScale: 25 },
     earlyGame: { planets:['venus','aurora'],packagingCostFactors:[.65,.8], unlockCosts:{} },
     fleet: { startingShips: 1, cost: 300, costGrowth: 3, capacity: 16, capacityPerProduct: .045,
         departureDelay: 4, minimumLegSeconds: 1, distancePerSecond: 40, loadingSeconds: 1 },

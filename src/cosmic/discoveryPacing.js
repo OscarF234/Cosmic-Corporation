@@ -1,6 +1,8 @@
 // A continuous price curve, independent of the currently discovered product.
 // Between anchors every level multiplies the previous unrounded price by a
 // constant factor. Each segment compounds from the exact previous endpoint.
+import {pacedLevelCost} from './minutePacing.js';
+// Archived tuning retained for reproducible old balance reports.
 export const DISCOVERY_PACING=Object.freeze({
     postCollectionGrowth:1.001,
     // [level being upgraded, ordinary price before world/research factors]
@@ -33,7 +35,12 @@ export function pacingPremium(level){
     return anchors.at(-1)[1];
 }
 
-export function levelInvestmentCost(level) {
+export function levelInvestmentCost(level,offset=0) {
+    return pacedLevelCost(level,offset);
+}
+
+// Historical curve retained for old investment comparisons and diagnostics.
+export function legacyLevelInvestmentCost(level) {
     const anchors=DISCOVERY_PACING.levelCostAnchors,last=anchors.at(-1),value=Math.max(1,level);
     if(value>=last[0])return last[1]*DISCOVERY_PACING.postCollectionGrowth**(value-last[0])*pacingPremium(value);
     let low=0,high=anchors.length-1;
@@ -48,12 +55,5 @@ export function levelInvestmentCost(level) {
 
 // Diagnostic targets only. The simulation never reads these to grant progress.
 export function discoveryTarget(number) {
-    if(number===2||number===3)return {minimum:15,maximum:15};
-    if(number===4||number===5)return {minimum:30,maximum:30};
-    if(number<=10)return {minimum:40,maximum:60};
-    if(number<=20){const gap=120+(number-11)*20;return {minimum:gap,maximum:gap};}
-    // Later discoveries transition from ten toward twenty minutes. Diagnostics
-    // only: actual costs are calibrated against earned shipping receipts.
-    const gap=600+(number-21)*600/29;
-    return {minimum:gap,maximum:gap};
+    return {minimum:60,maximum:120};
 }

@@ -4,13 +4,13 @@ import {CosmicSimulation} from '../src/cosmic/simulation.js';
 import {discoveryProbe} from '../scripts/discovery-pacing.mjs';
 import {captureCosmicSave,restoreCosmicSave} from '../src/cosmic/save.js';
 
-test('real delivered income supports a quick introduction and regular first-ten discoveries without boosts',()=>{
-    const result=discoveryProbe({profile:'balanced',seconds:900,stopAtProduct:10});
+test('real delivered income supports minute-scale opening discoveries without boosts',()=>{
+    const result=discoveryProbe({profile:'balanced',seconds:1500,stopAtProduct:10});
     assert.equal(result.products.length,9);assert.equal(result.boostUses.length,0);
-    assert.ok(result.products[0].second>=8&&result.products[0].second<=23,'The first discovery follows an earned shipment');
-    assert.ok(result.products[1].gap>=10&&result.products[1].gap<=45);
+    assert.ok(result.products[0].second>=60&&result.products[0].second<=120,'The first discovery requires roughly a minute of earned shipments');
+    assert.ok(result.products[1].gap>=60&&result.products[1].gap<=120);
     for(const p of result.products.filter(p=>p.number>=6))assert.ok(p.gap>0&&p.gap<=210,`${p.number}: ${p.gap}s`);
-    assert.ok(result.products.at(-1).second<600,'Larger rewards accelerate the opening without raising prices to cancel them');
+    assert.ok(result.products.at(-1).second>=540&&result.products.at(-1).second<1500,'Opening discoveries remain substantial investments');
     assert.ok(result.final.money>=0);assert.ok(result.final.delivered>0);
 });
 
@@ -22,7 +22,7 @@ test('time alone never discovers a product, and quote prices do not depend on el
 });
 
 test('Hearthwyn is attainable with Verdara held at level 300 and earned delivery money',()=>{
-    const run=discoveryProbe({profile:'balanced',seconds:900,stopAtProduct:10,captureEnd:true});
+    const run=discoveryProbe({profile:'balanced',seconds:1500,stopAtProduct:10,captureEnd:true});
     const s=new CosmicSimulation();restoreCosmicSave(s,run.endSave,run.endSave.savedAt);
     assert.equal(s.planets.venus.departments.fruit.value,300);
     const starts=s.elapsed;
@@ -32,8 +32,8 @@ test('Hearthwyn is attainable with Verdara held at level 300 and earned delivery
     assert.ok(s.money>=0);
 });
 
-test('stronger discovery rewards accelerate the isolated no-materials probe while purchases still spend real income',()=>{
-    const run=discoveryProbe({profile:'balanced',seconds:3600});
+test('the full collection remains attainable through substantial earned investments',()=>{
+    const run=discoveryProbe({profile:'balanced',seconds:7200});
     assert.equal(run.products.at(-1).number,50);
     for(const product of run.products.filter(p=>p.number>=21))
         assert.ok(product.gap>0&&product.gap<=5400,`${product.number}: ${product.gap}s`);

@@ -149,7 +149,7 @@ test('failed reset stays on the confirmation screen and reports an error without
 test('the horizontal dock exposes two upgrade choices, inventory values and no bulk selectors',t=>{
     const env=environment(),simulation=new CosmicSimulation();let ui;t.after(()=>{ui?.destroy();env.restore();});
     ui=createCosmicUI(simulation,createCosmicStore());const panel=env.document.getElementById('planet-panel');
-    assert.match(env.document.getElementById('goal-label').textContent,/Discover a new product · Verdara/);
+    assert.equal(env.document.getElementById('goal-label').textContent,'Upgrade Verdara to level 10');
     assert.doesNotMatch(env.document.getElementById('goal-detail').textContent,/Banana/);
     assert.match(env.document.getElementById('goal-detail').textContent,/3× extra discovery profit/);
     assert.equal(panel.querySelector('.department-tabs'),null);
@@ -210,17 +210,49 @@ test('Research shows only workshop branches and Earth has no prestige action', t
  assert.equal(env.nodes().some(n=>/Prestige|Galaxy charter/.test(n.textContent)),false);
 });
 
-test('research product branches show connected parents and can follow a prerequisite back to fruit',t=>{
+test('all research shares one tree and prerequisite navigation selects its node without category switching',t=>{
  const env=environment(),s=createTestMilestone(4);let ui;t.after(()=>{ui?.destroy();env.restore();});
  s.tutorial.enabled=false;const before=s.capture();ui=createCosmicUI(s,createCosmicStore());env.click('Research');
- const picker=env.nodes().find(n=>n.attributes['aria-label']==='Research product branch');assert.ok(picker);
- picker.value='bakery';picker.dispatchEvent(new Event('change'));
+ const picker=env.nodes().find(n=>n.attributes['aria-label']==='Research product branch');assert.equal(picker,undefined);
  const node=id=>env.nodes().find(n=>n.dataset.workshopResearch===id);
  assert.equal(node('recipe-apple-toast-pack').hidden,false);assert.equal(node('recipe-tropical').hidden,false);
- assert.equal(node('recipe-everyday-outfit').hidden,true);
+ assert.equal(node('recipe-everyday-outfit').hidden,false);
+ node('recipe-apple-toast-pack').click();
  const parent=env.nodes().find(n=>n.dataset.researchParent==='recipe-tropical');assert.ok(parent);parent.click();
- assert.equal(picker.value,'fruit');assert.equal(node('recipe-tropical').attributes['aria-pressed'],'true');
+ assert.equal(node('recipe-tropical').attributes['aria-pressed'],'true');
  assert.deepEqual(s.capture(),before,'Exploring the tree never purchases research');
+});
+
+test('icon-only research selection preserves requirements and only a real purchase completes its incoming link',t=>{
+ const env=environment(),s=new CosmicSimulation();let ui;t.after(()=>{ui?.destroy();env.restore();});
+ s.planets.venus.departments.fruit.value=1500;s.workshop.unlock(false);
+ const cost=s.workshop.researchOffer('recipe-pressed-apple-juice').cost;s.money=cost*10;
+ const before=s.capture();ui=createCosmicUI(s,createCosmicStore());env.click('Research');
+ const node=id=>env.nodes().find(n=>n.dataset.workshopResearch===id);
+ const inspector=()=>env.nodes().find(n=>n.className==='workshop-tree-inspector');
+ const board=env.nodes().find(n=>n.className==='workshop-tree-board'),framing=board.style.transform;
+ assert.equal(env.nodes().some(n=>n.className==='workshop-stats'),false);
+ assert.equal(node('recipe-pressed-apple-juice').textContent,'');
+ assert.ok(node('recipe-pressed-apple-juice').querySelector('img'));
+ assert.equal(inspector().querySelector('.workshop-detail-ingredients').hidden,false);
+ assert.equal(inspector().children[0].className,'workshop-detail-art');
+ node('craft-station-2').click();
+ assert.equal(inspector().querySelector('.workshop-detail-ingredients').hidden,true);
+ assert.ok(inspector().querySelector('.workshop-tech-items').children.length,'Research costs remain visible independently of recipe ingredients');
+ assert.equal(inspector().querySelector('.research-buy').disabled,true);
+ node('craft-speed-1').click();assert.equal(inspector().querySelector('.workshop-detail-ingredients').hidden,true);
+ assert.equal(board.style.transform,framing,'Selecting research never pans or zooms the tree');
+ assert.deepEqual(s.capture(),before,'Inspection never spends money or materials');
+ node('recipe-pressed-apple-juice').click();
+ assert.doesNotMatch(node('recipe-pressed-apple-juice').className,/researched/);
+ inspector().querySelector('.research-buy').click();
+ assert.equal(s.money,before.money-cost);assert.equal(s.workshop.researchComplete('recipe-pressed-apple-juice'),true);
+ assert.match(node('recipe-pressed-apple-juice').className,/researched/);
+ assert.equal(env.nodes().find(n=>n.dataset.to==='recipe-pressed-apple-juice'),undefined,'The starting recipe has no artificial incoming link');
+ const link=env.nodes().find(n=>n.dataset.to==='recipe-puree');assert.match(link.attributes.class,/ready/);assert.doesNotMatch(link.attributes.class,/complete/);
+ assert.equal(node('recipe-puree').attributes['aria-pressed'],'true','Automatic next-research selection still works');
+ assert.equal(s.workshop.researchComplete('recipe-puree'),false);
+ assert.equal(board.style.transform,framing,'Purchasing research preserves the view too');
 });
 
 test('Enable effects turns screen shake back on and exposes a working preview button', t => {
@@ -278,9 +310,9 @@ test('the current quest leads back through meaningful milestones toward the requ
     simulation.network.upgrade(simulation.logistics.ships[0].id);
     simulation.buyPackaging('venus');
     ui=createCosmicUI(simulation,createCosmicStore());ui.selectPlanet('aurora');
-    assert.match(env.document.getElementById('goal-label').textContent,/Prepare Second Crafting Station · Verdara/);
+    assert.equal(env.document.getElementById('goal-label').textContent,'Upgrade Verdara to level 1150');
     assert.equal(simulation.nextGoal().targetLevel,1150);
-    env.document.getElementById('next-goal').click();
+    env.document.getElementById('goal-open').click();
     assert.equal(ui.selectedPlanet,'venus');assert.equal(ui.selectedDepartment,'fruit');
     while(simulation.planets.venus.departments.fruit.value<returnPreparations.cinder[0].level)assert.equal(simulation.buyUpgrade('venus','fruit','level'),true);ui.update();
     assert.ok(simulation.questClaims.includes('return:cinder:venus'));
@@ -322,7 +354,7 @@ test('discovery feedback names the extra multiplier and labels comparable revenu
     simulation.buyUpgrade('venus','fruit','level');ui.processEvents(simulation.drainEvents());ui.update();
     assert.match(env.document.getElementById('notice').textContent,/Banana discovered on Verdara/);
     assert.equal(env.nodes().find(n=>n.className==='discovery-profit-gain').textContent,'×3 EXTRA DISCOVERY PROFIT');
-    assert.match(env.nodes().find(n=>n.className==='discovery-sale-change').textContent,/\$1\.03 → \$4\.79 per sale/);
+    assert.match(env.nodes().find(n=>n.className==='discovery-sale-change').textContent,/\$0\.81 → \$3\.77 per sale/);
     assert.match(env.nodes().find(n=>n.className==='discovery-revenue-change').textContent,/^Same throughput estimate:/);
     assert.equal(env.document.getElementById('income').textContent,'$0.00/s');
     assert.equal(env.document.getElementById('planet-panel').querySelector('.product-level').textContent,'LEVEL 10 / 25');

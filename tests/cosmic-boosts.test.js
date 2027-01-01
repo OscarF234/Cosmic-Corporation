@@ -23,7 +23,7 @@ test('compatible temporary bonuses add on the same effect and respect their own 
 test('compatible boosts combine separate economic stages, duplicates extend time instead of strength',()=>{
     const s=new CosmicSimulation();ownWorld(s,planets[1].id);
     const price=s.product('venus','fruit').price,rate=s.rate('venus','fruit'),route=s.transport('venus'),cost=s.quote('venus','fruit','level').cost;
-    s.grantBoosts('test',{market:1,overdrive:1,freight:1,rush:1});
+    s.grantBoosts('test',{market:2,overdrive:1,freight:1,rush:1});
     for(const type of Object.keys(BOOSTS))assert.equal(s.activateBoost(type,'venus'),true);
     near(s.product('venus','fruit').price,price*2);near(s.rate('venus','fruit'),rate*3);
     near(s.transport('venus').capacity,route.capacity*2);assert.ok(s.transport('venus').seconds<=route.seconds);
@@ -47,7 +47,7 @@ test('manufactured profit persists in cargo; delivery boosts apply only once at 
     const money=s.money;s.advance(arrival-s.elapsed);near(s.money-money,value*3);
     assert.equal(ship.value,0);assert.equal(ship.state,'returning');
     const earned=s.stats.earned;s.advance(1);assert.equal(s.stats.earned,earned,'Returning ships cannot pay again');
-    const b=new CosmicSimulation();b.activateBoost('market');b.advance(4);
+    const b=new CosmicSimulation();b.grantBoosts('legacy',{market:1});b.activateBoost('market');b.advance(4);
     const boostedValue=b.cargo[0].value,boostedArrival=b.cargo[0].arrivesAt;
     b.boosts.active[0].endsAt=b.elapsed+1;b.advance(1);
     const before=b.money;b.advance(boostedArrival-b.elapsed);near(b.money-before,boostedValue);
@@ -58,7 +58,7 @@ test('manufactured profit persists in cargo; delivery boosts apply only once at 
 });
 
 test('manufacturing and delivery profit boosts add against a saved shipment basis instead of compounding',()=>{
-    const ordinary=new CosmicSimulation(),boosted=new CosmicSimulation();boosted.activateBoost('market');
+    const ordinary=new CosmicSimulation(),boosted=new CosmicSimulation();boosted.grantBoosts('legacy',{market:1});boosted.activateBoost('market');
     ordinary.advance(4);boosted.advance(4);
     const baseValue=ordinary.cargo[0].value;
     near(boosted.cargo[0].value,baseValue*2);near(boosted.cargo[0].items[0].unboostedValue,baseValue);
@@ -78,7 +78,7 @@ test('manufacturing and delivery profit boosts add against a saved shipment basi
 });
 
 test('offline replay segments at boost boundaries and matches live ticks, including fractional activation',()=>{
-    const live=new CosmicSimulation();live.advance(.4);live.grantBoosts('earned',{overdrive:1,freight:1,rush:1});
+    const live=new CosmicSimulation();live.advance(.4);live.grantBoosts('earned',{market:1,overdrive:1,freight:1,rush:1});
     for(const type of Object.keys(BOOSTS))live.activateBoost(type,'venus');
     const file=checkpoint(live),offline=new CosmicSimulation();
     for(let n=0;n<1800;n++)live.advance(1);
@@ -104,7 +104,7 @@ test('offline cap expires elapsed boosts, rejects invalid clocks and keeps a bac
 
 test('boost claims survive reload and prestige, and rediscovered milestones do not farm rewards',()=>{
     const s=new CosmicSimulation();s.money=1e40;s.buyUpgrade('venus','fruit','level',100);
-    const count=s.boosts.inventory.overdrive;assert.ok(count>=2);
+    const count=s.boosts.inventory.overdrive;assert.equal(count,undefined,'Retired boosts are no longer milestone rewards');
     const saved=checkpoint(s),copy=new CosmicSimulation();restoreCosmicSave(copy,saved,saved.savedAt);
     assert.deepEqual(copy.boosts,s.boosts);assert.equal(copy.grantBoosts('milestone:venus:50',{overdrive:1}),false);
     copy.grantBoosts('prestige-fixture',{rush:1});copy.activateBoost('rush');
@@ -134,7 +134,7 @@ test('invalid boost data and activation cannot spend inventory or contaminate sa
 
 test('full catalog, legacy bonuses and stacked boosts retain ample finite numeric headroom',()=>{
     const s=new CosmicSimulation();s.galaxy=1;s.charters=1e9;s.researched=research.map(r=>r.id);
-    s.grantBoosts('stress',{rush:1});s.activateBoost('market');s.activateBoost('rush');
+    s.grantBoosts('stress',{market:1,rush:1});s.activateBoost('market');s.activateBoost('rush');
     for(const world of planets) {
         ownWorld(s,world.id);const p=s.planets[world.id],d=p.departments[world.department];
         d.value=ECONOMY.maxProductLevel;d.speed=50;d.legacyMultiplier=1e20;p.legacyTransportBonus=1e20;p.packaging=10;p.transport=24;s.ensureShips(world.id);

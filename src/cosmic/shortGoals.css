@@ -1,4 +1,34 @@
 .cosmic-app .goal-detail { display:block; color:#b3d6df; font-size:11px; line-height:1.35; margin:-2px 0 7px; }
 .cosmic-app #goal-percent { min-width:42px; text-align:right; }
+#app.cosmic-app #next-goal { cursor: default; }
+#app .goal-summary {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: 10px 14px;
+    cursor: pointer;
+    list-style: none;
+}
+#app .goal-summary::-webkit-details-marker { display: none; }
+#app .goal-summary:focus-visible { outline: 2px solid #a4eed4; outline-offset: 5px; }
+#app .goal-summary .goal-copy { align-items: center; margin: 0; }
+#app .goal-summary .goal-track { grid-column: 1/-1; }
+#app .goal-details-toggle {
+    align-self: center;
+    padding: 5px 9px;
+    border: 1px solid #598678;
+    color: #b0ffe6;
+    background: #193c44;
+    font-size: 15px;
+    line-height: 1.25;
+}
+#app .goal-details-toggle::after { content: ''; display: inline-block; width: 6px; height: 6px; margin: 0 1px 3px 9px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+#app #next-goal[open] .goal-details-toggle::after { transform: rotate(225deg); margin-bottom: 0; }
+#app .goal-summary:hover .goal-details-toggle { background: #24505a; border-color: #a4eed4; }
+#app .goal-help { border-top: 1px solid #36596b; margin-top: 12px; padding-top: 12px; }
+#app.cosmic-app .goal-help .goal-detail { white-space: pre-line; margin: 0 0 12px; }
+#app #goal-open { padding: 8px 12px; font-size: 14px; }
+#app .space-stage:has(#next-goal[open]) { overflow: visible; z-index: 26; }
+#app #next-goal[open] { background: #102638; box-shadow: 0 8px 24px #0006; }
+#app .goal-help { max-height: min(40dvh,280px); overflow-y: auto; }
 .task-target { outline:2px solid #8dffd4; outline-offset:2px; box-shadow:inset 0 0 12px #8dffd418; }
 @media(max-width:700px){.cosmic-app .goal-detail { font-size:10px; line-height:1.25; margin:2px 0 6px; }}

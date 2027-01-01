@@ -1,0 +1,485 @@
+{
+  "seconds": 4600,
+  "decisionSeconds": 1,
+  "packing": true,
+  "level": 4800,
+  "earned": 2.580209604068988e+56,
+  "events": [
+    {
+      "second": 75,
+      "gap": 75,
+      "level": 10,
+      "kinds": [
+        "product"
+      ],
+      "product": "Banana"
+    },
+    {
+      "second": 153,
+      "gap": 78,
+      "level": 26,
+      "kinds": [
+        "product"
+      ],
+      "product": "Orange"
+    },
+    {
+      "second": 231,
+      "gap": 78,
+      "level": 52,
+      "kinds": [
+        "breakthrough",
+        "product"
+      ],
+      "product": "Strawberry"
+    },
+    {
+      "second": 309,
+      "gap": 78,
+      "level": 76,
+      "kinds": [
+        "product"
+      ],
+      "product": "Blueberry"
+    },
+    {
+      "second": 387,
+      "gap": 78,
+      "level": 102,
+      "kinds": [
+        "breakthrough",
+        "product"
+      ],
+      "product": "Watermelon"
+    },
+    {
+      "second": 467,
+      "gap": 80,
+      "level": 152,
+      "kinds": [
+        "product"
+      ],
+      "product": "Pineapple"
+    },
+    {
+      "second": 533,
+      "gap": 66,
+      "level": 200,
+      "kinds": [
+        "breakthrough",
+        "product"
+      ],
+      "product": "Mango"
+    },
+    {
+      "second": 610,
+      "gap": 77,
+      "level": 252,
+      "kinds": [
+        "product"
+      ],
+      "product": "Cherry"
+    },
+    {
+      "second": 687,
+      "gap": 77,
+      "level": 304,
+      "kinds": [
+        "product"
+      ],
+      "product": "Peach"
+    },
+    {
+      "second": 753,
+      "gap": 66,
+      "level": 375,
+      "kinds": [
+        "product"
+      ],
+      "product": "Kiwi"
+    },
+    {
+      "second": 841,
+      "gap": 88,
+      "level": 453,
+      "kinds": [
+        "product"
+      ],
+      "product": "Grape"
+    },
+    {
+      "second": 918,
+      "gap": 77,
+      "level": 502,
+      "kinds": [
+        "breakthrough"
+      ]
+    },
+    {
+      "second": 995,
+      "gap": 77,
+      "level": 526,
+      "kinds": [
+        "product"
+      ],
+      "product": "Dragon Fruit"
+    },
+    {
+      "second": 1072,
+      "gap": 77,
+      "level": 605,
+      "kinds": [
+        "product"
+      ],
+      "product": "Pomegranate"
+    },
+    {
+      "second": 1149,
+      "gap": 77,
+      "level": 678,
+      "kinds": [
+        "product"
+      ],
+      "product": "Starfruit"
+    },
+    {
+      "second": 1226,
+      "gap": 77,
+      "level": 753,
+      "kinds": [
+        "product"
+      ],
+      "product": "Passion Fruit"
+    },
+    {
+      "second": 1314,
+      "gap": 88,
+      "level": 827,
+      "kinds": [
+        "product"
+      ],
+      "product": "Lychee"
+    },
+    {
+      "second": 1391,
+      "gap": 77,
+      "level": 903,
+      "kinds": [
+        "product"
+      ],
+      "product": "Durian"
+    },
+    {
+      "second": 1468,
+      "gap": 77,
+      "level": 977,
+      "kinds": [
+        "product"
+      ],
+      "product": "Golden Apple"
+    },
+    {
+      "second": 1545,
+      "gap": 77,
+      "level": 1000,
+      "kinds": [
+        "breakthrough"
+      ]
+    },
+    {
+      "second": 1677,
+      "gap": 132,
+      "level": 1054,
+      "kinds": [
+        "product"
+      ],
+      "product": "Ruby Cherry"
+    },
+    {
+      "second": 1754,
+      "gap": 77,
+      "level": 1155,
+      "kinds": [
+        "product"
+      ],
+      "product": "Crystal Grape"
+    },
+    {
+      "second": 1840,
+      "gap": 86,
+      "level": 1253,
+      "kinds": [
+        "product"
+      ],
+      "product": "Rainbow Melon"
+    },
+    {
+      "second": 1912,
+      "gap": 72,
+      "level": 1351,
+      "kinds": [
+        "product"
+      ],
+      "product": "Frostberry"
+    },
+    {
+      "second": 1984,
+      "gap": 72,
+      "level": 1450,
+      "kinds": [
+        "product"
+      ],
+      "product": "Honey Peach"
+    },
+    {
+      "second": 2056,
+      "gap": 72,
+      "level": 1550,
+      "kinds": [
+        "product"
+      ],
+      "product": "Moonberry"
+    },
+    {
+      "second": 2128,
+      "gap": 72,
+      "level": 1650,
+      "kinds": [
+        "product"
+      ],
+      "product": "Sunfruit"
+    },
+    {
+      "second": 2209,
+      "gap": 81,
+      "level": 1750,
+      "kinds": [
+        "product"
+      ],
+      "product": "Silver Pear"
+    },
+    {
+      "second": 2281,
+      "gap": 72,
+      "level": 1850,
+      "kinds": [
+        "product"
+      ],
+      "product": "Giant Strawberry"
+    },
+    {
+      "second": 2353,
+      "gap": 72,
+      "level": 1950,
+      "kinds": [
+        "product"
+      ],
+      "product": "Emerald Kiwi"
+    },
+    {
+      "second": 2434,
+      "gap": 81,
+      "level": 2001,
+      "kinds": [
+        "breakthrough"
+      ]
+    },
+    {
+      "second": 2515,
+      "gap": 81,
+      "level": 2052,
+      "kinds": [
+        "product"
+      ],
+      "product": "Royal Pineapple"
+    },
+    {
+      "second": 2587,
+      "gap": 72,
+      "level": 2150,
+      "kinds": [
+        "product"
+      ],
+      "product": "Electric Lemon"
+    },
+    {
+      "second": 2668,
+      "gap": 81,
+      "level": 2250,
+      "kinds": [
+        "product"
+      ],
+      "product": "Bubblegum Grape"
+    },
+    {
+      "second": 2749,
+      "gap": 81,
+      "level": 2353,
+      "kinds": [
+        "product"
+      ],
+      "product": "Glowing Raspberry"
+    },
+    {
+      "second": 2830,
+      "gap": 81,
+      "level": 2452,
+      "kinds": [
+        "product"
+      ],
+      "product": "Cotton Candy Melon"
+    },
+    {
+      "second": 2911,
+      "gap": 81,
+      "level": 2551,
+      "kinds": [
+        "product"
+      ],
+      "product": "Jelly Orange"
+    },
+    {
+      "second": 2992,
+      "gap": 81,
+      "level": 2704,
+      "kinds": [
+        "product"
+      ],
+      "product": "Cloudberry"
+    },
+    {
+      "second": 3067,
+      "gap": 75,
+      "level": 2854,
+      "kinds": [
+        "product"
+      ],
+      "product": "Mystery Mango"
+    },
+    {
+      "second": 3130,
+      "gap": 63,
+      "level": 3000,
+      "kinds": [
+        "product"
+      ],
+      "product": "Prism Apple"
+    },
+    {
+      "second": 3200,
+      "gap": 70,
+      "level": 3155,
+      "kinds": [
+        "product"
+      ],
+      "product": "Sparkling Peach"
+    },
+    {
+      "second": 3270,
+      "gap": 70,
+      "level": 3304,
+      "kinds": [
+        "product"
+      ],
+      "product": "Midnight Plum"
+    },
+    {
+      "second": 3340,
+      "gap": 70,
+      "level": 3454,
+      "kinds": [
+        "product"
+      ],
+      "product": "Floating Banana"
+    },
+    {
+      "second": 3403,
+      "gap": 63,
+      "level": 3500,
+      "kinds": [
+        "breakthrough"
+      ]
+    },
+    {
+      "second": 3557,
+      "gap": 154,
+      "level": 3600,
+      "kinds": [
+        "product"
+      ],
+      "product": "Starlight Strawberry"
+    },
+    {
+      "second": 3620,
+      "gap": 63,
+      "level": 3753,
+      "kinds": [
+        "product"
+      ],
+      "product": "Phoenix Peach"
+    },
+    {
+      "second": 3683,
+      "gap": 63,
+      "level": 3902,
+      "kinds": [
+        "product"
+      ],
+      "product": "Aurora Berry"
+    },
+    {
+      "second": 3746,
+      "gap": 63,
+      "level": 4052,
+      "kinds": [
+        "product"
+      ],
+      "product": "Crystal Dragon Fruit"
+    },
+    {
+      "second": 3823,
+      "gap": 77,
+      "level": 4201,
+      "kinds": [
+        "product"
+      ],
+      "product": "Lunar Lychee"
+    },
+    {
+      "second": 3900,
+      "gap": 77,
+      "level": 4352,
+      "kinds": [
+        "product"
+      ],
+      "product": "Meteor Melon"
+    },
+    {
+      "second": 3977,
+      "gap": 77,
+      "level": 4501,
+      "kinds": [
+        "product"
+      ],
+      "product": "Enchanted Fig"
+    },
+    {
+      "second": 4054,
+      "gap": 77,
+      "level": 4651,
+      "kinds": [
+        "product"
+      ],
+      "product": "Dreamfruit"
+    },
+    {
+      "second": 4131,
+      "gap": 77,
+      "level": 4800,
+      "kinds": [
+        "product"
+      ],
+      "product": "Celestial Cherry"
+    }
+  ]
+}

@@ -16,7 +16,7 @@ const material=(id,amount,sim)=>{const n=el('div','network-material');n.append(m
 
 export function createManualFleetUI(host,sim,{onChange=()=>{},onInventory,planetId=null,tab:initialTab,shipId,route=null}={}){
     const network=sim.network,root=el('section','network-console fleet-simple'),nav=el('nav','network-tabs'),body=el('div','network-body'),status=el('p','network-status');
-    let tab=initialTab??(planetId?'demands':'fleet'),selected=shipId??network.state.ships[0]?.id,draft=route,signature='',refreshers=[];
+    let tab=initialTab??(planetId?'demands':'fleet'),selected=shipId===null?null:shipId??network.state.ships[0]?.id,draft=route,signature='',refreshers=[];
     status.setAttribute('role','status');root.append(nav,status,body);host.append(root);
     const tabs=[['fleet','My ships'],['shipyard','Buy ships'],['demands','Supply requests']];
     for(const [id,label]of tabs)nav.append(button(label,()=>{tab=id;render();}));
@@ -41,9 +41,10 @@ export function createManualFleetUI(host,sim,{onChange=()=>{},onInventory,planet
         if(ship.pendingRoute)return `Waiting to change job · ${time(ship.availableAt-sim.elapsed)}`;
         if(ship.parked)return `Paused at ${location(ship.source)}`;
         if(ship.mode==='supply'){
-            const d=network.demand(ship.destination,false);
-            if(d.completed)return 'Request fulfilled';
-            if(d.materialId!==ship.materialId)return 'Request changed · choose another job';
+            const d=network.supplyOffer(ship.destination,ship.materialId);
+            if(!d)return 'Choose a supported supply';
+            if(d.completed)return 'Supply used this cycle';
+            if(d.stocked+1e-7>=d.quantity)return 'Supplies ready · use on planet';
             return `Waiting for ${MATERIALS[ship.materialId]?.name??'supplies'}`;
         }
         return `Loading at ${location(ship.source)}`;
@@ -138,13 +139,15 @@ export function createManualFleetUI(host,sim,{onChange=()=>{},onInventory,planet
         const grid=el('div','network-demand-grid');body.append(grid);
         for(const p of owned()){
             const card=el('article','network-demand'),goods=el('div'),progress=el('progress'),numbers=el('p'),reward=el('strong'),choose=button('Choose ship',()=>{
-                const d=network.demand(p.id,false);if(!sim.workshop.accessible(d.materialId))return;
+                const d=network.demand(p.id,false);
+                if(d.stocked+1e-7>=d.quantity){act(()=>network.useSupply(p.id),'Supplies used.');return;}
+                if(!sim.workshop.accessible(d.materialId))return;
                 selected=null;draft={source:'earth',destination:p.id,mode:'supply',materialId:d.materialId};tab='fleet';render();
             });
             card.dataset.supplyPlanet=p.id;card.classList.toggle('focused',p.id===planetId);progress.max=1;card.append(el('h3','',p.name),goods,progress,numbers,reward,choose);grid.append(card);
-            refreshers.push(()=>{const d=network.demand(p.id,false);goods.replaceChildren(material(d.materialId,d.quantity,sim));progress.value=Math.min(1,d.delivered/d.quantity);numbers.textContent=`${count(d.delivered)} delivered · ${count(d.incoming)} on the way`;
+            refreshers.push(()=>{const d=network.demand(p.id,false);goods.replaceChildren(material(d.materialId,d.quantity,sim));goods.querySelector('strong').textContent=`${count(d.quantity)} needed / ${count(d.stocked)} local`;progress.value=d.completed?1:Math.min(1,d.stocked/d.quantity);numbers.textContent=`${d.completed?`${count(d.quantity)} used`:`${count(d.stocked)} at planet`} · ${count(d.incoming)} on the way`;
                 reward.textContent=d.bonusUntil>sim.elapsed?`+${Math.round(d.activeStrength*100)}% ${d.activeKind} · ${time(d.bonusUntil-sim.elapsed)}`:`+${Math.round(d.strength*100)}% ${d.kind} for ${time(d.duration)}`;
-                choose.disabled=d.completed||!sim.workshop.accessible(d.materialId);choose.textContent=d.completed?'Fulfilled':sim.workshop.accessible(d.materialId)?'Choose ship':'Recipe locked';choose.title=`Request refreshes in ${time(d.endsAt-sim.elapsed)}`;});
+                choose.disabled=d.completed||d.stocked+1e-7<d.quantity&&!sim.workshop.accessible(d.materialId);choose.textContent=d.completed?'Used':d.stocked+1e-7>=d.quantity?'Use':sim.workshop.accessible(d.materialId)?'Choose ship':'Recipe locked';choose.title=`Request refreshes in ${time(d.endsAt-sim.elapsed)}`;});
         }
     }
     function shipyard(){

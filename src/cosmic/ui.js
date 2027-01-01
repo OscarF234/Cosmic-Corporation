@@ -1,10 +1,11 @@
 import {createTutorialUI} from './tutorialUI.js';
 import {createProgressionTestingUI} from './progressionTestingUI.js';
-import {createFleetUI,planetNetworkSummary} from './fleetUI.js';
+import {createFleetUI} from './fleetUI.js';
 import {materialIcon} from './materialArt.js';
 import {createProductionPicker} from './productionPicker.js';
 import {createProductShelf} from './productShelf.js';
 import {createWaitingStock} from './waitingStockUI.js';
+import {createPlanetSupport} from './planetSupportUI.js';
 import {createCraftingUI} from './craftingUI.js';
 import {createCraftingResearchUI} from './craftingResearchUI.js';
 import {CRAFTING as CRAFTING} from './craftingConfig.js';
@@ -26,12 +27,12 @@ import { holdToRepeat } from "../game/ui/holdToRepeat.js";
 import { captureCosmicSave, validateCosmicSave, migrateLegacy, sealCosmicSave } from "./save.js";
 import {FEEL, motionReduced, feelPreferences, UnlockTracker} from "./feelTuning.js";
 import {UIFeel} from "./uiFeel.js";
-import {goalProgress} from "./goalProgress.js";
+import {questGuide} from './questCopy.js';
 import {mapPlanetRevealed} from "./mapProgression.js";
 import {purchaseAlerts, markAffordable} from "./purchaseAlerts.js";
 import {BackgroundMusic} from "./backgroundMusic.js";
 import {PACKAGING,packagingMax} from './packaging.js';
-import {BOOSTS} from './boosts.js';
+import {BOOSTS,RETIRED_BOOSTS} from './boosts.js';
 import {PERFORMANCE_MODES} from './performance.js';
 import {shortGoalComplete} from './shortGoals.js';
 import {goalCompletionText} from './goalMilestones.js';
@@ -73,7 +74,7 @@ const symbol = id => ({
 export function createCosmicUI(simulation, store, {save: save, onImport: onImport, onReset: onReset, tester, onboardingReady=()=>true} = {}) {
     const app = document.getElementById("app");
     app.className = "cosmic-app";
-    app.innerHTML = `\n    <main class="space-stage"><div id="space-container" role="img" aria-label="Planetary corporation. Select a planet to manage departments. Drag to pan and scroll to zoom."></div><div class="compact-hud"><div class="hud-readouts"><div class="balance" title="Corporate funds"><strong id="cash" aria-label="Corporate funds">$25.00</strong></div><div class="income" title="Actual wholesale and retail income per second"><strong id="income" aria-label="Corporate income">$0.00/s</strong></div></div><div id="next-goal" class="goal-hud"><div class="goal-copy"><span id="goal-label"></span><span id="goal-percent"></span></div><small id="goal-detail" class="goal-detail"></small><div id="goal-track" class="goal-track" role="progressbar" aria-label="Current goal progress" aria-valuemin="0" aria-valuemax="100"><i id="goal-fill"></i></div></div><nav class="hud-actions"><button id="fleet-open">Fleet</button><button id="research-open">Research</button><button id="inventory-open">Inventory</button><button id="craft-open">Craft</button><button id="data-open">Settings</button></nav></div></main>\n    <aside id="planet-panel" class="planet-panel" aria-label="Planet management"></aside>\n    <div id="notice" class="game-notice" role="status" aria-live="polite" hidden></div><div id="discovery" class="discovery" role="status" aria-live="polite" hidden></div>\n    <div id="modal" class="modal-backdrop" hidden><section class="modal-window" role="dialog" aria-modal="true" aria-labelledby="modal-title"><header><div><h2 id="modal-title"></h2></div><button id="modal-close" aria-label="Close panel">×</button></header><div id="modal-body"></div></section></div>`;
+    app.innerHTML = `\n    <main class="space-stage"><div id="space-container" role="img" aria-label="Planetary corporation. Select a planet to manage departments. Drag to pan and scroll to zoom."></div><div class="compact-hud"><div class="hud-readouts"><div class="balance" title="Corporate funds"><strong id="cash" aria-label="Corporate funds">$25.00</strong></div><div class="income" title="Actual wholesale and retail income per second"><strong id="income" aria-label="Corporate income">$0.00/s</strong></div></div><details id="next-goal" class="goal-hud"><summary class="goal-summary"><div class="goal-copy"><span id="goal-label"></span><span id="goal-percent"></span></div><span class="goal-details-toggle">Details</span><div id="goal-track" class="goal-track" role="progressbar" aria-label="Current goal progress" aria-valuemin="0" aria-valuemax="100"><i id="goal-fill"></i></div></summary><div class="goal-help"><p id="goal-detail" class="goal-detail"></p><button id="goal-open" type="button"></button></div></details><nav class="hud-actions"><button id="fleet-open">Fleet</button><button id="research-open">Research</button><button id="inventory-open">Inventory</button><button id="craft-open">Craft</button><button id="data-open">Settings</button></nav></div></main>\n    <aside id="planet-panel" class="planet-panel" aria-label="Planet management"></aside>\n    <div id="notice" class="game-notice" role="status" aria-live="polite" hidden></div><div id="discovery" class="discovery" role="status" aria-live="polite" hidden></div>\n    <div id="modal" class="modal-backdrop" hidden><section class="modal-window" role="dialog" aria-modal="true" aria-labelledby="modal-title"><header><div><h2 id="modal-title"></h2></div><button id="modal-close" aria-label="Close panel">×</button></header><div id="modal-body"></div></section></div>`;
     const get = id => document.getElementById(id), panel = get("planet-panel"), modal = get("modal"), body = get("modal-body");
     const settings = defaultFeelSettings(globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false);
     settings.intensity='system';
@@ -328,14 +329,8 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         actual.title='Actual revenue delivered to Earth, averaged over the last 60 seconds. Newly discovered products earn when their cargo arrives.';
         summary.append(actual);
         overview.append(summary,inventory);
-        const networkInfo=button('',()=>openFleet(id),'network-button planet-network-summary');overview.append(networkInfo);
-        const updateNetwork=()=>{
-            const demand=simulation.network.demand(id);
-            networkInfo.textContent=demand.bonusUntil>simulation.elapsed?`Supplies · +${Math.round(demand.activeStrength*100)}%`:'Supplies ↗';
-            networkInfo.title=planetNetworkSummary(simulation,id);
-            networkInfo.setAttribute('aria-label',`Planetary supplies. ${networkInfo.title}`);
-        };
-        const waitingStock=createWaitingStock(panel,simulation,{planetId:id});
+        const waitingStock=createWaitingStock(overview,simulation,{planetId:id,compact:true,limit:3,sortByQuantity:true});
+        const support=createPlanetSupport(panel,simulation,{planetId:id,onChange:changed});
         const type = ui.selectedDepartment, d = planet.departments[type];
         const controls = el("div", "department-controls");
         panel.append(controls);
@@ -368,12 +363,12 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
             details.append(productName, value, description);
             productSection.append(hero);
             details.append(artTag);
-            const progress = el("div", "discovery-progress"), track = el("div", "progress-track"), fill = el("i"), level = el("strong",'product-level'), next = button("Collection ›", (() => openCollection(type)), "text-button");
+            const progress = el("div", "discovery-progress"), track = el("div", "progress-track"), fill = el("i"), level = el("strong",'product-level');
             const discoveryHeading=el('div','discovery-heading'),reward=el('strong','discovery-reward');
             const rail=el('div','discovery-rail');
             const progressPercent=el('span','discovery-percent');
             rail.append(track,progressPercent);
-            discoveryHeading.append(level,next);
+            discoveryHeading.append(level);
             track.append(fill);
             progress.append(discoveryHeading,reward,rail);
             details.append(progress);
@@ -422,7 +417,7 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
             };
         }
         function updateSummary() {
-            updateNetwork();
+            support.refresh();
             waitingStock.refresh();
             const r = simulation.report(id);
             waiting.textContent=formatMoney(r.waitingValue);
@@ -684,7 +679,7 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         const active=el('p','panel-note');body.append(active);
         const list=el('section','settings-section');body.append(list);
         const rows=[];
-        for(const definition of Object.values(BOOSTS)) {
+        for(const definition of Object.values(BOOSTS).filter(def=>!RETIRED_BOOSTS.includes(def.id))) {
             const row=el('article','upgrade-unit'),title=el('h3','',definition.name),info=el('p','panel-note',`${definition.rarity} · ${Math.floor(definition.duration/60)} minutes · ${definition.description}`);
             const count=el('p','panel-note'),target=el('select'),buy=button('',()=>{
                 if(simulation.activateBoost(definition.id,definition.scope==='planet'?target.value:null))changed();
@@ -749,7 +744,7 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
     }
     function processEvents(events) {
         const quest = events.filter(event => event.kind === 'quest').at(-1);
-        const boostReward=events.filter(event=>event.kind==='boostReward').at(-1);
+        const boostReward=events.filter(event=>event.kind==='boostReward'&&Object.keys(event.rewards).some(id=>!RETIRED_BOOSTS.includes(id))).at(-1);
         const questNotice=quest?`${quest.title} completed. ${quest.reward.research ? `+${quest.reward.research} research points.` : `+${quest.reward.permanentIncome}% permanent income.`}`:'';
         const boostNotice=boostReward?`Boost saved: ${Object.keys(boostReward.rewards).map(id=>BOOSTS[id].name).join(', ')}. Settings → Boost inventory.`:'';
         if(questNotice||boostNotice)notify([questNotice,boostNotice].filter(Boolean).join(' '));
@@ -874,12 +869,12 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         researchButton.title = nextResearch ? `Next research: ${nextResearch.name} / ${formatMoney(nextResearch.cost)}${nextResearch.requirements?.some(i=>i.missing)?' / Materials needed':''}` : "All currently available research completed";
         feel.balance(get("cash"),simulation.money,hudMoney);
         get('cash').title=`Corporate funds: $${simulation.money.toLocaleString('en-US',{maximumFractionDigits:2})}`;
-        const goal=goalProgress(simulation);
-        get('goal-label').textContent=goal.text;
-        get('goal-detail').textContent=goal.detail??'Click to open the next action.';
-        get('goal-percent').textContent=goal.ready?'GO':`${Math.floor(goal.fraction*100)}%`;
-        get('next-goal').title=goal.detail??goal.text;
-        get('next-goal').setAttribute('aria-label',`${goal.text}. ${goal.detail??''}. Open task.`);
+        const guide=questGuide(simulation),goal=guide.goal;
+        if(lastGoal?.key!==goal.key)get('next-goal').open=false;
+        get('goal-label').textContent=guide.title;
+        get('goal-detail').textContent=guide.steps.map((step,index)=>guide.steps.length>1?`${index+1}. ${step}`:step).join('\n\n');
+        get('goal-open').textContent=guide.actionLabel;
+        get('goal-percent').textContent=`${Math.floor(goal.fraction*100)}%`;
         get('goal-fill').style.width=`${goal.fraction*100}%`;
         get('goal-track').setAttribute('aria-valuenow',String(Math.round(goal.fraction*100)));
         if(lastGoal?.key===goal.key&&goal.fraction>lastGoal.fraction+1e-8) {
@@ -897,8 +892,9 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
         if (!modal.hidden) refreshModal();
         testControls?.refresh();tutorial.update();
     }
-    get("next-goal").addEventListener("click", (() => {
+    get("goal-open").addEventListener("click", (() => {
         const goal = simulation.nextGoal();
+        get('next-goal').open=false;
         if(goal.screen==='fleet'){openFleet(null,{tab:goal.fleetTab,shipId:goal.shipId,route:goal.route});return;}
         if(goal.screen==='research'){openResearch(goal.research);highlightTask('.workshop-tree-inspector');return;}
         if(goal.screen==='inventory'){openCrafting('inventory',goal.planetId,{focusMaterial:goal.materialId});highlightTask(`[data-inventory-product="${goal.materialId}"]`);return;}
@@ -921,11 +917,6 @@ export function createCosmicUI(simulation, store, {save: save, onImport: onImpor
     function highlightTask(selector,root=body){
         requestAnimationFrame(()=>{for(const previous of root.querySelectorAll('.task-target'))previous.classList.remove('task-target');const target=root.querySelector(selector);if(target){target.classList.add('task-target');target.scrollIntoView?.({block:'nearest',inline:'nearest'});}});
     }
-    get("next-goal").setAttribute("role", "button");
-    get("next-goal").tabIndex = 0;
-    get("next-goal").addEventListener("keydown", (e => {
-        if (e.key === "Enter" || e.key === " ") get("next-goal").click();
-    }));
     get("fleet-open").addEventListener("click",()=>openFleet());
     get("research-open").addEventListener("click", openResearch);
     get("inventory-open").addEventListener("click", ()=>openCrafting('inventory'));

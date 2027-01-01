@@ -3,6 +3,7 @@
 @import './productUpgrade.css';
 @import './typography.css';
 @import './waitingStock.css';
+@import './planetSupport.css';
 /* Keep the original horizontal dock, with restrained readability improvements. */
 #app.cosmic-app {
     --management-height: clamp(280px,28dvh,300px);

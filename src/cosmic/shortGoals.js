@@ -92,17 +92,20 @@ export function shortTermGoal(sim,strategic) {
     function levelGoal(p,limit,purpose,depth=0) {
         const milestone=nextLevelMilestone(sim,p,limit,purpose);if(!milestone)return null;
         const current=level(p),target=milestone.targetLevel;
+        const objective=task('value',`milestone:${p.id}:${target}`,milestone.text,
+            `Lv ${target} · ${milestone.benefit}. Use Product Level.`,{planetId:p.id,department:p.department,targetLevel:target,fromLevel:milestone.fromLevel,upgrade:'value',completion:milestone.completion,milestone:milestone.kind});
+        // Ingredient/research steps help reach this objective; they do not
+        // replace the main level target in the quest bar.
         if(depth<12&&sim.materialUpgrades) {
             const needs={};for(let l=current+1;l<=target;l++)for(const i of workshop.upgradeMaterials(p.id,p.department,l))needs[i.id]=(needs[i.id]??0)+i.quantity;
-            for(const [id,quantity] of Object.entries(needs)){const missing=materialGoal(id,quantity,depth+1);if(missing)return {...missing,detail:`For ${milestone.text}. ${missing.detail}`};}
+            for(const [id,quantity] of Object.entries(needs)){const missing=materialGoal(id,quantity,depth+1);if(missing)return {...missing,objective,detail:`For ${milestone.text}. ${missing.detail}`};}
         }
         // Ingredient collection may have happened on another planet. Restore
         // that export too before moving the task bar to the new department.
         for(const producer of [p,...owned.filter(other=>other.id!==p.id)]){
-            const resume=resumeGoal(producer);if(resume)return resume;
+            const resume=resumeGoal(producer);if(resume)return {...resume,objective};
         }
-        return task('value',`milestone:${p.id}:${target}`,milestone.text,
-            `Lv ${target} · ${milestone.benefit}. Use Product Level.`,{planetId:p.id,department:p.department,targetLevel:target,fromLevel:milestone.fromLevel,upgrade:'value',completion:milestone.completion,milestone:milestone.kind});
+        return objective;
     }
     function routeGoal(p) {
         const pending=ships.find(s=>s.pendingRoute?.source===p.id&&s.pendingRoute.destination==='earth'&&s.pendingRoute.mode==='export');

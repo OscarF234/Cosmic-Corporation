@@ -1,8 +1,8 @@
 /* Fit a real planetary backlog beside the existing product and upgrade dock. */
-#app.cosmic-app > .planet-panel[data-view=planet]:has(> .waiting-stock) {
+#app.cosmic-app > .planet-panel[data-view=planet]:has(> .planet-support) {
     grid-template-columns: 160px clamp(150px,12vw,210px) minmax(0,1fr);
 }
-#app .planet-panel:has(> .waiting-stock) .department-controls {
+#app .planet-panel:has(> .planet-support) .department-controls {
     grid-template-columns: minmax(0,1fr) clamp(340px,30vw,540px);
 }
 #app .waiting-stock {
@@ -19,30 +19,30 @@
 #app .waiting-stock-empty { margin: 0; color: #93afbc; font-size: 13px; }
 #app .waiting-stock [hidden] { display: none; }
 #app .waiting-stock-list:focus-visible { outline: 2px solid #a6edcf; outline-offset: 2px; }
-#app .planet-panel:has(> .waiting-stock) .product-browser-layout .product-hero { transform: translateY(-8px); }
-#app .planet-panel:has(> .waiting-stock) .dock-upgrades .upgrade-heading strong { font-size: clamp(18px,1.3vw,22px); }
-#app .planet-panel:has(> .waiting-stock) .dock-upgrades .upgrade-unit { padding: 10px; }
+#app .planet-panel:has(> .planet-support) .product-browser-layout .product-hero { transform: translateY(-8px); }
+#app .planet-panel:has(> .planet-support) .dock-upgrades .upgrade-heading strong { font-size: clamp(18px,1.3vw,22px); }
+#app .planet-panel:has(> .planet-support) .dock-upgrades .upgrade-unit { padding: 10px; }
 @media (min-width:701px) and (max-width:1400px) {
-    #app .planet-panel:has(> .waiting-stock) .product-browser-layout .product-hero { grid-template-columns: clamp(84px,8vw,120px) minmax(0,1fr); gap: 8px; }
-    #app .planet-panel:has(> .waiting-stock) .product-browser-layout .product-hero > img { height: 140px; }
-    #app .planet-panel:has(> .waiting-stock) .product-browser-layout .product-copy h3 { font-size: 20px; }
-    #app .planet-panel:has(> .waiting-stock) .product-browser-layout .product-value { font-size: 18px; }
+    #app .planet-panel:has(> .planet-support) .product-browser-layout .product-hero { grid-template-columns: clamp(84px,8vw,120px) minmax(0,1fr); gap: 8px; }
+    #app .planet-panel:has(> .planet-support) .product-browser-layout .product-hero > img { height: 140px; }
+    #app .planet-panel:has(> .planet-support) .product-browser-layout .product-copy h3 { font-size: 20px; }
+    #app .planet-panel:has(> .planet-support) .product-browser-layout .product-value { font-size: 18px; }
 }
 @media (min-width:701px) and (max-width:1100px) {
-    #app.cosmic-app > .planet-panel[data-view=planet]:has(> .waiting-stock) { grid-template-columns: 150px minmax(0,1fr); }
-    #app .planet-panel:has(> .waiting-stock) > .planet-overview { grid-column: 1/-1; }
-    #app .planet-panel:has(> .waiting-stock) .department-controls { grid-template-columns: minmax(0,1fr) 340px; }
-    #app .planet-panel:has(> .waiting-stock) .dock-upgrades .shipping-benefit { display: block; margin-bottom: 6px; }
-    #app .planet-panel:has(> .waiting-stock) .dock-upgrades .shipping-benefit small { font-size: 10px; }
-    #app .planet-panel:has(> .waiting-stock) .dock-upgrades .shipping-benefit span { display: block; font-size: 12px; text-align: left; }
+    #app.cosmic-app > .planet-panel[data-view=planet]:has(> .planet-support) { grid-template-columns: 150px minmax(0,1fr); }
+    #app .planet-panel:has(> .planet-support) > .planet-overview { grid-column: 1/-1; }
+    #app .planet-panel:has(> .planet-support) .department-controls { grid-template-columns: minmax(0,1fr) 340px; }
+    #app .planet-panel:has(> .planet-support) .dock-upgrades .shipping-benefit { display: block; margin-bottom: 6px; }
+    #app .planet-panel:has(> .planet-support) .dock-upgrades .shipping-benefit small { font-size: 10px; }
+    #app .planet-panel:has(> .planet-support) .dock-upgrades .shipping-benefit span { display: block; font-size: 12px; text-align: left; }
 }
 @media (max-width:700px) {
-    #app.cosmic-app:has(.waiting-stock) { --management-height: 652px; }
-    #app.cosmic-app > .planet-panel[data-view=planet]:has(> .waiting-stock) { grid-template-columns: minmax(0,1fr); grid-template-rows: 64px 66px minmax(0,1fr); }
+    #app.cosmic-app:has(.planet-support) { --management-height: 652px; }
+    #app.cosmic-app > .planet-panel[data-view=planet]:has(> .planet-support) { grid-template-columns: minmax(0,1fr); grid-template-rows: 64px 66px minmax(0,1fr); }
     #app .waiting-stock { display: grid; grid-template-columns: 88px minmax(0,1fr); gap: 8px; padding: 6px; }
     #app .waiting-stock h3 { font-size: 13px; margin: 0; align-self: center; }
     #app .waiting-stock-item { grid-template-columns: 24px minmax(0,1fr) auto; padding: 3px 0; }
     #app .waiting-stock-item img { width: 24px; height: 24px; grid-row: 1; }
     #app .waiting-stock-quantity { grid-column: 3; font-size: 14px; }
-    #app .planet-panel:has(> .waiting-stock) .department-controls { grid-template-columns: minmax(0,1fr); }
+    #app .planet-panel:has(> .planet-support) .department-controls { grid-template-columns: minmax(0,1fr); }
 }

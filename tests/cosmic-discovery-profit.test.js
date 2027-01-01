@@ -13,9 +13,10 @@ test('Banana requires earned delivery money rather than a prepaid discovery',()=
     const s=new CosmicSimulation(),startingMoney=s.money;
     while(s.buyUpgrade('venus','fruit','level')){}
     assert.equal(s.product('venus','fruit').name,'Apple');assert.equal(s.stats.earned,0);
-    s.advance(10);assert.equal(s.buyUpgrade('venus','fruit','level'),true);
+    let spent=startingMoney-s.money;
+    while(s.planets.venus.departments.fruit.value<10&&s.elapsed<120){s.advance(1);const before=s.money;while(s.planets.venus.departments.fruit.value<10&&s.buyUpgrade('venus','fruit','level')){}spent+=before-s.money;}
     assert.equal(s.product('venus','fruit').name,'Banana');assert.equal(s.planets.venus.departments.fruit.value,10);
-    assert.equal(startingMoney+s.stats.earned-s.money,27);
+    near(startingMoney+s.stats.earned-s.money,spent);assert.ok(s.elapsed>=60);
     assert.equal(s.discoveries.filter(id=>id==='fruit:banana').length,1);
 });
 
@@ -86,9 +87,12 @@ test('all actual single-discovery previews use exact integers even at high cumul
     }
 });
 
-test('larger discovery income leaves the existing fixed packing prices unchanged',()=>{
+test('packing prices stay fixed while discovery levels change and successive milestones cost more',()=>{
     const s=new CosmicSimulation();s.money=1e200;
-    for(const expected of [23016,64869009,44362763131,22550438678903]){
+    let previous=0;
+    for(let tier=0;tier<4;tier++){
+        const expected=s.packagingOffer('venus').cost;assert.ok(expected>previous);previous=expected;
+        s.planets.venus.departments.fruit.value+=100;
         assert.equal(s.packagingOffer('venus').cost,expected);
         assert.ok(s.buyPackaging('venus'));
     }

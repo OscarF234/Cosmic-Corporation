@@ -1,0 +1,56 @@
+/* The former backlog column now holds deliberate, optional consumables. */
+#app.cosmic-app > .planet-panel[data-view=planet]:has(> .planet-support) { grid-template-columns: 160px clamp(240px,18vw,330px) minmax(0,1fr); }
+#app .planet-support { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 10px; border: 1px solid #355663; background: #0e2331; }
+#app .planet-support h3 { flex: 0 0 auto; margin: 0 0 8px; color: #c7f4e2; font-size: 22px; line-height: 1.2; }
+#app .planet-support-list { min-height: 0; padding-right: 8px; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #527d7b #102632; }
+#app .planet-support-list:focus-visible { outline: 2px solid #a6edcf; outline-offset: 2px; }
+#app .planet-support-item { display: grid; grid-template-columns: 32px minmax(0,1fr) auto; gap: 2px 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid #31505e; }
+#app .planet-support-item:first-child { padding-top: 0; }
+#app .planet-support-item:last-child { border: 0; }
+#app .support-item-heading { display: contents; }
+#app .support-item-heading > .material-art,#app .support-boost-icon { grid-column: 1; grid-row: 1/3; width: 32px; height: 32px; align-self: start; }
+#app .support-boost-icon { display: grid; place-items: center; font-size: 24px; color: #a1f3d2; border: 1px solid #457b75; background: #173d40; border-radius: 6px; }
+#app .support-item-name { grid-column: 2; grid-row: 1; font-size: 14px; line-height: 1.25; color: #ddf8ee; overflow-wrap: anywhere; }
+#app .support-item-quantity { grid-column: 3; grid-row: 2; justify-self: end; align-self: start; text-align: right; font-size: 14px; line-height: 1.3; color: #f2fff6; white-space: nowrap; }
+#app .support-use { grid-column: 3; grid-row: 1; justify-self: end; border: 1px solid #6cb89e; background: #24584e; color: #e2fff2; min-width: 46px; padding: 4px 9px; font: 700 12px/1.2 Bahnschrift,sans-serif; cursor: pointer; }
+#app .support-use:hover:not(:disabled) { background: #327868; }
+#app .support-use:disabled { opacity: .4; cursor: default; }
+#app .support-effect { grid-column: 2; grid-row: 2; align-self: start; font-size: 12px; line-height: 1.4; color: #aecdcf; margin: 0; }
+#app .support-active { grid-column: 2/4; grid-row: 3; display: block; margin-top: 2px; color: #9be6c7; font-size: 11px; }
+#app .support-active:empty { display: none; }
+#app .support-locked { font-size: 11px; color: #90aebb; }
+#app .planet-support [hidden] { display: none !important; }
+#app .planet-panel:has(> .planet-support) .product-shelf-grid { grid-template-columns: repeat(10,minmax(0,1fr)); gap: 4px; }
+#app .planet-panel:has(> .planet-support) .product-tile { width: 100%; max-width: 58px; }
+#app .planet-panel:has(> .planet-support) .discovery-rail { padding-right: 12px; }
+#app .planet-overview .waiting-stock-compact { border: 0; border-top: 1px solid #355461; background: transparent; padding: 7px 0 0; margin-top: auto; flex: 0 0 auto; }
+#app .planet-overview .waiting-stock-compact h3 { font-size: 12px; margin-bottom: 4px; }
+#app .waiting-stock-compact .waiting-stock-list { overflow: hidden; scrollbar-gutter: auto; }
+#app .waiting-stock-compact .waiting-stock-item { grid-template-columns: 21px minmax(0,1fr) auto; gap: 5px; padding: 3px 0; min-height: 27px; }
+#app .waiting-stock-compact .waiting-stock-item img { grid-row: 1; width: 21px; height: 21px; }
+#app .waiting-stock-compact .waiting-stock-name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 10px; }
+#app .waiting-stock-compact .waiting-stock-quantity { grid-column: 3; font-size: 12px; }
+#app .waiting-stock-compact .waiting-stock-empty { font-size: 11px; }
+@media(min-width:701px) and (max-width:1100px) {
+    #app.cosmic-app > .planet-panel[data-view=planet]:has(> .planet-support) { grid-template-columns: 120px 210px minmax(0,1fr); grid-template-rows: minmax(0,1fr); }
+    #app .planet-panel[data-view=planet]:has(> .planet-support) .department-controls { grid-template-columns: minmax(0,1fr) 300px; }
+    #app .planet-panel[data-view=planet]:has(> .planet-support) > .planet-overview { display: flex; flex-direction: column; grid-column: 1; align-items: stretch; gap: 8px; }
+    #app .planet-panel[data-view=planet]:has(> .planet-support) .inventory-values { grid-template-columns: 1fr; gap: 2px; }
+    #app .planet-panel[data-view=planet]:has(> .planet-support) .product-browser-layout .product-hero { grid-template-columns: 70px minmax(0,1fr); }
+}
+@media(max-width:700px) {
+    #app.cosmic-app:has(.planet-support) { --management-height: min(70dvh,652px); }
+    #app.cosmic-app > .planet-panel[data-view=planet]:has(> .planet-support) { overflow-y: auto; grid-template-columns: minmax(0,1fr); grid-template-rows: 114px 120px minmax(455px,1fr); }
+    #app .planet-panel[data-view=planet]:has(> .planet-support) .planet-overview { grid-template-rows: 30px 26px 50px; }
+    #app .planet-overview .waiting-stock-compact { display: block; grid-column: 1/-1; grid-row: 3; margin: 0; padding-top: 4px; }
+    #app .waiting-stock-compact h3 { display: none; }
+    #app .waiting-stock-compact .waiting-stock-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+    #app .waiting-stock-compact .waiting-stock-item { grid-template-columns: 21px minmax(0,1fr); gap: 0 4px; border: 0; }
+    #app .waiting-stock-compact .waiting-stock-item img { grid-row: 1/3; }
+    #app .waiting-stock-compact .waiting-stock-quantity { grid-column: 2; }
+    #app .planet-support { padding: 8px; }
+    #app .planet-support h3 { margin-bottom: 6px; font-size: 20px; }
+    #app .planet-support-item { padding: 7px 0; }
+    #app .planet-panel[data-view=planet]:has(> .planet-support) .department-controls { grid-template-columns: minmax(0,1fr); }
+    #app.cosmic-app:has(.planet-support) .hud-actions { max-height: calc(100dvh - var(--management-height) - 24px); overflow-y: auto; }
+}

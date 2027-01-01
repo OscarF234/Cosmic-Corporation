@@ -3,10 +3,11 @@ import { planets, planetById, departmentById, research, researchById, RULES } fr
 import { unitValueAtLevel } from './progression.js';
 import { ECONOMY, efficiencyRate, levelProduction, milestoneMultiplier, milestoneThresholds,industryInvestmentFactor } from './economyConfig.js';
 import { levelInvestmentCost } from './discoveryPacing.js';
+import {MINUTE_PACING,referenceRevenue,expectedPacking} from './minutePacing.js';
 import { planetPreparations } from './campaign.js';
 import { quests, questMet } from './quests.js';
 import {shortTermGoal} from './shortGoals.js';
-import { PACKAGING, packagingMax, packagingBenefits, packagingInvestmentProfit } from './packaging.js';
+import { PACKAGING, packagingMax, packagingBenefits } from './packaging.js';
 import { BOOSTS, BOOST_CONFIG, createBoostState, boostModifiers,deliveryRevenue } from './boosts.js';
 import { economyMoney } from './economyFormat.js';
 import {Crafting,createCraftingState} from './crafting.js';
@@ -188,7 +189,14 @@ export class CosmicSimulation {
     }
     deliveredRate() { return this.recent.reduce((n, r) => n + r.earned, 0) / Math.max(1, this.recent.length); }
     canAccess(planetId) { return !!planetById[planetId]; }
-    planetCost(planetId) { return planetById[planetId]?.cost ?? Infinity; }
+    planetCost(planetId) {
+        const config=planetById[planetId];if(!config)return Infinity;
+        if(!config.order)return 0;
+        const previous=planets[config.order-1];
+        const gate=planetPreparations[planetId]?.find(r=>r.planet===previous.id)?.level??ECONOMY.expansion.previousLevel;
+        const investment=referenceRevenue(gate,previous.milestoneOffset,expectedPacking(gate))*previous.factor*MINUTE_PACING.expansionSeconds;
+        return Math.ceil(Math.max(config.cost,investment));
+    }
     preparationNeeds(requirements = []) {
         return requirements.flatMap(r => {
             const p = this.planets[r.planet];
@@ -205,7 +213,8 @@ export class CosmicSimulation {
         if (!p || !config) return {canBuy:false, available:false, needs:[], requirement:'Unknown planet', cost:Infinity};
         const needs = p.owned ? [] : this.preparationNeeds(planetPreparations[planetId]);
         const requirement = !this.canAccess(planetId) ? 'Research CURVATURE PROPULSION' : needs[0]?.label ?? '';
-        return {cost: config.cost, needs, requirement, available: !requirement, canBuy: !p.owned && !requirement && this.money >= config.cost};
+        const cost=this.planetCost(planetId);
+        return {cost, needs, requirement, available: !requirement, canBuy: !p.owned && !requirement && this.money >= cost};
     }
     buyPlanet(planetId) {
         if (!this.planetOffer(planetId).canBuy) return false;
@@ -251,10 +260,8 @@ export class CosmicSimulation {
             let investment=this.costCache.get(investmentKey);
             if(investment===undefined) {
                 const anchorLevel=PACKAGING.investmentLevels[level];
-                const anchor=unitValueAtLevel(anchorLevel,departmentById[id].catalog);
-                const anchorTier=departmentById[id].catalog.findLastIndex(product=>product.unlockLevel<=anchorLevel);
-                investment=Math.ceil(anchor.price*packagingInvestmentProfit(anchorTier)
-                    *milestoneMultiplier(anchorLevel,config.milestoneOffset)*config.factor*PACKAGING.investmentUnits[level]);
+                investment=Math.ceil(referenceRevenue(anchorLevel,config.milestoneOffset,level)
+                    *config.factor*MINUTE_PACING.packingSeconds);
                 this.costCache.set(investmentKey,investment);
             }
             cost=Math.max(cost,investment);
@@ -287,7 +294,7 @@ export class CosmicSimulation {
             if (this.costCache.has(cacheKey)) return this.costCache.get(cacheKey);
             // Discovery/milestone rewards change earnings, never reset prices.
             // The exponential curve compounds continuously across every level.
-            const ordinaryCost=levelInvestmentCost(level)*config.factor;
+            const ordinaryCost=levelInvestmentCost(level,config.milestoneOffset)*config.factor;
             const cost = Math.ceil(Math.max(ECONOMY.level.costFloor, ordinaryCost
                 * industryInvestmentFactor(config.order) * ECONOMY.level.costScale
                 * costBonus));

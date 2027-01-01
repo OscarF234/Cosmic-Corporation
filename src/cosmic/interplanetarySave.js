@@ -1,5 +1,5 @@
 import {planetById} from './data.js';
-import {LOGISTICS,SHIP_TYPES,SHIP_EQUIPMENT} from './interplanetaryConfig.js';
+import {LOGISTICS,SHIP_TYPES,SHIP_EQUIPMENT,planetSupplyMaterials} from './interplanetaryConfig.js';
 import {MATERIALS,RAW_MATERIALS} from './craftingRecipes.js';
 
 const number=(n,max=1e290)=>Number.isFinite(n)&&n>=0&&n<=max;
@@ -8,6 +8,23 @@ const same=(a,b)=>Math.abs(a-b)<=Math.max(1e-7,Math.abs(b)*1e-10);
 export function validateLogistics(s,game){
     if(s===undefined)return true; // Valid historical saves migrate on restore.
     if(!s||s.clockOffset!==undefined&&!integer(s.clockOffset)||s.version!==1||!integer(s.seed,0,0xffffffff)||!Array.isArray(s.ships)||s.ships.length>3000||new Set(s.ships.map(x=>x.id)).size!==s.ships.length||!s.demands||Array.isArray(s.demands))return false;
+    if(s.localSupplyVersion!==undefined&&s.localSupplyVersion!==1)return false;
+    if(s.supplyUses!==undefined){
+        if(!s.supplyUses||typeof s.supplyUses!=='object'||Array.isArray(s.supplyUses))return false;
+        for(const [world,uses]of Object.entries(s.supplyUses)){
+            if(!game.planets[world]?.owned||!uses||typeof uses!=='object'||Array.isArray(uses))return false;
+            const materials=planetSupplyMaterials(planetById[world]);
+            for(const [id,use]of Object.entries(uses))if(!materials.includes(id)||!use||!integer(use.cycle)||!number(use.bonusUntil,1e12)||!number(use.strength,.5)||!['production','capacity'].includes(use.kind))return false;
+        }
+    }
+    if(s.localSupplyVersion===1){
+        if(!s.supplyInventory||typeof s.supplyInventory!=='object'||Array.isArray(s.supplyInventory))return false;
+        for(const [world,inventory]of Object.entries(s.supplyInventory)){
+            if(!game.planets[world]?.owned||!inventory||typeof inventory!=='object'||Array.isArray(inventory))return false;
+            const materials=planetSupplyMaterials(planetById[world]);
+            if(!Object.entries(inventory).every(([id,lot])=>materials.includes(id)&&lot&&number(lot.quantity,1e30)&&lot.quantity>0&&number(lot.value)))return false;
+        }
+    }
     const location=id=>id==='earth'||!!game.planets[id]?.owned;
     for(const ship of s.ships){
         if(ship.pendingRoute!==undefined){
