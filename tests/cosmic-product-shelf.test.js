@@ -75,12 +75,12 @@ test('the shelf respects the level-250 production selection gate',t=>{
     assert.deepEqual(sim.capture(),before);
 });
 
-test('manual pages stay put during upgrades',t=>{
+test('manual pages stay put during ordinary levels without a discovery',t=>{
     const pages=[],{sim,shelf,tiles,previous}=setup(t,500,{onPageChange:page=>pages.push(page)});
     previous().click();previous().click();
     assert.equal(tiles()[0].dataset.productChoice,'apple');
     sim.workshop.selectProduct('venus','product:fruit:apple');shelf.refresh();
-    sim.planets.venus.departments.fruit.value=1000;shelf.refresh();
+    sim.planets.venus.departments.fruit.value=501;shelf.refresh();
     assert.equal(tiles()[0].dataset.productChoice,'apple');
     assert.equal(pages.at(-1),0);
 });
@@ -92,11 +92,20 @@ test('automatic production follows new discovery pages without a visible text fo
     assert.equal(all().some(n=>n.className==='product-follow-latest'),false);
 });
 
-test('new discoveries enable locked tiles without recreating or changing a manually viewed page',t=>{
-    const {sim,shelf,tiles}=setup(t,500,{page:3}),original=tiles()[0];
+test('a new discovery follows the selected product even from a manually browsed page',t=>{
+    const pages=[],{sim,shelf,tiles}=setup(t,500,{page:3,onPageChange:page=>pages.push(page)}),original=tiles()[0];
     assert.equal(original.disabled,true);
     sim.planets.venus.departments.fruit.value=4800;shelf.refresh();
-    assert.equal(tiles()[0],original);assert.equal(original.disabled,false);
-    assert.equal(original.dataset.locked,'false');
+    assert.equal(tiles().at(-1).dataset.selected,'true');assert.equal(tiles().at(-1).disabled,false);
+    assert.equal(tiles().at(-1).dataset.productChoice,'celestial-cherry');assert.equal(pages.at(-1),undefined);
     shelf.destroy();
+});
+
+test('a purchased discovery replaces an older selection and immediately highlights the new product',t=>{
+    const {sim,shelf,tiles}=setup(t,299,{page:0});sim.materialUpgrades=false;sim.money=1e100;
+    tiles()[0].click();assert.equal(sim.workshop.primaryProduct('venus').product.id,'apple');
+    assert.equal(sim.buyUpgrade('venus','fruit','level'),true);shelf.refresh();
+    const selected=tiles().find(tile=>tile.dataset.selected==='true');
+    assert.ok(selected);assert.equal(selected.dataset.productChoice,sim.product('venus','fruit').id);
+    assert.equal(selected.attributes['aria-pressed'],'true');assert.equal(selected.disabled,false);
 });

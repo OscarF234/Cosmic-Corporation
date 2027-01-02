@@ -353,8 +353,11 @@ export class CosmicSimulation {
             for (const entry of departmentById[department].catalog) if (entry.unlockLevel <= q.nextLevel && entry.unlockLevel > q.level)
                 newProducts.push({id:entry.id,profitMultiplier:entry.profitMultiplier,firstTime:this.remember(department, entry.id)});
             const product = this.product(planetId, department);
-            if (previous.id !== product.id) this.emit({kind:'product', planetId, department, product, previous,
-                firstTime:newProducts.at(-1)?.firstTime ?? false,newProducts,discoveryReward,rate:this.rate(planetId,department)});
+            if (previous.id !== product.id) {
+                this.workshop.reset(planetId);
+                this.emit({kind:'product', planetId, department, product, previous,
+                    firstTime:newProducts.at(-1)?.firstTime ?? false,newProducts,discoveryReward,rate:this.rate(planetId,department)});
+            }
         }
         this.workshop.unlock();
         this.evaluateQuests();

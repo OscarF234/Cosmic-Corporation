@@ -14,7 +14,7 @@ export function createProductShelf(host,simulation,{planetId,page,onPageChange=(
     const pages=Math.ceil(catalog.length/PRODUCT_PAGE_SIZE);
     const activeIndex=()=>Math.max(0,catalog.findIndex(p=>rawId(p)===workshop.primaryProduct(planetId).id));
     let currentPage=Number.isInteger(page)?Math.max(0,Math.min(pages-1,page)):Math.floor(activeIndex()/PRODUCT_PAGE_SIZE);
-    let manualPage=Number.isInteger(page),signature='',entries=[];
+    let manualPage=Number.isInteger(page),signature='',entries=[],lastUnlocked=simulation.product(planetId,planet.department).id;
     const root=node('section','product-shelf'),row=node('div','product-shelf-row'),grid=node('div','product-shelf-grid');
     root.setAttribute('aria-label',`${planet.name} products`);
     const previous=node('button','product-page-arrow','\u2039'),next=node('button','product-page-arrow','\u203a');
@@ -48,6 +48,8 @@ export function createProductShelf(host,simulation,{planetId,page,onPageChange=(
     }
     function refresh(force=false){
         const primary=workshop.primaryProduct(planetId),level=simulation.planets[planetId].departments[planet.department].value;
+        const newest=simulation.product(planetId,planet.department).id;
+        if(newest!==lastUnlocked){lastUnlocked=newest;manualPage=false;onPageChange(undefined);}
         if(!manualPage&&Math.floor(activeIndex()/PRODUCT_PAGE_SIZE)!==currentPage){currentPage=Math.floor(activeIndex()/PRODUCT_PAGE_SIZE);render();return;}
         const currentSignature=JSON.stringify([primary.id,primary.share,level,workshop.state.unlocked,simulation.discoveries.length]);
         if(!force&&signature===currentSignature)return;signature=currentSignature;
